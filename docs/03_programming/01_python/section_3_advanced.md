@@ -1,34 +1,42 @@
 ---
 authors: Daniel Bazo Correa
-description: Decoradores, generadores y reglas de alcance de las variables en Python.
+description:
+    Decoradores, generadores, programación funcional y programación orientada a objetos
+    en Python, incluidas las dataclasses.
 title: Avanzado
 ---
 
-Sobre el núcleo del lenguaje, Python incorpora mecanismos avanzados, como los
-decoradores y los generadores, que permiten escribir código más expresivo y eficiente.
-Presupone los conceptos del capítulo de [fundamentos](section_2_fundamentals.md), en
-particular las funciones.
+Estos mecanismos permiten escribir código más expresivo, reutilizable y estructurado. Se
+apoyan en las funciones y en los tipos de datos del núcleo del lenguaje, descritos en el
+capítulo de [fundamentos](section_2_fundamentals.md).
 
 ## Decoradores
 
-Los **decoradores** en Python permiten modificar el comportamiento de una función sin
-alterar su código fuente. Esto resulta útil cuando se desea añadir funcionalidades a una
-función existente sin modificar su definición.
+Un **decorador** modifica el comportamiento de una función sin alterar su código fuente.
+Se utiliza, por ejemplo, para exigir autenticación en las rutas de un _framework_ web
+como Flask o para registrar cuándo se invoca una función y con qué argumentos, lo que
+ayuda a depurar el flujo de un programa.
 
-Los decoradores tienen múltiples aplicaciones. Por ejemplo, se utilizan en el desarrollo
-web con _frameworks_ como Flask para añadir comportamientos a las funciones de ruta,
-como requerir autenticación para acceder a ciertas páginas. También se emplean para
-crear _loggers_ que registran cuándo se invocan determinadas funciones y con qué
-argumentos, lo cual resulta útil para depurar y entender el flujo de ejecución de un
-programa.
+Los decoradores son posibles porque las funciones son objetos de primera clase, de modo
+que pueden asignarse a variables, guardarse en estructuras de datos, pasarse como
+argumentos y devolverse desde otras funciones. Un decorador es, en esencia, una función
+que recibe otra función y devuelve una versión modificada de ella.
 
-En Python, las funciones son objetos de primera clase. Esto significa que pueden ser
-asignadas a variables, almacenadas en estructuras de datos, pasadas como argumentos a
-otras funciones e incluso retornadas como valores de otras funciones.
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_decoradores.py" linenums="1"
+    @nombre_del_decorador
+    def nombre_de_la_funcion():
+        cuerpo_de_la_funcion
+    ```
+
+    La línea `@nombre_del_decorador` equivale a escribir
+    `nombre_de_la_funcion = nombre_del_decorador(nombre_de_la_funcion)` después de la
+    definición.
 
 ???+ example "Decorador básico"
 
-    ```python linenums="1"
+    ```python title="decorador_basico.py" linenums="1"
     from collections.abc import Callable
 
     def nuevo_decorador(funcion_original: Callable[[], None]) -> Callable[[], None]:
@@ -64,26 +72,81 @@ otras funciones e incluso retornadas como valores de otras funciones.
     funcion_necesita_decorador()
     ```
 
-    En este ejemplo, `nuevo_decorador` imprime un mensaje antes de ejecutar la función
-    original y otro después. La sintaxis `@nuevo_decorador` antes de la definición de
-    `funcion_necesita_decorador` es lo que aplica el decorador a la función.
+    ```plaintext title="Salida esperada" linenums="1"
+    Antes de la función original
+    Necesita un nuevo decorador
+    Después de la función original
+    ```
+
+    El decorador `nuevo_decorador` imprime un mensaje antes de ejecutar la función
+    original y otro después.
+
+???+ example "Decorador para funciones con argumentos"
+
+    Para decorar funciones con cualquier firma, la función interior acepta `*args` y
+    `**kwargs` y los reenvía. El decorador `wraps` conserva el nombre y la documentación
+    de la función original.
+
+    ```python title="decorador_funciones_argumentos.py" linenums="1"
+    from collections.abc import Callable
+    from functools import wraps
+    from typing import Any
+
+    def registrar_llamada(funcion: Callable[..., Any]) -> Callable[..., Any]:
+        """
+        Registra los argumentos y el resultado de cada llamada a la función.
+
+        Args:
+            funcion: Función cuya ejecución se desea registrar.
+
+        Returns:
+            La función decorada con el registro añadido.
+        """
+
+        @wraps(funcion)
+        def envoltura(*args: Any, **kwargs: Any) -> Any:
+            """
+            Reenvía los argumentos a la función original y muestra el registro.
+            """
+
+            print(f"Llamando a {funcion.__name__} con {args} y {kwargs}")
+            resultado = funcion(*args, **kwargs)
+            print(f"{funcion.__name__} devolvió {resultado}")
+            return resultado
+
+        return envoltura
+
+    @registrar_llamada
+    def sumar(a: int, b: int) -> int:
+        """
+        Suma dos números enteros.
+        """
+
+        return a + b
+
+    sumar(2, b=3)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Llamando a sumar con (2,) y {'b': 3}
+    sumar devolvió 5
+    ```
 
 ## Generadores
 
-Los **generadores** en Python son una forma eficiente de crear iteradores. A diferencia
-de las funciones normales, los generadores utilizan la palabra clave `yield` en lugar de
-`return`. Esto permite que produzcan valores de uno en uno, y solo cuando se necesitan,
-en lugar de calcular todos los valores a la vez y almacenarlos en memoria. Son
-especialmente útiles cuando se trabaja con grandes cantidades de datos que no caben en
-memoria, ya que producen los elementos de forma perezosa (_lazy evaluation_), lo que
-puede mejorar significativamente el rendimiento del programa.
+Un **generador** es una forma eficiente de crear iteradores. A diferencia de una función
+normal, utiliza la palabra clave `yield` en lugar de `return`, de modo que produce los
+valores de uno en uno y solo cuando se necesitan, en lugar de calcularlos todos a la vez
+y almacenarlos en memoria. Esta evaluación perezosa (_lazy evaluation_) resulta
+especialmente útil con volúmenes de datos que no caben en memoria y puede mejorar el
+rendimiento del programa.
 
 ???+ example "Generador con `yield`"
 
-    Una función generadora devuelve un objeto generador que puede ser iterado para
-    obtener los valores generados por `yield`:
+    Una función generadora devuelve un objeto generador, que puede iterarse para obtener
+    los valores producidos por `yield`.
 
-    ```python linenums="1"
+    ```python title="generador_yield.py" linenums="1"
     from collections.abc import Generator
 
     def funcion_cubo_generador(n: int) -> Generator[int, None, None]:
@@ -100,117 +163,786 @@ puede mejorar significativamente el rendimiento del programa.
         for x in range(n):
             yield pow(x, 3)
 
-    # Imprime: [0, 1, 8, 27, 64, 125, 216, 343, 512, 729]
     print(list(funcion_cubo_generador(10)))
     ```
 
-La función `iter()` convierte un objeto iterable en un iterador, lo que permite utilizar
-la función `next()` para acceder a sus elementos uno a uno:
+    ```plaintext title="Salida esperada" linenums="1"
+    [0, 1, 8, 27, 64, 125, 216, 343, 512, 729]
+    ```
 
-```python linenums="1"
-texto: str = "hola"
-texto_iterador = iter(texto)
+La función `iter()` convierte un objeto iterable en un iterador, y `next()` obtiene sus
+elementos de uno en uno. Un iterador se agota tras recorrerlo, y al intentar leer más
+elementos lanza `StopIteration`.
 
-# Imprime: h
-print(next(texto_iterador))
-```
+???+ example "Recorrer un iterador con `next()`"
 
-## Alcance de las variables
+    ```python title="recorrer_iterador_next.py" linenums="1"
+    texto: str = "hola"
+    texto_iterador = iter(texto)
 
-En Python, es fundamental comprender cómo se gestionan las variables en función de su
-ubicación en el código. Cada nombre de variable pertenece a un ámbito o _scope_, que
-determina desde qué partes del programa resulta visible:
+    print(next(texto_iterador))
+    print(next(texto_iterador))
+    print(list(texto_iterador))
+    ```
 
-```python linenums="1"
-x: int = 25
+    ```plaintext title="Salida esperada" linenums="1"
+    h
+    o
+    ['l', 'a']
+    ```
 
-def devolver_valor() -> int:
-    """
-    Devuelve un valor local que no altera la variable global del mismo nombre.
+    La última línea recoge los elementos que quedaban por recorrer, tras lo cual el
+    iterador queda agotado.
 
-    Returns:
-        El valor asignado dentro del ámbito local de la función.
-    """
+## Funciones _lambda_, `map` y `filter`
 
-    x: int = 50
-    return x
+Las **expresiones _lambda_** crean funciones anónimas, es decir, que no se vinculan a
+ningún nombre. Su cuerpo es una única expresión, cuyo valor se devuelve de forma
+implícita, y pueden tomar varios argumentos. Resultan adecuadas para operaciones
+simples, y para lógica más elaborada es preferible definir una función con `def`. La
+guía de estilo PEP 8 recomienda no asignar una _lambda_ a un nombre, ya que en ese caso
+conviene usar `def`. Su verdadera utilidad aparece al pasarlas como argumento a otras
+funciones.
 
-# Imprime: 25
-print(x)
+La función `map()` aplica una función a cada elemento de un iterable, y `filter()`
+selecciona los elementos que cumplen una condición. Ambas devuelven un iterador, como
+los generadores, por lo que se envuelven en `list()` para materializar los resultados.
 
-# Imprime: 50
-print(devolver_valor())
-```
+???+ example "Expresiones _lambda_ con `map()` y `filter()`"
 
-La asignación de `x` dentro de la función `devolver_valor()` crea una variable local
-independiente y no altera el valor global de `x`. Esto se debe a la regla de alcance de
-Python, que sigue el orden **LEGB**:
+    ```python title="expresiones_lambda_map_filter.py" linenums="1"
+    # Una lambda puede definirse e invocarse en el mismo punto
+    print((lambda num: pow(num, 2))(3))
 
-- **L (_Local_)**: Nombres asignados dentro de una función (`def` o `lambda`) y que no
-  se declaran globales en esa función.
-- **E (_Enclosing function locals_)**: Nombres del ámbito local de las funciones
-  envolventes (`def` o `lambda`), de la más interior a la más exterior.
-- **G (_Global_)**: Nombres asignados en el nivel superior de un archivo de módulo, o
-  declarados globales en un `def` dentro del archivo.
-- **B (_Built-in_)**: Nombres integrados que Python predefine en el módulo `builtins`,
-  como `open`, `range` o `SyntaxError`.
+    mis_nums: list[int] = [1, 2, 3, 4, 5]
 
-Este es el orden en el que Python busca las variables:
+    # map() aplica la función a cada elemento
+    cuadrados: list[int] = list(map(lambda num: pow(num, 2), mis_nums))
+    print(cuadrados)
 
-```python linenums="1"
-# Variable global
-nombre: str = "Esto es un string global"
+    # filter() conserva los elementos que cumplen la condición
+    pares: list[int] = list(filter(lambda num: num % 2 == 0, mis_nums))
+    print(pares)
+    ```
 
-def prueba() -> None:
-    """
-    Define una variable de encierro y llama a una función anidada.
-    """
+    ```plaintext title="Salida esperada" linenums="1"
+    9
+    [1, 4, 9, 16, 25]
+    [2, 4]
+    ```
 
-    # Variable del ámbito envolvente
-    nombre: str = "Daniel"
+???+ example "Transformar una lista de cadenas con `map()`"
 
-    def hola() -> None:
+    ```python title="transformar_lista_cadenas_map.py" linenums="1"
+    personas: list[str] = [
+        "Dr. Christopher Brooks",
+        "Dr. Kevyn Collins-Thompson",
+        "Dr. VG Vinod Vydiswaran",
+        "Dr. Daniel Romero",
+    ]
+
+    resultado: list[str] = list(
+        map(lambda persona: f"{persona.split()[0]} {persona.split()[-1]}", personas)
+    )
+    print(resultado)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ['Dr. Brooks', 'Dr. Collins-Thompson', 'Dr. Vydiswaran', 'Dr. Romero']
+    ```
+
+!!! note "Evaluación perezosa de `map()` y `filter()`"
+
+    Ambas funciones devuelven iteradores, lo que evita construir en memoria una
+    colección completa cuando solo se necesita recorrerla una vez. Esto se aprecia al
+    imprimir el resultado sin convertirlo, que muestra algo como
+    `<map object at 0x...>` en lugar de los valores.
+
+    Como consecuencia, un iterador se agota tras recorrerlo. Si el resultado debe
+    consultarse más de una vez, hay que materializarlo con `list()`.
+
+## Programación orientada a objetos
+
+La **programación orientada a objetos** es un paradigma que organiza el código en torno
+a **objetos**, en lugar de funciones y lógica. Cada objeto combina **datos** (atributos)
+y **funciones** (métodos) que actúan sobre ellos, lo que favorece la reutilización, la
+modularidad y la escalabilidad del código.
+
+### Clases y objetos
+
+Una **clase** es una plantilla para crear objetos, que son instancias de la clase. Los
+objetos poseen **atributos**, que son sus características, y **métodos**, que son sus
+comportamientos. El método especial `__init__` es el **constructor** y se ejecuta
+automáticamente al crear una instancia. El primer parámetro de cualquier método es
+`self`, que hace referencia a la propia instancia.
+
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_clases_objetos.py" linenums="1"
+    class NombreDeClase:
+        def __init__(self, parametro1: str, parametro2: int) -> None:
+            self.parametro1 = parametro1
+            self.parametro2 = parametro2
+
+        def algun_metodo(self) -> None:
+            cuerpo_del_metodo
+    ```
+
+    Una función definida dentro de una clase se denomina método.
+
+???+ example "Crear una clase y una instancia"
+
+    ```python title="crear_clase_instancia.py" linenums="1"
+    class Coche:
         """
-        Muestra el nombre visible en el ámbito más cercano.
+        Representa un coche con sus características principales.
         """
 
-        # Variable local
-        nombre: str = "Carlitos"
-        print(f"Hola {nombre}")
+        def __init__(
+            self,
+            marca: str,
+            modelo: str,
+            mejorado: bool,
+            acceso_coche: list[str],
+        ) -> None:
+            """
+            Inicializa el coche con sus datos identificativos.
 
-    hola()
+            Args:
+                marca: Fabricante del vehículo.
+                modelo: Modelo concreto del vehículo.
+                mejorado: Indica si el vehículo incorpora mejoras.
+                acceso_coche: Nombres de las personas autorizadas a conducirlo.
+            """
 
-prueba()
-```
+            self.marca = marca
+            self.modelo = modelo
+            self.mejorado = mejorado
+            self.acceso_coche = acceso_coche
 
-En este ejemplo, la función `hola()` muestra primero la variable local `"Carlitos"`. Si
-se comenta la asignación local, toma la variable del ámbito envolvente, `"Daniel"`. Y si
-también se comenta esa asignación, toma la variable global `"Esto es un string global"`.
+        def descripcion(self) -> str:
+            """
+            Describe el coche y a quién autoriza a conducirlo.
 
-Cuando dentro de una función se asigna un valor a un nombre que también existe en el
-ámbito global, la asignación afecta únicamente a la variable local. Para modificar la
-variable global desde dentro de una función, se puede usar la palabra clave `global`:
+            Returns:
+                Un texto con la marca, el modelo y las personas autorizadas.
+            """
 
-```python linenums="1"
-x: int = 50
+            autorizados = ", ".join(self.acceso_coche)
+            return f"{self.marca} {self.modelo}, conducido por {autorizados}"
 
-def prueba() -> None:
-    """
-    Reasigna la variable global x mostrando su valor antes y después del cambio.
-    """
+    mi_coche = Coche("Toyota", "Corolla", True, ["Juan", "Maria"])
+    print(f"Mi coche es un {mi_coche.marca} {mi_coche.modelo}")
+    print(mi_coche.descripcion())
+    ```
 
-    global x
-    print(f"Valor de x antes: {x}")
-    x = 200
-    print(f"Valor de x después: {x}")
+    ```plaintext title="Salida esperada" linenums="1"
+    Mi coche es un Toyota Corolla
+    Toyota Corolla, conducido por Juan, Maria
+    ```
 
-prueba()
-print(f"Valor de x fuera: {x}")
-```
+Cuando un método devuelve una instancia del mismo tipo que la clase, la anotación `Self`
+del módulo `typing`, disponible desde Python 3.11, lo expresa con precisión. `Self`
+denota el tipo real de la instancia, de modo que la anotación sigue siendo correcta en
+las subclases.
 
-Sin embargo, se recomienda evitar el uso de `global` a menos que sea absolutamente
-necesario. Es más seguro devolver un objeto y luego asignarlo a la variable, evitando
-así sobrescribir la variable global dentro de una función de forma inadvertida.
+???+ example "Anotación `Self` en una subclase"
 
-Con estos mecanismos, el capítulo de [POO](section_4_oop.md) describe cómo Python
-organiza el código en torno a clases y objetos.
+    ```python title="anotacion_self_subclase.py" linenums="1"
+    from typing import Self
+
+    class Usuario:
+        """
+        Ejemplo de clase cuyos métodos devuelven instancias del propio tipo.
+        """
+
+        def duplicar(self) -> Self:
+            """
+            Crea una instancia nueva del mismo tipo que la instancia actual.
+
+            Returns:
+                Una instancia nueva del tipo concreto sobre el que se invoca el método.
+            """
+
+            # type(self) devuelve la clase real, que puede ser una subclase de Usuario
+            return type(self)()
+
+    class Administrador(Usuario):
+        """
+        Subclase de Usuario que hereda el método duplicar().
+        """
+
+    copia = Administrador().duplicar()
+    print(type(copia).__name__)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Administrador
+    ```
+
+!!! warning "`Self` no admite devolver la clase escrita a mano"
+
+    Escribir `return Usuario()` en un método anotado con `-> Self` es incorrecto, aunque
+    el intérprete no lo impida. Un comprobador de tipos como mypy lo señala con el error
+    `Incompatible return value type (got "Usuario", expected "Self")`, porque una
+    subclase heredaría el método y devolvería un objeto de la clase base en lugar de uno
+    de su propio tipo.
+
+    La construcción adecuada es `type(self)()`, que instancia la clase real. Si de
+    verdad se desea devolver siempre la clase base, la anotación correcta es
+    `-> "Usuario"` y no `-> Self`.
+
+### Atributos y métodos
+
+Los atributos comunes a todas las instancias se denominan **atributos de clase**, y los
+específicos de cada objeto, **atributos de instancia**.
+
+???+ example "Atributos de clase y de instancia"
+
+    ```python title="atributos_clase_instancia.py" linenums="1"
+    class Perro:
+        """
+        Representa un perro con sus atributos de instancia y de clase.
+        """
+
+        # Atributo de clase, común para todas las instancias
+        especie: str = "mamífero"
+
+        def __init__(self, raza: str, nombre: str, edad: int) -> None:
+            """
+            Inicializa el perro con sus atributos de instancia.
+
+            Args:
+                raza: Raza del animal.
+                nombre: Nombre del animal.
+                edad: Edad del animal en años.
+            """
+
+            self.raza = raza
+            self.nombre = nombre
+            self.edad = edad
+
+        def sonido(self) -> str:
+            """
+            Devuelve el sonido característico del animal.
+
+            Returns:
+                El sonido emitido por el perro.
+            """
+
+            return "Woof!"
+
+        def informacion(self) -> None:
+            """
+            Muestra por pantalla los datos del animal.
+            """
+
+            print(
+                f"Nombre: {self.nombre}, Raza: {self.raza}, "
+                f"Edad: {self.edad}, Especie: {self.especie}"
+            )
+
+    mi_perro = Perro("Labrador", "Fido", 3)
+    mi_perro.informacion()
+    print(mi_perro.sonido())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Nombre: Fido, Raza: Labrador, Edad: 3, Especie: mamífero
+    Woof!
+    ```
+
+    `especie` es un atributo de clase compartido por todas las instancias de `Perro`,
+    mientras que `raza`, `nombre` y `edad` son únicos para cada instancia.
+
+### Herencia y polimorfismo
+
+La **herencia** permite crear clases a partir de otras ya existentes. La subclase hereda
+los atributos y métodos de la clase padre, y puede añadir los suyos o sobrescribir los
+heredados.
+
+???+ example "Herencia y sobrescritura de métodos"
+
+    ```python title="herencia_sobrescritura_metodos.py" linenums="1"
+    class Animal:
+        """
+        Clase base que define el comportamiento común de los animales.
+        """
+
+        def __init__(self, nombre: str) -> None:
+            """
+            Inicializa el animal con su nombre.
+
+            Args:
+                nombre: Nombre del animal.
+            """
+
+            self.nombre = nombre
+
+        def quien_soy(self) -> None:
+            """
+            Muestra una descripción genérica del animal.
+            """
+
+            print("Soy un animal")
+
+        def comer(self) -> None:
+            """
+            Muestra un mensaje indicando que el animal está comiendo.
+            """
+
+            print("Estoy comiendo")
+
+    class Perro(Animal):
+        """
+        Especialización de Animal que redefine su descripción.
+        """
+
+        def quien_soy(self) -> None:
+            """
+            Muestra una descripción específica del perro.
+            """
+
+            print(f"Soy un perro llamado {self.nombre}")
+
+    mi_perro = Perro("Fido")
+    mi_perro.quien_soy()
+    mi_perro.comer()
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Soy un perro llamado Fido
+    Estoy comiendo
+    ```
+
+    `Perro` hereda de `Animal`, por lo que puede usar el método `comer()`, y sobrescribe
+    `quien_soy()` con su propia versión.
+
+El **polimorfismo** consiste en usar el mismo nombre de método en distintas clases, cada
+una con su propia implementación, de modo que un mismo código puede trabajar con objetos
+de clases diferentes.
+
+???+ example "Polimorfismo"
+
+    ```python title="polimorfismo.py" linenums="1"
+    class Animal:
+        """
+        Clase base que almacena el nombre de un animal.
+        """
+
+        def __init__(self, nombre: str) -> None:
+            """
+            Inicializa el animal con su nombre.
+
+            Args:
+                nombre: Nombre del animal.
+            """
+
+            self.nombre = nombre
+
+    class Perro(Animal):
+        """
+        Representa un perro capaz de emitir su sonido característico.
+        """
+
+        def sonido(self) -> None:
+            """
+            Muestra el sonido emitido por el perro.
+            """
+
+            print(f"El perro {self.nombre} ladra")
+
+    class Gato(Animal):
+        """
+        Representa un gato capaz de emitir su sonido característico.
+        """
+
+        def sonido(self) -> None:
+            """
+            Muestra el sonido emitido por el gato.
+            """
+
+            print(f"El gato {self.nombre} maulla")
+
+    for animal in [Perro("Fido"), Gato("Miau")]:
+        animal.sonido()
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    El perro Fido ladra
+    El gato Miau maulla
+    ```
+
+    El bucle llama a `sonido()` sin conocer la clase de cada objeto, y cada uno responde
+    con su propia implementación.
+
+### Clases abstractas
+
+Una **clase abstracta** no se espera que se instancie directamente, sino que sirve como
+base para otras clases que implementen sus métodos. En Python se definen con el módulo
+`abc` (_Abstract Base Classes_). Si una subclase no implementa un método abstracto, el
+intérprete lanza un error al intentar instanciarla.
+
+???+ example "Clase abstracta y subclase concreta"
+
+    ```python title="clase_abstracta_subclase_concreta.py" linenums="1"
+    from abc import ABC, abstractmethod
+
+    class Animal(ABC):
+        """
+        Clase abstracta que obliga a definir el sonido de cada animal.
+        """
+
+        def __init__(self, nombre: str) -> None:
+            """
+            Inicializa el animal con su nombre.
+
+            Args:
+                nombre: Nombre del animal.
+            """
+
+            self.nombre = nombre
+
+        @abstractmethod
+        def sonido(self) -> str:
+            """
+            Devuelve el sonido característico del animal.
+
+            Returns:
+                El sonido emitido por el animal.
+            """
+
+    class Perro(Animal):
+        """
+        Implementación concreta de Animal para un perro.
+        """
+
+        def sonido(self) -> str:
+            """
+            Devuelve el sonido característico del perro.
+
+            Returns:
+                El mensaje con el sonido del perro.
+            """
+
+            return f"{self.nombre} hace woof!"
+
+    mi_perro = Perro("Fido")
+    print(mi_perro.sonido())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Fido hace woof!
+    ```
+
+???+ example "Instanciar una clase abstracta"
+
+    ```python title="instanciar_clase_abstracta.py" linenums="1"
+    from abc import ABC, abstractmethod
+
+    class Animal(ABC):
+        """
+        Clase abstracta que obliga a definir el sonido de cada animal.
+        """
+
+        @abstractmethod
+        def sonido(self) -> str:
+            """
+            Devuelve el sonido característico del animal.
+            """
+
+    animal = Animal()
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    TypeError: Can't instantiate abstract class Animal without an implementation for abstract method 'sonido'
+    ```
+
+## _Dataclasses_
+
+Las _dataclasses_ se apoyan en los decoradores y en las clases descritos en las
+secciones anteriores. Una clase cuya función principal es almacenar datos obliga a
+escribir código repetitivo, como el método `__init__` para asignar cada atributo,
+`__repr__` para obtener una representación legible y `__eq__` para comparar instancias.
+El decorador `@dataclass`, del módulo `dataclasses` y disponible desde Python 3.7,
+genera automáticamente estos métodos a partir de las anotaciones de tipo de los
+atributos, lo que reduce el código _boilerplate_.
+
+???+ example "Definir una _dataclass_"
+
+    ```python title="definir_dataclass.py" linenums="1"
+    from dataclasses import dataclass
+
+    @dataclass
+    class Producto:
+        """
+        Representa un producto con su precio y cantidad en existencias.
+        """
+
+        nombre: str
+        precio: float
+        cantidad: int = 0
+
+    p1 = Producto("Teclado", 49.99, 10)
+    p2 = Producto("Teclado", 49.99, 10)
+
+    print(p1)
+    print(p1 == p2)
+    print(p1.precio)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Producto(nombre='Teclado', precio=49.99, cantidad=10)
+    True
+    49.99
+    ```
+
+    Python genera el constructor, la representación en texto y la comparación por
+    igualdad, que se realiza por el valor de los atributos. El atributo `cantidad` tiene
+    un valor predeterminado de `0`, por lo que es opcional al crear una instancia.
+
+### Parámetros del decorador
+
+El decorador `@dataclass` acepta parámetros que modifican el comportamiento de la clase:
+
+- `frozen=True`: Hace que las instancias sean inmutables. Cualquier intento de modificar
+  un atributo después de la creación lanza un `FrozenInstanceError`. Resulta útil para
+  garantizar la integridad de los datos o para usar las instancias como claves de
+  diccionarios o elementos de _sets_, ya que las hace _hashables_.
+- `order=True`: Genera los métodos de comparación (`__lt__`, `__le__`, `__gt__`,
+  `__ge__`), lo que permite ordenar instancias. La comparación sigue el orden en que se
+  declaran los atributos, de forma similar a como se comparan las tuplas.
+- `slots=True` (desde Python 3.10): Sustituye el diccionario interno `__dict__` por
+  _slots_, lo que reduce el consumo de memoria por instancia y mejora ligeramente la
+  velocidad de acceso a los atributos. Como contrapartida, no es posible crear atributos
+  que no se hayan declarado en la clase.
+
+???+ example "Parámetros de `@dataclass`"
+
+    ```python title="parametros_dataclass.py" linenums="1"
+    from dataclasses import dataclass
+
+    @dataclass(frozen=True, order=True, slots=True)
+    class Usuario:
+        """
+        Representa un usuario inmutable y comparable por sus atributos.
+        """
+
+        nombre: str
+        edad: int
+
+    u1 = Usuario("alice", 30)
+    u2 = Usuario("bob", 25)
+
+    # La comparación sigue el orden de declaración de los atributos
+    print(u1 < u2)
+
+    # Intentar modificar una instancia inmutable lanza un error
+    u1.nombre = "otro"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    True
+    dataclasses.FrozenInstanceError: cannot assign to field 'nombre'
+    ```
+
+### Inicialización con `__post_init__`
+
+El método `__post_init__` se ejecuta automáticamente después del `__init__` generado y
+permite validar o transformar los atributos una vez asignados. En una _dataclass_
+inmutable no se pueden reasignar atributos con `self.nombre = ...`, de modo que se usa
+`object.__setattr__` para sortear la restricción exclusivamente durante la
+inicialización.
+
+???+ example "Normalizar atributos con `__post_init__`"
+
+    ```python title="normalizar_atributos_postinit.py" linenums="1"
+    from dataclasses import dataclass
+
+    @dataclass(frozen=True)
+    class Usuario:
+        """
+        Representa un usuario cuyo nombre se normaliza al crear la instancia.
+        """
+
+        nombre: str
+
+        def __post_init__(self) -> None:
+            """
+            Normaliza el nombre eliminando espacios y pasándolo a minúsculas.
+            """
+
+            # En una dataclass frozen se usa object.__setattr__ para modificar atributos
+            object.__setattr__(self, "nombre", self.nombre.strip().lower())
+
+    u = Usuario("  Alice  ")
+    print(u.nombre)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    alice
+    ```
+
+### Valores predeterminados mutables
+
+Un atributo con un valor predeterminado mutable, como una lista o un diccionario, no
+puede asignarse directamente, porque todas las instancias compartirían la misma
+referencia. Para estos casos se utiliza la función `field` con `default_factory`, y el
+parámetro `repr=False` excluye un atributo de la representación en texto, lo que resulta
+útil para atributos internos o de gran tamaño.
+
+???+ example "Valores predeterminados mutables con `field`"
+
+    ```python title="valores_predeterminados_mutables_field.py" linenums="1"
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class Inventario:
+        """
+        Representa un inventario con una lista de artículos y metadatos internos.
+        """
+
+        nombre: str
+        articulos: list[str] = field(default_factory=list)
+        metadatos: dict[str, str] = field(default_factory=dict, repr=False)
+
+    inv = Inventario("Almacén A")
+    inv.articulos.append("Tornillo")
+
+    # El atributo metadatos no aparece porque se ha configurado con repr=False
+    print(inv)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Inventario(nombre='Almacén A', articulos=['Tornillo'])
+    ```
+
+### Herencia y clases abstractas
+
+Las _dataclasses_ admiten herencia de forma natural. La subclase hereda los atributos de
+la clase padre y puede añadir los suyos. También pueden combinarse con clases abstractas
+del módulo `abc` para definir interfaces que las subclases deben implementar.
+
+???+ example "_Dataclasses_ con herencia y clases abstractas"
+
+    ```python title="dataclasses_herencia_clases_abstractas.py" linenums="1"
+    from abc import ABC, abstractmethod
+    from dataclasses import dataclass
+
+    @dataclass
+    class Vehiculo(ABC):
+        """
+        Clase base abstracta para los vehículos del catálogo.
+        """
+
+        marca: str
+        modelo: str
+
+        @abstractmethod
+        def tipo(self) -> str:
+            """
+            Devuelve la categoría comercial del vehículo.
+
+            Returns:
+                El nombre de la categoría a la que pertenece el vehículo.
+            """
+
+    @dataclass
+    class Coche(Vehiculo):
+        """
+        Vehículo de tipo turismo con un número configurable de puertas.
+        """
+
+        num_puertas: int = 4
+
+        def tipo(self) -> str:
+            """
+            Devuelve la categoría comercial del coche.
+
+            Returns:
+                La cadena que identifica al vehículo como turismo.
+            """
+
+            return "Turismo"
+
+    c = Coche("Toyota", "Corolla")
+    print(c)
+    print(c.tipo())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Coche(marca='Toyota', modelo='Corolla', num_puertas=4)
+    Turismo
+    ```
+
+### Atributos de solo lectura
+
+El parámetro `frozen=True` protege la instancia completa, pero en muchos diseños solo
+interesa proteger atributos concretos, como un identificador asignado en la creación,
+mientras el resto del estado evoluciona. Python ofrece tres mecanismos para expresar esa
+intención, cada uno con un alcance distinto:
+
+- La anotación `Final` del módulo `typing` declara que un atributo no debe reasignarse
+  tras su primera asignación. La comprobación es estática, a cargo de los verificadores
+  de tipos, ya que en tiempo de ejecución no existe ninguna restricción efectiva.
+- Una propiedad definida con `@property` y sin un método asociado a `@nombre.setter`
+  impide la reasignación en tiempo de ejecución, a costa de un atributo interno
+  adicional y del método que lo expone.
+- El parámetro `frozen=True` congela todos los atributos de la _dataclass_ a la vez.
+
+???+ example "Atributo de solo lectura con `Final` y `@property`"
+
+    ```python title="atributo_solo_lectura_final.py" linenums="1"
+    from typing import Final
+
+    class Sensor:
+        """
+        Representa un sensor cuyo identificador no cambia tras la creación.
+        """
+
+        def __init__(self, identificador: str, lectura: float) -> None:
+            """
+            Inicializa el sensor con su identificador y su primera lectura.
+
+            Args:
+                identificador: Código que identifica al sensor de forma única.
+                lectura: Valor medido en el momento de la creación.
+            """
+
+            self.identificador: Final[str] = identificador
+            self._lectura: float = lectura
+
+        @property
+        def lectura(self) -> float:
+            """
+            Expone la última lectura registrada.
+
+            Returns:
+                El valor de la última lectura registrada por el sensor.
+            """
+
+            return self._lectura
+
+    s = Sensor("s-01", 21.5)
+    print(s.lectura)
+
+    # La propiedad no tiene setter, de modo que no puede reasignarse
+    s.lectura = 22.0
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    21.5
+    AttributeError: property 'lectura' of 'Sensor' object has no setter
+    ```
+
+Ninguno de los tres mecanismos permite declarar un atributo que la propia clase pueda
+modificar y que el código externo solo pueda consultar sin recurrir a una propiedad. La
+[PEP 767](https://peps.python.org/pep-0767/) propone cubrir ese hueco con la anotación
+`ReadOnly`, aplicable a los atributos de cualquier clase y también a los declarados en
+un protocolo, donde sirve para exigir que la implementación exponga el atributo sin
+autorizar su modificación. Continúa en discusión y todavía no forma parte de la
+biblioteca estándar.
+
+Con estos mecanismos cubiertos, el capítulo de
+[biblioteca estándar](section_4_standard_library.md) recorre los módulos más frecuentes,
+el manejo de errores y excepciones, el trabajo con archivos y las expresiones regulares.

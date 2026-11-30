@@ -1,25 +1,18 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Bibliotecas del ecosistema de Python especialmente útiles para construir utilidades
-    y herramientas de línea de comandos.
+    Bibliotecas del ecosistema de Python para construir utilidades y herramientas de
+    línea de comandos, y para mantener la calidad del código.
 title: Librerías
 ---
 
 Este capítulo recopila un conjunto de bibliotecas del ecosistema de Python que resultan
 especialmente útiles al construir utilidades, herramientas de línea de comandos
-(_Command Line Interface_, CLI) y servicios pequeños. No pretende ser un catálogo
-exhaustivo, sino un punto de partida con las alternativas más habituales para cada
-necesidad.
+(_Command Line Interface_, CLI) y servicios pequeños, y al mantener la calidad del
+código. No pretende ser un catálogo exhaustivo, sino un punto de partida con las
+alternativas más habituales para cada necesidad.
 
-## Bibliografía
-
-- Python Software Foundation. (s.f.). _PyPI - The Python Package Index_.
-  <https://pypi.org/>
-- Python Packaging Authority. (s.f.). _Python Packaging User Guide_.
-  <https://packaging.python.org/>
-
-## Bibliotecas destacadas
+## Utilidades y servicios
 
 La siguiente tabla resume el propósito de cada biblioteca. Todas se instalan como
 dependencia del proyecto, con la excepción de `argparse`, que forma parte de la
@@ -34,6 +27,29 @@ biblioteca estándar y por tanto está disponible sin instalación previa.
 | `slowapi`       | Limita el número de peticiones que admite una API construida con FastAPI o Starlette, con el fin de proteger el servicio frente a un uso abusivo.                                                   | fastapi, rate-limit, api, peticiones, throttling   |
 | `python-dotenv` | Carga variables de entorno desde un archivo `.env` al entorno del proceso, lo que permite mantener la configuración y las credenciales fuera del código y por tanto fuera del control de versiones. | env, variables de entorno, configuración, secretos |
 
+## Calidad del código
+
+Las bibliotecas siguientes no forman parte de la aplicación, sino del flujo de
+desarrollo. Automatizan las tareas que mantienen el código uniforme, tipado y probado, y
+se declaran en un grupo de dependencias aparte, como el grupo `pipeline` del ejemplo de
+[entornos virtuales](section_1_environments.md).
+
+| Biblioteca   | Descripción                                                                                                                                                                                                 | Etiquetas                                     |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `ruff`       | Formateador y analizador estático. Reescribe el código conforme a un estilo uniforme y señala errores e incumplimientos de las convenciones de PEP 8, con lo que sustituye a varias herramientas separadas. | linter, formateador, estilo, pep8             |
+| `mypy`       | Comprueba que las anotaciones de tipo sean coherentes sin ejecutar el programa, lo que detecta errores de tipos antes de la ejecución.                                                                      | tipos, anotaciones, análisis estático, typing |
+| `pytest`     | Descubre y ejecuta las pruebas del proyecto, con _fixtures_, parametrización y mensajes de fallo detallados. El criterio de nombres se fija en `[tool.pytest.ini_options]`.                                 | pruebas, testing, fixtures, parametrización   |
+| `pytest-cov` | Complemento de `pytest` que mide qué porcentaje del código ejecutan las pruebas y genera informes de cobertura.                                                                                             | cobertura, testing, informes, calidad         |
+| `pre-commit` | Ejecuta las comprobaciones anteriores de forma automática antes de cada _commit_, a partir de los _hooks_ declarados en el archivo `.pre-commit-config.yaml`.                                               | git, hooks, automatización, calidad           |
+
+Estas herramientas se configuran en las secciones `[tool.ruff]`, `[tool.mypy]` y
+`[tool.pytest.ini_options]` del propio `pyproject.toml`, y se invocan a través de
+`uv run`, lo que garantiza que se ejecuten dentro del entorno del proyecto y con la
+versión fijada en el archivo.
+
+La integración de `pre-commit` con estas herramientas se describe en el capítulo de
+[_hooks_ de Git](../../02_dev_tools/01_git/section_2_hooks.md#gestion-con-pre-commit).
+
 !!! note
 
     Conviene consultar la documentación oficial de cada biblioteca y su página en
@@ -41,7 +57,3 @@ biblioteca estándar y por tanto está disponible sin instalación previa.
     el uso y la compatibilidad de versiones. Con el tiempo algunas de estas bibliotecas
     pueden quedar obsoletas o ser reemplazadas por alternativas mejores, de modo que
     revisar el estado del proyecto antes de adoptarlo es una precaución razonable.
-
-Para conocer cómo se declaran estas dependencias en el archivo `pyproject.toml` y cómo
-se instalan por grupos, puede consultarse el capítulo de
-[entornos virtuales](section_1_environments.md).

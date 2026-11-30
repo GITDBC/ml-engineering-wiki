@@ -12,12 +12,6 @@ de línea de comandos (_Command Line Interface_, CLI). No pretende ser un catál
 exhaustivo, sino un punto de partida con las alternativas más habituales para cada
 necesidad.
 
-## Bibliografía
-
-- Rust Foundation. (s.f.). _crates.io - The Rust community's crate registry_.
-  <https://crates.io/>
-- Rust Project. (s.f.). _docs.rs_. <https://docs.rs/>
-
 ## _Crates_ destacados
 
 Todos los _crates_ de la tabla se declaran como dependencia en la sección

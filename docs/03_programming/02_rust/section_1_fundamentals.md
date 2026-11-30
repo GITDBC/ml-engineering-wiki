@@ -30,10 +30,10 @@ Otros lenguajes delegan la gestión de la memoria en un _garbage collector_, un
 componente del entorno de ejecución que recupera de forma periódica la memoria de los
 objetos que ya no son alcanzables desde el programa. Ese mecanismo libera al programador
 de la gestión manual, pero actúa en tiempo de ejecución y en momentos que no resultan
-predecibles. Rust adopta una vía distinta: un sistema de _ownership_ (propiedad) que
-verifica la corrección del uso de la memoria durante la compilación. El enfoque elimina
-categorías enteras de errores frecuentes, como los accesos a memoria ya liberada o los
-_data races_, sin introducir penalización alguna en tiempo de ejecución.
+predecibles. Rust adopta una vía distinta, basada en un sistema de _ownership_
+(propiedad) que verifica la corrección del uso de la memoria durante la compilación. El
+enfoque elimina categorías enteras de errores frecuentes, como los accesos a memoria ya
+liberada o los _data races_, sin introducir penalización alguna en tiempo de ejecución.
 
 !!! note "_Data race_ frente a condición de carrera"
 
@@ -43,8 +43,7 @@ _data races_, sin introducir penalización alguna en tiempo de ejecución.
     código que no recurre a bloques `unsafe`, previene esta situación en tiempo de
     compilación.
 
-    Una condición de carrera (_race condition_) es un concepto más amplio: cualquier
-    error en el que el comportamiento del programa dependa del orden o de la
+    Una condición de carrera (_race condition_) es un concepto más amplio, ya que abarca cualquier error en el que el comportamiento del programa dependa del orden o de la
     temporización con que se ejecutan varios hilos, procesos o tareas concurrentes, sin
     que ese orden esté garantizado. Rust no elimina las condiciones de carrera lógicas
     ni los interbloqueos, ya que ambos dependen del diseño del programa y no de la
@@ -65,10 +64,14 @@ de entrada obligatorio.
 
     La función `main` invoca `println!` para escribir una línea en la salida estándar.
 
-    ```rust linenums="1"
+    ```rust title="hola_mundo.rs" linenums="1"
     fn main() {
         println!("Hola mundo");
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola mundo
     ```
 
     El signo de exclamación de `println!` indica que se trata de una **macro** y no de
@@ -86,15 +89,17 @@ través de ellas.
 El compilador de Rust (`rustc`) permite compilar archivos fuente de forma directa, sin
 necesidad de un gestor de proyectos. Los archivos de código fuente utilizan la extensión
 `.rs`. Una vez compilado, se genera un binario ejecutable con el mismo nombre que el
-archivo fuente:
+archivo fuente.
 
-```bash linenums="1"
-# Compilar un archivo fuente
-rustc main.rs
+???+ example "Compilar y ejecutar un programa"
 
-# Ejecutar el binario generado
-./main
-```
+    ```bash title="Terminal" linenums="1"
+    # Compilar un archivo fuente
+    rustc main.rs
+
+    # Ejecutar el binario generado
+    ./main
+    ```
 
 El binario resultante no requiere que Rust esté instalado en la máquina que lo ejecuta,
 aunque sí exige que esta comparta sistema operativo y arquitectura con la que lo
@@ -116,42 +121,44 @@ en ese directorio y de ello dependen el autocompletado y los diagnósticos en el
 
 A continuación se recogen los comandos más relevantes de Cargo. Como en otras
 herramientas, la opción `help` permite consultar los argumentos, las opciones y los
-comandos que no se reflejan aquí:
+comandos que no se reflejan aquí.
 
-```bash linenums="1"
-# Verificar la versión instalada
-cargo --version
+???+ example "Comprobar la versión y consultar la ayuda"
 
-# Crear un nuevo proyecto (genera Cargo.toml y src/main.rs)
-cargo new nombre_proyecto
+    ```bash title="Terminal" linenums="1"
+    # Verificar la versión instalada
+    cargo --version
 
-# Inicializar un proyecto en un directorio existente
-cargo init
+    # Crear un nuevo proyecto (genera Cargo.toml y src/main.rs)
+    cargo new nombre_proyecto
 
-# Verificar que el código compila sin generar ejecutable (más rápido)
-cargo check
+    # Inicializar un proyecto en un directorio existente
+    cargo init
 
-# Compilar el proyecto (genera el binario en target/debug/)
-cargo build
+    # Verificar que el código compila sin generar ejecutable (más rápido)
+    cargo check
 
-# Compilar y ejecutar en modo debug
-cargo run
+    # Compilar el proyecto (genera el binario en target/debug/)
+    cargo build
 
-# Compilar y ejecutar en modo silencioso (oculta mensajes de compilación)
-cargo run -q
+    # Compilar y ejecutar en modo debug
+    cargo run
 
-# Compilar y ejecutar en modo release (con optimizaciones)
-cargo run --release
+    # Compilar y ejecutar en modo silencioso (oculta mensajes de compilación)
+    cargo run -q
 
-# Ejecutar las pruebas del proyecto
-cargo test
+    # Compilar y ejecutar en modo release (con optimizaciones)
+    cargo run --release
 
-# Aplicar el formato estándar del lenguaje
-cargo fmt
+    # Ejecutar las pruebas del proyecto
+    cargo test
 
-# Analizar el código en busca de errores y de código poco idiomático
-cargo clippy
-```
+    # Aplicar el formato estándar del lenguaje
+    cargo fmt
+
+    # Analizar el código en busca de errores y de código poco idiomático
+    cargo clippy
+    ```
 
 Los dos últimos comandos requieren los componentes `rustfmt` y `clippy`, que `rustup`
 instala por defecto con la cadena de herramientas estable.
@@ -173,7 +180,7 @@ compilación anterior, Cargo no lo recompila, lo que acelera el ciclo de desarro
     El archivo declara los metadatos del paquete, los perfiles de compilación y las
     dependencias del proyecto.
 
-    ```toml linenums="1"
+    ```toml title="Cargo.toml" linenums="1"
     [package]
     name = "knp"
     version = "0.2.6"
@@ -238,12 +245,14 @@ El perfil `[profile.release]` se aplica al ejecutar `cargo build --release` o
 
 Rust incluye una copia local de la documentación oficial que puede consultarse sin
 conexión a internet mediante `rustup doc`, que la abre en el navegador. Si no está
-instalada, se añade con el siguiente comando:
+instalada, se añade con el siguiente comando.
 
-```bash linenums="1"
-rustup component add rust-docs
-rustup doc
-```
+???+ example "Instalar la documentación local"
+
+    ```bash title="Terminal" linenums="1"
+    rustup component add rust-docs
+    rustup doc
+    ```
 
 ## Variables y constantes
 
@@ -262,7 +271,7 @@ circunstancia.
     El siguiente programa modifica una variable mutable y declara una constante con su
     tipo explícito.
 
-    ```rust linenums="1"
+    ```rust title="variables_mutables_constantes.rs" linenums="1"
     fn main() {
         // Variable mutable: permite modificar su valor
         let mut contador: i32 = 4;
@@ -273,6 +282,11 @@ circunstancia.
         const CONSTANTE: u8 = 6;
         println!("{}", CONSTANTE);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    5
+    6
     ```
 
 ### _Shadowing_
@@ -294,21 +308,21 @@ en los _scopes_ superiores si la redeclaración ocurre dentro de un bloque anida
     El valor redeclarado dentro del bloque no altera el valor original del _scope_
     superior, y una redeclaración posterior permite cambiar de tipo.
 
-    ```rust linenums="1"
+    ```rust title="shadowing_distintos_scopes.rs" linenums="1"
     fn main() {
         let n = 5;
 
         {
             // Shadowing dentro de un scope diferente
             let mut n = 6;
-            println!("Valor de n dentro: {}", n); // 6
+            println!("Valor de n dentro: {}", n);
 
             n += 1;
-            println!("Valor de n dentro: {}", n); // 7
+            println!("Valor de n dentro: {}", n);
         }
 
         // El valor original permanece inalterado fuera del bloque
-        println!("Valor de n fuera: {}", n); // 5
+        println!("Valor de n fuera: {}", n);
 
         // Shadowing con cambio de tipo
         let numero: i32 = 4;
@@ -317,6 +331,14 @@ en los _scopes_ superiores si la redeclaración ocurre dentro de un bloque anida
         let numero: &str = "Hola";
         println!("{}", numero);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor de n dentro: 6
+    Valor de n dentro: 7
+    Valor de n fuera: 5
+    4
+    Hola
     ```
 
 ## Tipos de datos
@@ -338,8 +360,7 @@ el programa. Ocupan 64 bits en sistemas de 64 bits y 32 bits en sistemas de 32 b
     El comportamiento ante un desbordamiento aritmético (_overflow_) depende del modo de
     compilación. En modo _debug_ el compilador inserta comprobaciones que provocan un
     `panic!` en tiempo de ejecución, lo que detiene el programa e informa del problema.
-    En modo _release_ esas comprobaciones desaparecen y se aplica _wrapping_: el valor
-    desborda de forma silenciosa y vuelve al inicio del rango, con resultados que pueden
+    En modo _release_ esas comprobaciones desaparecen y se aplica _wrapping_, de modo que el valor desborda de forma silenciosa y vuelve al inicio del rango, con resultados que pueden
     ser inesperados. El mismo principio se aplica al _underflow_, cuando un valor
     desciende por debajo del mínimo representable para su tipo.
 
@@ -359,7 +380,7 @@ literal ni justo después del punto decimal.
     Las constantes asociadas `MAX` y `MIN` exponen los límites de cada tipo. La salida
     corresponde a una arquitectura de 64 bits.
 
-    ```rust linenums="1"
+    ```rust title="rangos_valores_separadores_visuales.rs" linenums="1"
     fn main() {
         println!("Valor máximo usize: {}", usize::MAX);
         println!("Valor mínimo usize: {}", usize::MIN);
@@ -375,6 +396,15 @@ literal ni justo después del punto decimal.
         let pi: f32 = 3.141_592_7;
         println!("Pi: {}", pi);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor máximo usize: 18446744073709551615
+    Valor mínimo usize: 0
+    Valor máximo isize: 9223372036854775807
+    Valor mínimo isize: -9223372036854775808
+    Valor: 1000000
+    Pi: 3.1415927
     ```
 
 ### Punto flotante
@@ -398,7 +428,7 @@ punto flotante.
     La suma `0.1 + 0.2` no produce exactamente `0.3`, por lo que la comparación por
     tolerancia devuelve el resultado esperado mientras que la comparación directa no.
 
-    ```rust linenums="1"
+    ```rust title="comparacion_segura_flotantes.rs" linenums="1"
     fn main() {
         let a: f64 = 0.1;
         let b: f64 = 0.2;
@@ -406,11 +436,16 @@ punto flotante.
         const VALOR_ESPERADO: f64 = 0.3;
 
         // El resultado no es exactamente 0.3 (produce 0.30000000000000004)
-        println!("¿c == 0.3?: {}", c == VALOR_ESPERADO); // false
+        println!("¿c == 0.3?: {}", c == VALOR_ESPERADO);
 
         // Comparación correcta mediante tolerancia
         println!("¿c ≈ 0.3?: {}", (c - VALOR_ESPERADO).abs() < f64::EPSILON);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ¿c == 0.3?: false
+    ¿c ≈ 0.3?: true
     ```
 
 ### Booleanos y caracteres
@@ -427,7 +462,7 @@ caracteres de escrituras no latinas.
     Un valor `bool` y un `char` se declaran e imprimen igual que cualquier otro tipo
     básico.
 
-    ```rust linenums="1"
+    ```rust title="valores_booleanos_caracteres.rs" linenums="1"
     fn main() {
         let conectado: bool = false;
         println!("Conectado: {}", conectado);
@@ -435,6 +470,11 @@ caracteres de escrituras no latinas.
         let letra: char = 'z';
         println!("Letra: {}", letra);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Conectado: false
+    Letra: z
     ```
 
 ### Cadenas de texto
@@ -457,7 +497,7 @@ para cuando la función deba conservar el valor.
     modificaciones, y la función acepta indistintamente ambas gracias a la conversión
     automática.
 
-    ```rust linenums="1"
+    ```rust title="cadenas_propias_prestadas.rs" linenums="1"
     fn longitud(texto: &str) -> usize {
         return texto.chars().count();
     }
@@ -475,6 +515,11 @@ para cuando la función deba conservar el valor.
         // Ambas formas se aceptan donde se espera un &str
         println!("{} {}", longitud(saludo), longitud(&nombre));
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Dani Bazo
+    4 9
     ```
 
 ### Conversión de tipos
@@ -510,7 +555,7 @@ _pattern matching_.
     El programa convierte una cadena a `i32`, opera con una constante y transforma un
     carácter en su punto de código Unicode.
 
-    ```rust linenums="1"
+    ```rust title="casting_as_conversion_cadenas.rs" linenums="1"
     const MULTIPLICADOR: u32 = 2;
 
     fn main() {
@@ -525,6 +570,11 @@ _pattern matching_.
         let codigo_unicode: u32 = caracter as u32;
         println!("Punto de código de 'A': {}", codigo_unicode);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Resultado: 200
+    Punto de código de 'A': 65
     ```
 
 ## Tipos compuestos
@@ -546,7 +596,7 @@ funciones que no devuelven nada de forma explícita.
     parámetro de función y se muestra una tupla con tipos mixtos mediante el formato de
     _debug_ `{:?}`.
 
-    ```rust linenums="1"
+    ```rust title="acceso_destructuring_tuplas.rs" linenums="1"
     fn calcular_distancia(coord_1: (f32, f32), coord_2: (f32, f32)) -> f32 {
         // Distancia euclídea: se elevan al cuadrado las diferencias, no las coordenadas
         return ((coord_2.0 - coord_1.0).powi(2) + (coord_2.1 - coord_1.1).powi(2)).sqrt();
@@ -561,7 +611,7 @@ funciones que no devuelven nada de forma explícita.
         println!("x: {}, y: {}", a, b);
 
         // La tupla permite agrupar los parámetros de una función
-        println!("Distancia: {}", calcular_distancia((1.0, 1.0), (4.0, 5.0))); // 5
+        println!("Distancia: {}", calcular_distancia((1.0, 1.0), (4.0, 5.0)));
 
         // Tuplas con tipos mixtos
         let tupla: (&str, u8, i32) = ("Hola", 1, 6);
@@ -570,6 +620,13 @@ funciones que no devuelven nada de forma explícita.
         // Unit: tupla vacía
         let _vacia: () = ();
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    x: 1, y: 2
+    x: 1, y: 2
+    Distancia: 5
+    Valores: ("Hola", 1, 6)
     ```
 
 ### _Arrays_
@@ -589,7 +646,7 @@ con todos sus elementos idénticos.
     El ejemplo accede al primer y al último elemento y crea un _array_ inicializado con
     un valor repetido.
 
-    ```rust linenums="1"
+    ```rust title="declaracion_e_indexado_arrays.rs" linenums="1"
     fn main() {
         let lista: [i32; 3] = [1, 2, 3];
         println!("Contenido: {:?}", lista);
@@ -604,6 +661,13 @@ con todos sus elementos idénticos.
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Contenido: [1, 2, 3]
+    Primer elemento: hola
+    Último elemento: bye
+    Repetido: ["Dani", "Dani", "Dani", "Dani", "Dani"]
+    ```
+
 ### Vectores
 
 Los vectores (`Vec<T>`) constituyen la alternativa dinámica a los _arrays_. Su tamaño
@@ -616,12 +680,16 @@ valores predefinidos, y admiten añadir elementos con el método `.push()`.
     Un vector inicializado con `vec![]` crece de forma dinámica al añadir un elemento
     con `.push()`.
 
-    ```rust linenums="1"
+    ```rust title="creacion_ampliacion_vector.rs" linenums="1"
     fn main() {
         let mut vector: Vec<&str> = vec!["Dani", "Jorge", "Fran"];
         vector.push("Paco");
         println!("Vector: {:?}", vector);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Vector: ["Dani", "Jorge", "Fran", "Paco"]
     ```
 
 ## Funciones
@@ -648,7 +716,7 @@ facilita la depuración sin necesidad de configurar un depurador completo.
     `dbg!` sobre una referencia. La salida de `dbg!` se dirige a la salida de error
     estándar e incluye el archivo y la línea de la llamada.
 
-    ```rust linenums="1"
+    ```rust title="definicion_funciones_depuracion_dbg.rs" linenums="1"
     fn imprimir_nombre(nombre: &str) {
         println!("Hola {}!", nombre);
     }
@@ -672,6 +740,12 @@ facilita la depuración sin necesidad de configurar un depurador completo.
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Dani!
+    [src/main.rs:17:5] &resultado = 3
+    [src/main.rs:20:5] &resultado_alternativo = 7
+    ```
+
 ### Sentencias y expresiones
 
 Las **sentencias** realizan una acción pero no producen un valor utilizable, como ocurre
@@ -688,11 +762,11 @@ permite construir asignaciones complejas de forma concisa y legible.
     La macro `dbg!` devuelve el valor evaluado, y un bloque cuya última línea no termina
     en punto y coma produce un valor asignable.
 
-    ```rust linenums="1"
+    ```rust title="bloques_expresiones.rs" linenums="1"
     fn main() {
         // dbg! es una expresión que devuelve el valor evaluado
         let resultado: i32 = dbg!(20 + 30);
-        println!("Resultado: {}", resultado); // 50
+        println!("Resultado: {}", resultado);
 
         // Bloque como expresión (sin punto y coma en la última línea)
         let suma = {
@@ -700,8 +774,14 @@ permite construir asignaciones complejas de forma concisa y legible.
             let y = 2;
             x + y
         };
-        println!("Suma: {}", suma); // 3
+        println!("Suma: {}", suma);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [src/main.rs:3:26] 20 + 30 = 50
+    Resultado: 50
+    Suma: 3
     ```
 
 ## Control de flujo
@@ -718,7 +798,7 @@ cada bloque son obligatorias.
     El programa lee una línea de la entrada estándar y utiliza `if` tanto para decidir
     un mensaje como para asignar el valor de una variable.
 
-    ```rust linenums="1"
+    ```rust title="if_else_sentencia_expresion.rs" linenums="1"
     use std::io;
 
     const LONGITUD_MINIMA: u8 = 10;
@@ -742,6 +822,16 @@ cada bloque son obligatorias.
     }
     ```
 
+    En la ejecución siguiente, el usuario escribe `Rust es genial` en la línea que sigue
+    al mensaje:
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Introduce un valor:
+    Rust es genial
+    Longitud suficiente
+    La longitud es par
+    ```
+
 ### Coincidencia de patrones
 
 La expresión `match` compara un valor contra una serie de patrones y ejecuta el brazo
@@ -759,7 +849,7 @@ del tipo `Ordering`, cuyas tres variantes son `Ordering::Less`, `Ordering::Equal
     El `match` cubre las tres variantes de `Ordering`. Si se omitiera una, el programa
     no compilaría.
 
-    ```rust linenums="1"
+    ```rust title="comparacion_match.rs" linenums="1"
     use std::cmp::Ordering;
 
     fn main() {
@@ -783,6 +873,11 @@ del tipo `Ordering`, cuyas tres variantes son `Ordering::Less`, `Ordering::Equal
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    El intento es menor
+    No encontrado
+    ```
+
 ### Bucles
 
 Rust proporciona tres construcciones para la iteración. El bucle `loop` crea una
@@ -802,7 +897,7 @@ varios niveles de anidamiento de forma controlada.
     `enumerate`. Los bucles `loop`, incluidos los anidados con etiquetas, no producen
     salida en este ejemplo.
 
-    ```rust linenums="1"
+    ```rust title="tres_tipos_bucle_etiquetas.rs" linenums="1"
     fn main() {
         // loop: bucle infinito con break explícito
         let mut contador: u8 = 0;
@@ -847,6 +942,17 @@ varios niveles de anidamiento de forma controlada.
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    3
+    2
+    1
+    Índice: 0, Elemento: 1
+    Índice: 1, Elemento: 2
+    Índice: 2, Elemento: 3
+    Índice: 3, Elemento: 4
+    Índice: 4, Elemento: 5
+    ```
+
 El siguiente ejemplo integra buena parte de lo visto hasta aquí. Requiere añadir el
 _crate_ `rand` a la sección `[dependencies]` del `Cargo.toml` con la versión `0.9`, ya
 que la generación de números aleatorios no forma parte de la biblioteca estándar de
@@ -857,7 +963,7 @@ Rust.
     El programa combina entrada y salida estándar, constantes, bucles, _pattern
     matching_ con `match` y el uso de una dependencia externa.
 
-    ```rust linenums="1"
+    ```rust title="juego_adivinar.rs" linenums="1"
     use rand::random_range;
     use std::cmp::Ordering;
     use std::io;
@@ -896,6 +1002,22 @@ Rust.
             }
         }
     }
+    ```
+
+    El valor secreto cambia en cada ejecución. En la siguiente, el usuario escribe los
+    valores `3`, `5` y `8`, cada uno en su línea:
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Introduce un valor:
+    3
+    Introduce un valor mayor.
+    Introduce un valor:
+    5
+    Introduce un valor mayor.
+    Introduce un valor:
+    8
+    Introduce un valor menor.
+    Sin intentos. El valor era: 7
     ```
 
 ## _Ownership_
@@ -961,7 +1083,7 @@ compilador lo utiliza para decidir qué operaciones admite ese tipo. El comporta
 alternativo, copiar los bits en lugar de mover el valor, se aplica únicamente a los
 tipos que implementan el _trait_ `Copy`. Lo implementan los enteros, los flotantes,
 `bool`, `char` y las tuplas y _arrays_ cuyos elementos también lo implementan. No basta
-con que un tipo resida en el _stack_: una estructura propia se mueve igualmente salvo
+con que un tipo resida en el _stack_. Una estructura propia se mueve igualmente salvo
 que se declare con `#[derive(Copy, Clone)]`. Cuando se necesita una copia profunda de un
 valor alojado en el _heap_ se utiliza el método `.clone()`, que duplica tanto los
 metadatos como el contenido al que apuntan.
@@ -972,24 +1094,33 @@ metadatos como el contenido al que apuntan.
     valor en el _heap_ se mueve, invalidando la variable original, salvo que se duplique
     con `.clone()`.
 
-    ```rust linenums="1"
+    ```rust title="move_valor_heap_copia.rs" linenums="1"
     fn main() {
         // Tipos que implementan Copy: se copian automáticamente
         let a = 1;
         let b = a;
-        println!("a: {}, b: {}", a, b); // Ambos válidos
+        // Ambos válidos
+        println!("a: {}, b: {}", a, b);
 
         // Tipos alojados en el heap: se produce un move
         let palabra: String = String::from("Hola");
-        let otra = palabra; // Move: `palabra` queda invalidada
+        // Move: `palabra` queda invalidada
+        let otra = palabra;
         println!("otra: {}", otra);
         // println!("{}", palabra); // Error de compilación: valor movido
 
         // Clone: copia profunda del contenido en el heap
         let texto: String = String::from("Prueba");
         let copia: String = texto.clone();
-        println!("texto: {}, copia: {}", texto, copia); // Ambos válidos
+        // Ambos válidos
+        println!("texto: {}, copia: {}", texto, copia);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    a: 1, b: 1
+    otra: Hola
+    texto: Prueba, copia: Prueba
     ```
 
 ### _Ownership_ en funciones
@@ -1003,7 +1134,7 @@ recibe el resultado de una función adquiere su propio _ownership_ independiente
     Cada llamada a `crear_saludo` transfiere la propiedad de una `String` distinta a la
     variable que la recibe.
 
-    ```rust linenums="1"
+    ```rust title="devolucion_ownership_desde_funcion.rs" linenums="1"
     fn crear_saludo() -> String {
         String::from("Hola")
     }
@@ -1015,7 +1146,11 @@ recibe el resultado de una función adquiere su propio _ownership_ independiente
     }
     ```
 
-## Referencias y _borrowing_
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola, Hola
+    ```
+
+### Referencias y _borrowing_
 
 Las **referencias** permiten acceder al valor de una variable sin adquirir su
 _ownership_. Este mecanismo se denomina _borrowing_ (préstamo) y constituye la forma
@@ -1036,7 +1171,7 @@ al igual que las variables.
     referencia mutable. Al finalizar se mantienen varias referencias inmutables de forma
     simultánea.
 
-    ```rust linenums="1"
+    ```rust title="referencias_inmutables_mutables.rs" linenums="1"
     fn normalizar_texto(texto: &str) -> String {
         return texto.to_lowercase();
     }
@@ -1050,18 +1185,26 @@ al igual que las variables.
 
         // Referencia inmutable: no adquiere ownership
         println!("Normalizado: {}", normalizar_texto(&texto));
-        println!("Original: {}", texto); // Sigue disponible
+        // Sigue disponible
+        println!("Original: {}", texto);
 
         // Referencia mutable: permite modificar el valor
         let mut saludo: String = String::from("Bob");
         agregar_texto(&mut saludo);
-        println!("Modificado: {}", saludo); // "Bob!"
+        println!("Modificado: {}", saludo);
 
         // Múltiples referencias inmutables simultáneas: permitido
         let ref_1 = &saludo;
         let ref_2 = &saludo;
         println!("{}, {}", ref_1, ref_2);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Normalizado: hola
+    Original: Hola
+    Modificado: Bob!
+    Bob!, Bob!
     ```
 
 !!! warning "Alcance de un préstamo"
@@ -1078,7 +1221,7 @@ al igual que las variables.
     memoria liberada. En presencia de varios hilos, el mismo _aliasing_ daría lugar
     además a _data races_.
 
-### _Dangling references_
+#### _Dangling references_
 
 Rust impide devolver referencias a datos locales de una función, ya que al finalizar su
 ejecución se realiza un _drop_ de sus variables y la referencia apuntaría a memoria
@@ -1092,7 +1235,7 @@ referencia.
     libera al terminar la función. La versión correcta devuelve el valor y transfiere su
     _ownership_.
 
-    ```rust linenums="1"
+    ```rust title="evitar_dangling_reference.rs" linenums="1"
     // Error de compilación: dangling reference
     // fn crear_texto() -> &String {
     //     let s = String::from("hola");
@@ -1111,7 +1254,11 @@ referencia.
     }
     ```
 
-## _Slices_
+    ```plaintext title="Salida esperada" linenums="1"
+    hola
+    ```
+
+### _Slices_
 
 Los _slices_ son referencias a una subsecuencia contigua de elementos dentro de una
 colección, sin adquirir el _ownership_ de los datos subyacentes. Se representan con el
@@ -1129,7 +1276,7 @@ eficiente para el procesamiento de secuencias.
     La función `slice_lista` devuelve una porción del _array_ original delimitada por un
     rango, sin copiar los datos.
 
-    ```rust linenums="1"
+    ```rust title="obtener_slice_array.rs" linenums="1"
     fn slice_lista(lista: &[i32], inicio: usize, fin: usize) -> &[i32] {
         return &lista[inicio..fin];
     }
@@ -1137,8 +1284,12 @@ eficiente para el procesamiento de secuencias.
     fn main() {
         let lista: [i32; 5] = [1, 2, 3, 4, 5];
         let slice = slice_lista(&lista, 1, 3);
-        println!("{:?}", slice); // [2, 3]
+        println!("{:?}", slice);
     }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [2, 3]
     ```
 
 Con estos fundamentos cubiertos, el capítulo de [librerías](section_2_libraries.md)

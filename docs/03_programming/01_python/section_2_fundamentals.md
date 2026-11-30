@@ -6,8 +6,8 @@ description:
 title: Fundamentos
 ---
 
-Python es el lenguaje dominante en ciencia de datos y aprendizaje automático, y su
-núcleo es la base de todo el código que aparece en esta wiki.
+Python es un lenguaje de programación de alto nivel, de sintaxis legible y propósito
+general, que domina hoy la ciencia de datos y el aprendizaje automático.
 
 ## Bibliografía
 
@@ -25,64 +25,50 @@ núcleo es la base de todo el código que aparece en esta wiki.
   <figcaption>Logo de Python.</figcaption>
 </figure>
 
-**Python** es un lenguaje de programación de alto nivel, interpretado y de propósito
-general, desarrollado por Guido van Rossum. Su principal ventaja es una sintaxis legible
-y concisa, que reduce el esfuerzo de escritura y de mantenimiento del código. A ello se
-debe en buena medida su rápida adopción en el sector tecnológico, impulsada además por
-el auge de la inteligencia artificial.
+**Python** es un lenguaje de programación de alto nivel y de propósito general, creado
+por Guido van Rossum y publicado en 1991. Su sintaxis legible y concisa reduce el
+esfuerzo de escritura y de mantenimiento del código, y una amplia comunidad ha generado
+un ecosistema de bibliotecas y _frameworks_ que abarca desde las aplicaciones web y la
+automatización de tareas hasta el análisis de datos y el aprendizaje automático. Esta
+combinación explica su rápida adopción, impulsada además por el auge de la inteligencia
+artificial.
 
-Python cuenta con una amplia comunidad de desarrolladores y un ecosistema robusto de
-bibliotecas y _frameworks_ que permiten abordar una gran diversidad de proyectos,
-incluyendo aplicaciones web, análisis de datos, automatización de tareas y aprendizaje
-automático.
+### Lenguaje interpretado
 
-### Creación y configuración del entorno
+Python es un lenguaje **interpretado**. El código fuente no se convierte de antemano en
+un ejecutable de código máquina, como ocurre en C o en Rust, sino que lo traduce y lo
+ejecuta un programa llamado **intérprete** en el momento de correrlo. Por eso, para
+ejecutar un programa de Python hace falta tener instalado el intérprete en el equipo
+donde se va a ejecutar, y por eso el mismo código funciona en distintos sistemas
+operativos siempre que exista un intérprete para ellos.
 
-Antes de comenzar a programar en Python es necesario disponer de un entorno de
-desarrollo correctamente configurado. El capítulo de
-[entornos virtuales](section_1_environments.md) cubre el ecosistema de herramientas
-disponible para su gestión y las instrucciones detalladas de configuración. En este
-documento se utiliza uv como gestor de entornos, por lo que no es necesario instalar
-nada adicional para empezar a trabajar con Python.
+La implementación de referencia, **CPython**, compila primero el código fuente a un
+formato intermedio denominado _bytecode_, que una máquina virtual ejecuta instrucción a
+instrucción. Este paso no genera un ejecutable independiente, de modo que el intérprete
+sigue siendo imprescindible. Existen alternativas que sí compilan a código máquina para
+ganar velocidad, como Cython, que traduce código de tipo Python a C para compilarlo, o
+Numba, que compila funciones concretas en tiempo de ejecución (_just-in-time_) y se
+describe en el capítulo de [CUDA en Python](../03_cuda/section_3_cuda_python.md).
 
-### Jupyter Notebooks
+### Entorno de trabajo
 
-Existen dos formas principales de trabajar en Python. La primera es mediante archivos
-con extensión `.py`, que funcionan como archivos de texto plano y permiten al entorno de
-desarrollo (por ejemplo, Visual Studio Code) ofrecer funcionalidades como autocompletado
-y corrección de sintaxis. Esta es la forma de programar más recomendable para proyectos
-de producción.
+Los ejemplos de este capítulo se ejecutan en un entorno virtual gestionado con uv, cuya
+instalación y configuración se describen en el capítulo de
+[entornos](section_1_environments.md).
 
-Sin embargo, para explorar el lenguaje y para proyectos de ciencia de datos, se tiende a
-utilizar **Jupyter Notebooks**, una herramienta interactiva que integra código, texto y
-visualizaciones en un único documento. Entre sus principales ventajas destacan:
-
-- **Interactividad**: Permite ejecutar bloques de código de manera independiente, lo que
-  facilita la prueba de ideas y la depuración paso a paso.
-- **Documentación integrada**: Admite texto en formato Markdown, permitiendo incluir
-  explicaciones y notas directamente junto al código.
-- **Visualización**: Facilita la incorporación de gráficos y visualizaciones, mostrando
-  los resultados de manera inmediata dentro del mismo documento.
-
-La elección entre una u otra herramienta depende sobre todo de la facilidad para
-organizar los proyectos y del enfoque de exploración y desarrollo que se adopte. También
-influye la forma de trabajo del equipo. Ambos enfoques son complementarios: el
-_notebook_ predomina en la fase exploratoria y el archivo `.py` en el código que llega a
+El código puede escribirse en archivos `.py`, texto plano que los editores aprovechan
+para autocompletar y corregir la sintaxis, o en **Jupyter Notebooks**, documentos
+interactivos que combinan código, texto en Markdown y visualizaciones. Los _notebooks_
+permiten ejecutar el código por bloques independientes y ver los resultados junto a las
+explicaciones, de modo que predominan en la fase exploratoria de los proyectos de
+ciencia de datos. Los archivos `.py` son la opción para el código que llega a
 producción.
 
 ## Tipos de datos y operaciones
 
-Para dominar Python, es fundamental comprender primero los pilares que sostienen
-cualquier programa: cómo se almacena la información, cómo se manipula y cómo se controla
-el flujo de las instrucciones. En las siguientes secciones se exploran los elementos
-esenciales del lenguaje, desde los tipos de datos básicos y las operaciones matemáticas
-hasta las estructuras de control que permiten dotar de lógica al código.
-
 ### Tipos de datos
 
-Python ofrece varios tipos de datos fundamentales que permiten definir, almacenar y
-manipular información. La siguiente tabla resume los principales tipos de datos y sus
-características:
+La siguiente tabla resume los tipos de datos fundamentales:
 
 | Tipo de datos                               | Tipo integrado | Ejemplos                         |
 | ------------------------------------------- | -------------- | -------------------------------- |
@@ -95,41 +81,50 @@ características:
 | **_Sets_** (colección desordenada y única)  | `set`          | `{"a", "b"}`                     |
 | **Booleanos** (valores lógicos)             | `bool`         | `True`, `False`                  |
 
-Los nombres de la segunda columna son **tipos integrados** (_built-ins_), es decir,
-funciones y clases que Python pone a disposición del programa sin necesidad de importar
-nada. No son palabras reservadas, de modo que el lenguaje permite reasignarlos, aunque
-hacerlo es una mala práctica porque oculta el tipo original durante el resto del
-programa.
+Los nombres de la segunda columna son **tipos integrados** (_built-ins_), disponibles
+sin importar nada. No son palabras reservadas, de modo que el lenguaje permite
+reasignarlos, pero hacerlo es una mala práctica porque oculta el tipo original durante
+el resto del programa.
 
-Las **palabras reservadas** (_keywords_) son distintas: forman parte de la gramática del
-lenguaje y no pueden emplearse como nombre de variable ni de función bajo ninguna
-circunstancia. Entre ellas se encuentran `if`, `else`, `for`, `while`, `def`, `class`,
-`return`, `import`, `True`, `False` y `None`. La lista completa se obtiene con
-`keyword.kwlist`, del módulo `keyword` de la biblioteca estándar.
+Las **palabras reservadas** (_keywords_) forman parte de la gramática del lenguaje y no
+pueden emplearse como nombre de variable ni de función. Entre ellas están `if`, `else`,
+`for`, `while`, `def`, `class`, `return`, `import`, `True`, `False` y `None`. La lista
+completa se obtiene con `keyword.kwlist`, del módulo `keyword` de la biblioteca
+estándar.
 
-Python es un lenguaje de **tipificación dinámica**, por lo que no es necesario declarar
-explícitamente el tipo de dato, ya que este se asigna automáticamente según el valor.
-Sin embargo, cada vez es más común, y constituye una buena práctica, utilizar lo que se
-conoce como _typing_ para anotar los tipos. Por ejemplo:
+El lenguaje es de **tipificación dinámica**, lo que implica que el tipo se asigna
+automáticamente según el valor, sin necesidad de declararlo. Aun así, es una buena
+práctica, cada vez más común, anotar los tipos con _typing_ para documentar el código y
+permitir que herramientas como mypy detecten errores antes de la ejecución.
 
-```python linenums="1"
-# Declaración sin anotaciones de tipo
-valor_entero = 12
+???+ example "Anotaciones de tipo"
 
-# Declaración con anotaciones de tipo
-valor_entero: int = 12
-lista_valores: list[int] = [1, 2, 3]
-diccionario_valores: dict[str, list[int]] = {"esto_es_un_string": [1, 2, 3]}
-```
+    ```python title="anotaciones_tipo.py" linenums="1"
+    # Sin anotaciones de tipo
+    valor_entero = 12
 
-!!! note
+    # Con anotaciones de tipo
+    valor_entero: int = 12
+    lista_valores: list[int] = [1, 2, 3]
+    diccionario_valores: dict[str, list[int]] = {"esto_es_un_string": [1, 2, 3]}
 
-    Para conocer el tipo de una variable se utiliza la función `type(variable)`.
+    print(type(valor_entero))
+    print(type(lista_valores))
+    print(type(diccionario_valores))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    <class 'int'>
+    <class 'list'>
+    <class 'dict'>
+    ```
+
+    Las anotaciones no alteran el comportamiento del programa. La función
+    `type(variable)` devuelve el tipo real de cualquier valor.
 
 ### Operaciones aritméticas
 
-Python permite realizar una amplia variedad de operaciones sobre datos numéricos y otros
-tipos. Las principales operaciones matemáticas y funciones disponibles son:
+Las principales operaciones matemáticas y funciones numéricas son las siguientes:
 
 | Operador o función            | Descripción                                                                             |
 | ----------------------------- | --------------------------------------------------------------------------------------- |
@@ -143,11 +138,29 @@ tipos. Las principales operaciones matemáticas y funciones disponibles son:
 | `hex(x)`                      | Convierte $x$ a hexadecimal.                                                            |
 | `bin(x)`                      | Convierte $x$ a binario.                                                                |
 
+???+ example "Operaciones aritméticas"
+
+    ```python title="operaciones_aritmeticas.py" linenums="1"
+    # Suma, división, división entera y módulo
+    print(7 + 2, 7 / 2, 7 // 2, 7 % 2)
+
+    # Potencia, valor absoluto y redondeo
+    print(2**10, abs(-4.5), round(3.14159, 2))
+
+    # Representación hexadecimal y binaria
+    print(hex(255), bin(5))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    9 3.5 3 1
+    1024 4.5 3.14
+    0xff 0b101
+    ```
+
 ### Operadores de comparación y lógicos
 
-Existen diferentes tipos de operadores en Python. Los **operadores de comparación**
-permiten evaluar relaciones entre dos valores y devuelven un resultado booleano (`True`
-o `False`):
+Los **operadores de comparación** evalúan la relación entre dos valores y devuelven un
+booleano (`True` o `False`):
 
 | Expresión | Descripción               |
 | --------- | ------------------------- |
@@ -158,8 +171,8 @@ o `False`):
 | `A > B`   | A es mayor que B.         |
 | `A >= B`  | A es mayor o igual que B. |
 
-Por otro lado, los **operadores lógicos** permiten combinar varias condiciones y
-controlar el flujo de ejecución en función de los resultados:
+Los **operadores lógicos** combinan varias condiciones y se utilizan sobre todo en
+condicionales y bucles:
 
 | Operador | Descripción                                              |
 | -------- | -------------------------------------------------------- |
@@ -167,14 +180,29 @@ controlar el flujo de ejecución en función de los resultados:
 | `or`     | Devuelve `True` si al menos una condición es verdadera.  |
 | `not`    | Invierte el valor lógico de la condición.                |
 
-Los operadores lógicos se utilizan principalmente en estructuras de control, como
-condicionales y bucles, para determinar el flujo del programa en función de condiciones
-lógicas.
+???+ example "Comparaciones y operadores lógicos"
+
+    ```python title="comparaciones_operadores_logicos.py" linenums="1"
+    edad: int = 20
+    tiene_carnet: bool = True
+
+    print(edad >= 18)
+    print(edad >= 18 and tiene_carnet)
+    print(not tiene_carnet)
+    print(edad == 20 or edad < 0)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    True
+    True
+    False
+    True
+    ```
 
 ### Variables
 
 Una variable es un nombre que hace referencia a un valor almacenado en memoria. Al
-crearlas en Python se deben respetar ciertas reglas:
+crearlas se deben respetar ciertas reglas:
 
 - Los nombres no pueden comenzar con números.
 - No se permiten espacios en los nombres.
@@ -182,131 +210,477 @@ crearlas en Python se deben respetar ciertas reglas:
   `: ' " < > / , ? | \ ( ) ! @ # $ % ^ & * ~ - +`.
 - No se pueden emplear palabras reservadas del lenguaje.
 
-Más allá de estas restricciones, la convención recogida en la guía de estilo PEP 8
-establece el uso de nombres en minúsculas con palabras separadas por guiones bajos
-(_snake case_), por ejemplo `numero_de_alumnos`. Las constantes, por su parte, se
-escriben en mayúsculas, como en `TASA_MAXIMA`. Conviene además elegir nombres
-descriptivos que expresen el propósito del valor almacenado, ya que esto reduce la
-necesidad de comentarios explicativos.
+Más allá de estas restricciones, la guía de estilo PEP 8 establece nombres en minúsculas
+con palabras separadas por guiones bajos (_snake case_) y constantes en mayúsculas.
+Conviene además elegir nombres descriptivos que expresen el propósito del valor, ya que
+así se reduce la necesidad de comentarios.
+
+???+ example "Convenciones de nombres"
+
+    ```python title="convenciones_nombres.py" linenums="1"
+    numero_de_alumnos: int = 25
+    TASA_MAXIMA: float = 0.21
+
+    print(numero_de_alumnos)
+    print(TASA_MAXIMA)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    25
+    0.21
+    ```
+
+### Constantes
+
+El lenguaje no tiene constantes reales, ya que cualquier nombre puede reasignarse en
+cualquier momento. La convención consiste en escribir en mayúsculas los valores que no
+deben cambiar, pero esa convención no la hace cumplir nadie. Para que sí se compruebe,
+el módulo `typing` ofrece la anotación **`Final`**, que declara que un nombre no admite
+una segunda asignación.
+
+La comprobación la realizan los analizadores de tipos como mypy o Pyright **antes de
+ejecutar** el programa. El intérprete ignora `Final` por completo, de modo que una
+reasignación sigue funcionando en ejecución aunque el analizador la haya señalado. Los
+_linters_ de estilo como Pylint o Ruff tampoco comprueban esta regla.
+
+???+ example "Constante con `Final`"
+
+    ```python title="constantes_final.py" linenums="1"
+    from typing import Final
+
+    MAX_INTENTOS: Final = 3
+
+    # El analizador marca esta línea, pero el intérprete la ejecuta sin protestar
+    MAX_INTENTOS = 5
+    print(MAX_INTENTOS)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    5
+    ```
+
+    El análisis estático del mismo archivo sí detecta el problema.
+
+    ```bash title="Terminal" linenums="1"
+    mypy constantes_final.py
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    constantes_final.py:6: error: Cannot assign to final name "MAX_INTENTOS"  [misc]
+    Found 1 error in 1 file (checked 1 source file)
+    ```
+
+`Final` impide reasignar el nombre, pero no vuelve inmutable el objeto al que apunta.
+Una lista declarada como `Final` admite `append()` sin ningún aviso, por lo que, cuando
+el contenido también debe permanecer fijo, conviene elegir un tipo inmutable como la
+tupla.
+
+???+ example "`Final` y objetos mutables"
+
+    ```python title="final_mutable.py" linenums="1"
+    from typing import Final
+
+    PUERTOS_PERMITIDOS: Final = [80, 443]
+    PUERTOS_PERMITIDOS.append(8080)
+    print(PUERTOS_PERMITIDOS)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [80, 443, 8080]
+    ```
 
 ## Entrada y salida de datos
 
-### Salida por pantalla
-
-Para mostrar datos en pantalla se utiliza la función `print()`:
-
-```python linenums="1"
-print("Esto es una prueba")
-```
-
-Es posible concatenar variables que contienen cadenas de texto o métodos que devuelvan
-un valor utilizando el operador `+`, por ejemplo:
-
-```python linenums="1"
-nombre: str = "Daniel"
-edad: int = 19
-
-print("Yo me llamo " + nombre + " y tengo " + str(edad) + " años.")
-```
-
-Este método resulta engorroso y obliga a convertir de forma explícita los valores que no
-son cadenas. Desde Python 3.6 se dispone de las **_f-strings_**, cadenas precedidas por
-el carácter `f` que permiten insertar variables o expresiones directamente entre llaves
-`{}`:
-
-```python linenums="1"
-nombre: str = "Daniel"
-edad: int = 19
-
-print(f"Yo me llamo {nombre} y tengo {edad} años")
-```
-
-Incluso es posible modificar la cantidad específica de decimales para un valor de tipo
-`float` utilizando el formato `{valor_float:.precisiónf}`. Por ejemplo, para mostrar el
-número $\pi$ con 5 decimales:
-
-```python linenums="1"
-import math
-
-pi: float = math.pi
-print(f"El número pi con 5 decimales es: {pi:.5f}")
-```
-
 ### Entrada del usuario
 
-Python permite recibir información del usuario mediante la función `input()`. Esta
-función siempre devuelve el valor introducido como una cadena de texto, por lo que es
-necesario realizar una conversión de tipo (lo que se denomina como _casting_) si se
-requiere un tipo de dato diferente:
+La función `input()` muestra un mensaje, detiene el programa hasta que el usuario
+escribe un valor y lo devuelve siempre como una cadena de texto (`str`). Para obtener
+otro tipo hay que convertirlo de forma explícita, lo que se denomina _casting_.
 
-```python linenums="1"
-nombre: str = input("Introduce tu nombre: ")
-edad: str = input("Introduce tu edad: ")
+???+ example "Leer datos del usuario"
 
-print("\n\t- DATOS DEL USUARIO - \n")
-print(f"Nombre: {nombre}")
-print(f"Edad: {edad}")
-```
+    ```python title="leer_datos_usuario.py" linenums="1"
+    nombre: str = input("Introduce tu nombre: ")
+    edad: int = int(input("Introduce tu edad: "))
 
-Para convertir el resultado de `input()` en un número es necesario aplicar un _casting_
-explícito, como en el siguiente ejemplo, donde una entrada de tipo `str` se transforma
-en un `float`:
+    print(f"Hola, {nombre}. El año que viene tendrás {edad + 1} años.")
+    ```
 
-```python linenums="1"
-numero: float = float(input("Introduce un número: "))
-```
+    En la ejecución siguiente, el valor que escribe el usuario aparece a continuación de
+    cada mensaje:
 
-## Cadenas de texto
+    ```plaintext title="Salida esperada" linenums="1"
+    Introduce tu nombre: Daniel
+    Introduce tu edad: 19
+    Hola, Daniel. El año que viene tendrás 20 años.
+    ```
 
-Una cadena de texto, o _string_, es una secuencia de caracteres que puede contener
-letras, números, símbolos o espacios. A continuación se muestra un ejemplo básico de
-_string_ junto con el uso del indexado:
+    Sin la conversión con `int()`, la expresión `edad + 1` provocaría un `TypeError`,
+    porque no se puede sumar un número a una cadena. La salida emplea una _f-string_,
+    que se describe a continuación.
 
-```python linenums="1"
-frase: str = "Hola buenas"
+### Salida por pantalla
 
-# Muestra el carácter 'H'
-print(f"El primer carácter de mi string es {frase[0]}")
+La función `print()` muestra datos en pantalla. Cuando el mensaje incluye variables, la
+forma más legible son las **_f-strings_**, cadenas precedidas por la letra `f` que
+insertan variables o expresiones entre llaves `{}`. Disponibles desde Python 3.6, evitan
+la concatenación con `+`, que obliga a convertir a mano los valores que no son cadenas.
 
-# Muestra el carácter 'b'
-print(f"El sexto carácter de mi string es {frase[5]}")
-```
+???+ example "Concatenación frente a _f-strings_"
 
-El **índice** de un _string_ comienza en `0`, por lo que `frase[0]` hace referencia al
-primer carácter (`"H"`), `frase[1]` al segundo y `frase[5]` al sexto (`"b"`), ya que el
-espacio en blanco también cuenta como carácter. Los índices negativos cuentan desde el
-final hacia el principio, de modo que `frase[-1]` devuelve el último carácter, `'s'`.
+    ```python title="concatenacion_frente_f_strings.py" linenums="1"
+    nombre: str = "Daniel"
+    edad: int = 19
 
-Los _strings_ son **inmutables**, lo que significa que no es posible cambiar un carácter
-específico en un _string_ ya creado. Intentar modificar directamente un elemento produce
-un error:
+    # Con concatenación hay que convertir la edad a str
+    print("Yo me llamo " + nombre + " y tengo " + str(edad) + " años.")
 
-```python linenums="1"
-frase: str = "Hola buenas"
+    # Con una f-string la conversión es automática
+    print(f"Yo me llamo {nombre} y tengo {edad} años.")
+    ```
 
-# Intentar cambiar el primer carácter provoca un error de tipo TypeError
-frase[0] = "h"
-```
+    ```plaintext title="Salida esperada" linenums="1"
+    Yo me llamo Daniel y tengo 19 años.
+    Yo me llamo Daniel y tengo 19 años.
+    ```
 
-Este código genera un error de tipo `TypeError`. Para modificar un _string_, es
-necesario crear uno nuevo combinando partes del original:
+Dentro de las llaves puede indicarse también el formato del valor. La notación
+`{valor:.5f}` muestra un `float` con cinco decimales.
 
-```python linenums="1"
-frase: str = "Hola buenas"
+???+ example "Formato de decimales"
 
-# Crear un nuevo string con la primera letra modificada
-nueva_frase: str = "h" + frase[1:]
+    ```python title="formato_decimales.py" linenums="1"
+    import math
 
-# Imprime: hola buenas
-print(nueva_frase)
-```
+    pi: float = math.pi
+    print(f"El número pi con 5 decimales es: {pi:.5f}")
+    ```
 
-### Operaciones sobre cadenas de texto
+    ```plaintext title="Salida esperada" linenums="1"
+    El número pi con 5 decimales es: 3.14159
+    ```
 
-Sobre una cadena pueden aplicarse tanto funciones integradas del lenguaje, que la
-reciben como argumento, como **métodos**, que se invocan sobre la propia cadena con la
-notación `cadena.metodo()`. La distinción entre ambos se detalla en el apartado de
-funciones. La siguiente tabla recoge las operaciones más habituales:
+## Estructuras de control
+
+### Condicionales
+
+Las sentencias condicionales (`if`, `elif` y `else`) ejecutan un bloque de código solo
+si se cumple una condición, lo que permite que el programa tome decisiones en función de
+los datos. Las condiciones se evalúan en orden y, en cuanto una se cumple, el resto se
+descarta sin evaluarse.
+
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_condicionales.py" linenums="1"
+    if primera_condicion:
+        bloque_si_se_cumple_la_primera
+    elif segunda_condicion:
+        bloque_si_se_cumple_la_segunda
+    else:
+        bloque_si_no_se_cumple_ninguna
+    ```
+
+    Solo el `if` es obligatorio. Puede haber tantos `elif` como se necesiten y un único
+    `else` final, que se ejecuta cuando ninguna condición anterior se cumple.
+
+???+ example "Condicional `if` y `else`"
+
+    ```python title="condicional_if_else.py" linenums="1"
+    letra: str = "y"
+    palabra: str = "Laguna"
+
+    if letra in palabra:
+        print(f"La palabra {palabra} contiene la letra {letra}")
+    else:
+        print(f"La palabra {palabra} no contiene la letra {letra}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    La palabra Laguna no contiene la letra y
+    ```
+
+    El operador `in` comprueba si `letra` aparece en `palabra`. Como no aparece, se
+    ejecuta el bloque `else`.
+
+???+ example "Condicional encadenado con `elif`"
+
+    ```python title="condicional_encadenado_elif.py" linenums="1"
+    nota: float = 7.5
+    calificacion: str
+
+    if nota >= 9:
+        calificacion = "Sobresaliente"
+    elif nota >= 7:
+        calificacion = "Notable"
+    elif nota >= 5:
+        calificacion = "Aprobado"
+    else:
+        calificacion = "Suspenso"
+
+    print(f"Con una nota de {nota} la calificación es {calificacion}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Con una nota de 7.5 la calificación es Notable
+    ```
+
+    Aunque `7.5 >= 5` también es cierto, la condición `nota >= 5` no llega a evaluarse
+    porque una condición anterior ya se ha cumplido.
+
+### Bucle `for`
+
+El bucle `for` recorre los elementos de una secuencia, como una lista o una cadena, y
+ejecuta un bloque de código para cada uno de ellos.
+
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_bucle_for.py" linenums="1"
+    for variable in iterable:
+        bloque_a_ejecutar_por_cada_elemento
+    ```
+
+???+ example "Recorrer un rango de números"
+
+    La función `range(n, m, s)` genera una secuencia de números desde `n` hasta `m - 1`,
+    con un paso de `s`.
+
+    ```python title="recorrer_rango_numeros.py" linenums="1"
+    for numero in range(0, 11, 2):
+        print(numero)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    0
+    2
+    4
+    6
+    8
+    10
+    ```
+
+???+ example "Recorrer los caracteres de una cadena"
+
+    Se pueden recorrer los índices de la cadena con `range()` y `len()`, o iterar
+    directamente sobre sus caracteres.
+
+    ```python title="recorrer_caracteres_cadena.py" linenums="1"
+    palabra: str = "Hola"
+
+    for indice in range(len(palabra)):
+        print(palabra[indice])
+
+    for letra in palabra:
+        print(letra)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    H
+    o
+    l
+    a
+    H
+    o
+    l
+    a
+    ```
+
+???+ example "Recorrer dos secuencias a la vez con `zip()`"
+
+    `zip()` empareja los elementos de dos secuencias.
+
+    ```python title="recorrer_dos_secuencias_vez.py" linenums="1"
+    cadena1: str = "Hola"
+    cadena2: str = "Yadira"
+
+    for pareja in zip(cadena1, cadena2):
+        print(pareja)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ('H', 'Y')
+    ('o', 'a')
+    ('l', 'd')
+    ('a', 'i')
+    ```
+
+    La iteración se detiene al agotarse la cadena más corta, por lo que los dos últimos
+    caracteres de `cadena2` quedan fuera del recorrido.
+
+???+ example "Obtener índices y valores con `enumerate()`"
+
+    ```python title="obtener_indices_valores_enumerate.py" linenums="1"
+    palabra: str = "abcde"
+
+    for indice, letra in enumerate(palabra):
+        print(f"Índice {indice}: {letra}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Índice 0: a
+    Índice 1: b
+    Índice 2: c
+    Índice 3: d
+    Índice 4: e
+    ```
+
+### Bucle `while`
+
+El bucle `while` se repite mientras una condición se mantenga verdadera.
+
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_bucle_while.py" linenums="1"
+    while condicion:
+        bloque_a_ejecutar_mientras_se_cumpla_la_condicion
+    ```
+
+???+ example "Crear un contador"
+
+    ```python title="crear_contador.py" linenums="1"
+    contador: int = 0
+
+    while contador < 5:
+        print(contador)
+        contador += 1
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    0
+    1
+    2
+    3
+    4
+    ```
+
+    Si la condición nunca dejase de cumplirse, por ejemplo al olvidar la línea
+    `contador += 1`, el bucle sería infinito.
+
+### Control de flujo con `break`, `continue` y `pass`
+
+Tres instrucciones modifican la ejecución normal de un bucle. `break` lo termina de
+forma inmediata, `continue` omite el resto de la iteración actual y pasa a la siguiente,
+y `pass` no realiza ninguna acción.
+
+???+ example "Terminar un bucle con `break`"
+
+    ```python title="terminar_bucle_break.py" linenums="1"
+    for letra in "Daniel":
+        if letra == "a":
+            break
+        print(letra)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    D
+    ```
+
+    El bucle se detiene al encontrar la letra `a` y no recorre el resto de la palabra.
+
+???+ example "Omitir una iteración con `continue`"
+
+    ```python title="omitir_iteracion_continue.py" linenums="1"
+    for letra in "Daniel":
+        if letra == "a":
+            continue
+        print(letra)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    D
+    n
+    i
+    e
+    l
+    ```
+
+    Al encontrar la letra `a`, el bucle omite el `print()` y continúa con la siguiente.
+
+???+ example "Marcador de posición con `pass`"
+
+    `pass` se utiliza donde la sintaxis exige un bloque pero todavía no hay nada que
+    ejecutar. Sin él, un bloque vacío provocaría un `IndentationError`.
+
+    ```python title="marcador_posicion_pass.py" linenums="1"
+    for letra in "Python":
+        if letra == "h":
+            pass
+        else:
+            print(f"Letra actual: {letra}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Letra actual: P
+    Letra actual: y
+    Letra actual: t
+    Letra actual: o
+    Letra actual: n
+    ```
+
+## Estructuras de datos
+
+Las estructuras de datos agrupan varios valores en una sola variable. Las secuencias,
+que son las cadenas, las listas y las tuplas, conservan el orden de sus elementos y
+permiten acceder a ellos por índice. Los _sets_ y los diccionarios organizan los datos
+por pertenencia y por clave, respectivamente.
+
+### Cadenas de texto
+
+Una cadena de texto (_string_) es una secuencia **inmutable** de caracteres, entre los
+que pueden figurar letras, números, símbolos y espacios. Cada carácter ocupa una
+posición o **índice**, que comienza en `0`. Los índices negativos cuentan desde el
+final, de modo que `-1` es el último carácter.
+
+???+ example "Indexado de una cadena"
+
+    ```python title="indexado_cadena.py" linenums="1"
+    frase: str = "Hola buenas"
+
+    print(frase[0])
+    print(frase[5])
+    print(frase[-1])
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    H
+    b
+    s
+    ```
+
+    Como el espacio en blanco también cuenta como carácter, `frase[5]` es la `b`.
+
+Al ser inmutables, no es posible cambiar un carácter de una cadena ya creada. Hacerlo
+provoca un `TypeError`, y para modificarla hay que crear una nueva cadena a partir de la
+original.
+
+???+ example "Intentar modificar una cadena"
+
+    ```python title="intentar_modificar_cadena.py" linenums="1"
+    frase: str = "Hola buenas"
+    frase[0] = "h"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    TypeError: 'str' object does not support item assignment
+    ```
+
+???+ example "Crear una cadena nueva a partir de otra"
+
+    ```python title="crear_cadena_nueva_partir.py" linenums="1"
+    frase: str = "Hola buenas"
+    nueva_frase: str = "h" + frase[1:]
+
+    print(nueva_frase)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    hola buenas
+    ```
+
+#### Operaciones sobre cadenas de texto
+
+Sobre una cadena se aplican funciones integradas, que la reciben como argumento, y
+**métodos**, que se invocan sobre la propia cadena con la notación `cadena.metodo()`. La
+distinción se detalla en el apartado de funciones.
 
 | Operación                                          | Descripción                                                                                                    |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -334,249 +708,52 @@ funciones. La siguiente tabla recoge las operaciones más habituales:
 | `variable.partition("x")`                          | Devuelve una tupla con la parte anterior a la primera aparición de `x`, el propio `x` y la parte posterior.    |
 | `variable.strip()`                                 | Elimina los espacios al principio y al final de la cadena.                                                     |
 
-## Estructuras de control
+???+ example "Operaciones habituales sobre cadenas"
 
-### Condicionales
+    ```python title="operaciones_habituales_sobre_cadenas.py" linenums="1"
+    frase: str = "  Hola buenas  "
 
-Las sentencias condicionales de Python (`if`, `elif` y `else`) permiten ejecutar
-diferentes bloques de código según se cumplan o no ciertas condiciones. Esto resulta
-fundamental para controlar el flujo de un programa y tomar decisiones en función de los
-datos evaluados.
-
-El condicional básico es la sentencia `if`, que ejecuta un bloque de código solo si la
-condición se cumple:
-
-```python linenums="1"
-if condicion:
-    # Código a ejecutar si la condición es verdadera
-    ...
-```
-
-Si la condición no se cumple, se puede usar una instrucción `else` para ejecutar un
-bloque alternativo:
-
-```python linenums="1"
-if condicion:
-    # Código a ejecutar si la condición es verdadera
-    ...
-else:
-    # Código a ejecutar si la condición es falsa
-    ...
-```
-
-Para manejar múltiples condiciones, se utiliza la instrucción `elif`, que permite
-evaluar varias condiciones de forma secuencial. Esto significa que, si la primera
-condición se cumple, el resto de condiciones no se evalúan y se descartan directamente.
-En el caso de que la primera condición no se cumpla, se evalúa la siguiente:
-
-```python linenums="1"
-if primera_condicion:
-    # Código a ejecutar si la primera condición es verdadera
-    ...
-elif segunda_condicion:
-    # Código a ejecutar si la segunda condición es verdadera
-    ...
-else:
-    # Código a ejecutar si ninguna de las condiciones anteriores es verdadera
-    ...
-```
-
-???+ example "Condicional `if`"
-
-    En este ejemplo se utiliza un condicional `if` para verificar si una letra está
-    presente en una palabra:
-
-    ```python linenums="1"
-    letra: str = "y"
-    palabra: str = "Laguna"
-
-    if letra in palabra:
-        print(f"La palabra {palabra} contiene la letra {letra}")
-    else:
-        print(f"La palabra {palabra} no contiene la letra {letra}")
+    print(frase.strip().upper())
+    print(frase.split())
+    print(frase.replace("buenas", "Daniel").strip())
+    print(frase.strip()[::-1])
+    print(len(frase))
     ```
 
-    Si `letra` se encuentra en el `string` `palabra`, el programa imprime un mensaje
-    indicando que la palabra contiene la letra. En caso contrario, se ejecuta el
-    bloque `else`.
-
-### Bucle `for`
-
-El bucle `for` es ideal para iterar sobre secuencias como listas o _strings_. Su
-sintaxis básica es:
-
-```python linenums="1"
-for variable in iterable:
-    # Código a ejecutar para cada elemento del iterable
-    ...
-```
-
-???+ example "Recorrer un rango de números"
-
-    La función `range(n, m, s)` genera una secuencia de números desde `n` hasta
-    `m - 1`, con un paso de `s`. Por ejemplo, para mostrar números desde 0 hasta 10
-    en pasos de 2:
-
-    ```python linenums="1"
-    for numero in range(0, 11, 2):
-        print(numero)
+    ```plaintext title="Salida esperada" linenums="1"
+    HOLA BUENAS
+    ['Hola', 'buenas']
+    Hola Daniel
+    saneub aloH
+    15
     ```
-
-???+ example "Recorrer los caracteres de un _string_"
-
-    Se puede utilizar `range()` y `len()` para iterar sobre los índices de un _string_:
-
-    ```python linenums="1"
-    mi_string: str = "Hola caracola"
-    for indice in range(len(mi_string)):
-        print(mi_string[indice])
-    ```
-
-    Alternativamente, se puede iterar directamente sobre los caracteres del _string_:
-
-    ```python linenums="1"
-    mi_string: str = "Hola caracola"
-    for letra in mi_string:
-        print(letra)
-    ```
-
-???+ example "Recorrer dos secuencias simultáneamente con `zip()`"
-
-    `zip()` permite recorrer dos secuencias al mismo tiempo, emparejando sus elementos:
-
-    ```python linenums="1"
-    cadena1: str = "Hola"
-    cadena2: str = "Yadira"
-
-    for item in zip(cadena1, cadena2):
-        print(item)
-    ```
-
-    La iteración se detiene al agotarse el _string_ más corto, por lo que los dos
-    últimos caracteres de `cadena2` quedan fuera del recorrido.
-
-???+ example "Uso de `enumerate()` para obtener índices y valores"
-
-    `enumerate()` permite obtener el índice y el valor de cada elemento en una
-    secuencia:
-
-    ```python linenums="1"
-    palabra: str = "abcde"
-
-    for idx, letra in enumerate(palabra):
-        print(f"Índice {idx}: {letra}")
-    ```
-
-### Bucle `while`
-
-El bucle `while` continúa ejecutándose mientras una condición se mantenga verdadera. Su
-sintaxis básica es:
-
-```python linenums="1"
-while condicion:
-    # Código a ejecutar mientras la condición sea verdadera
-    ...
-```
-
-???+ example "Crear un contador"
-
-    Un bucle `while` puede usarse para incrementar un contador hasta que alcance un
-    valor determinado:
-
-    ```python linenums="1"
-    contador: int = 0
-    while contador < 5:
-        print(contador)
-        contador += 1
-    ```
-
-### Control de flujo con `break`, `continue` y `pass`
-
-La instrucción `break` termina el bucle inmediatamente, incluso si no ha terminado de
-recorrer todos los elementos:
-
-```python linenums="1"
-mi_string: str = "Daniel"
-
-for letra in mi_string:
-    if letra == "a":
-        break
-    print(letra)
-```
-
-En este ejemplo, el bucle se detiene al encontrar la letra `'a'` y no continúa con el
-resto de las iteraciones.
-
-Por otra parte, `continue` omite el resto del código en la iteración actual y pasa a la
-siguiente:
-
-```python linenums="1"
-mi_string: str = "Daniel"
-
-for letra in mi_string:
-    if letra == "a":
-        continue
-    print(letra)
-```
-
-Cuando el bucle encuentra la letra `'a'`, omite el `print()` y continúa con la siguiente
-letra.
-
-Finalmente, `pass` no realiza ninguna acción y se utiliza como marcador de posición allí
-donde la sintaxis exige un bloque pero todavía no hay nada que ejecutar:
-
-```python linenums="1"
-for letra in "Python":
-    if letra == "h":
-        # Sin pass, el bloque vacío provocaría un IndentationError
-        pass
-    else:
-        print(f"Letra actual: {letra}")
-```
-
-## Estructuras de datos
-
-En Python, las estructuras de datos son fundamentales para almacenar y manipular datos
-de manera eficiente. A continuación se exploran las estructuras de datos más comunes del
-lenguaje.
 
 ### Listas
 
-Las **listas** en Python son estructuras de datos que permiten almacenar secuencias
-ordenadas y mutables de elementos. A diferencia de otros lenguajes, las listas en Python
-pueden contener elementos de diferentes tipos. Su tamaño es dinámico, lo que significa
-que puede cambiar durante la ejecución del programa. La indexación comienza en `0`, y
-los índices negativos permiten acceder a los elementos desde el final de la lista.
+Una **lista** es una secuencia ordenada y **mutable** cuyos elementos pueden ser de
+distintos tipos. Su tamaño es dinámico y se accede a sus elementos por índice, que
+comienza en `0`, o por índice negativo desde el final.
 
-Para definir una lista, basta con usar corchetes y separar los elementos por comas:
+???+ example "Crear una lista y acceder a sus elementos"
 
-```python linenums="1"
-lista_amigos: list[str] = ["Jorge", "Fran", "Ricardo"]
-```
+    ```python title="crear_lista_acceder_elementos.py" linenums="1"
+    lista_amigos: list[str] = ["Jorge", "Fran", "Ricardo"]
+    lista_vacia: list[str] = []
 
-También es posible inicializar una lista vacía:
+    print(f"El primer amigo es {lista_amigos[0]}")
+    print(f"El último amigo es {lista_amigos[-1]}")
+    print(lista_amigos[0:2])
+    print(lista_amigos)
+    print(lista_vacia)
+    ```
 
-```python linenums="1"
-lista: list[str] = []
-```
-
-El acceso a los elementos se realiza mediante el índice:
-
-```python linenums="1"
-lista_amigos: list[str] = ["Jorge", "Fran", "Ricardo"]
-
-# Accede al primer elemento
-print(f"El primer amigo es {lista_amigos[0]}")
-
-# Accede al último elemento
-print(f"Mi amigo del pueblo es {lista_amigos[-1]}")
-
-# Selecciona un rango de elementos
-print(lista_amigos[0:2])
-
-# Muestra la lista completa
-print(lista_amigos)
-```
+    ```plaintext title="Salida esperada" linenums="1"
+    El primer amigo es Jorge
+    El último amigo es Ricardo
+    ['Jorge', 'Fran']
+    ['Jorge', 'Fran', 'Ricardo']
+    []
+    ```
 
 #### Operaciones sobre listas
 
@@ -598,114 +775,166 @@ print(lista_amigos)
 | `min(lista)`              | Devuelve el valor mínimo de la lista.                                                  |
 | `del lista[indice]`       | Elimina el elemento situado en `indice`.                                               |
 
+???+ example "Modificar una lista"
+
+    ```python title="modificar_lista.py" linenums="1"
+    numeros: list[int] = [3, 1, 2]
+
+    numeros.append(4)
+    numeros.insert(0, 10)
+    print(numeros)
+
+    numeros.sort()
+    print(numeros)
+
+    ultimo: int = numeros.pop()
+    print(ultimo, numeros)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [10, 3, 1, 2, 4]
+    [1, 2, 3, 4, 10]
+    10 [1, 2, 3, 4]
+    ```
+
 #### Comprensión de listas
 
-Los bucles `for` permiten iterar sobre los elementos de una lista de manera sencilla.
-Además, Python ofrece la **comprensión de listas** (_list comprehension_) para crear
-listas nuevas a partir de operaciones sobre una secuencia de elementos. Esta técnica
-proporciona una sintaxis concisa y expresiva:
+La **comprensión de listas** (_list comprehension_) crea una lista nueva a partir de una
+secuencia, con una sintaxis concisa que puede incluir una condición.
 
-```python linenums="1"
-# Crear una lista con los caracteres de un string
-mi_lista: list[str] = [letra for letra in "Hola"]
-print(mi_lista)
+???+ example "Comprensión de listas"
 
-# Crear una lista con los cuadrados de una secuencia de números
-mi_lista_cuadrados: list[int] = [numero**2 for numero in range(0, 20, 2)]
-print(mi_lista_cuadrados)
+    ```python title="comprension_listas.py" linenums="1"
+    # Lista con los caracteres de una cadena
+    mi_lista: list[str] = [letra for letra in "Hola"]
+    print(mi_lista)
 
-# Convertir temperaturas de grados Celsius a grados Fahrenheit
-celsius: list[float] = [0, 10, 20, 34.5]
-fahrenheit: list[float] = [((9 / 5) * temp + 32) for temp in celsius]
-print(fahrenheit)
+    # Lista con los cuadrados de una secuencia de números
+    mi_lista_cuadrados: list[int] = [numero**2 for numero in range(0, 20, 2)]
+    print(mi_lista_cuadrados)
 
-# Crear una lista con los cuadrados de los números pares
-mi_lista_pares: list[int] = [
-    numero**2 for numero in range(0, 15) if numero % 2 == 0
-]
-print(mi_lista_pares)
-```
+    # Conversión de grados Celsius a grados Fahrenheit
+    celsius: list[float] = [0, 10, 20, 34.5]
+    fahrenheit: list[float] = [((9 / 5) * temp + 32) for temp in celsius]
+    print(fahrenheit)
+
+    # Lista con los cuadrados de los números pares
+    mi_lista_pares: list[int] = [
+        numero**2 for numero in range(0, 15) if numero % 2 == 0
+    ]
+    print(mi_lista_pares)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ['H', 'o', 'l', 'a']
+    [0, 4, 16, 36, 64, 100, 144, 196, 256, 324]
+    [32.0, 50.0, 68.0, 94.1]
+    [0, 4, 16, 36, 64, 100, 144, 196]
+    ```
 
 #### Listas anidadas y matrices
 
-Las listas en Python pueden contener otras listas, lo que permite representar matrices o
-tablas de datos. Este tipo de estructura resulta útil para manejar información en varias
-dimensiones, como una imagen, que en realidad es una composición de tres matrices, una
-por cada canal rojo, verde y azul (RGB):
+Las listas pueden contener otras listas, lo que permite representar matrices o tablas de
+datos y manejar información en varias dimensiones, como una imagen.
 
-```python linenums="1"
-matriz: list[list[int]] = [
-    [1, 2, 3],
-    [4, 5, 6],
-    [7, 8, 9],
-]
+???+ example "Matriz como lista de listas"
 
-# Acceder al elemento en la tercera fila y tercera columna
-print(matriz[2][2])
-```
+    ```python title="matriz_lista_listas.py" linenums="1"
+    matriz: list[list[int]] = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9],
+    ]
 
-En este caso, `matriz[2][2]` devuelve el valor `9`, que es el elemento ubicado en la
-tercera fila y tercera columna.
+    # Elemento de la tercera fila y tercera columna
+    print(matriz[2][2])
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    9
+    ```
 
 ### Tuplas
 
-Las **tuplas** en Python son secuencias ordenadas e **inmutables**, lo que significa
-que, a diferencia de las listas, sus elementos no pueden ser modificados después de su
-creación. Las tuplas resultan útiles cuando se necesita garantizar que los datos no
-cambien a lo largo del programa. Al no admitir modificaciones, su construcción es algo
-más rápida y su consumo de memoria menor que el de una lista equivalente, si bien el
-acceso y la iteración tienen un coste prácticamente idéntico.
+Una **tupla** es una secuencia ordenada e **inmutable**, por lo que sus elementos no
+pueden modificarse tras su creación. Resulta útil para agrupar datos que no deben
+cambiar, como unas coordenadas. Además, su construcción es algo más rápida y su consumo
+de memoria menor que el de una lista equivalente, aunque el acceso y la iteración tienen
+un coste prácticamente idéntico.
 
-Para definir una tupla se utilizan paréntesis:
+???+ example "Crear y desempaquetar tuplas"
 
-```python linenums="1"
-coordenadas: tuple[int, int] = (4, 5)
+    ```python title="crear_desempaquetar_tuplas.py" linenums="1"
+    coordenadas: tuple[int, int] = (4, 5)
+    print(f"Coordenada completa {coordenadas}")
 
-print(f"Coordenada completa {coordenadas}")
-print(f"Primera coordenada {coordenadas[0]} y segunda coordenada {coordenadas[1]}")
-```
+    # Desempaquetado en dos variables
+    x, y = coordenadas
+    print(f"Primera coordenada {x} y segunda coordenada {y}")
 
-También es posible combinar tuplas con otras estructuras de datos, como listas de
-tuplas:
+    # Las tuplas pueden formar parte de otras estructuras
+    lista_tuplas: list[tuple[int, int]] = [(1, 2), (3, 4), (5, 6)]
+    print(f"Mi lista de tuplas es {lista_tuplas}")
+    ```
 
-```python linenums="1"
-lista_tuplas: list[tuple[int, int]] = [(1, 2), (3, 4), (5, 6)]
-print(f"Mi lista de tuplas es {lista_tuplas}")
-```
+    ```plaintext title="Salida esperada" linenums="1"
+    Coordenada completa (4, 5)
+    Primera coordenada 4 y segunda coordenada 5
+    Mi lista de tuplas es [(1, 2), (3, 4), (5, 6)]
+    ```
 
 #### Métodos de tuplas
 
-A pesar de ser inmutables, las tuplas disponen de algunos métodos útiles:
+A pesar de ser inmutables, las tuplas disponen de dos métodos:
 
 | Método           | Descripción                                                    |
 | ---------------- | -------------------------------------------------------------- |
 | `tupla.count(x)` | Devuelve el número de veces que `x` aparece en la tupla.       |
 | `tupla.index(x)` | Devuelve el índice de la primera aparición de `x` en la tupla. |
 
+???+ example "Métodos de tuplas"
+
+    ```python title="metodos_tuplas.py" linenums="1"
+    tupla: tuple[int, ...] = (1, 2, 2, 3)
+
+    print(tupla.count(2))
+    print(tupla.index(3))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    2
+    3
+    ```
+
 ### _Sets_
 
-Los _sets_ en Python son colecciones **desordenadas** de elementos únicos. A diferencia
-de las listas y tuplas, los _sets_ no permiten duplicados, lo que los convierte en una
-herramienta útil para eliminar valores repetidos o para realizar operaciones matemáticas
-como uniones e intersecciones.
+Un _set_ es una colección **desordenada** de elementos únicos. No admite duplicados, lo
+que lo convierte en una herramienta útil para eliminar valores repetidos y para realizar
+operaciones de conjuntos como uniones e intersecciones.
 
-Un _set_ se puede definir enumerando sus elementos entre llaves, como `{"a", "b", "c"}`,
-o con la función `set()`. Un par de llaves vacías crea un diccionario, de modo que un
-_set_ vacío solo puede construirse con `set()`:
+Un _set_ se define enumerando sus elementos entre llaves, como `{"a", "b", "c"}`, o con
+la función `set()`. Un par de llaves vacías crea un diccionario, de modo que un _set_
+vacío solo puede construirse con `set()`.
 
-```python linenums="1"
-# Inicializar un set vacío
-mi_set: set[int] = set()
+???+ example "Crear un _set_ y añadir elementos"
 
-# Añadir elementos
-mi_set.add(1)
+    ```python title="crear_set_anadir_elementos.py" linenums="1"
+    mi_set: set[int] = set()
+    mi_set.add(1)
 
-# El siguiente elemento no se añade, ya que los valores de un set son únicos
-mi_set.add(1)
+    # El segundo 1 no se añade, ya que los valores de un set son únicos
+    mi_set.add(1)
+    print(mi_set)
 
-# Inicializar un set con elementos
-mi_nuevo_set: set[str] = {"a", "b", "c"}
-```
+    # Un set creado a partir de una lista elimina sus duplicados
+    sin_repetidos: set[int] = set([3, 1, 2, 3, 1])
+    print(sin_repetidos)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    {1}
+    {1, 2, 3}
+    ```
 
 #### Métodos de _sets_
 
@@ -721,31 +950,54 @@ mi_nuevo_set: set[str] = {"a", "b", "c"}
 | `s1.issubset(s2)`          | Verifica si todos los elementos de `s1` están en `s2`.                                   |
 | `s1.union(s2)`             | Devuelve la unión de `s1` y `s2`, combinando todos los elementos únicos de ambos _sets_. |
 
+???+ example "Operaciones entre _sets_"
+
+    ```python title="operaciones_entre_sets.py" linenums="1"
+    a: set[int] = {1, 2, 3}
+    b: set[int] = {3, 4}
+
+    print(a.union(b))
+    print(a.intersection(b))
+    print(a.difference(b))
+    print(a.issubset({1, 2, 3, 4}))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    {1, 2, 3, 4}
+    {3}
+    {1, 2}
+    True
+    ```
+
 ### Diccionarios
 
-Los **diccionarios** en Python son colecciones de datos que almacenan pares de
-**clave-valor**. Las claves son únicas y se utilizan para acceder a los valores
-correspondientes. Los diccionarios son mutables, por lo que se pueden modificar después
-de su creación.
+Un **diccionario** almacena pares **clave-valor**. Las claves son únicas y sirven para
+acceder a los valores correspondientes. Los diccionarios son mutables y se definen entre
+llaves `{}`.
 
-Un diccionario se define utilizando llaves `{}`, donde cada elemento es un par de
-clave-valor:
+???+ example "Crear un diccionario y acceder a sus valores"
 
-```python linenums="1"
-conversion_meses: dict[str, str] = {
-    "Ene": "Enero",
-    "Feb": "Febrero",
-    "Mar": "Marzo"
-}
+    ```python title="crear_diccionario_acceder_valores.py" linenums="1"
+    conversion_meses: dict[str, str] = {
+        "Ene": "Enero",
+        "Feb": "Febrero",
+        "Mar": "Marzo",
+    }
 
-# Acceso a valores
-print(conversion_meses["Ene"])
-print(conversion_meses.get("Ene"))
+    # Acceso directo y con get()
+    print(conversion_meses["Ene"])
+    print(conversion_meses.get("Ene"))
 
-# Manejo de claves no encontradas
-clave: str = "Daniel"
-print(conversion_meses.get(clave, f"La clave {clave} no está en el diccionario"))
-```
+    # get() permite indicar un valor por defecto cuando la clave no existe
+    clave: str = "Daniel"
+    print(conversion_meses.get(clave, f"La clave {clave} no está en el diccionario"))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Enero
+    Enero
+    La clave Daniel no está en el diccionario
+    ```
 
 #### Métodos de diccionarios
 
@@ -758,20 +1010,24 @@ print(conversion_meses.get(clave, f"La clave {clave} no está en el diccionario"
 ???+ example "Diccionarios anidados"
 
     Es posible crear diccionarios dentro de otros diccionarios para representar
-    estructuras más complejas:
+    estructuras más complejas.
 
-    ```python linenums="1"
+    ```python title="diccionarios_anidados.py" linenums="1"
     inventario: dict[str, dict[str, int]] = {"almacen": {"tornillos": 100}}
 
     # Acceder al valor asociado a la clave interna
     print(inventario["almacen"]["tornillos"])
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    100
+    ```
+
 ???+ example "Iteración sobre diccionarios"
 
-    Se puede iterar sobre claves, valores o pares clave-valor en un diccionario:
+    Se puede iterar sobre las claves, los valores o los pares clave-valor.
 
-    ```python linenums="1"
+    ```python title="iteracion_sobre_diccionarios.py" linenums="1"
     d: dict[str, int] = {"k1": 1, "k2": 2}
 
     for llave in d.keys():
@@ -784,12 +1040,21 @@ print(conversion_meses.get(clave, f"La clave {clave} no está en el diccionario"
         print(elemento)
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    k1
+    k2
+    1
+    2
+    ('k1', 1)
+    ('k2', 2)
+    ```
+
 ???+ example "Listas de diccionarios"
 
-    Es posible combinar listas y diccionarios para crear estructuras más elaboradas,
-    como una lista de clientes y sus animales:
+    Combinar listas y diccionarios permite crear estructuras más elaboradas, como una
+    lista de clientes y sus animales.
 
-    ```python linenums="1"
+    ```python title="listas_diccionarios.py" linenums="1"
     # El tipo de los valores varía según la clave, ya que unos almacenan una cadena
     # con el nombre y otros una lista de nombres de animales
     clientes: list[dict[str, str | list[str]]] = [
@@ -803,114 +1068,142 @@ print(conversion_meses.get(clave, f"La clave {clave} no está en el diccionario"
         print(f"{cliente['nombre']} tiene: {animales}")
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Lucía tiene: ['Pakito', 'Pakon', 'Pakonazo']
+    Marcos tiene: ['Rodolfo']
+    Elena tiene: No tiene animales
+    ```
+
 ## Funciones
 
-En Python, las funciones son herramientas esenciales para la programación modular y la
-reutilización del código. Comprender la diferencia entre métodos y funciones y dominar
-su uso permite escribir programas más organizados, legibles y fáciles de mantener.
+Una **función** es un bloque de código reutilizable que realiza una tarea concreta.
+Dividir un programa en funciones lo hace más organizado, legible y fácil de mantener.
 
 ### Métodos
 
-Los métodos son funciones que están asociadas a un objeto específico, como una instancia
-de una [clase](section_4_oop.md). Actúan sobre el objeto y pueden modificar su estado o
-realizar alguna operación sobre él.
+Los **métodos** son funciones asociadas a un objeto, como una instancia de una
+[clase](section_3_advanced.md#programacion-orientada-a-objetos), sobre el que actúan y
+cuyo estado pueden modificar. Cada tipo de objeto dispone de los suyos. Los de `str`,
+por ejemplo, convierten la cadena a mayúsculas, la dividen en palabras o reemplazan
+subcadenas.
 
-Cada tipo de objeto dispone de un conjunto específico de métodos. Por ejemplo, los
-métodos para objetos de tipo `str` permiten realizar operaciones como convertir a
-mayúsculas, dividir la cadena en palabras o reemplazar subcadenas.
+???+ example "Métodos de `str`"
 
-```python linenums="1"
-texto: str = "hola mundo"
+    ```python title="metodos_str.py" linenums="1"
+    texto: str = "hola mundo"
 
-# Convertir a mayúsculas. Imprime: HOLA MUNDO
-print(texto.upper())
-
-# Dividir en palabras. Imprime: ['hola', 'mundo']
-print(texto.split())
-
-# Reemplazar una subcadena. Imprime: hola Python
-print(texto.replace("mundo", "Python"))
-```
-
-???+ note "Obtener una lista de métodos disponibles"
-
-    Para obtener una lista de todos los métodos disponibles para un tipo de objeto, se
-    puede usar la función `dir()`:
-
-    ```python linenums="1"
-    # Muestra todos los métodos disponibles para objetos de tipo str
-    print(dir(str))
+    print(texto.upper())
+    print(texto.split())
+    print(texto.replace("mundo", "Python"))
     ```
 
-???+ note "Obtener ayuda sobre un método específico"
+    ```plaintext title="Salida esperada" linenums="1"
+    HOLA MUNDO
+    ['hola', 'mundo']
+    hola Python
+    ```
 
-    Es posible obtener información detallada sobre un método específico utilizando la
-    función `help()`:
+???+ example "Consultar los métodos disponibles con `dir()` y `help()`"
 
-    ```python linenums="1"
-    # Muestra la documentación para el método upper()
+    La función `dir()` lista los nombres disponibles para un tipo de objeto, y
+    `help()` muestra la documentación de uno concreto.
+
+    ```python title="consultar_metodos_disponibles_dir.py" linenums="1"
+    # Primeros cinco métodos públicos de str
+    print([nombre for nombre in dir(str) if not nombre.startswith("_")][:5])
+
+    # Documentación del método upper()
     help(str.upper)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ['capitalize', 'casefold', 'center', 'count', 'encode']
+    Help on method_descriptor:
+
+    upper(self, /) unbound builtins.str method
+        Return a copy of the string converted to uppercase.
     ```
 
 ### Definición de funciones
 
-Las funciones son bloques de código reutilizables que realizan una tarea específica y
-pueden ser invocadas desde cualquier lugar del programa. A diferencia de los métodos,
-las funciones no están vinculadas a ningún tipo de objeto en particular.
+A diferencia de los métodos, las funciones no están vinculadas a ningún objeto y pueden
+invocarse desde cualquier punto del programa. Se definen con la palabra clave `def`,
+seguida del nombre de la función y de paréntesis con sus parámetros. Los parámetros
+pueden tener valores predeterminados, y entonces es posible omitirlos al llamar a la
+función.
 
-Para definir una función se utiliza la palabra clave `def`, seguida del nombre de la
-función y paréntesis con los posibles parámetros:
+!!! note "Sintaxis"
 
-```python linenums="1"
-def saludo(nombre: str) -> str:
-    """
-    Genera un saludo para el nombre indicado.
+    ```python title="sintaxis_definicion_funciones.py" linenums="1"
+    def nombre_de_la_funcion(
+        parametro: tipo,
+        otro_parametro: tipo = valor_por_defecto,
+    ) -> tipo_de_retorno:
+        """
+        Descripción de la función.
+        """
 
-    Args:
-        nombre: Nombre de la persona a la que se saluda.
+        return valor_de_retorno
+    ```
 
-    Returns:
-        El mensaje de saludo construido a partir del nombre.
-    """
+???+ example "Definir una función y llamarla"
 
-    return f"¡Hola, {nombre}!"
+    ```python title="definir_funcion_llamarla.py" linenums="1"
+    def saludo(nombre: str) -> str:
+        """
+        Genera un saludo para el nombre indicado.
 
-print(saludo("Mundo"))
-```
+        Args:
+            nombre: Nombre de la persona a la que se saluda.
 
-Las funciones pueden tomar cualquier número de parámetros, y estos pueden tener valores
-predeterminados. Si un parámetro tiene un valor predeterminado, es posible omitirlo al
-llamar a la función:
+        Returns:
+            El mensaje de saludo construido a partir del nombre.
+        """
 
-```python linenums="1"
-def saludo(nombre: str = "Mundo") -> str:
-    """
-    Genera un saludo para el nombre indicado.
+        return f"¡Hola, {nombre}!"
 
-    Args:
-        nombre: Nombre de la persona a la que se saluda. Si se omite, se utiliza
-            el valor predeterminado "Mundo".
+    print(saludo("Mundo"))
+    ```
 
-    Returns:
-        El mensaje de saludo construido a partir del nombre.
-    """
+    ```plaintext title="Salida esperada" linenums="1"
+    ¡Hola, Mundo!
+    ```
 
-    return f"¡Hola, {nombre}!"
+???+ example "Parámetros con valor predeterminado"
 
-print(saludo())
-print(saludo("Python"))
-```
+    ```python title="parametros_valor_predeterminado.py" linenums="1"
+    def saludo(nombre: str = "Mundo") -> str:
+        """
+        Genera un saludo para el nombre indicado.
 
-En este ejemplo, `nombre` tiene un valor predeterminado de `"Mundo"`. Si se llama a
-`saludo()` sin ningún argumento, se utiliza el valor predeterminado. Si se proporciona
-un argumento, este reemplaza el valor predeterminado.
+        Args:
+            nombre: Nombre de la persona a la que se saluda. Si se omite, se utiliza
+                el valor predeterminado "Mundo".
+
+        Returns:
+            El mensaje de saludo construido a partir del nombre.
+        """
+
+        return f"¡Hola, {nombre}!"
+
+    print(saludo())
+    print(saludo("Python"))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ¡Hola, Mundo!
+    ¡Hola, Python!
+    ```
+
+    Si se llama a `saludo()` sin argumentos se utiliza el valor predeterminado, y si se
+    proporciona uno, este lo reemplaza.
 
 ???+ example "Función para comprobar una lista"
 
     Esta función toma una lista de números como entrada y separa los números pares e
     impares en dos _sets_ distintos:
 
-    ```python linenums="1"
+    ```python title="funcion_comprobar_lista.py" linenums="1"
     def comprobar_lista(lista: list[int]) -> None:
         """
         Separa los números pares e impares de una lista y muestra el resultado.
@@ -934,12 +1227,17 @@ un argumento, este reemplaza el valor predeterminado.
     comprobar_lista([1, 1, 1, 1, 1, 1, 23, 56, 87, 918, 23, 12, 3, 2, 4, 6, 5])
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Números pares de la lista recibida: {2, 4, 6, 12, 918, 56}
+    Números impares de la lista recibida: {1, 3, 5, 23, 87}
+    ```
+
 ???+ example "Función con tuplas"
 
     Este ejemplo muestra una función que determina el trabajador con más horas
     trabajadas:
 
-    ```python linenums="1"
+    ```python title="funcion_tuplas.py" linenums="1"
     def mejor_trabajador(lista: list[tuple[str, int]]) -> tuple[str, int]:
         """
         Determina el trabajador con mayor número de horas trabajadas.
@@ -968,13 +1266,17 @@ un argumento, este reemplaza el valor predeterminado.
     print(f"El mejor trabajador es {mejor} que ha trabajado un total de {maximo} horas")
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    El mejor trabajador es Ricardo que ha trabajado un total de 25 horas
+    ```
+
 ???+ example "Funciones que llaman a otras funciones"
 
     En este ejemplo se muestra un juego simple donde las funciones interactúan entre sí.
     Se utiliza la función `shuffle()` del módulo `random`, que reordena una lista de
     manera aleatoria:
 
-    ```python linenums="1"
+    ```python title="funciones_llaman_otras_funciones.py" linenums="1"
     from random import shuffle
 
     # Lista de vasos donde la letra O representa la bolita
@@ -1040,296 +1342,355 @@ un argumento, este reemplaza el valor predeterminado.
     operar()
     ```
 
+    La posición de la bolita es aleatoria, de modo que el resultado cambia en cada
+    ejecución. Una ejecución posible, en la que el usuario escribe `2`, es la siguiente:
+
+    ```plaintext title="Salida esperada" linenums="1"
+    La bolita se encuentra en el vaso 2
+
+    vaso 1:
+    vaso 2: O
+    vaso 3:
+
+    Moviendo la bola por los diferentes vasos...
+
+    ¿En qué vaso está la bolita?: 2
+
+    Has fallado :(
+
+    vaso 1: O
+    vaso 2:
+    vaso 3:
+    ```
+
+### Alcance de las variables
+
+Cada nombre de variable pertenece a un **ámbito** (_scope_), que determina desde qué
+partes del programa es visible. Una asignación dentro de una función crea una variable
+local, independiente de cualquier variable global con el mismo nombre. Para localizar un
+nombre, Python sigue el orden **LEGB**:
+
+- **L (_Local_)**: Nombres asignados dentro de la función actual.
+- **E (_Enclosing_)**: Nombres de las funciones envolventes, de la más interior a la más
+  exterior.
+- **G (_Global_)**: Nombres asignados en el nivel superior del archivo del módulo.
+- **B (_Built-in_)**: Nombres que Python predefine en el módulo `builtins`, como `open`,
+  `range` o `SyntaxError`.
+
+???+ example "Variable local frente a variable global"
+
+    ```python title="variable_local_frente_variable.py" linenums="1"
+    x: int = 25
+
+    def devolver_valor() -> int:
+        """
+        Devuelve un valor local que no altera la variable global del mismo nombre.
+
+        Returns:
+            El valor asignado dentro del ámbito local de la función.
+        """
+
+        x: int = 50
+        return x
+
+    print(x)
+    print(devolver_valor())
+    print(x)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    25
+    50
+    25
+    ```
+
+    La asignación de `x` dentro de la función crea una variable local, de modo que la
+    variable global conserva su valor.
+
+???+ example "Búsqueda de un nombre según LEGB"
+
+    ```python title="busqueda_nombre_segun_legb.py" linenums="1"
+    nombre: str = "global"
+
+    def prueba() -> None:
+        """
+        Define una variable envolvente y dos funciones anidadas que la consultan.
+        """
+
+        nombre: str = "envolvente"
+
+        def con_local() -> None:
+            """
+            Muestra el nombre local, que tiene prioridad sobre los demás.
+            """
+
+            nombre: str = "local"
+            print(f"Con variable local: {nombre}")
+
+        def sin_local() -> None:
+            """
+            Muestra el nombre del ámbito envolvente al no existir uno local.
+            """
+
+            print(f"Sin variable local: {nombre}")
+
+        con_local()
+        sin_local()
+
+    def sin_envolvente() -> None:
+        """
+        Muestra el nombre global al no existir ni uno local ni uno envolvente.
+        """
+
+        print(f"Sin variable envolvente: {nombre}")
+
+    prueba()
+    sin_envolvente()
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Con variable local: local
+    Sin variable local: envolvente
+    Sin variable envolvente: global
+    ```
+
+    Cada función utiliza el primer nombre que encuentra en el orden LEGB.
+
+Para modificar una variable global desde dentro de una función se utiliza la palabra
+clave `global`. Se recomienda evitarla salvo que sea imprescindible, porque es más
+seguro devolver un valor y asignarlo, de modo que la función no sobrescriba una variable
+global de forma inadvertida.
+
+???+ example "Modificar una variable global con `global`"
+
+    ```python title="modificar_variable_global_global.py" linenums="1"
+    x: int = 50
+
+    def prueba() -> None:
+        """
+        Reasigna la variable global x mostrando su valor antes y después del cambio.
+        """
+
+        global x
+        print(f"Valor de x antes: {x}")
+        x = 200
+        print(f"Valor de x después: {x}")
+
+    prueba()
+    print(f"Valor de x fuera: {x}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor de x antes: 50
+    Valor de x después: 200
+    Valor de x fuera: 200
+    ```
+
 ### Valores centinela
 
-Los valores predeterminados obligan a distinguir entre un argumento que se ha omitido y
-un argumento que se ha proporcionado de forma explícita. Cuando el valor predeterminado
-es `None`, esa distinción desaparece en cuanto `None` pasa a ser un valor legítimo del
-dominio de la función. El mismo problema aparece con marcadores como `-1`, `0` o la
-cadena vacía, que se emplean con frecuencia para señalar la ausencia de dato y que
-pueden colisionar con datos reales.
+Un valor predeterminado como `None` no permite distinguir un argumento omitido de uno
+que se ha pasado de forma explícita con ese mismo valor. Lo mismo ocurre con marcadores
+como `-1`, `0` o la cadena vacía, que pueden colisionar con datos reales. Un **valor
+centinela** (_sentinel value_) resuelve esa ambigüedad mediante un objeto único cuya
+única finalidad es representar la ausencia de valor. El patrón habitual consiste en
+crearlo con `object()` y compararlo por identidad.
 
-Un **valor centinela** (_sentinel value_) resuelve esa ambigüedad mediante un objeto
-único cuya única finalidad es representar la ausencia de valor. El patrón habitual
-consiste en crear ese objeto con `object()` y compararlo por identidad:
+???+ example "Distinguir un argumento omitido de `None`"
 
-```python linenums="1"
-from typing import Any
+    ```python title="distinguir_argumento_omitido_none.py" linenums="1"
+    from typing import Any
 
-# Objeto único que representa la ausencia de argumento
-_AUSENTE = object()
+    # Objeto único que representa la ausencia de argumento
+    _AUSENTE = object()
 
-def inspeccionar_tipo(obj: Any = _AUSENTE) -> None:
-    """
-    Muestra el tipo del objeto recibido.
+    def inspeccionar_tipo(obj: Any = _AUSENTE) -> None:
+        """
+        Muestra el tipo del objeto recibido.
 
-    Args:
-        obj: Objeto cuyo tipo se desea inspeccionar. Si se omite, la
-            función informa de que no se ha recibido ningún valor.
-    """
+        Args:
+            obj: Objeto cuyo tipo se desea inspeccionar. Si se omite, la
+                función informa de que no se ha recibido ningún valor.
+        """
 
-    if obj is _AUSENTE:
-        print("No se ha proporcionado ningún valor")
-    else:
-        print(type(obj))
+        if obj is _AUSENTE:
+            print("No se ha proporcionado ningún valor")
+        else:
+            print(type(obj))
 
-# Imprime
-# No se ha proporcionado ningún valor
-inspeccionar_tipo()
+    inspeccionar_tipo()
+    inspeccionar_tipo(None)
+    ```
 
-# Imprime
-# <class 'NoneType'>, porque None es un valor recibido y no el centinela
-inspeccionar_tipo(None)
-```
+    ```plaintext title="Salida esperada" linenums="1"
+    No se ha proporcionado ningún valor
+    <class 'NoneType'>
+    ```
 
-La llamada `object()` construye la instancia más simple de la jerarquía de tipos de
-Python. La clase `object` es la base de la que heredan todas las demás y sus instancias
-directas no admiten atributos ni métodos nuevos, ya que carecen de `__dict__`. Esa
-combinación de unicidad y rigidez es lo que convierte al objeto en un centinela fiable,
-puesto que ninguna otra referencia del programa puede ser idéntica a él.
+    La segunda llamada informa del tipo de `None`, porque `None` es un valor recibido y
+    no el centinela.
 
-La comparación debe realizarse con el operador `is` y no con `==`. El operador de
-igualdad puede estar redefinido en el tipo del argumento recibido, de modo que un objeto
-ajeno podría declararse igual al centinela y provocar que la función interprete como
-ausente un valor que sí se ha proporcionado. El guion bajo inicial del nombre `_AUSENTE`
-indica además que el centinela es un detalle interno del módulo y no forma parte de su
-interfaz pública.
+La comparación debe hacerse con `is` y no con `==`, ya que el operador de igualdad puede
+estar redefinido en el tipo del argumento y un objeto ajeno podría declararse igual al
+centinela. Una instancia directa de `object` no admite atributos ni es igual a ningún
+otro objeto, lo que la convierte en un centinela fiable. El guion bajo inicial de
+`_AUSENTE` indica que es un detalle interno del módulo y no forma parte de su interfaz
+pública.
 
-La limitación de este patrón está en el sistema de tipos, ya que el centinela no aporta
-ningún tipo propio y la firma queda anotada como `Any`. La
-[PEP 661](https://peps.python.org/pep-0661/) propone estandarizar el mecanismo mediante
-una función `sentinel()` que devuelve un centinela con nombre y que los verificadores de
-tipos reconocen, lo que permitiría escribir la firma de la siguiente forma:
-
-```python linenums="1"
-AUSENTE = sentinel("AUSENTE")
-
-def actualizar_umbral(valor: int | AUSENTE = AUSENTE) -> None:
-    """
-    Actualiza el umbral de la configuración.
-
-    Args:
-        valor: Nuevo umbral. Si se omite, la configuración no se modifica.
-    """
-
-    if valor is AUSENTE:
-        return
-
-    print(f"Umbral actualizado a {valor}")
-```
-
-Esta propuesta continúa en discusión y no forma parte todavía de la biblioteca estándar,
-por lo que el patrón basado en `object()` sigue siendo la solución recomendada.
+El patrón tiene una limitación. El centinela no aporta un tipo propio, por lo que la
+firma queda anotada como `Any`. La [PEP 661](https://peps.python.org/pep-0661/) propone
+estandarizar el mecanismo con una función `sentinel()` que los verificadores de tipos
+reconocerían, pero continúa en discusión y no forma parte de la biblioteca estándar.
 
 ### Argumentos arbitrarios (`*args` y `**kwargs`)
 
-En Python, las construcciones `*args` y `**kwargs` se emplean en la definición de
-funciones para que estas acepten un número arbitrario de argumentos. Lo significativo
-son los operadores `*` y `**`, ya que `args` y `kwargs` son solo los nombres que la
-comunidad ha adoptado por convención. Esta capacidad resulta especialmente útil cuando
-no se conoce de antemano cuántos valores recibirá la función.
+Las construcciones `*args` y `**kwargs` permiten que una función acepte un número
+arbitrario de argumentos. Lo significativo son los operadores `*` y `**`, ya que `args`
+y `kwargs` son solo los nombres adoptados por convención. Resultan útiles cuando no se
+conoce de antemano cuántos valores recibirá la función.
 
-En el siguiente ejemplo, `a` y `b` son argumentos posicionales:
+Con parámetros fijos, la función solo admite el número de argumentos que declara, y
+añadir parámetros opcionales con valores predeterminados amplía ese límite sin
+eliminarlo. `*args` agrupa en una **tupla** todos los argumentos posicionales que
+recibe, sin límite de cantidad.
 
-```python linenums="1"
-def porcentaje_de_dos(a: float, b: float) -> float:
-    """
-    Calcula el cinco por ciento de la suma de dos valores.
+???+ example "Número fijo, opcional y arbitrario de argumentos"
 
-    Args:
-        a: Primer valor de la suma.
-        b: Segundo valor de la suma.
+    ```python title="numero_fijo_opcional_arbitrario.py" linenums="1"
+    def porcentaje_de_dos(a: float, b: float) -> float:
+        """
+        Calcula el cinco por ciento de la suma de dos valores.
 
-    Returns:
-        El cinco por ciento de la suma de ambos valores.
-    """
+        Args:
+            a: Primer valor de la suma.
+            b: Segundo valor de la suma.
 
-    return sum((a, b)) * 0.05
+        Returns:
+            El cinco por ciento de la suma de ambos valores.
+        """
 
-porcentaje_de_dos(40, 60)
-```
+        return sum((a, b)) * 0.05
 
-Si se desea que la función pueda manejar más de dos números, una opción sería asignar un
-valor predeterminado a los parámetros adicionales:
+    def porcentaje_de_tres(a: float, b: float, c: float = 0) -> float:
+        """
+        Calcula el cinco por ciento de la suma de hasta tres valores.
 
-```python linenums="1"
-def porcentaje_de_tres(a: float, b: float, c: float = 0) -> float:
-    """
-    Calcula el cinco por ciento de la suma de hasta tres valores.
+        Args:
+            a: Primer valor de la suma.
+            b: Segundo valor de la suma.
+            c: Tercer valor de la suma, opcional.
 
-    Args:
-        a: Primer valor de la suma.
-        b: Segundo valor de la suma.
-        c: Tercer valor de la suma, opcional.
+        Returns:
+            El cinco por ciento de la suma de los valores recibidos.
+        """
 
-    Returns:
-        El cinco por ciento de la suma de los valores recibidos.
-    """
+        return sum((a, b, c)) * 0.05
 
-    return sum((a, b, c)) * 0.05
-```
+    def porcentaje_de_varios(*args: float) -> float:
+        """
+        Calcula el cinco por ciento de la suma de un número arbitrario de valores.
 
-`*args` permite configurar la función para aceptar un número arbitrario de argumentos
-posicionales. Python toma todos los parámetros que se pasan y los agrupa como una tupla:
+        Args:
+            *args: Valores numéricos que se desean sumar.
 
-```python linenums="1"
-def porcentaje_de_varios(*args: float) -> float:
-    """
-    Calcula el cinco por ciento de la suma de un número arbitrario de valores.
+        Returns:
+            El cinco por ciento de la suma de todos los valores recibidos.
+        """
 
-    Args:
-        *args: Valores numéricos que se desean sumar.
+        return sum(args) * 0.05
 
-    Returns:
-        El cinco por ciento de la suma de todos los valores recibidos.
-    """
+    print(porcentaje_de_dos(40, 60))
+    print(porcentaje_de_tres(40, 60))
+    print(porcentaje_de_varios(40, 60, 100, 200))
+    ```
 
-    return sum(args) * 0.05
-```
+    ```plaintext title="Salida esperada" linenums="1"
+    5.0
+    5.0
+    20.0
+    ```
 
-De manera similar, `**kwargs` permite manejar un número arbitrario de argumentos de
-palabras clave. En lugar de crear una tupla, crea un diccionario:
+`**kwargs` hace lo equivalente con los argumentos de palabra clave, pero en lugar de una
+tupla crea un **diccionario**.
 
-```python linenums="1"
-def mostrar_favoritos(**kwargs: str) -> None:
-    """
-    Muestra la fruta y la verdura favoritas si se han indicado.
+???+ example "Argumentos de palabra clave arbitrarios"
 
-    Args:
-        **kwargs: Argumentos de palabra clave, entre los que se admiten las claves
-            "fruta" y "verduras".
-    """
+    ```python title="argumentos_palabra_clave_arbitrarios.py" linenums="1"
+    def mostrar_favoritos(**kwargs: str) -> None:
+        """
+        Muestra la fruta y la verdura favoritas si se han indicado.
 
-    if "fruta" in kwargs:
-        print(f"Mi fruta favorita es la {kwargs['fruta']}")
-    else:
-        print("No se encontró la fruta")
+        Args:
+            **kwargs: Argumentos de palabra clave, entre los que se admiten las claves
+                "fruta" y "verduras".
+        """
 
-    if "verduras" in kwargs:
-        print(f"Mi verdura favorita es la {kwargs['verduras']}")
-    else:
-        print("No se encontró la verdura")
+        if "fruta" in kwargs:
+            print(f"Mi fruta favorita es la {kwargs['fruta']}")
+        else:
+            print("No se encontró la fruta")
 
-mostrar_favoritos(fruta="manzana", verduras="zanahoria")
-```
+        if "verduras" in kwargs:
+            print(f"Mi verdura favorita es la {kwargs['verduras']}")
+        else:
+            print("No se encontró la verdura")
 
-También es posible combinar ambos en la misma función:
+    mostrar_favoritos(fruta="manzana", verduras="zanahoria")
+    mostrar_favoritos(fruta="pera")
+    ```
 
-```python linenums="1"
-def describir_mascota(*args: int, **kwargs: str) -> None:
-    """
-    Combina argumentos posicionales y de palabra clave en un único mensaje.
+    ```plaintext title="Salida esperada" linenums="1"
+    Mi fruta favorita es la manzana
+    Mi verdura favorita es la zanahoria
+    Mi fruta favorita es la pera
+    No se encontró la verdura
+    ```
 
-    Args:
-        *args: Valores numéricos posicionales.
-        **kwargs: Argumentos de palabra clave, entre los que se espera la clave
-            "animal".
-    """
+???+ example "Combinar `*args` y `**kwargs`"
 
-    print(f"Tengo {args[0]} coneja llamada {kwargs['animal']}")
+    ```python title="combinar_args_kwargs.py" linenums="1"
+    def describir_mascota(*args: int, **kwargs: str) -> None:
+        """
+        Combina argumentos posicionales y de palabra clave en un único mensaje.
 
-describir_mascota(1, 2, 3, 4, animal="Misifu")
-```
+        Args:
+            *args: Valores numéricos posicionales.
+            **kwargs: Argumentos de palabra clave, entre los que se espera la clave
+                "animal".
+        """
 
-En este caso, `args` es una tupla de los argumentos posicionales y `kwargs` es un
-diccionario de los argumentos de palabras clave, lo que proporciona una gran
-flexibilidad a la hora de definir funciones.
+        print(f"Tengo {args[0]} coneja llamada {kwargs['animal']}")
+        print(f"Argumentos posicionales: {args}")
+        print(f"Argumentos de palabra clave: {kwargs}")
 
-### Funciones _lambda_, `map` y `filter`
+    describir_mascota(1, 2, 3, 4, animal="Misifu")
+    ```
 
-Las **expresiones _lambda_** permiten crear funciones anónimas, es decir, funciones que
-no se vinculan a ningún nombre. Su cuerpo debe ser una única expresión, cuyo valor se
-devuelve de forma implícita, y pueden tomar varios argumentos. Por esa forma reducida
-resultan adecuadas para operaciones simples y concisas, mientras que para lógica más
-elaborada es preferible definir una función con `def`.
+    ```plaintext title="Salida esperada" linenums="1"
+    Tengo 1 coneja llamada Misifu
+    Argumentos posicionales: (1, 2, 3, 4)
+    Argumentos de palabra clave: {'animal': 'Misifu'}
+    ```
 
-Una expresión _lambda_ puede definirse e invocarse en el mismo punto:
-
-```python linenums="1"
-# Imprime: 9
-print((lambda num: pow(num, 2))(3))
-```
-
-La guía de estilo PEP 8 recomienda no asignar una expresión _lambda_ a un nombre, ya que
-en ese caso resulta preferible declarar la función con `def`. Su verdadera utilidad
-aparece cuando se pasan como argumento a otras funciones.
-
-La función `map()` aplica una función a cada elemento de un iterable. No devuelve una
-lista, sino un **iterador**, es decir, un objeto que produce sus elementos de uno en uno
-a medida que se recorren, sin construirlos todos de antemano. Por eso es necesario
-envolverlo en `list()` para materializar los resultados:
-
-```python linenums="1"
-mis_nums: list[int] = [1, 2, 3, 4, 5]
-resultado: list[int] = list(map(lambda num: pow(num, 2), mis_nums))
-
-# Imprime: [1, 4, 9, 16, 25]
-print(resultado)
-```
-
-La función `filter()` selecciona los elementos de un iterable que satisfacen una
-condición. Igual que `map()`, devuelve un iterador y no una lista:
-
-```python linenums="1"
-mis_nums: list[int] = [1, 2, 3, 4, 5]
-resultado: list[int] = list(filter(lambda num: num % 2 == 0, mis_nums))
-
-# Imprime: [2, 4]
-print(resultado)
-```
-
-!!! note "Evaluación perezosa de `map()` y `filter()`"
-
-    En Python 2 ambas funciones devolvían listas. En Python 3 devuelven iteradores, lo
-    que evita construir en memoria una colección completa cuando solo se necesita
-    recorrerla una vez. La diferencia se aprecia al imprimir el resultado sin
-    convertirlo, que muestra algo como `<map object at 0x...>` en lugar de los valores.
-
-    Como consecuencia, un iterador se agota tras recorrerlo. Si el resultado debe
-    consultarse más de una vez, hay que materializarlo con `list()`.
-
-Un uso habitual consiste en aplicar `map()` para transformar colecciones de cadenas de
-texto:
-
-```python linenums="1"
-personas: list[str] = [
-    "Dr. Christopher Brooks",
-    "Dr. Kevyn Collins-Thompson",
-    "Dr. VG Vinod Vydiswaran",
-    "Dr. Daniel Romero",
-]
-
-resultado: list[str] = list(
-    map(lambda persona: f"{persona.split()[0]} {persona.split()[-1]}", personas)
-)
-
-# Imprime: ['Dr. Brooks', 'Dr. Collins-Thompson', 'Dr. Vydiswaran', 'Dr. Romero']
-print(resultado)
-```
+    Dentro de la función, `args` es una tupla con los argumentos posicionales y `kwargs`
+    es un diccionario con los de palabra clave.
 
 ## Ejecución de _scripts_ y módulos
 
-Una vez que se sabe definir funciones, el siguiente paso consiste en organizar un
-archivo de código para que pueda emplearse tanto como programa ejecutable como en forma
-de biblioteca de funciones reutilizables. Python resuelve esta distinción mediante la
-variable especial `__name__`, que permite determinar si un archivo se está ejecutando
-directamente como un _script_ o si está siendo importado como módulo desde otro archivo.
-Comprender este comportamiento resulta útil para estructurar el código de manera que
-ciertos bloques se ejecuten únicamente cuando el archivo constituye el punto de entrada
-del programa.
+Un mismo archivo puede utilizarse como programa ejecutable y como biblioteca de
+funciones reutilizables. Python distingue ambos usos mediante la variable especial
+`__name__`, que permite ejecutar ciertos bloques únicamente cuando el archivo es el
+punto de entrada del programa.
 
-Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la variable
-`__name__` el valor `"__main__"`. En cambio, si el archivo se importa como módulo,
-`__name__` toma el nombre del archivo sin la extensión `.py`.
+Cuando un archivo se ejecuta directamente, el intérprete asigna a `__name__` el valor
+`"__main__"`. En cambio, si el archivo se importa como módulo, `__name__` toma el nombre
+del archivo sin la extensión `.py`.
 
 ???+ example "Uso de `__name__`"
 
     En este ejemplo se emplean dos archivos, `modulo_a.py` y `modulo_b.py`, donde el
     primero importa al segundo:
 
-    Archivo `modulo_a.py`:
-
-    ```python linenums="1"
+    ```python title="modulo_a.py" linenums="1"
     import modulo_b
 
     print(f"Módulo A, __name__ establecido a: {__name__}")
@@ -1340,9 +1701,7 @@ Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la 
         print("Módulo A importado desde otro módulo")
     ```
 
-    Archivo `modulo_b.py`:
-
-    ```python linenums="1"
+    ```python title="modulo_b.py" linenums="1"
     print(f"Módulo B, __name__ establecido a: {__name__}")
 
     if __name__ == "__main__":
@@ -1353,7 +1712,7 @@ Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la 
 
     Al ejecutar `python modulo_a.py`, el resultado es el siguiente:
 
-    ```plaintext linenums="1"
+    ```plaintext title="Salida esperada" linenums="1"
     Módulo B, __name__ establecido a: modulo_b
     Módulo B importado desde otro módulo
     Módulo A, __name__ establecido a: __main__
@@ -1374,7 +1733,7 @@ Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la 
     principal del programa, ya que así se separa la lógica de ejecución de las
     definiciones reutilizables:
 
-    ```python linenums="1"
+    ```python title="modulo_a.py" linenums="1"
     import modulo_b
 
     def main() -> None:
@@ -1393,6 +1752,6 @@ Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la 
     evalúan las definiciones y las sentencias situadas fuera de la función, lo que
     resulta adecuado para exponer funciones y clases sin provocar efectos secundarios.
 
-Con el núcleo del lenguaje cubierto, el capítulo de
-[Python avanzado](section_3_advanced.md) continúa con los decoradores, los generadores y
-las reglas de alcance de las variables, y el de [POO](section_4_oop.md) con las clases.
+Con el núcleo del lenguaje cubierto, el capítulo de [avanzado](section_3_advanced.md)
+continúa con los decoradores, los generadores, la programación funcional y la
+programación orientada a objetos.

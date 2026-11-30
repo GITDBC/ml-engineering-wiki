@@ -13,7 +13,6 @@ hoy la forma habitual de distribuir y desplegar software.
 ## Bibliografía
 
 - Docker. (s.f.). _Docker Documentation_. <https://docs.docker.com/>
-- Podman. (s.f.). _Podman Documentation_. <https://docs.podman.io/>
 - Gutiérrez, R. (s.f.). _DevOps con Docker, Jenkins, Kubernetes, Git, GitFlow CI y CD_
   \[Curso\]. Udemy.
   <https://www.udemy.com/course/devops-con-dockers-kubernetes-jenkins-y-gitflow-cicd/>

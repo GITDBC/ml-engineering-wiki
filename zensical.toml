@@ -35,9 +35,8 @@ nav = [
             "03_programming/02_rust/section_2_libraries.md"
         ]},
         {"CUDA" = [
-            "03_programming/03_cuda/section_1_fundamentals.md",
-            "03_programming/03_cuda/section_2_cuda_c.md",
-            "03_programming/03_cuda/section_3_cuda_python.md"
+            "03_programming/03_cuda/section_1_cuda_c.md",
+            "03_programming/03_cuda/section_2_cuda_python.md"
         ]},
         {"Desarrollo web" = [
             "03_programming/04_web/section_1_fundamentals.md"

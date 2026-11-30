@@ -8,9 +8,8 @@ title: CUDA en Python
 
 Los _kernels_ de CUDA también pueden escribirse sin salir de Python, lo que permite
 acelerar código en la GPU manteniendo el flujo de trabajo habitual del lenguaje. Los
-conceptos de arquitectura y de indexación que se dan por conocidos se desarrollan en los
-capítulos de [fundamentos](section_1_fundamentals.md) y de
-[CUDA en C](section_2_cuda_c.md).
+conceptos de arquitectura y de indexación que se dan por conocidos se desarrollan en el
+capítulo de [CUDA en C](section_1_cuda_c.md).
 
 ## Bibliografía
 
@@ -134,8 +133,8 @@ para maximizar la velocidad de ejecución.
 !!! note "Desaparición del _object mode_"
 
     En versiones antiguas de Numba, `@jit` recurría al _object mode_ cuando encontraba
-    una construcción que no sabía compilar. En ese modo mantenía los objetos de Python sin
-    especializar y la aceleración era escasa o nula, pero el programa seguía
+    una construcción que no sabía compilar. En ese modo mantenía los objetos de Python
+    sin especializar y la aceleración era escasa o nula, pero el programa seguía
     funcionando. Ese comportamiento resultaba difícil de diagnosticar, porque el código
     se ejecutaba sin avisar de que no se había optimizado.
 
@@ -351,7 +350,7 @@ exactamente con el número de elementos, y conviene incluirla incluso cuando sí
 para que el _kernel_ siga siendo correcto al cambiar la configuración de ejecución.
 
 El tamaño de bloque sigue las mismas reglas descritas en el capítulo de
-[CUDA en C](section_2_cuda_c.md). En cuanto al tamaño de la malla, debe garantizar que
+[CUDA en C](section_1_cuda_c.md). En cuanto al tamaño de la malla, debe garantizar que
 la GPU quede completamente ocupada, y un buen punto de partida consiste en lanzar entre
 dos y cuatro veces el número de multiprocesadores del dispositivo.
 
@@ -587,8 +586,8 @@ con `cuda.grid(2)`.
 
     `cuda.grid(2)` devuelve las coordenadas del hilo en el orden `(x, y)`. Dado que los
     _arrays_ de NumPy se almacenan por filas, asociar la dimensión `x` a la columna es
-    lo que produce accesos coalescentes, ya que los hilos consecutivos de un _warp_ difieren en
-    `x` y por tanto recorren posiciones contiguas en memoria.
+    lo que produce accesos coalescentes, ya que los hilos consecutivos de un _warp_
+    difieren en `x` y por tanto recorren posiciones contiguas en memoria.
 
     Invertir esa correspondencia y usar `x` como índice de fila es un error frecuente.
     El resultado sigue siendo correcto, pero cada hilo del _warp_ accede a una fila

@@ -1,8 +1,9 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Programación de kernels CUDA en C, identificación de hilos, gestión de la memoria
-    del dispositivo, manejo de errores y patrones comunes de paralelización.
+    Arquitectura de la GPU, programación de kernels CUDA en C, identificación de hilos,
+    gestión de la memoria del dispositivo, manejo de errores y patrones comunes de
+    paralelización.
 title: CUDA en C
 ---
 
@@ -13,14 +14,99 @@ title: CUDA en C
     es posible que esté desordenado, carezca de una estructura clara o incluya notas
     copiadas directamente.
 
-La programación de _kernels_ en CUDA C permite controlar directamente cómo se reparte el
-trabajo en la GPU. Presupone los conceptos de arquitectura descritos en el capítulo de
-[fundamentos](section_1_fundamentals.md).
+CUDA es la plataforma de NVIDIA para ejecutar cómputo de propósito general en GPU y la
+base sobre la que se apoya el aprendizaje profundo actual. Programarla en C permite
+controlar directamente cómo se reparte el trabajo en el dispositivo.
 
 ## Bibliografía
 
 - NVIDIA y Universidad de Málaga. (s.f.). _Deep Learning Institute - UMA_.
   <http://nvidiadli.uma.es/index.php/es/certificaciones-nvidia>
+
+## Introducción
+
+**CUDA** (_Compute Unified Device Architecture_) es una plataforma de computación
+paralela y una interfaz de programación de aplicaciones (_Application Programming
+Interface_, API) desarrollada por NVIDIA. Permite emplear unidades de procesamiento
+gráfico (_Graphics Processing Unit_, GPU), en lugar de la unidad central de
+procesamiento (_Central Processing Unit_, CPU), para realizar cálculos que, por su
+volumen o por su estructura, se benefician de ejecutarse de forma masivamente paralela.
+
+<figure markdown="span">
+  ![Ecosistema de CUDA](../../assets/img/docs/cuda/cuda-fundamentals-ecosystem.png)
+  <figcaption>Ecosistema de la plataforma CUDA.</figcaption>
+</figure>
+
+### Computación heterogénea
+
+El rendimiento depende de repartir el trabajo entre la GPU y la CPU, un enfoque conocido
+como **computación heterogénea**. La GPU se orienta al procesamiento intensivo de datos
+y al paralelismo fino, mientras que la CPU resulta más adecuada para el código con
+saltos y bifurcaciones frecuentes y para el paralelismo grueso. Por ello conviene
+identificar qué partes del programa se benefician de la GPU y cuáles se procesan mejor
+de forma secuencial en la CPU. El paralelismo en el que CUDA destaca es el **paralelismo
+de datos** (_data parallelism_), que consiste en aplicar la misma operación a muchos
+elementos a la vez.
+
+<figure markdown="span">
+  ![Comparación entre CPU y GPU](../../assets/img/docs/cuda/cuda-fundamentals-cpu-vs-gpu.jpeg)
+  <figcaption>Comparación entre la arquitectura de una CPU y la de una GPU.</figcaption>
+</figure>
+
+## Arquitectura de la GPU
+
+Una GPU se compone de $N$ multiprocesadores, cada uno con $M$ núcleos. Cada
+multiprocesador dispone de su propio banco de registros, de memoria compartida y de dos
+cachés de solo lectura, una para constantes y otra para texturas. Junto a ellos, la GPU
+cuenta con una memoria global, implementada con tecnología GDDR o HBM según la
+generación, cuyo ancho de banda supera en un orden de magnitud al de la memoria
+principal de la CPU. Esa memoria global es, sin embargo, mucho más lenta que la memoria
+compartida del multiprocesador, que está construida con SRAM. Los bloques de hilos
+pueden asignarse a cualquier multiprocesador para su ejecución. Los tipos de memoria se
+detallan en la sección de [asignación de memoria](#asignacion-de-memoria).
+
+<figure markdown="span">
+  ![Estructura interna de una GPU](../../assets/img/docs/cuda/cuda-fundamentals-gpu-architecture.png)
+  <figcaption>Estructura interna de una GPU.</figcaption>
+</figure>
+
+Como ejemplo, la GPU GV100 de la generación Volta cuenta con 84 multiprocesadores y 8
+controladores de memoria de 512 bits. Cada multiprocesador dispone de 64 núcleos para
+operaciones `int32`, 64 para `float32`, 32 para `float64` y 8 unidades tensoriales.
+
+<figure markdown="span">
+  ![Multiprocesador de la arquitectura Volta](../../assets/img/docs/cuda/cuda-fundamentals-volta-sm.png)
+  <figcaption>Multiprocesador de la arquitectura Volta (GPU GV100).</figcaption>
+</figure>
+
+### Núcleos tensoriales
+
+Los **núcleos tensoriales** resuelven operaciones matriciales a gran velocidad y son la
+principal unidad de cómputo que emplean las bibliotecas de aprendizaje profundo, ya que
+el entrenamiento de modelos está dominado por productos de matrices. Cada núcleo calcula
+por ciclo de reloj la operación $\mathbf{D} = \mathbf{A}\mathbf{B} + \mathbf{C}$, donde
+$\mathbf{A}$ y $\mathbf{B}$ son matrices de $4 \times 4$ en 16 bits y $\mathbf{C}$ y
+$\mathbf{D}$ pueden estar en 16 o en 32 bits. El producto y la acumulación se realizan
+en precisión simple.
+
+<figure markdown="span">
+  ![Operación de un núcleo tensorial](../../assets/img/docs/cuda/cuda-fundamentals-tensor-core-operation.png)
+  <figcaption>Operación de un núcleo tensorial por ciclo de reloj.</figcaption>
+</figure>
+
+### Precisión numérica
+
+La precisión de los datos influye en la tasa de cómputo (_throughput_), esto es, en el
+número de operaciones que el sistema completa por unidad de tiempo. Reducir la
+precisión, por ejemplo de 32 a 16 bits, permite realizar más operaciones por unidad de
+tiempo a cambio de un resultado menos exacto. Según la aplicación, esa pérdida puede ser
+aceptable, y el entrenamiento de redes neuronales en **precisión mixta** se apoya en
+esta idea.
+
+<figure markdown="span">
+  ![Throughput según la precisión numérica](../../assets/img/docs/cuda/cuda-fundamentals-precision-throughput.png)
+  <figcaption><em>Throughput</em> para diferentes precisiones numéricas en arquitecturas de GPU modernas.</figcaption>
+</figure>
 
 ## Conceptos básicos
 
@@ -80,9 +166,8 @@ depende del resultado del otro.
 
     Conviene minimizar las bifurcaciones dentro de un _kernel_, y sobre todo evitar
     aquellas cuya condición dependa de `threadIdx.x` de forma que divida el _warp_.
-    Cuando eso ocurre el _warp_ diverge, según se describe en el capítulo de
-    [fundamentos](section_1_fundamentals.md), y el tiempo de ejecución se aproxima a
-    la suma de las dos ramas.
+    Cuando eso ocurre el _warp_ diverge, según se describe en la sección de
+    [_warps_](#warps), y el tiempo de ejecución se aproxima a la suma de las dos ramas.
 
 La programación en CUDA se realiza utilizando C o C++, y los archivos fuente emplean la
 extensión `.cu`. La compilación del código se lleva a cabo con el siguiente comando.
@@ -320,6 +405,40 @@ bloque.
   <figcaption>Comprobación de límites cuando el número de hilos supera al de tareas.</figcaption>
 </figure>
 
+### _Warps_
+
+La GPU agrupa los hilos de un bloque en conjuntos de 32 denominados **_warps_**, que son
+la unidad de planificación del hardware. Los hilos de un mismo _warp_ comparten una
+única unidad de emisión de instrucciones, de modo que el multiprocesador emite cada
+instrucción una sola vez para los 32. Este modelo de ejecución se conoce como _Single
+Instruction Multiple Threads_ (SIMT). Un _warp_ permanece asignado al multiprocesador
+hasta completar su ejecución, y un bloque nuevo no se lanza hasta que se liberan
+suficientes registros y memoria compartida para alojar sus _warps_.
+
+Cuando un _warp_ queda a la espera de un acceso a memoria, el multiprocesador conmuta a
+otro _warp_ con trabajo pendiente. Esta rotación oculta la latencia y mantiene ocupadas
+las unidades de cálculo.
+
+<figure markdown="span">
+  ![Organización de bloques de hilos en warps](../../assets/img/docs/cuda/cuda-fundamentals-warps.png)
+  <figcaption>Organización de los bloques de hilos en <em>warps</em> dentro de la GPU. <a href="https://www.centron.de/en/tutorial/the-role-of-warps-in-parallel-processing-gpu-efficiency-explained/">Referencia</a></figcaption>
+</figure>
+
+!!! note "Divergencia dentro de un _warp_"
+
+    Mientras todos los hilos de un _warp_ siguen el mismo camino de ejecución, la
+    instrucción se emite una sola vez para los 32. Cuando una condición hace que unos
+    hilos tomen una rama y otros no, el _warp_ diverge y las ramas se ejecutan de forma
+    secuencial, con lo que se pierde parte del rendimiento.
+
+    A partir de la arquitectura Volta, el _independent thread scheduling_ otorga a cada
+    hilo su propio contador de programa, de modo que los hilos divergentes pueden
+    avanzar de forma independiente. Esto elimina ciertos bloqueos, pero también implica
+    que no se puede presumir que los hilos de un _warp_ estén sincronizados de forma
+    implícita. Para garantizarlo hay que emplear `__syncwarp()`, una barrera que se
+    invoca dentro del _kernel_ y que afecta solo a los hilos de un _warp_, a diferencia
+    de `__syncthreads()`, que sincroniza el bloque completo.
+
 ## Asignación de memoria
 
 La asignación y liberación de memoria se realiza de forma diferente en la CPU y en la
@@ -396,9 +515,9 @@ La siguiente imagen recoge los tipos de memoria que expone la plataforma.
     en el dispositivo, ya que el _runtime_ la pagina bajo demanda, y la CPU puede
     acceder de forma concurrente a regiones que la GPU no esté utilizando siempre que la
     propiedad `concurrentManagedAccess` esté activa. En arquitecturas anteriores a
-    Pascal ninguna de las dos cosas es posible, ya que la GPU adquiere acceso exclusivo a toda
-    la memoria unificada mientras ejecuta un _kernel_, de modo que cualquier acceso de
-    la CPU exige un `cudaDeviceSynchronize()` previo.
+    Pascal ninguna de las dos cosas es posible, ya que la GPU adquiere acceso exclusivo
+    a toda la memoria unificada mientras ejecuta un _kernel_, de modo que cualquier
+    acceso de la CPU exige un `cudaDeviceSynchronize()` previo.
 
 <figure markdown="span">
   ![Jerarquía de memoria en CUDA](../../assets/img/docs/cuda/cuda-c-memory-hierarchy.png)
@@ -664,7 +783,8 @@ ejecución del _kernel_ solo afloran en la siguiente llamada de sincronización.
 
 !!! note "`cudaGetLastError()` frente a `cudaPeekAtLastError()`"
 
-    Ambas funciones consultan el último error registrado por el _runtime_, con una diferencia relevante. `cudaGetLastError()` restablece el estado de error a
+    Ambas funciones consultan el último error registrado por el _runtime_, con una
+    diferencia relevante. `cudaGetLastError()` restablece el estado de error a
     `cudaSuccess`, mientras que `cudaPeekAtLastError()` lo conserva. Conviene emplear la
     primera cuando el error ya se ha tratado y la segunda cuando se desea consultarlo
     sin consumirlo.
@@ -967,7 +1087,7 @@ leer valores que otro hilo todavía no ha escrito, los hilos se coordinan con la
 `__syncthreads()`, que detiene a cada hilo hasta que todos los del bloque la han
 alcanzado. Como la barrera exige la participación de todo el bloque, no puede situarse
 dentro de una condición que solo cumplan algunos hilos. El capítulo de
-[CUDA en Python](section_3_cuda_python.md) describe estos mismos conceptos con Numba.
+[CUDA en Python](section_2_cuda_python.md) describe estos mismos conceptos con Numba.
 
 El algoritmo carga un valor por hilo en la memoria compartida y repite una operación de
 suma por pasos. En cada paso, los hilos con índice menor que `salto` suman a su valor el
@@ -1561,6 +1681,6 @@ flowchart LR
     número de multiprocesadores de la GPU, puesto que el reparto resulta equilibrado y
     ningún multiprocesador queda inactivo en la última tanda.
 
-El capítulo de [CUDA en Python](section_3_cuda_python.md) aborda los mismos conceptos
+El capítulo de [CUDA en Python](section_2_cuda_python.md) aborda los mismos conceptos
 con Numba y CuPy, donde muchas de estas decisiones se expresan de forma más concisa sin
 dejar de estar presentes.

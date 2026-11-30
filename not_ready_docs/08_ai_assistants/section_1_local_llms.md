@@ -78,9 +78,9 @@ ejecución simultánea de varios agentes.
 ## Preparación del servidor
 
 Lo recomendable es Ubuntu Server 24.04 con los _drivers_ de NVIDIA instalados y CUDA
-operativo, tal como se describe en el capítulo de
-[fundamentos de CUDA](../03_programming/03_cuda/section_1_fundamentals.md). El montaje
-real de esta configuración se realizó sobre Debian, y los pasos son idénticos en ambas
+operativo, cuya arquitectura y programación se describen en el capítulo de
+[CUDA en C](../03_programming/03_cuda/section_1_cuda_c.md). El montaje real de esta
+configuración se realizó sobre Debian, y los pasos son idénticos en ambas
 distribuciones. La siguiente orden comprueba que el sistema detecta la GPU y debe
 mostrar la RTX 3060:
 

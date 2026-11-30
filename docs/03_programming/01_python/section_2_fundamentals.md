@@ -48,7 +48,7 @@ instrucción. Este paso no genera un ejecutable independiente, de modo que el in
 sigue siendo imprescindible. Existen alternativas que sí compilan a código máquina para
 ganar velocidad, como Cython, que traduce código de tipo Python a C para compilarlo, o
 Numba, que compila funciones concretas en tiempo de ejecución (_just-in-time_) y se
-describe en el capítulo de [CUDA en Python](../03_cuda/section_3_cuda_python.md).
+describe en el capítulo de [CUDA en Python](../03_cuda/section_2_cuda_python.md).
 
 ### Entorno de trabajo
 

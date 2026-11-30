@@ -8,7 +8,7 @@ title: Fundamentos
 
 GNU/Linux es el sistema sobre el que se ejecuta la mayor parte de la infraestructura
 donde se desarrolla y se despliega software, desde servidores hasta clústeres de GPU.
-Conocer su entorno de trabajo es, por ello, el punto de partida de esta wiki.
+Conocer su entorno de trabajo es, por ello, la base de la ingeniería de software.
 
 ## Bibliografía
 
@@ -82,24 +82,24 @@ naturaleza, lo que permite acceder de manera más precisa a la documentación. L
 secciones más comunes son las siguientes:
 
 1. **Comandos de usuario**: Incluye programas ejecutables y comandos que pueden
-   invocarse desde la _shell_. Ejemplos: `ls`, `cp`.
+   invocarse desde la _shell_. Por ejemplo, `ls` y `cp`.
 2. **Llamadas al sistema**: Documenta las funciones proporcionadas por el _kernel_ que
-   permiten a los programas interactuar con el sistema operativo. Ejemplos: `open()`,
-   `read()`.
+   permiten a los programas interactuar con el sistema operativo. Por ejemplo, `open()`
+   y `read()`.
 3. **Funciones de biblioteca**: Contiene funciones disponibles en bibliotecas estándar,
-   como la biblioteca C (`libc`). Ejemplos: `printf()`, `malloc()`.
+   como la biblioteca C (`libc`). Por ejemplo, `printf()` y `malloc()`.
 4. **Archivos especiales y dispositivos**: Describe archivos del sistema y dispositivos
-   especiales ubicados en `/dev` u otras rutas del sistema de archivos. Ejemplo:
+   especiales ubicados en `/dev` u otras rutas del sistema de archivos. Por ejemplo,
    `/dev/null`.
 5. **Formatos de archivo y convenciones**: Incluye descripciones de formatos de archivo,
-   convenciones de configuración y estructuras de datos. Ejemplo: `/etc/passwd`.
+   convenciones de configuración y estructuras de datos. Por ejemplo, `/etc/passwd`.
 6. **Juegos y diversiones**: Contiene documentación sobre juegos, ejemplos o programas
    de entretenimiento incluidos en el sistema.
 7. **Miscelánea**: Agrupa temas varios, convenciones, estándares o programas que no
    encajan en otras secciones.
 8. **Comandos de administración del sistema**: Incluye comandos reservados para la
    administración y configuración del sistema, normalmente accesibles solo por el
-   superusuario (`root`). Ejemplos: `mount`, `useradd`.
+   superusuario (`root`). Por ejemplo, `mount` y `useradd`.
 
 Al consultar un manual es posible especificar la sección deseada para acceder
 directamente a la información relevante.
@@ -218,6 +218,17 @@ Dentro de esta estructura destacan una serie de directorios esenciales:
   estado interno del _kernel_, lo que permite un acceso sistemático y controlado a los
   recursos del sistema.
 
+El menú de GRUB se muestra al encender el equipo y permite elegir qué entrada se
+arranca. En la imagen siguiente, correspondiente a un equipo con Arch Linux, cada
+entrada representa un _kernel_ instalado (`linux`, `linux-lts` y `linux-zen`) junto con
+su variante de recuperación (_fallback initramfs_), y la última opción da acceso a la
+configuración del _firmware_ UEFI.
+
+<figure markdown="span">
+  ![Menú del gestor de arranque GRUB en Arch Linux](../../assets/img/docs/linux/linux-grub-menu.jpg)
+  <figcaption>Menú de GRUB con varias entradas de arranque en Arch Linux.</figcaption>
+</figure>
+
 Entre los directorios del usuario, uno de los más visitados es el directorio oculto
 `~/.cache`, que almacena datos temporales generados por diversas aplicaciones para
 acelerar operaciones. En esta ubicación, las herramientas de gestión de dependencias
@@ -234,7 +245,7 @@ comando `du` con opciones que limitan la profundidad de exploración.
     Para visualizar el tamaño de cada subdirectorio inmediato dentro del directorio
     personal del usuario:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     du -h --max-depth=1 ~
     ```
 
@@ -291,7 +302,7 @@ está concedido. Cuando un permiso no está habilitado, se sustituye por un guio
 !!! warning "Los permisos significan otra cosa en un directorio"
 
     Sobre un archivo, `r` permite leer su contenido, `w` modificarlo y `x` ejecutarlo.
-    Sobre un directorio el significado cambia: `r` permite listar los nombres que
+    El significado cambia sobre un directorio. Así, `r` permite listar los nombres que
     contiene, `w` permite crear, renombrar y borrar entradas dentro de él, y `x` permite
     atravesarlo para acceder a lo que hay debajo.
 
@@ -306,7 +317,7 @@ está concedido. Cuando un permiso no está habilitado, se sustituye por un guio
     Al ejecutar `ls -l` sobre un archivo se obtiene una cadena de permisos como la
     siguiente:
 
-    ```plaintext linenums="1"
+    ```plaintext title="permisos.txt" linenums="1"
     rwxr-xr--
     ```
 
@@ -343,6 +354,19 @@ representan de izquierda a derecha los permisos del propietario, del grupo y de 
 
 ???+ example "Notación octal"
 
+    Los comandos siguientes crean un archivo, le asignan el valor 754 y muestran sus
+    permisos con `stat`, que ofrece la cadena simbólica, el valor octal y el nombre.
+
+    ```bash title="Terminal" linenums="1"
+    touch archivo
+    chmod 754 archivo
+    stat -c "%A %a %n" archivo
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    -rwxr-xr-- 754 archivo
+    ```
+
     Al aplicar `chmod 754 archivo`, cada dígito resulta de sumar los valores de los
     permisos concedidos. El propietario obtiene el valor 7 (4 + 2 + 1), lo que equivale
     a lectura, escritura y ejecución. El grupo recibe el valor 5 (4 + 1), es decir,
@@ -366,6 +390,28 @@ emplear operadores para añadir, quitar o asignar permisos.
       establece que el grupo tenga lectura y ejecución, y elimina de una sola vez
       cualquier otro permiso previo, como el de escritura.
 
+    Partiendo de un archivo con permisos `rw--w-rw-` (626), cada comando modifica los
+    permisos y `stat` muestra el resultado, que coincide con lo descrito en los puntos
+    anteriores.
+
+    ```bash title="Terminal" linenums="1"
+    touch backup.sh
+    chmod 626 backup.sh
+    stat -c "%A" backup.sh
+    chmod a+x backup.sh && stat -c "%A" backup.sh
+    chmod g+r backup.sh && stat -c "%A" backup.sh
+    chmod o-w backup.sh && stat -c "%A" backup.sh
+    chmod g=rx backup.sh && stat -c "%A" backup.sh
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    -rw--w-rw-
+    -rwx-wxrwx
+    -rwxrwxrwx
+    -rwxrwxr-x
+    -rwxr-xr-x
+    ```
+
 El comando `umask` define los permisos **por defecto** de los nuevos archivos y
 directorios. Mientras que `chmod` modifica permisos existentes, `umask` actúa como una
 máscara que restringe los permisos máximos iniciales.
@@ -387,6 +433,20 @@ limitados serán los permisos resultantes.
       permisos de escritura para el grupo y para otros, lo que resulta en permisos
       finales `rwxr-xr-x`.
 
+    Los comandos siguientes lo comprueban.
+
+    ```bash title="Terminal" linenums="1"
+    umask 022
+    touch nuevo_archivo
+    mkdir nuevo_directorio
+    stat -c "%A %n" nuevo_archivo nuevo_directorio
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    -rw-r--r-- nuevo_archivo
+    drwxr-xr-x nuevo_directorio
+    ```
+
 ### Propiedad de archivos
 
 Además de los permisos, cada archivo y directorio posee un **propietario** y un
@@ -405,28 +465,28 @@ forma simultánea, y puede aplicarse de manera recursiva a directorios completos
 
     Para asignar la propiedad de un directorio llamado `proyecto` al usuario `ana`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo chown ana proyecto
     ```
 
     Tras ejecutar el comando, `ana` es la propietaria del directorio, mientras que el
     grupo permanece sin cambios. Para cambiar solo el grupo a `desarrolladores`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo chown :desarrolladores proyecto
     ```
 
     El propietario actual se mantiene, pero el grupo asociado pasa a ser
     `desarrolladores`. Para cambiar el propietario y el grupo de forma simultánea:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo chown ana:desarrolladores proyecto
     ```
 
     Por último, para aplicar los cambios de manera recursiva a todos los archivos y
     subdirectorios contenidos en `proyecto`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo chown -R ana:desarrolladores proyecto
     ```
 
@@ -504,14 +564,14 @@ puede reanudarse en primer plano con `fg` o en segundo plano con `bg`.
     La forma estándar de `kill` envía la señal `SIGTERM`, que permite al proceso
     finalizar de manera ordenada liberando sus recursos:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     kill 1234
     ```
 
     Si el proceso no responde a `SIGTERM`, es posible forzar su terminación inmediata
     mediante `SIGKILL`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     kill -9 1234
     ```
 
@@ -520,7 +580,7 @@ puede reanudarse en primer plano con `fg` o en segundo plano con `bg`.
     práctico utilizar `pkill` para finalizar todos los procesos asociados a un nombre
     determinado sin necesidad de conocer sus PID individuales:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     pkill python
     ```
 
@@ -550,7 +610,7 @@ directorio de trabajo.
     Para ejecutar un _script_ de Python que debe permanecer activo aunque se cierre la
     terminal o finalice la conexión SSH:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     nohup python script_entrenamiento.py &
     ```
 
@@ -592,8 +652,9 @@ parte del trabajo de ingeniería consiste en operar máquinas remotas, como un s
 pruebas o un equipo con GPU donde se ejecutan los entrenamientos. El protocolo **SSH**
 (_Secure Shell_) resuelve esta necesidad al abrir una sesión de terminal en otro equipo
 a través de la red, con toda la comunicación cifrada. Su uso no se limita a la
-administración: muchos entornos de desarrollo pueden trabajar sobre una conexión SSH, de
-modo que el código se edita en el equipo local mientras se ejecuta en el servidor.
+administración, ya que muchos entornos de desarrollo pueden trabajar sobre una conexión
+SSH, de modo que el código se edita en el equipo local mientras se ejecuta en el
+servidor.
 
 SSH sigue un modelo cliente-servidor. El equipo remoto ejecuta el _daemon_ `sshd`, que
 atiende conexiones en el puerto 22 por defecto, y el equipo local utiliza el cliente
@@ -617,13 +678,13 @@ del servidor.
     El comando siguiente abre una sesión en el equipo `192.168.1.10` con el usuario
     `usuario`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh usuario@192.168.1.10
     ```
 
     Para un servidor que escucha en el puerto 2222:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh -p 2222 usuario@192.168.1.10
     ```
 
@@ -642,14 +703,14 @@ evita teclearla en cada conexión.
     La generación del par de claves se realiza con `ssh-keygen`, que crea la clave
     privada en `~/.ssh/id_ed25519` y la pública en `~/.ssh/id_ed25519.pub`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh-keygen -t ed25519
     ```
 
     El comando `ssh-copy-id` añade la clave pública a `authorized_keys` en el servidor.
     A partir de entonces, las conexiones ya no solicitan contraseña:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh-copy-id usuario@192.168.1.10
     ```
 
@@ -676,7 +737,7 @@ alias.
     La entrada siguiente permite conectarse con `ssh gpu` en lugar de escribir todos los
     parámetros:
 
-    ```plaintext linenums="1" title="~/.ssh/config"
+    ```plaintext title="~/.ssh/config" linenums="1"
     Host gpu
         HostName 192.168.1.10
         User usuario
@@ -699,7 +760,7 @@ _notebooks_ de Jupyter o una instancia de TensorBoard.
     El primer comando envía un modelo al servidor y el segundo descarga un directorio de
     resultados:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     scp modelo.pt gpu:/home/usuario/modelos/
     scp -r gpu:/home/usuario/resultados .
     ```
@@ -708,7 +769,7 @@ _notebooks_ de Jupyter o una instancia de TensorBoard.
     servidor. Mientras la conexión esté abierta, el servicio queda accesible en
     `http://localhost:8888` desde el navegador local:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh -L 8888:localhost:8888 gpu
     ```
 

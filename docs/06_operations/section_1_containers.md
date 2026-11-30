@@ -90,18 +90,18 @@ contenido lo hace portátil y sencillo de desplegar en entornos muy distintos, d
 máquina local de una persona que desarrolla hasta un clúster en la nube.
 
 El aislamiento se consigue combinando tres mecanismos del _kernel_ de Linux. Los
-_namespaces_, o espacios de nombres, aíslan recursos del sistema operativo: `pid` aísla
-los identificadores de procesos, `net` proporciona pilas de red separadas, `mnt` aísla
-los puntos de montaje del sistema de archivos, `ipc` aísla los recursos de comunicación
-entre procesos, `uts` aísla los nombres de _host_ y de dominio, y `user` aísla los
-identificadores de usuarios y grupos.
+_namespaces_, o espacios de nombres, aíslan recursos del sistema operativo. Así, `pid`
+aísla los identificadores de procesos, `net` proporciona pilas de red separadas, `mnt`
+aísla los puntos de montaje del sistema de archivos, `ipc` aísla los recursos de
+comunicación entre procesos, `uts` aísla los nombres de _host_ y de dominio, y `user`
+aísla los identificadores de usuarios y grupos.
 
 Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU, memoria y
 disco, y limitan lo que cada contenedor puede consumir. Por su parte, el _Union
 Filesystem_ (UFS) permite construir las imágenes en capas, como se detalla más adelante
 en la sección sobre imágenes.
 
-Los dos primeros mecanismos son complementarios y ninguno basta por sí solo: los
+Los dos primeros mecanismos son complementarios y ninguno basta por sí solo. Los
 _namespaces_ determinan **qué ve** el proceso y los _cgroups_ **cuánto consume**. Un
 contenedor con su propia pila de red pero sin límite de memoria puede agotar la del
 _host_, y uno con la memoria limitada pero sin aislamiento del sistema de archivos puede
@@ -153,7 +153,7 @@ entornos que combinan varios sistemas operativos y a cargas de trabajo heredadas
 El aislamiento de un contenedor es menos estricto que el de una máquina virtual, porque
 una vulnerabilidad del _kernel_ compartido afecta potencialmente a todos los
 contenedores del _host_. Por ello ambas tecnologías suelen combinarse, ejecutando los
-contenedores dentro de máquinas virtuales: el hipervisor aporta la frontera de
+contenedores dentro de máquinas virtuales. El hipervisor aporta la frontera de
 aislamiento fuerte entre entornos y el motor de contenedores, la densidad y la velocidad
 de despliegue.
 
@@ -208,16 +208,16 @@ documentación de cada imagen en el propio _registry_.
 
 ???+ example "Fijar la versión de una imagen"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker run redis:7.2
     ```
 
     El _tag_ `7.2` selecciona una versión concreta de Redis, de modo que la imagen
     empleada es siempre la misma con independencia del momento en que se descargue.
 
-Un _tag_ nombra una versión dentro de un repositorio, pero no la fija: puede reasignarse
-a un contenido distinto en cualquier momento. Para referirse a un contenido inmutable se
-emplea el **resumen criptográfico** (_digest_) de la imagen, con la forma
+Un _tag_ nombra una versión dentro de un repositorio, pero no la fija, ya que puede
+reasignarse a un contenido distinto en cualquier momento. Para referirse a un contenido
+inmutable se emplea el **resumen criptográfico** (_digest_) de la imagen, con la forma
 `repositorio@sha256:...`, que identifica un contenido exacto y no admite reasignación.
 Los despliegues que exigen reproducibilidad estricta referencian el _digest_.
 
@@ -232,10 +232,10 @@ oculta sin eliminarlo de la capa donde reside.
 
 Al crear un contenedor, Docker añade sobre la pila una **capa de escritura** propia de
 esa instancia. Toda modificación se aplica en ella mediante copia en escritura (_copy on
-write_): el archivo original se copia desde la capa de solo lectura y solo entonces se
-modifica. Las capas de la imagen permanecen intactas, de modo que varios contenedores
-creados desde la misma imagen comparten físicamente su contenido y cada uno acumula
-únicamente sus propios cambios.
+write_), de modo que el archivo original se copia desde la capa de solo lectura y solo
+entonces se modifica. Las capas de la imagen permanecen intactas, de modo que varios
+contenedores creados desde la misma imagen comparten físicamente su contenido y cada uno
+acumula únicamente sus propios cambios.
 
 ```mermaid
 flowchart TB
@@ -251,7 +251,7 @@ desaparece con el contenedor, por lo que cualquier dato que deba sobrevivir nece
 volumen, como se describe más adelante. La segunda es que la **caché de construcción**
 reutiliza una capa que no ha cambiado, pero una capa modificada invalida todas las que
 se apoyan sobre ella. De ahí que convenga ordenar las instrucciones del `Dockerfile` de
-menos a más volátiles: copiar primero el archivo de dependencias, instalarlas y copiar
+menos a más volátiles. Copiar primero el archivo de dependencias, instalarlas y copiar
 el código después permite reutilizar la capa de dependencias en la mayoría de las
 reconstrucciones.
 
@@ -338,7 +338,7 @@ correspondiente. A continuación crea el contenedor a partir de la imagen y lo i
 
 ???+ example "Contenedor en segundo plano"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker run -d -p 27017:27017 --name mongodb mongo
     ```
 
@@ -359,7 +359,7 @@ modo interactivo, y `-t`, que crea un pseudoterminal.
 
 ???+ example "Acceso interactivo a un contenedor"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker run -it nombre_imagen bash
 
     docker run -it ghcr.io/astral-sh/uv:debian bash
@@ -379,7 +379,7 @@ comando `attach` junto con el identificador del contenedor.
 
 ???+ example "Reconectar a un contenedor en segundo plano"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker ps
 
     docker attach id_contenedor
@@ -403,7 +403,7 @@ capítulo de [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip
 
 ???+ example "Mapeo del puerto de una base de datos"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker container create -p 27017:27017 --name mongodb mongo
     ```
 
@@ -418,7 +418,7 @@ las credenciales que se crean durante la inicialización del contenedor.
 
 ???+ example "Credenciales mediante variables de entorno"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker create -e MONGO_INITDB_ROOT_USERNAME=usuario \
         -e MONGO_INITDB_ROOT_PASSWORD=contrasena mongo
     ```
@@ -452,17 +452,19 @@ En Docker Compose se declaran con la sección `deploy.resources`.
 
 Los registros de los contenedores crecen de forma indefinida si no se configura una
 política de rotación, lo que puede agotar el espacio en disco del _host_. La
-configuración se aplica de forma global en el archivo `/etc/docker/daemon.json`:
+configuración se aplica de forma global en el archivo `/etc/docker/daemon.json`.
 
-```json linenums="1" title="Rotación de registros en /etc/docker/daemon.json"
-{
-    "log-driver": "json-file",
-    "log-opts": {
-        "max-size": "10m",
-        "max-file": "3"
+???+ example "Rotación de registros en `daemon.json`"
+
+    ```json title="/etc/docker/daemon.json" linenums="1"
+    {
+        "log-driver": "json-file",
+        "log-opts": {
+            "max-size": "10m",
+            "max-file": "3"
+        }
     }
-}
-```
+    ```
 
 El parámetro `max-size` fija el tamaño máximo de cada archivo de registro, mientras que
 `max-file` determina cuántos archivos se conservan antes de empezar a eliminar los más
@@ -483,7 +485,7 @@ capa nueva dentro del sistema de archivos resultante.
 
 ???+ example "`Dockerfile` de una aplicación de Node.js"
 
-    ```dockerfile linenums="1"
+    ```dockerfile title="Dockerfile" linenums="1"
     # Imagen base
     FROM node:22
 
@@ -511,11 +513,13 @@ capa nueva dentro del sistema de archivos resultante.
     _host_ ni desde el exterior mientras no se publique con `-p` al crear el contenedor.
 
 La construcción de la imagen a partir del archivo anterior se realiza con
-`docker build`, indicando la etiqueta deseada y la ruta del contexto de construcción:
+`docker build`, indicando la etiqueta deseada y la ruta del contexto de construcción.
 
-```bash linenums="1"
-docker build -t nombre_imagen:etiqueta ruta_dockerfile
-```
+???+ example "Construir una imagen"
+
+    ```bash title="Terminal" linenums="1"
+    docker build -t nombre_imagen:etiqueta ruta_dockerfile
+    ```
 
 ### `ENTRYPOINT` y `CMD`
 
@@ -526,7 +530,7 @@ ejecutable con parámetros configurables.
 
 ???+ example "Combinación de `ENTRYPOINT` y `CMD`"
 
-    ```dockerfile linenums="1"
+    ```dockerfile title="Dockerfile" linenums="1"
     FROM ubuntu
     ENTRYPOINT ["sleep"]
     CMD ["5"]
@@ -566,11 +570,13 @@ contenedores que pertenecen a la misma red se localizan utilizando su nombre com
 dominio, sin necesidad de conocer su dirección IP. Los fundamentos del direccionamiento
 IP, las subredes y el DNS se recogen en el capítulo de
 [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip.md). La red a la que
-se conecta un contenedor se indica en el momento de su creación:
+se conecta un contenedor se indica en el momento de su creación.
 
-```bash linenums="1"
-docker create -p 27017:27017 --name mongodb --network nombre_red mongo
-```
+???+ example "Conectar un contenedor a una red"
+
+    ```bash title="Terminal" linenums="1"
+    docker create -p 27017:27017 --name mongodb --network nombre_red mongo
+    ```
 
 Docker ofrece varios modos de red que determinan el grado de aislamiento del contenedor:
 
@@ -595,46 +601,50 @@ red.
 
 La definición de redes con rangos de direcciones concretos resulta útil para separar
 entornos dentro de un mismo archivo de Docker Compose. El bloque `ipam` (_IP Address
-Manager_) permite fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6:
+Manager_) permite fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6.
 
-```yaml linenums="1" title="Definición de redes segmentadas en docker-compose.yml"
-networks:
-    env_prod:
-        driver: bridge
-        driver_opts:
-            com.docker.network.enable_ipv6: "true"
-        ipam:
-            driver: default
-            config:
-                - subnet: 172.16.232.0/24
-                  gateway: 172.16.232.1
-                - subnet: "2001:3974:3979::/64"
-                  gateway: "2001:3974:3979::1"
+???+ example "Definición de redes segmentadas"
 
-    env_prep:
-        driver: bridge
-        driver_opts:
-            com.docker.network.enable_ipv6: "true"
-        ipam:
-            driver: default
-            config:
-                - subnet: 172.16.235.0/24
-                  gateway: 172.16.235.1
-                - subnet: "2001:3984:3989::/64"
-                  gateway: "2001:3984:3989::1"
-```
+    ```yaml title="docker-compose.yml" linenums="1"
+    networks:
+        env_prod:
+            driver: bridge
+            driver_opts:
+                com.docker.network.enable_ipv6: "true"
+            ipam:
+                driver: default
+                config:
+                    - subnet: 172.16.232.0/24
+                      gateway: 172.16.232.1
+                    - subnet: "2001:3974:3979::/64"
+                      gateway: "2001:3974:3979::1"
 
-Un servicio se asocia a una de estas redes mediante la clave `networks`:
+        env_prep:
+            driver: bridge
+            driver_opts:
+                com.docker.network.enable_ipv6: "true"
+            ipam:
+                driver: default
+                config:
+                    - subnet: 172.16.235.0/24
+                      gateway: 172.16.235.1
+                    - subnet: "2001:3984:3989::/64"
+                      gateway: "2001:3984:3989::1"
+    ```
 
-```yaml linenums="1" title="Asignación de red a un servicio"
-services:
-    data-pipeline:
-        build: .
-        networks:
-            - env_prod
-        ports:
-            - "8000:8000"
-```
+Un servicio se asocia a una de estas redes mediante la clave `networks`.
+
+???+ example "Asignar una red a un servicio"
+
+    ```yaml title="docker-compose.yml" linenums="1"
+    services:
+        data-pipeline:
+            build: .
+            networks:
+                - env_prod
+            ports:
+                - "8000:8000"
+    ```
 
 !!! warning
 
@@ -653,7 +663,7 @@ compuesta por varios servicios se levanta con una única orden.
 
 ???+ example "Aplicación con dos servicios"
 
-    ```yaml linenums="1"
+    ```yaml title="docker-compose.yml" linenums="1"
     services:
         mi-app:
             build: .
@@ -702,24 +712,26 @@ La clave `depends_on` solo ordena el arranque: Compose inicia la base de datos a
 la aplicación, pero no espera a que la base de datos esté en condiciones de atender
 conexiones, de modo que la aplicación puede fallar en los primeros segundos. Para
 esperar a que el servicio esté realmente disponible se combina `healthcheck`, que define
-una comprobación periódica de salud, con la condición `service_healthy`:
+una comprobación periódica de salud, con la condición `service_healthy`.
 
-```yaml linenums="1" title="Espera a que la base de datos esté disponible"
-services:
-    mi-app:
-        build: .
-        depends_on:
-            mongodb:
-                condition: service_healthy
+???+ example "Esperar a que un servicio esté sano"
 
-    mongodb:
-        image: mongo
-        healthcheck:
-            test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-            interval: 5s
-            timeout: 3s
-            retries: 5
-```
+    ```yaml title="docker-compose.yml" linenums="1"
+    services:
+        mi-app:
+            build: .
+            depends_on:
+                mongodb:
+                    condition: service_healthy
+
+        mongodb:
+            image: mongo
+            healthcheck:
+                test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+                interval: 5s
+                timeout: 3s
+                retries: 5
+    ```
 
 Con esta configuración, Compose no arranca `mi-app` hasta que la comprobación de
 `mongodb` tiene éxito.
@@ -734,23 +746,25 @@ propio servicio de Docker se reinicie.
 
 Los límites descritos en la sección sobre la ejecución de contenedores se declaran en
 Compose con `deploy.resources`, que establece tanto los límites máximos como los
-recursos reservados, que han de ser inferiores a los límites:
+recursos reservados, que han de ser inferiores a los límites.
 
-```yaml linenums="1" title="Límites de recursos en docker-compose.yml"
-services:
-    data-pipeline:
-        build: .
-        deploy:
-            resources:
-                limits:
-                    # 15 % de un núcleo de CPU
-                    cpus: "0.15"
-                    # Memoria RAM máxima
-                    memory: 250M
-                reservations:
-                    cpus: "0.1"
-                    memory: 128M
-```
+???+ example "Límites de recursos de un servicio"
+
+    ```yaml title="docker-compose.yml" linenums="1"
+    services:
+        data-pipeline:
+            build: .
+            deploy:
+                resources:
+                    limits:
+                        # 15 % de un núcleo de CPU
+                        cpus: "0.15"
+                        # Memoria RAM máxima
+                        memory: 250M
+                    reservations:
+                        cpus: "0.1"
+                        memory: 128M
+    ```
 
 ### Entornos de desarrollo y recarga automática
 
@@ -759,30 +773,34 @@ automática del código sin alterar la configuración destinada a producción. E
 habitual consiste en mantener un archivo `Dockerfile.dev` y un `docker-compose-dev.yml`
 junto a sus equivalentes de producción. Las diferencias respecto al archivo de
 producción son el `Dockerfile` empleado y el montaje del directorio de trabajo como
-volumen:
+volumen.
 
-```yaml linenums="1" title="Configuración de desarrollo en docker-compose-dev.yml"
-services:
-    mi-app:
-        build:
-            # Contexto de trabajo
-            context: .
-            # Archivo de construcción específico de desarrollo
-            dockerfile: Dockerfile.dev
-        ports:
-            - "3000:3000"
-        volumes:
-            # El código del host se monta en el contenedor
-            - .:/home/app
-```
+???+ example "Configuración de desarrollo con Compose"
+
+    ```yaml title="docker-compose-dev.yml" linenums="1"
+    services:
+        mi-app:
+            build:
+                # Contexto de trabajo
+                context: .
+                # Archivo de construcción específico de desarrollo
+                dockerfile: Dockerfile.dev
+            ports:
+                - "3000:3000"
+            volumes:
+                # El código del host se monta en el contenedor
+                - .:/home/app
+    ```
 
 El montaje del directorio actual sobre la ruta de trabajo del contenedor hace que los
 cambios en el código fuente se reflejen de inmediato, sin necesidad de reconstruir la
-imagen. Para levantar esta configuración se indica el archivo de forma explícita:
+imagen. Para levantar esta configuración se indica el archivo de forma explícita.
 
-```bash linenums="1"
-docker compose -f docker-compose-dev.yml up
-```
+???+ example "Levantar la configuración de desarrollo"
+
+    ```bash title="Terminal" linenums="1"
+    docker compose -f docker-compose-dev.yml up
+    ```
 
 Docker Compose crea de forma automática una red entre los servicios definidos, por lo
 que no es necesario declararla cuando basta con la comunicación entre ellos.
@@ -805,7 +823,7 @@ el origen en el _host_ y el punto de montaje en el contenedor.
 
 ???+ example "Montaje de un directorio del _host_"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker run -v ./disco:/home/disco -it ghcr.io/astral-sh/uv:debian bash
     ```
 
@@ -824,7 +842,7 @@ depender de rutas concretas de la máquina anfitriona.
 
 ???+ example "Volumen nombrado en Docker Compose"
 
-    ```yaml linenums="1"
+    ```yaml title="docker-compose.yml" linenums="1"
     services:
         mi-app:
             build: .
@@ -922,7 +940,7 @@ resultante. La instalación y la limpieza deben encadenarse en una única instru
 
 ???+ example "Instalación de dependencias con limpieza de caché"
 
-    ```dockerfile linenums="1"
+    ```dockerfile title="Dockerfile" linenums="1"
     FROM python:3.13-slim-bookworm
 
     RUN apt-get update && apt-get install --no-install-recommends -y \
@@ -947,7 +965,7 @@ del resultado final.
 
 ???+ example "_Multi-stage build_ con uv"
 
-    ```dockerfile linenums="1"
+    ```dockerfile title="Dockerfile" linenums="1"
     ## Builder Stage
     FROM python:3.13-bookworm AS builder
 
@@ -1013,7 +1031,7 @@ puede recuperarlo inspeccionando las capas.
 
 ???+ example "Imagen con usuario sin privilegios y _build secrets_"
 
-    ```dockerfile linenums="1"
+    ```dockerfile title="Dockerfile" linenums="1"
     ## Builder Stage
     FROM python:3.13-bookworm AS builder
 
@@ -1058,7 +1076,7 @@ puede recuperarlo inspeccionando las capas.
     secreto se proporciona al construir la imagen con la opción `--secret`, que lee un
     archivo del _host_:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     docker build --secret id=token_privado,src=token.txt -t nombre_imagen:etiqueta .
     ```
 

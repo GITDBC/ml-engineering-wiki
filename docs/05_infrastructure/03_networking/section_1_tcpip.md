@@ -56,9 +56,9 @@ máscara `255.255.255.0`, porque esa máscara tiene 24 bits a uno. El prefijo de
 tamaño de la red. En general, una red con prefijo $p$ deja $32 - p$ bits para los
 equipos y contiene $2^{32 - p}$ direcciones. En el ejemplo anterior, $p = 24$, de modo
 que quedan 8 bits para los equipos y la red contiene $2^8 = 256$ direcciones. Dos de
-ellas no se asignan a equipos: la dirección de red (`192.168.1.0`), que identifica la
-propia red, y la de _broadcast_ (`192.168.1.255`), que alcanza a todos sus equipos a la
-vez. Quedan así 254 direcciones utilizables.
+ellas no se asignan a equipos. Son la dirección de red (`192.168.1.0`), que identifica
+la propia red, y la de _broadcast_ (`192.168.1.255`), que alcanza a todos sus equipos a
+la vez. Quedan así 254 direcciones utilizables.
 
 | Prefijo | Máscara         | Direcciones totales | Equipos utilizables |
 | ------- | --------------- | ------------------- | ------------------- |
@@ -82,8 +82,8 @@ _broadcast_. Las cuatro subredes ocupan bloques consecutivos de 64 direcciones:
 | `192.168.1.128/26` | `.128` a `.191` | `.129` a `.190`     |
 | `192.168.1.192/26` | `.192` a `.255` | `.193` a `.254`     |
 
-Algunos rangos se reservan para redes privadas, y los _routers_ de Internet descartan
-los paquetes que los usan: `10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`. Para que un
+Algunos rangos (`10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`) se reservan para redes
+privadas, y los _routers_ de Internet descartan los paquetes que los usan. Para que un
 equipo con dirección privada acceda a Internet, el _router_ de salida sustituye la
 dirección de origen por una pública mediante **NAT** (_Network Address Translation_) y
 conserva la correspondencia para devolver las respuestas. Entre las direcciones
@@ -130,16 +130,18 @@ legibles, como `example.com`, en direcciones IP. Las consultas usan habitualment
 el puerto 53 y recurren a TCP cuando la respuesta no cabe en un datagrama. El equipo
 consulta primero el servidor configurado en `/etc/resolv.conf`, y este reenvía la
 consulta a otros servidores hasta llegar a los autoritativos de la zona. El comando
-`getent hosts` resuelve un nombre con la misma configuración que usan las aplicaciones:
+`getent hosts` resuelve un nombre con la misma configuración que usan las aplicaciones.
 
-```bash linenums="1"
-getent hosts example.com
-```
+???+ example "Resolver un nombre con `getent`"
 
-```plaintext linenums="1" title="Expected output"
-2606:4700:10::6814:179a example.com
-2606:4700:10::ac42:93f3 example.com
-```
+    ```bash title="Terminal" linenums="1"
+    getent hosts example.com
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    2606:4700:10::6814:179a example.com
+    2606:4700:10::ac42:93f3 example.com
+    ```
 
 La salida muestra direcciones IPv6 porque el nombre dispone de ellas. Con
 `getent ahostsv4` se obtienen las IPv4.
@@ -156,26 +158,26 @@ en muchas distribuciones, no se encuentran instaladas por defecto.
     Instalación de las herramientas necesarias, que incluyen `ss` (paquete `iproute2`) y
     `nc` (_netcat_):
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo apt install iproute2 netcat-openbsd
     ```
 
     Una vez instaladas, es posible listar los puertos TCP y UDP en escucha junto con el
     proceso que los utiliza:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo ss -tulnp
     ```
 
     Para localizar el proceso que está utilizando un puerto específico, como el 9000:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo ss -tlnp 'sport = :9000'
     ```
 
     Las conexiones TCP ya establecidas se listan con un filtro de estado:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ss -tn state established
     ```
 
@@ -183,7 +185,7 @@ en muchas distribuciones, no se encuentran instaladas por defecto.
     dirección y el puerto de destino, y la opción `-z` se limita a comprobar si el
     puerto acepta conexiones, sin enviar datos:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     nc -zv localhost 5433
     ```
 
@@ -200,16 +202,18 @@ básicas de diagnóstico:
 
 `ip route get` indica la puerta de enlace (_gateway_), es decir, el _router_ al que se
 entrega el tráfico destinado a otras redes, junto con la interfaz y la dirección origen
-para un destino remoto:
+para un destino remoto.
 
-```bash linenums="1"
-ip route get 8.8.8.8
-```
+???+ example "Consultar la ruta hacia un destino"
 
-```plaintext linenums="1" title="Expected output"
-8.8.8.8 via 192.168.48.1 dev eth0 src 192.168.49.117 uid 1000
-    cache
-```
+    ```bash title="Terminal" linenums="1"
+    ip route get 8.8.8.8
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    8.8.8.8 via 192.168.48.1 dev eth0 src 192.168.49.117 uid 1000
+        cache
+    ```
 
 La trama Ethernet se dirige a la MAC del _router_ `192.168.48.1`, mientras que el
 datagrama IP conserva como destino final `8.8.8.8`. Como la pasarela y la dirección

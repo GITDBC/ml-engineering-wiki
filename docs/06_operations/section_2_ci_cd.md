@@ -23,8 +23,8 @@ incorporación de procesos automáticos de construcción y de pruebas. El **desp
 continuo** (_Continuous Deployment_, CD) extiende esa automatización hasta la
 publicación del software en producción o en entornos equivalentes. Cuando esa
 publicación exige una aprobación manual, se habla de entrega continua (_Continuous
-Delivery_). Ambas prácticas persiguen el mismo objetivo: detectar los errores lo antes
-posible y reducir el coste de cada entrega.
+Delivery_). Ambas prácticas persiguen el mismo objetivo, que es detectar los errores lo
+antes posible y reducir el coste de cada entrega.
 
 Una implementación madura combina _commits_ frecuentes, pruebas automatizadas y revisión
 de código mediante _pull requests_. A ello se añaden técnicas como las **_feature
@@ -76,24 +76,28 @@ la ejecución de las pruebas, el análisis estático del código (_linting_), la
 de una compilación (_build_) y el despliegue en producción o en _staging_.
 
 Los _workflows_ se declaran en archivos `.yml` ubicados en el directorio
-`.github/workflows/` del repositorio:
+`.github/workflows/` del repositorio.
 
-```plaintext linenums="1"
-.
-├── .github
-│   └── workflows
-│       └── workflow_ejemplo.yml
-└── src
-```
+???+ example "Ubicación de los _workflows_"
+
+    ```plaintext title="estructura_workflows.txt" linenums="1"
+    .
+    ├── .github
+    │   └── workflows
+    │       └── workflow_ejemplo.yml
+    └── src
+    ```
 
 ### Elementos de un _workflow_
 
 El campo `name` asigna un nombre descriptivo al _workflow_. Aunque es opcional, conviene
-indicarlo para identificar el _workflow_ en la interfaz de GitHub:
+indicarlo para identificar el _workflow_ en la interfaz de GitHub.
 
-```yaml linenums="1"
-name: Nombre del Workflow
-```
+???+ example "Nombre del _workflow_"
+
+    ```yaml title="workflow.yml" linenums="1"
+    name: Nombre del Workflow
+    ```
 
 Los disparadores, declarados en el campo `on`, determinan cuándo se ejecuta el
 _workflow_. Los eventos habituales son `push`, `pull_request` y las ejecuciones
@@ -106,7 +110,7 @@ _jobs_ del _workflow_.
 
 ???+ example "Permisos a nivel de _workflow_"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     name: Nombre del Workflow
 
     on:
@@ -126,7 +130,7 @@ definición para limitar el alcance de los privilegios concedidos.
 
 ???+ example "Permisos a nivel de _job_"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     name: Nombre del Workflow
 
     on:
@@ -160,7 +164,7 @@ con Linux, macOS y Windows entre las opciones disponibles.
 
 ???+ example "Definición de un _job_"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     jobs:
         nombre-del-job:
             runs-on: ubuntu-latest
@@ -185,7 +189,7 @@ para las tareas posteriores.
 
 ???+ example "_Workflow_ básico"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     name: Workflow básico
 
     on:
@@ -221,7 +225,7 @@ Flake8.
 
 ???+ example "Validación de código Python con Flake8"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     name: Verificación con Flake8
 
     on:
@@ -256,7 +260,7 @@ Flake8.
                   run: poetry run flake8 src/
     ```
 
-    Cada _step_ se apoya en el anterior: primero se descarga el código, después se
+    Cada _step_ se apoya en el anterior. Primero se descarga el código, después se
     instalan el intérprete y el gestor de dependencias y, por último, se ejecuta el
     análisis estático sobre el directorio `src/`.
 
@@ -266,7 +270,7 @@ han cambiado.
 
 ???+ example "Caché de dependencias"
 
-    ```yaml linenums="1"
+    ```yaml title="workflow.yml" linenums="1"
     name: Workflow con caché
 
     on:
@@ -326,54 +330,58 @@ han cambiado.
 Cuando varios _workflows_ repiten la misma secuencia de preparación, esa lógica puede
 extraerse a una acción personalizada. El resultado mejora la reutilización y reduce el
 mantenimiento, ya que un cambio en la preparación del entorno se aplica en un único
-lugar. La estructura del proyecto refleja esta separación:
+lugar. La estructura del proyecto refleja esta separación.
 
-```plaintext linenums="1"
-.
-├── .github
-│   ├── actions
-│   │   └── build-application
-│   │       └── action.yml
-│   └── workflows
-│       └── lint.yml
-└── src
-```
+???+ example "Estructura de un proyecto con acciones reutilizables"
+
+    ```plaintext title="estructura_acciones.txt" linenums="1"
+    .
+    ├── .github
+    │   ├── actions
+    │   │   └── build-application
+    │   │       └── action.yml
+    │   └── workflows
+    │       └── lint.yml
+    └── src
+    ```
 
 Cada acción personalizada reside en su propio directorio y se declara en un archivo que
 debe llamarse `action.yml`, con un nombre y una descripción. El tipo `composite` indica
 que la acción agrupa una secuencia de _steps_ reutilizables, y cada _step_ que ejecuta
-un comando con `run` debe declarar además el intérprete con `shell`:
+un comando con `run` debe declarar además el intérprete con `shell`.
 
-```yaml linenums="1"
-name: Build Application
-description: Prepara Python y las dependencias del proyecto con Poetry.
+???+ example "Acción compuesta reutilizable"
 
-runs:
-    using: composite
+    ```yaml title="workflow.yml" linenums="1"
+    name: Build Application
+    description: Prepara Python y las dependencias del proyecto con Poetry.
 
-    steps:
-        - name: Instalar Python
-          uses: actions/setup-python@v5
-          with:
-              python-version: "3.13"
+    runs:
+        using: composite
 
-        - name: Instalar Poetry
-          uses: snok/install-poetry@v1
-          with:
-              virtualenvs-in-project: true
+        steps:
+            - name: Instalar Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.13"
 
-        - name: Cargar caché de dependencias
-          uses: actions/cache@v4
-          id: cached-poetry-dependencies
-          with:
-              path: .venv
-              key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
+            - name: Instalar Poetry
+              uses: snok/install-poetry@v1
+              with:
+                  virtualenvs-in-project: true
 
-        - name: Instalar dependencias con Poetry
-          if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-          shell: bash
-          run: poetry install
-```
+            - name: Cargar caché de dependencias
+              uses: actions/cache@v4
+              id: cached-poetry-dependencies
+              with:
+                  path: .venv
+                  key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
+
+            - name: Instalar dependencias con Poetry
+              if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+              shell: bash
+              run: poetry install
+    ```
 
 Los _workflows_ invocan después esta acción con
 `uses: ./.github/actions/build-application` en lugar de repetir sus _steps_. Como la
@@ -387,32 +395,34 @@ mantiene una única definición de cada tarea compartida.
 Las matrices de estrategia ejecutan un mismo _job_ en múltiples combinaciones de
 entornos, lo que es especialmente útil para validar el software en distintos sistemas
 operativos, versiones o configuraciones. El bloque `matrix` declara las dimensiones de
-la combinación y el bloque `exclude` descarta los casos que no interesan:
+la combinación y el bloque `exclude` descarta los casos que no interesan.
 
-```yaml linenums="1"
-name: Workflow
+???+ example "Matriz de combinaciones con `exclude`"
 
-on:
-    push:
-        branches: ["main"]
-    pull_request:
-        branches: ["main"]
+    ```yaml title="workflow.yml" linenums="1"
+    name: Workflow
 
-jobs:
-    build:
-        runs-on: ${{ matrix.os }}
-        strategy:
-            matrix:
-                os: [macos-latest, windows-latest]
-                version: [12, 14, 16]
-                environment: [staging, production]
-                exclude:
-                    - os: macos-latest
-                      version: 12
-                      environment: production
-                    - os: windows-latest
-                      version: 16
-```
+    on:
+        push:
+            branches: ["main"]
+        pull_request:
+            branches: ["main"]
+
+    jobs:
+        build:
+            runs-on: ${{ matrix.os }}
+            strategy:
+                matrix:
+                    os: [macos-latest, windows-latest]
+                    version: [12, 14, 16]
+                    environment: [staging, production]
+                    exclude:
+                        - os: macos-latest
+                          version: 12
+                          environment: production
+                        - os: windows-latest
+                          version: 16
+    ```
 
 GitHub genera de forma automática todas las combinaciones posibles de los valores
 declarados en `matrix`. Las que se ejecutan tras aplicar las exclusiones son las
@@ -441,7 +451,7 @@ utilizan esa versión en Windows:
 
 El uso de matrices aporta eficiencia, ya que las combinaciones se ejecutan en paralelo,
 y flexibilidad, al permitir descartar los casos innecesarios. Además, escala sin
-esfuerzo: añadir una versión nueva a la lista basta para ampliar la cobertura sin
+esfuerzo, ya que añadir una versión nueva a la lista basta para ampliar la cobertura sin
 escribir un _workflow_ adicional.
 
 ## GitLab CI/CD
@@ -465,7 +475,7 @@ todos los _jobs_.
 
 ???+ example "Configuración global de un _pipeline_"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     workflow:
         rules:
             - if: $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -522,7 +532,7 @@ _pipeline_.
 
 ???+ example "_Jobs_ con dependencias y artefactos"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     quality_check:
         stage: lint
         before_script:
@@ -584,7 +594,7 @@ Las propiedades declaradas en el propio _job_ sobrescriben las heredadas.
 
 ???+ example "Plantilla completa con _anchor_"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     .job_template: &anchor
         image: alpine
         before_script:
@@ -605,7 +615,7 @@ completos.
 
 ???+ example "_Anchor_ parcial"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     .dependencies: &dependencies
         - echo "Instalando dependencias"
 
@@ -630,7 +640,7 @@ redefinen en los niveles internos.
 
 ???+ example "Herencia mediante _extends_"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     .template:
         image: alpine
         script:
@@ -655,7 +665,7 @@ se emplea la clave `project`.
 
 ???+ example "Inclusión de archivos locales y remotos"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     include:
         - local: "ci/build.yml"
         - remote: "https://gitlab.com/grupo/proyecto/-/raw/main/ci/shared.yml"
@@ -675,7 +685,7 @@ correspondiente.
 
 ???+ example "Uso de un componente del catálogo"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     include:
         - component: gitlab.com/grupo/proyecto/nombre_componente@1.0.0
           inputs:
@@ -734,7 +744,7 @@ debe anularse al declarar la imagen.
 
 ???+ example "Preparación del entorno en el _stage_ `.pre`"
 
-    ```yaml linenums="1"
+    ```yaml title=".gitlab-ci.yml" linenums="1"
     preparar_entorno:
         stage: .pre
         image:

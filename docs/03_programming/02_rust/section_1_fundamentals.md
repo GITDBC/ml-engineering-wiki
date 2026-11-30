@@ -1,8 +1,8 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Variables, tipos de datos, ownership, borrowing, slices y control de flujo en Rust,
-    junto con el uso de Cargo.
+    Variables, tipos de datos, entrada y salida, funciones, control de flujo, ownership,
+    borrowing y slices en Rust, junto con el uso de Cargo.
 title: Fundamentos
 ---
 
@@ -30,7 +30,7 @@ Otros lenguajes delegan la gestión de la memoria en un _garbage collector_, un
 componente del entorno de ejecución que recupera de forma periódica la memoria de los
 objetos que ya no son alcanzables desde el programa. Ese mecanismo libera al programador
 de la gestión manual, pero actúa en tiempo de ejecución y en momentos que no resultan
-predecibles. Rust adopta una vía distinta, basada en un sistema de _ownership_
+predecibles. Rust adopta una vía distinta, basada en un sistema de **_ownership_**
 (propiedad) que verifica la corrección del uso de la memoria durante la compilación. El
 enfoque elimina categorías enteras de errores frecuentes, como los accesos a memoria ya
 liberada o los _data races_, sin introducir penalización alguna en tiempo de ejecución.
@@ -43,7 +43,8 @@ liberada o los _data races_, sin introducir penalización alguna en tiempo de ej
     código que no recurre a bloques `unsafe`, previene esta situación en tiempo de
     compilación.
 
-    Una condición de carrera (_race condition_) es un concepto más amplio, ya que abarca cualquier error en el que el comportamiento del programa dependa del orden o de la
+    Una condición de carrera (_race condition_) es un concepto más amplio, ya que abarca
+    cualquier error en el que el comportamiento del programa dependa del orden o de la
     temporización con que se ejecutan varios hilos, procesos o tareas concurrentes, sin
     que ese orden esté garantizado. Rust no elimina las condiciones de carrera lógicas
     ni los interbloqueos, ya que ambos dependen del diseño del programa y no de la
@@ -119,46 +120,24 @@ el código fuente en el directorio `src/`. Conviene trabajar siempre desde la ra
 proyecto, ya que el analizador del lenguaje (`rust-analyzer`) localiza el `Cargo.toml`
 en ese directorio y de ello dependen el autocompletado y los diagnósticos en el editor.
 
-A continuación se recogen los comandos más relevantes de Cargo. Como en otras
-herramientas, la opción `help` permite consultar los argumentos, las opciones y los
-comandos que no se reflejan aquí.
+La siguiente tabla recoge los comandos más relevantes de Cargo. Los argumentos y las
+opciones que no se reflejan aquí se consultan con `cargo help`, que admite el nombre de
+un comando concreto.
 
-???+ example "Comprobar la versión y consultar la ayuda"
-
-    ```bash title="Terminal" linenums="1"
-    # Verificar la versión instalada
-    cargo --version
-
-    # Crear un nuevo proyecto (genera Cargo.toml y src/main.rs)
-    cargo new nombre_proyecto
-
-    # Inicializar un proyecto en un directorio existente
-    cargo init
-
-    # Verificar que el código compila sin generar ejecutable (más rápido)
-    cargo check
-
-    # Compilar el proyecto (genera el binario en target/debug/)
-    cargo build
-
-    # Compilar y ejecutar en modo debug
-    cargo run
-
-    # Compilar y ejecutar en modo silencioso (oculta mensajes de compilación)
-    cargo run -q
-
-    # Compilar y ejecutar en modo release (con optimizaciones)
-    cargo run --release
-
-    # Ejecutar las pruebas del proyecto
-    cargo test
-
-    # Aplicar el formato estándar del lenguaje
-    cargo fmt
-
-    # Analizar el código en busca de errores y de código poco idiomático
-    cargo clippy
-    ```
+| Comando                | Función                                                                                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `cargo --version`      | Muestra la versión de Cargo instalada.                                                                         |
+| `cargo help <comando>` | Muestra la ayuda de un comando, con sus argumentos y opciones. También funciona como `cargo <comando> --help`. |
+| `cargo new <nombre>`   | Crea un proyecto nuevo en un directorio con ese nombre y genera `Cargo.toml` y `src/main.rs`.                  |
+| `cargo init`           | Inicializa un proyecto de Cargo en un directorio existente.                                                    |
+| `cargo check`          | Verifica que el código compila sin generar el ejecutable, por lo que es más rápido que una compilación.        |
+| `cargo build`          | Compila el proyecto en modo _debug_ y deja el binario en `target/debug/`.                                      |
+| `cargo run`            | Compila y ejecuta el proyecto en modo _debug_.                                                                 |
+| `cargo run -q`         | Compila y ejecuta en modo silencioso, sin mostrar los mensajes de compilación.                                 |
+| `cargo run --release`  | Compila y ejecuta con optimizaciones, en modo _release_.                                                       |
+| `cargo test`           | Ejecuta las pruebas del proyecto.                                                                              |
+| `cargo fmt`            | Aplica el formato estándar del lenguaje.                                                                       |
+| `cargo clippy`         | Analiza el código en busca de errores y de código poco idiomático.                                             |
 
 Los dos últimos comandos requieren los componentes `rustfmt` y `clippy`, que `rustup`
 instala por defecto con la cadena de herramientas estable.
@@ -209,11 +188,20 @@ compilación anterior, Cargo no lo recompila, lo que acelera el ciclo de desarro
     dialoguer = "0.12.0"
     ```
 
+!!! note "Qué es un _crate_"
+
+    Un _crate_ es la unidad de compilación y de distribución de Rust. El propio proyecto
+    es un _crate_, ya sea ejecutable o biblioteca, y las dependencias externas son
+    _crates_ publicados en [crates.io](https://crates.io/). Su papel es el mismo que el
+    de un paquete de Python instalado con pip desde PyPI, con la diferencia de que Cargo
+    los descarga y los compila al construir el proyecto. La sección `[dependencies]` del
+    `Cargo.toml` equivale a la lista de dependencias de un `pyproject.toml`.
+
 ### Perfiles de compilación
 
-El ejemplo anterior define dos perfiles de compilación, uno para el desarrollo y otro
-para las versiones finales del proyecto. Cada perfil determina cómo debe compilar Rust
-el código según el modo que se solicite.
+El archivo `Cargo.toml` del ejemplo define dos perfiles de compilación, uno para el
+desarrollo y otro para las versiones finales del proyecto. Cada perfil determina cómo
+debe compilar Rust el código según el modo que se solicite.
 
 El perfil `[profile.dev]` se aplica al ejecutar `cargo build` o `cargo run`. La opción
 `opt-level = 0` desactiva todas las optimizaciones del compilador. El código resultante
@@ -234,13 +222,6 @@ El perfil `[profile.release]` se aplica al ejecutar `cargo build --release` o
 - `strip = true` elimina del ejecutable final la información de depuración y la tabla de
   símbolos, lo que reduce de forma notable su tamaño en disco.
 
-!!! note "Qué es un _crate_"
-
-    Un _crate_ es la unidad de compilación de Rust. Puede tratarse de una dependencia
-    externa descargada desde [crates.io](https://crates.io/) o de un módulo propio del
-    proyecto. El compilador procesa cada _crate_ como un todo, y esa granularidad es la
-    que la optimización en tiempo de enlazado permite superar.
-
 ### Documentación
 
 Rust incluye una copia local de la documentación oficial que puede consultarse sin
@@ -256,37 +237,82 @@ instalada, se añade con el siguiente comando.
 
 ## Variables y constantes
 
+### Variables
+
 En Rust las variables se declaran con la palabra clave `let` y son **inmutables por
 defecto**. Esta decisión de diseño favorece la escritura de código más seguro y
 predecible, ya que obliga a ser explícito cuando se desea permitir la modificación de un
 valor. Para declarar una variable mutable se añade la palabra clave `mut` tras `let`.
 
-Las **constantes**, por su parte, se declaran con `const` y requieren siempre una
-anotación de tipo explícita. A diferencia de las variables inmutables, las constantes se
-evalúan en tiempo de compilación y no pueden declararse como mutables bajo ninguna
-circunstancia.
+!!! note "Sintaxis"
 
-???+ example "Variables mutables y constantes"
+    ```rust title="sintaxis_variables.rs" linenums="1"
+    let nombre_variable: tipo = valor;
+    let mut nombre_variable_mutable: tipo = valor;
+    ```
 
-    El siguiente programa modifica una variable mutable y declara una constante con su
-    tipo explícito.
+    La anotación de tipo es opcional cuando el compilador puede inferirlo a partir del
+    valor. Asignar un valor nuevo a una variable declarada sin `mut` produce un error de
+    compilación.
 
-    ```rust title="variables_mutables_constantes.rs" linenums="1"
+???+ example "Variable mutable"
+
+    El programa declara una variable inmutable y otra mutable, que se modifica tras su
+    declaración.
+
+    ```rust title="variable_mutable.rs" linenums="1"
     fn main() {
+        // Variable inmutable: no admite una segunda asignación
+        let limite: i32 = 10;
+
         // Variable mutable: permite modificar su valor
         let mut contador: i32 = 4;
         contador += 1;
-        println!("{}", contador);
 
-        // Constante: inmutable, tipo obligatorio, evaluada en compilación
-        const CONSTANTE: u8 = 6;
-        println!("{}", CONSTANTE);
+        println!("{} de {}", contador, limite);
     }
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
-    5
-    6
+    5 de 10
+    ```
+
+### Constantes
+
+Las **constantes** se declaran con `const` y requieren siempre una anotación de tipo
+explícita. A diferencia de las variables inmutables, se evalúan en tiempo de
+compilación, pueden declararse fuera de cualquier función y no admiten `mut` bajo
+ninguna circunstancia. Por convención, sus nombres se escriben en mayúsculas.
+
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_constantes.rs" linenums="1"
+    const NOMBRE_CONSTANTE: tipo = valor;
+    ```
+
+    El valor debe poder calcularse durante la compilación, de modo que puede ser un
+    literal o una expresión formada por literales y otras constantes.
+
+???+ example "Constantes globales y locales"
+
+    La primera constante se declara fuera de `main` y la segunda dentro de la función.
+    Ambas llevan su tipo y la segunda se calcula a partir de una expresión.
+
+    ```rust title="constantes.rs" linenums="1"
+    const LIMITE_INTENTOS: u8 = 3;
+
+    fn main() {
+        // Constante local: el tipo es obligatorio y el valor se evalúa en compilación
+        const SEGUNDOS_POR_HORA: u32 = 60 * 60;
+
+        println!("{}", LIMITE_INTENTOS);
+        println!("{}", SEGUNDOS_POR_HORA);
+    }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    3
+    3600
     ```
 
 ### _Shadowing_
@@ -360,9 +386,10 @@ el programa. Ocupan 64 bits en sistemas de 64 bits y 32 bits en sistemas de 32 b
     El comportamiento ante un desbordamiento aritmético (_overflow_) depende del modo de
     compilación. En modo _debug_ el compilador inserta comprobaciones que provocan un
     `panic!` en tiempo de ejecución, lo que detiene el programa e informa del problema.
-    En modo _release_ esas comprobaciones desaparecen y se aplica _wrapping_, de modo que el valor desborda de forma silenciosa y vuelve al inicio del rango, con resultados que pueden
-    ser inesperados. El mismo principio se aplica al _underflow_, cuando un valor
-    desciende por debajo del mínimo representable para su tipo.
+    En modo _release_ esas comprobaciones desaparecen y se aplica _wrapping_, de modo
+    que el valor desborda de forma silenciosa y vuelve al inicio del rango, con
+    resultados que pueden ser inesperados. El mismo principio se aplica al _underflow_,
+    cuando un valor desciende por debajo del mínimo representable para su tipo.
 
     Existe un caso distinto. Cuando la operación puede evaluarse durante la compilación,
     como en `let x: u8 = 255 + 1;`, `rustc` la rechaza directamente y no llega a generar
@@ -499,7 +526,7 @@ para cuando la función deba conservar el valor.
 
     ```rust title="cadenas_propias_prestadas.rs" linenums="1"
     fn longitud(texto: &str) -> usize {
-        return texto.chars().count();
+        texto.chars().count()
     }
 
     fn main() {
@@ -577,6 +604,135 @@ _pattern matching_.
     Punto de código de 'A': 65
     ```
 
+## Entrada y salida de datos
+
+### Entrada del usuario
+
+La entrada estándar se lee con `io::stdin().read_line()`, una función del módulo
+`std::io` que se importa con `use std::io;`. Recibe una referencia mutable a una
+`String` y añade a ella lo que el usuario escribe, **incluido el salto de línea final**.
+Devuelve un `Result` que indica si la lectura tuvo éxito, y `.expect()` detiene el
+programa con un mensaje si falló.
+
+El contenido llega siempre como texto. Para obtener otro tipo se elimina antes el salto
+de línea con `.trim()` y se convierte con `.parse()`, como se vio en la conversión de
+tipos.
+
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_entrada.rs" linenums="1"
+    use std::io;
+
+    let mut texto_leido: String = String::new();
+    io::stdin().read_line(&mut texto_leido).expect("mensaje_de_error");
+    let valor_convertido: tipo = texto_leido.trim().parse().expect("mensaje_de_error");
+    ```
+
+    La variable que recibe el texto debe ser mutable, porque `read_line` la modifica.
+    Cada llamada a `read_line` añade al contenido que ya tuviera la variable.
+
+???+ example "Leer datos del usuario"
+
+    ```rust title="leer_datos_usuario.rs" linenums="1"
+    use std::io;
+
+    fn main() {
+        let mut nombre: String = String::new();
+        println!("Introduce tu nombre: ");
+        io::stdin().read_line(&mut nombre).expect("Error de lectura");
+
+        // read_line conserva el salto de línea final, que trim elimina
+        println!("Sin trim: {:?}", nombre);
+        let nombre_limpio: &str = nombre.trim();
+        println!("Con trim: {:?}", nombre_limpio);
+
+        let mut entrada_edad: String = String::new();
+        println!("Introduce tu edad: ");
+        io::stdin().read_line(&mut entrada_edad).expect("Error de lectura");
+        let edad: u32 = entrada_edad.trim().parse().expect("La edad debe ser un número");
+
+        println!("Hola, {}. El año que viene tendrás {} años.", nombre_limpio, edad + 1);
+    }
+    ```
+
+    En la ejecución siguiente, el usuario escribe `Daniel` y `19`, cada valor en la
+    línea que sigue a su mensaje:
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Introduce tu nombre:
+    Daniel
+    Sin trim: "Daniel\n"
+    Con trim: "Daniel"
+    Introduce tu edad:
+    19
+    Hola, Daniel. El año que viene tendrás 20 años.
+    ```
+
+### Salida por pantalla
+
+La macro `println!` escribe una línea en la salida estándar, y `print!` hace lo mismo
+sin añadir el salto de línea final. Ambas reciben una cadena de formato con marcadores
+entre llaves `{}`, que se sustituyen por los valores que se pasan a continuación. El
+marcador `{}` muestra el valor en su forma legible para una persona, que no todos los
+tipos implementan. Las tuplas, los _arrays_ y los vectores carecen de ella y se muestran
+con `{:?}`, el formato de depuración.
+
+Desde la edición 2021, una variable también puede escribirse directamente entre las
+llaves, como en `{nombre}`. Tras los dos puntos del marcador se indica cómo se presenta
+el valor.
+
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_salida.rs" linenums="1"
+    println!("texto {} con marcadores", valor);
+    println!("texto con {nombre_variable}");
+    println!("valor formateado {:especificador}", valor);
+    ```
+
+    El especificador combina el relleno, la alineación, el ancho y la precisión. Los más
+    habituales son `.N` para fijar los decimales, `>N` para alinear a la derecha en un
+    ancho de `N` caracteres y `0N` para rellenar con ceros hasta ese ancho.
+
+???+ example "Formatos de salida"
+
+    ```rust title="formato_salida.rs" linenums="1"
+    fn main() {
+        let nombre: &str = "Daniel";
+        let pi: f64 = 3.14159265;
+        let tupla: (i32, &str) = (1, "uno");
+
+        // Marcador básico y variable capturada directamente en la cadena
+        println!("Hola, {}", nombre);
+        println!("Hola, {nombre}");
+
+        // Número de decimales
+        println!("Pi con 2 decimales: {:.2}", pi);
+
+        // Ancho mínimo con alineación a la derecha
+        println!("[{:>8}]", nombre);
+
+        // Ancho mínimo con relleno de ceros
+        println!("[{:05}]", 42);
+
+        // Formato de depuración para tipos sin representación de texto propia
+        println!("{:?}", tupla);
+
+        // print! no añade el salto de línea final
+        print!("Sin salto");
+        println!(" y con salto");
+    }
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola, Daniel
+    Hola, Daniel
+    Pi con 2 decimales: 3.14
+    [  Daniel]
+    [00042]
+    (1, "uno")
+    Sin salto y con salto
+    ```
+
 ## Tipos compuestos
 
 ### Tuplas
@@ -599,7 +755,7 @@ funciones que no devuelven nada de forma explícita.
     ```rust title="acceso_destructuring_tuplas.rs" linenums="1"
     fn calcular_distancia(coord_1: (f32, f32), coord_2: (f32, f32)) -> f32 {
         // Distancia euclídea: se elevan al cuadrado las diferencias, no las coordenadas
-        return ((coord_2.0 - coord_1.0).powi(2) + (coord_2.1 - coord_1.1).powi(2)).sqrt();
+        ((coord_2.0 - coord_1.0).powi(2) + (coord_2.1 - coord_1.1).powi(2)).sqrt()
     }
 
     fn main() {
@@ -700,6 +856,19 @@ parámetro requiere una anotación de tipo explícita. El valor de retorno puede
 especificarse mediante la palabra clave `return` o, de forma idiomática en Rust,
 omitiendo el punto y coma en la última expresión del cuerpo.
 
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_funciones.rs" linenums="1"
+    fn nombre_funcion(primer_parametro: tipo, segundo_parametro: tipo) -> tipo_retorno {
+        cuerpo_de_la_funcion
+        expresion_de_retorno
+    }
+    ```
+
+    Los parámetros y el tipo de retorno son opcionales. Una función sin `->` devuelve la
+    _unit_ (`()`). La última expresión del cuerpo, escrita sin punto y coma, es el valor
+    que devuelve la función.
+
 La macro `dbg!` resulta especialmente útil durante el desarrollo, ya que imprime el
 archivo, la línea y el valor de una expresión en la salida de error estándar, lo que
 facilita la depuración sin necesidad de configurar un depurador completo.
@@ -793,6 +962,21 @@ con la particularidad de que puede utilizarse como expresión para asignar valor
 directamente. Las condiciones no requieren paréntesis, aunque las llaves que delimitan
 cada bloque son obligatorias.
 
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_condicionales.rs" linenums="1"
+    if primera_condicion {
+        bloque_si_se_cumple_la_primera
+    } else if segunda_condicion {
+        bloque_si_se_cumple_la_segunda
+    } else {
+        bloque_si_no_se_cumple_ninguna
+    }
+    ```
+
+    Solo el `if` es obligatorio. Cada condición debe ser de tipo `bool`, ya que Rust no
+    convierte otros tipos de forma implícita.
+
 ???+ example "`if`/`else` como sentencia y como expresión"
 
     El programa lee una línea de la entrada estándar y utiliza `if` tanto para decidir
@@ -840,6 +1024,19 @@ posibles, lo que evita olvidos al tratar tipos con un número cerrado de variant
 comprobación de exhaustividad es la razón por la que `match` resulta más seguro que una
 cadena de condicionales.
 
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_match.rs" linenums="1"
+    match valor_a_comparar {
+        primer_patron => expresion_uno,
+        segundo_patron => expresion_dos,
+        _ => expresion_por_defecto,
+    }
+    ```
+
+    Cada brazo asocia un patrón con una expresión mediante `=>`. El guion bajo `_`
+    coincide con cualquier valor y se coloca al final para cubrir los casos restantes.
+
 El método `.cmp()` de los tipos numéricos ilustra bien el mecanismo. Devuelve un valor
 del tipo `Ordering`, cuyas tres variantes son `Ordering::Less`, `Ordering::Equal` y
 `Ordering::Greater`, de modo que un `match` sobre su resultado debe tratar las tres.
@@ -885,6 +1082,25 @@ repetición infinita que solo se interrumpe mediante `break`. El bucle `while` e
 condición antes de cada iteración y continúa mientras esta sea verdadera. El bucle `for`
 itera sobre los elementos de un iterador y constituye la forma más idiomática y segura
 de recorrer colecciones.
+
+!!! note "Sintaxis"
+
+    ```rust title="sintaxis_bucles.rs" linenums="1"
+    loop {
+        bloque_que_se_repite
+    }
+
+    while condicion {
+        bloque_mientras_se_cumpla_la_condicion
+    }
+
+    for elemento in iterador {
+        bloque_para_cada_elemento
+    }
+    ```
+
+    Dentro de cualquiera de los tres, `break` interrumpe el bucle y `continue` pasa a la
+    iteración siguiente.
 
 Cuando se trabaja con bucles anidados, Rust permite asignar etiquetas (_labels_) a cada
 bucle mediante la sintaxis `'nombre_etiqueta:`. Estas etiquetas posibilitan el uso de
@@ -976,7 +1192,7 @@ Rust.
         println!("Introduce un valor: ");
         let mut entrada = String::new();
         io::stdin().read_line(&mut entrada).expect("Error de lectura");
-        return entrada.trim().parse().expect("No es un valor válido");
+        entrada.trim().parse().expect("No es un valor válido")
     }
 
     fn main() {
@@ -1107,7 +1323,8 @@ metadatos como el contenido al que apuntan.
         // Move: `palabra` queda invalidada
         let otra = palabra;
         println!("otra: {}", otra);
-        // println!("{}", palabra); // Error de compilación: valor movido
+        // Error de compilación: valor movido
+        // println!("{}", palabra);
 
         // Clone: copia profunda del contenido en el heap
         let texto: String = String::from("Prueba");
@@ -1173,7 +1390,7 @@ al igual que las variables.
 
     ```rust title="referencias_inmutables_mutables.rs" linenums="1"
     fn normalizar_texto(texto: &str) -> String {
-        return texto.to_lowercase();
+        texto.to_lowercase()
     }
 
     fn agregar_texto(texto: &mut String) {
@@ -1239,7 +1456,8 @@ referencia.
     // Error de compilación: dangling reference
     // fn crear_texto() -> &String {
     //     let s = String::from("hola");
-    //     &s // `s` se libera al salir de la función
+    //     // `s` se libera al salir de la función
+    //     &s
     // }
 
     // Correcto: se devuelve el ownership
@@ -1278,7 +1496,7 @@ eficiente para el procesamiento de secuencias.
 
     ```rust title="obtener_slice_array.rs" linenums="1"
     fn slice_lista(lista: &[i32], inicio: usize, fin: usize) -> &[i32] {
-        return &lista[inicio..fin];
+        &lista[inicio..fin]
     }
 
     fn main() {

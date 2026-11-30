@@ -33,7 +33,3 @@ Todos los _crates_ de la tabla se declaran como dependencia en la sección
     _crates_ pueden quedar obsoletos o ser reemplazados por alternativas mejores, de
     modo que revisar el estado del proyecto antes de adoptarlo es una precaución
     razonable.
-
-Para conocer cómo se declaran estos _crates_ en el archivo `Cargo.toml` y cómo se
-compila el proyecto, puede consultarse el capítulo de
-[fundamentos](section_1_fundamentals.md).

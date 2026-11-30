@@ -111,7 +111,7 @@ o escalar de forma automática en función de la demanda.
 aprendizaje automático sobre un clúster. Su inicialización comprueba previamente si ya
 existe una sesión activa:
 
-```python linenums="1"
+```python title="clusteres_procesamiento_distribuido.py" linenums="1"
 import ray
 
 # Se cierra cualquier sesión previa antes de inicializar

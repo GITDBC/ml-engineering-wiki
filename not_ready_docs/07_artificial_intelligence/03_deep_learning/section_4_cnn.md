@@ -206,7 +206,7 @@ termina con un _Global Average Pooling_ y una capa lineal como cabeza.
     El ejemplo imprime la forma del tensor tras cada capa para un lote sintético de 8
     imágenes RGB de 32 × 32 píxeles y cuenta los parámetros de la primera convolución.
 
-    ```python linenums="1"
+    ```python title="formas_parametros_cnn_pequena.py" linenums="1"
     import torch
     from torch import nn
 
@@ -247,7 +247,7 @@ termina con un _Global Average Pooling_ y una capa lineal como cabeza.
     print(f"Parámetros de la primera capa: {n_parametros}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Entrada           (8, 3, 32, 32)
     Conv2d            (8, 10, 32, 32)
     ReLU              (8, 10, 32, 32)
@@ -338,7 +338,7 @@ de aprendizaje menor (_fine-tuning_).
     y comprueba qué parámetros se actualizan en cada fase con un lote sintético de 4
     imágenes de 224 × 224.
 
-    ```python linenums="1"
+    ```python title="transferencia_resnet18.py" linenums="1"
     import torch
     from torch import nn, optim
     from torchvision.models import resnet18
@@ -404,7 +404,7 @@ de aprendizaje menor (_fine-tuning_).
     print(f"layer4 cambia: {paso_entrenamiento(modelo, optimizador)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Parámetros totales: 11689512
     Entrenables con la cabeza nueva: 1539
     layer4 cambia: False
@@ -466,7 +466,7 @@ j)$.
     El ejemplo implementa ambos módulos y comprueba que conservan la forma del tensor.
     También muestra su coste en parámetros para 64 canales y $r = 16$.
 
-    ```python linenums="1"
+    ```python title="bloques_cbam.py" linenums="1"
     import torch
     from torch import nn
 
@@ -553,7 +553,7 @@ j)$.
         print(f"{nombre}: forma={tuple(y.shape)}, parámetros={parametros(modulo)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     SE: forma=(4, 64, 32, 32), parámetros=580
     CBAM: forma=(4, 64, 32, 32), parámetros=679
     ```
@@ -600,7 +600,7 @@ regiones.
     con `torchvision.ops.box_iou`, y aplica `torchvision.ops.nms` a tres cajas con sus
     puntuaciones de clase.
 
-    ```python linenums="1"
+    ```python title="iou_supresion_no_maximos.py" linenums="1"
     import torch
     from torchvision.ops import box_iou, nms
 
@@ -645,7 +645,7 @@ regiones.
     print(f"Índices conservados: {conservadas}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     IoU manual: 0.6807
     IoU de torchvision: 0.6807
     Puntuaciones: tensor([0.8550, 0.7200, 0.5600])
@@ -812,7 +812,7 @@ normalizar) para que la métrica sea comparable entre épocas. En `torchvision`,
     El ejemplo define un _pipeline_ de entrenamiento y otro de validación y los aplica a
     una imagen sintética `uint8` con forma (canales, alto, ancho).
 
-    ```python linenums="1"
+    ```python title="aumentacion_datos_transforms_v2.py" linenums="1"
     import torch
     from torchvision.transforms import v2
 
@@ -864,7 +864,7 @@ normalizar) para que la métrica sea comparable entre épocas. En `torchvision`,
     print(f"Validación repetible: {igual_validacion}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     original: forma=(3, 64, 64), tipo=torch.uint8, rango=(0.00, 255.00)
     entrenamiento: forma=(3, 32, 32), tipo=torch.float32, rango=(-0.91, 0.59)
     validación: forma=(3, 32, 32), tipo=torch.float32, rango=(-0.62, 0.62)
@@ -980,7 +980,7 @@ imagen nula, una versión desenfocada de la entrada o ruido aleatorio.
     cuadrado a la izquierda. La métrica es la fracción de la atribución total que cae
     dentro del cuadrado, que ocupa el 6,2 % de la imagen.
 
-    ```python linenums="1"
+    ```python title="comparacion_metodos_sobre_tarea.py" linenums="1"
     import torch
     import torch.nn.functional as F
     from torch import nn
@@ -1089,7 +1089,7 @@ imagen nula, una versión desenfocada de la entrada o ruido aleatorio.
         print(f"{nombre}: {proporcion(metodo(imagen)):.3f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Superficie del cuadrado: 0.062
     Saliencia: 0.249
     Grad-CAM: 0.484

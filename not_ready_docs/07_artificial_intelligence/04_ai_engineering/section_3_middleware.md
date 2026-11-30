@@ -71,7 +71,7 @@ ejemplo para usar uno más barato en los primeros turnos y uno más potente cuan
 historial se alarga. La petición es inmutable, por lo que se genera una copia modificada
 con `request.override(...)`. Los modelos se instancian una sola vez, fuera del gancho.
 
-```python linenums="1"
+```python title="modelo_prompt_dinamicos.py" linenums="1"
 from collections.abc import Callable
 
 from langchain.agents import create_agent
@@ -107,7 +107,7 @@ contestó realmente, y conviene consultarlos para comprobar que el cambio se pro
 _system prompt_ admite el mismo tratamiento mediante `@dynamic_prompt`, que devuelve el
 texto a partir de la petición y del contexto de ejecución definido con `context_schema`.
 
-```python linenums="1"
+```python title="modelo_prompt_dinamicos_2.py" linenums="1"
 from dataclasses import dataclass
 
 from langchain.agents import create_agent
@@ -172,7 +172,7 @@ contienen el contexto inmediato. El gancho `before_model` sustituye el historial
 devolviendo un `RemoveMessage` con el identificador especial `REMOVE_ALL_MESSAGES`,
 seguido de los mensajes que se mantienen.
 
-```python linenums="1"
+```python title="recorte_historial.py" linenums="1"
 from typing import Any
 
 from langchain.agents import AgentState
@@ -208,7 +208,7 @@ umbral que lo dispara (`trigger`), la cantidad de mensajes recientes que se cons
 intactos (`keep`) y la plantilla del _prompt_ de resumen, que debe incluir el marcador
 `{messages}`.
 
-```python linenums="1"
+```python title="resumen_automatico.py" linenums="1"
 from langchain.agents import create_agent
 from langchain.agents.middleware import SummarizationMiddleware
 from langchain.messages import HumanMessage
@@ -269,7 +269,7 @@ transporta la decisión humana.
 | `reject`  | No se ejecuta y el modelo recibe el motivo del rechazo.         |
 | `respond` | No se ejecuta y la persona aporta el resultado que habría dado. |
 
-```python linenums="1"
+```python title="aprobacion_humana.py" linenums="1"
 from langchain.agents import create_agent
 from langchain.agents.middleware import HumanInTheLoopMiddleware
 from langchain.messages import HumanMessage

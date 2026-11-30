@@ -101,7 +101,7 @@ escritores, por lo que escribir un entero de cuatro bytes nunca queda partido.
     Se cierra el único extremo de lectura y se ignora `SIGPIPE`. La escritura devuelve
     `-1` con `errno` igual a `EPIPE`, cuyo texto es `Broken pipe`.
 
-    ```c linenums="1"
+    ```c title="escribir_tuberia_sin_lectores.c" linenums="1"
     #include <errno.h>
     #include <signal.h>
     #include <stdio.h>
@@ -127,7 +127,7 @@ escritores, por lo que escribir un entero de cuatro bytes nunca queda partido.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     write falló: Broken pipe
     ```
 
@@ -144,7 +144,7 @@ Los valores de retorno de `readn` permiten distinguir tres casos. Un valor igual
 indica éxito, un valor menor indica que el otro extremo cerró antes de enviar todo y
 `-1` indica un error.
 
-```c linenums="1"
+```c title="funciones_readn_writen.c" linenums="1"
 #ifndef IO_UTIL_H
 #define IO_UTIL_H
 
@@ -225,7 +225,7 @@ sección siguiente.
     de lectura, porque un valor negativo o demasiado grande desbordaría el destino. El
     terminador `'\0'` lo añade el receptor, ya que no viaja por el canal.
 
-    ```c linenums="1"
+    ```c title="envio_campos_longitud_variable.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <string.h>
@@ -297,7 +297,7 @@ sección siguiente.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     El usuario es: ana lopez
     La clave es: 123456
     ```
@@ -340,7 +340,7 @@ Cuando el escritor cierra, el lector recibe `read` igual a 0 y termina.
     escritor abre la FIFO. `cat` abre la FIFO, lee por bloques y vuelca el contenido
     hasta el final.
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     mkfifo mi_fifo
     # Lector: se bloquea hasta que alguien escriba
     cat mi_fifo &
@@ -350,7 +350,7 @@ Cuando el escritor cierra, el lector recibe `read` igual a 0 y termina.
     rm mi_fifo
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     mensaje por la FIFO
     ```
 
@@ -381,7 +381,7 @@ salida de `echo` a un archivo.
     un archivo. El padre espera al hijo y se convierte en `cat` para mostrar el
     resultado.
 
-    ```c linenums="1"
+    ```c title="redireccion_salida_estandar_archivo.c" linenums="1"
     #include <fcntl.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -422,7 +422,7 @@ salida de `echo` a un archivo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     El archivo contiene:
     texto redirigido
     ```
@@ -438,7 +438,7 @@ estándar al extremo de lectura y ejecuta `sort`.
     también. Si algún extremo de escritura quedara abierto, `sort` no recibiría nunca el
     final de la entrada y el programa no terminaría.
 
-    ```c linenums="1"
+    ```c title="equivalente_canalizacion_shell.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <sys/wait.h>
@@ -491,7 +491,7 @@ estándar al extremo de lectura y ejecuta `sort`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     a
     b
     c

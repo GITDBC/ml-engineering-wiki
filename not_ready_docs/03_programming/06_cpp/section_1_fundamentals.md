@@ -90,7 +90,7 @@ caracteres que no se pueden escribir directamente.
 
     El programa escribe dos líneas por la salida estándar.
 
-    ```cpp linenums="1"
+    ```cpp title="primer_programa.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -104,7 +104,7 @@ caracteres que no se pueden escribir directamente.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Hola, mundo
     Primera línea
     Segunda línea
@@ -131,7 +131,7 @@ El compilador de referencia en Linux es **g++**, la interfaz de GCC (_GNU Compil
 Collection_) para C++. La compilación y la ejecución de un programa se resumen en dos
 órdenes:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 g++ -std=c++17 -Wall -Wextra -o programa programa.cpp
 ./programa
 ```
@@ -155,7 +155,7 @@ cada uno como un fallo. Un error de sintaxis típico es olvidar un `;`. El compi
 suele informar de la línea siguiente a la que contiene la falta, porque es allí donde
 deja de tener sentido la sentencia.
 
-```cpp linenums="1"
+```cpp title="compilacion_g.cpp" linenums="1"
 #include <iostream>
 
 using namespace std;
@@ -167,7 +167,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 programa.cpp: In function ‘int main()’:
 programa.cpp:7:5: error: expected ‘,’ or ‘;’ before ‘cout’
     7 |     cout << x << endl;
@@ -210,7 +210,7 @@ permite comprobarlos en cada plataforma.
 
     El programa muestra el tamaño de cada tipo y los límites de `int` y `unsigned`.
 
-    ```cpp linenums="1"
+    ```cpp title="tamano_rango_tipos.cpp" linenums="1"
     #include <iostream>
     #include <limits>
 
@@ -235,7 +235,7 @@ permite comprobarlos en cada plataforma.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     char: 1
     bool: 1
     short: 2
@@ -267,7 +267,7 @@ y `1.222e-3` a $1{,}222 \cdot 10^{-3}$.
     El programa declara variables de los tipos fundamentales con distintas formas de
     inicialización.
 
-    ```cpp linenums="1"
+    ```cpp title="declaraciones.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -299,7 +299,7 @@ y `1.222e-3` a $1{,}222 \cdot 10^{-3}$.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     25 0 1.75 D 1
     59.97 3000 0.001222
     ```
@@ -321,7 +321,7 @@ y `'a' + k` obtiene la letra de índice `k`.
 
     El programa recorre las conversiones que más sorprenden a quien empieza.
 
-    ```cpp linenums="1"
+    ```cpp title="conversiones_desbordamiento_truncamiento.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -353,7 +353,7 @@ y `'a' + k` obtiene la letra de índice `k`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     100000000
     -7936
     3
@@ -385,7 +385,7 @@ rechaza cualquier intento de modificarlo. Cuando el valor se conoce al compilar,
 tamaño de un _array_, se usa `constexpr`. Ambos son preferibles a la directiva
 `#define`, que sustituye texto sin comprobar tipos ni ámbitos.
 
-```cpp linenums="1"
+```cpp title="constantes.cpp" linenums="1"
 #include <iostream>
 
 using namespace std;
@@ -398,7 +398,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 programa.cpp: In function ‘int main()’:
 programa.cpp:7:8: error: assignment of read-only variable ‘pi’
     7 |     pi = 3.0;
@@ -434,7 +434,7 @@ El formato de los números se controla con manipuladores de `<iomanip>` y de
     Con la entrada `19.99 3`, el programa lee un precio y una cantidad y muestra el
     total con dos decimales y una columna alineada.
 
-    ```cpp linenums="1"
+    ```cpp title="lectura_formato.cpp" linenums="1"
     #include <iomanip>
     #include <iostream>
 
@@ -457,7 +457,7 @@ El formato de los números se controla con manipuladores de `<iomanip>` y de
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Precio y unidades: Total: 59.97 euros
          19.99     3
     ```
@@ -486,7 +486,7 @@ lectura ha fallado o la entrada ha terminado.
     Con las líneas `abc` y `42` como entrada, el programa detecta el texto no numérico,
     limpia el flujo y lee después el número correcto.
 
-    ```cpp linenums="1"
+    ```cpp title="recuperacion_tras_lectura_fallida.cpp" linenums="1"
     #include <iostream>
     #include <limits>
 
@@ -512,7 +512,7 @@ lectura ha fallado o la entrada ha terminado.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Número: Entrada no numérica, valor leído: 0
     Otro número: Leído: 42
     ```
@@ -528,7 +528,7 @@ una numérica.
 
     Con las líneas `25` y `Ana Pérez` como entrada, el programa pierde el nombre.
 
-    ```cpp linenums="1"
+    ```cpp title="salto_linea_pendiente.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -549,7 +549,7 @@ una numérica.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Edad: Nombre: Edad=25 nombre=[]
     ```
 
@@ -595,7 +595,7 @@ expresión.
 
     El programa evalúa expresiones aritméticas, de incremento y lógicas.
 
-    ```cpp linenums="1"
+    ```cpp title="precedencia_restos_cortocircuito.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -629,7 +629,7 @@ expresión.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     3
     -3 -1 1
     5 6
@@ -693,7 +693,7 @@ llaves, incluso con una sola sentencia, porque evitan errores al añadir código
     menor a mayor y cada una comprueba solo el límite superior, porque las anteriores ya
     descartaron los valores menores.
 
-    ```cpp linenums="1"
+    ```cpp title="clasificacion_tramos.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -720,7 +720,7 @@ llaves, incluso con una sola sentencia, porque evitan errores al añadir código
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Nota final: 7.95 -> notable
     ```
 
@@ -745,7 +745,7 @@ contempla.
     días del mes mediante `switch`. Un año es bisiesto si es múltiplo de 400, o múltiplo
     de 4 pero no de 100.
 
-    ```cpp linenums="1"
+    ```cpp title="dias_mes.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -789,7 +789,7 @@ contempla.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Mes y año: Días: 29
     ```
 
@@ -821,7 +821,7 @@ como la suma o el producto.
     El programa suma los números del 1 al 5 con cada bucle y, a continuación, muestra
     los impares menores que 8 con `continue` y `break`.
 
-    ```cpp linenums="1"
+    ```cpp title="tres_formas_bucle.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -868,7 +868,7 @@ como la suma o el producto.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     15 15 15
     1 3 5 7
     ```
@@ -885,7 +885,7 @@ debe contarse ni sumarse. Combinar la lectura con la condición, como en
     Con la entrada `4 8 6 0`, el programa calcula la media de los valores anteriores al
     cero. La comprobación de `contador == 0` evita una división por cero.
 
-    ```cpp linenums="1"
+    ```cpp title="media_hasta_centinela.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -912,7 +912,7 @@ debe contarse ni sumarse. Combinar la lectura con la condición, como en
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Valores terminados en 0: Media de 3 valores: 6
     ```
 
@@ -926,7 +926,7 @@ completo en cada vuelta del externo.
 
     El programa escribe una tabla de 4 por 4 con una columna de ancho fijo.
 
-    ```cpp linenums="1"
+    ```cpp title="tabla_multiplicar.cpp" linenums="1"
     #include <iomanip>
     #include <iostream>
 
@@ -946,7 +946,7 @@ completo en cada vuelta del externo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
        1   2   3   4
        2   4   6   8
        3   6   9  12
@@ -974,7 +974,7 @@ que compara antes de decrementar.
 
     El programa recorre cuatro posiciones en orden inverso con las dos alternativas.
 
-    ```cpp linenums="1"
+    ```cpp title="descenso_indice_sin_signo.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -998,7 +998,7 @@ que compara antes de decrementar.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     3 2 1 0
     3 2 1 0
     ```

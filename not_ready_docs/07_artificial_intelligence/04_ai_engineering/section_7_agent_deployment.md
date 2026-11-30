@@ -50,14 +50,14 @@ de un servidor con dos rutas. Una abre una conversación y devuelve su identific
 hace de `thread_id`. La otra recibe un mensaje y devuelve la respuesta en _streaming_.
 Ambas exigen una clave de API en la cabecera `X-API-Key`.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 uv add "fastapi[standard]==0.165.0" httpx
 ```
 
 El esquema del mensaje se declara con Pydantic, que FastAPI utiliza para validar la
 entrada, y el agente se crea una sola vez, al importar el módulo.
 
-```python linenums="1" title="formatos.py"
+```python title="formatos.py" linenums="1"
 from pydantic import BaseModel, Field
 
 
@@ -68,7 +68,7 @@ class Mensaje(BaseModel):
     texto: str = Field(min_length=1, max_length=4000)
 ```
 
-```python linenums="1" title="agente.py"
+```python title="agente.py" linenums="1"
 from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
@@ -86,7 +86,7 @@ constante para no filtrar información por la duración de la comparación. La r
 construye con un generador asíncrono que emite los fragmentos del modelo conforme
 llegan, filtrados por nodo para no incluir pasos internos.
 
-```python linenums="1" title="rutas.py"
+```python title="rutas.py" linenums="1"
 import os
 import secrets
 import uuid
@@ -147,7 +147,7 @@ async def chat(mensaje: Mensaje) -> StreamingResponse:
     return StreamingResponse(tokens(mensaje), media_type="text/plain")
 ```
 
-```python linenums="1" title="servidor.py"
+```python title="servidor.py" linenums="1"
 from fastapi import FastAPI
 
 from rutas import router
@@ -161,7 +161,7 @@ El servidor se arranca con `uvicorn servidor:app --port 8000`, tras exportar la 
 chatear, imprimiendo cada trozo de la respuesta según llega gracias al _streaming_ de
 `httpx`.
 
-```python linenums="1" title="cliente.py"
+```python title="cliente.py" linenums="1"
 import asyncio
 import os
 
@@ -229,7 +229,7 @@ Como el servidor gestiona la persistencia, el grafo se exporta **sin** `checkpoi
 El archivo `langgraph.json` indica dónde están las dependencias y qué variable contiene
 cada grafo.
 
-```python linenums="1" title="grafo.py"
+```python title="grafo.py" linenums="1"
 from deepagents import create_deep_agent
 
 from modelos import crear_modelo
@@ -240,7 +240,7 @@ agente = create_deep_agent(
 )
 ```
 
-```json linenums="1" title="langgraph.json"
+```json title="langgraph.json" linenums="1"
 {
     "dependencies": ["."],
     "graphs": { "agente": "./grafo.py:agente" },
@@ -248,7 +248,7 @@ agente = create_deep_agent(
 }
 ```
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 uv add "langgraph-cli[inmem]"
 uv run langgraph dev
 ```
@@ -260,7 +260,7 @@ del proceso del agente principal. Se declaran con un diccionario que, en lugar d
 modelo y herramientas, indica el grafo remoto, y utilizan el SDK de LangGraph para
 comunicarse con él.
 
-```python linenums="1"
+```python title="subagentes_asincronos.py" linenums="1"
 from deepagents import create_deep_agent
 
 from modelos import crear_modelo

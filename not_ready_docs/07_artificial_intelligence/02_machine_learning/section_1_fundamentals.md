@@ -135,7 +135,7 @@ de la clase $i$, y la operación inversa se obtiene con `argmax` sobre cada fila
     El ejemplo codifica seis etiquetas con tres categorías y recupera los índices
     originales.
 
-    ```python linenums="1"
+    ```python title="codificacion_one_hot_inversa.py" linenums="1"
     import numpy as np
 
 
@@ -173,7 +173,7 @@ de la clase $i$, y la operación inversa se obtiene con `argmax` sobre cada fila
     print(decodificar_one_hot(y_one_hot))
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     [[1. 0. 0.]
      [0. 0. 1.]
      [0. 1. 0.]

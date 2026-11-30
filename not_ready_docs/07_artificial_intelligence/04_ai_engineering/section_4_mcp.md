@@ -67,11 +67,11 @@ servidor MCP mediante decoradores. El nombre, la descripción y los argumentos d
 herramienta se infieren de la firma y del _docstring_, por lo que valen las mismas
 recomendaciones de documentación que para una herramienta de LangChain.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 uv add fastmcp
 ```
 
-```python linenums="1" title="servidor_mcp.py"
+```python title="servidor_mcp.py" linenums="1"
 from pathlib import Path
 
 from fastmcp import FastMCP
@@ -126,7 +126,7 @@ FastMCP incluye un cliente que, si recibe el objeto del servidor en lugar de una
 dirección, lo ejecuta **en memoria** y evita lanzar procesos o abrir puertos. Es la
 forma más cómoda de probar un servidor antes de conectarlo a un agente.
 
-```python linenums="1" title="cliente_mcp.py"
+```python title="cliente_mcp.py" linenums="1"
 import asyncio
 
 from fastmcp import Client
@@ -154,7 +154,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Herramientas: ['suma']
 suma(2, 3) = 5
 Recursos: ['resource://readme']
@@ -168,7 +168,7 @@ lo que se envuelven en una `StructuredTool` que reutiliza el nombre, la descripc
 esquema de argumentos publicados por el servidor y delega la ejecución en el cliente. Al
 ser la llamada asíncrona, el agente se invoca con `ainvoke`.
 
-```python linenums="1" title="agente_mcp.py"
+```python title="agente_mcp.py" linenums="1"
 import asyncio
 
 from fastmcp import Client
@@ -233,7 +233,7 @@ filtrar la lista antes de entregarla al agente: el modelo no puede usar lo que i
 que existe. Además, el envoltorio debe convertir los errores de la herramienta en texto,
 para que el modelo los lea y pueda reaccionar en lugar de abortar la ejecución.
 
-```python linenums="1"
+```python title="servidores_remotos_filtrado.py" linenums="1"
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 from langchain_core.tools import BaseTool, StructuredTool

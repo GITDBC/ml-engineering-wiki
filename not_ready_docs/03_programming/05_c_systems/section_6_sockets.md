@@ -156,7 +156,7 @@ orden de red.
     El programa muestra los bytes de un entero en el orden del equipo y en el de red, y
     compara el tamaño de una estructura con la suma de sus campos.
 
-    ```c linenums="1"
+    ```c title="orden_bytes_relleno_estructura.c" linenums="1"
     #include <arpa/inet.h>
     #include <stddef.h>
     #include <stdint.h>
@@ -194,10 +194,18 @@ orden de red.
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    host       0D 0C 0B 0A
+    red        0A 0B 0C 0D
+    sizeof(struct Mensaje) = 12
+    campos: 2 + 1 + 4 + 1 + 2 = 10 bytes
+    offsetof(longitud) = 4
+    ```
+
     La salida corresponde a un procesador x86-64 con GCC, que es _little-endian_. En una
     arquitectura _big-endian_ las dos primeras líneas serían idénticas.
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     host       0D 0C 0B 0A
     red        0A 0B 0C 0D
     sizeof(struct Mensaje) = 12
@@ -213,7 +221,7 @@ se usa en su lugar `struct sockaddr_in`, con los campos preparados para la IP y 
 puerto, y se convierte al tipo genérico con un _cast_ al llamar a las funciones. Su
 definición simplificada es la siguiente:
 
-```c linenums="1"
+```c title="direcciones_socket.c" linenums="1"
 struct in_addr {
     uint32_t s_addr;
 };
@@ -262,7 +270,7 @@ La tabla resume las llamadas que se utilizan en el resto del capítulo. Todas de
 Los ejemplos comparten unas pocas cabeceras pequeñas y cada programa se compila por
 separado, con las cabeceras en el mismo directorio:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 gcc -Wall -Wextra -o servidor_eco servidor_eco.c
 ```
 
@@ -285,7 +293,7 @@ de un servidor que atiende por todas las interfaces.
     Las funciones se declaran `static inline` para que cada programa pueda incluir la
     cabecera sin errores de enlace ni avisos por funciones no usadas.
 
-    ```c linenums="1"
+    ```c title="cabecera_red_h.c" linenums="1"
     #ifndef RED_H
     #define RED_H
 
@@ -344,7 +352,7 @@ mismo que `AF_INET`. El `bind` es obligatorio en el servidor, porque el puerto d
 conocido por los clientes, y opcional en el cliente. Los datagramas se envían con
 `sendto` y se reciben con `recvfrom`:
 
-```c linenums="1"
+```c title="sockets_udp.c" linenums="1"
 ssize_t sendto(int sd, const void *datos, size_t longitud, int opciones,
                const struct sockaddr *destino, socklen_t longitud_dir);
 
@@ -368,7 +376,7 @@ un plazo de espera y un reenvío.
     El servidor vincula el puerto, recibe datagramas de cualquier cliente y devuelve
     cada uno a la dirección de la que procede, que muestra por pantalla.
 
-    ```c linenums="1"
+    ```c title="servidor_eco_udp.c" linenums="1"
     #include <unistd.h>
     #include "red.h"
 
@@ -431,7 +439,7 @@ un plazo de espera y un reenvío.
     UDP no avisa de las pérdidas, configura un plazo de dos segundos con la opción
     `SO_RCVTIMEO`, para que `recvfrom` no quede bloqueado si el servidor no responde.
 
-    ```c linenums="1"
+    ```c title="cliente_eco_udp.c" linenums="1"
     #include <sys/time.h>
     #include <unistd.h>
     #include "red.h"
@@ -487,21 +495,21 @@ un plazo de espera y un reenvío.
 Con el servidor en segundo plano, el cliente se ejecuta con dos líneas. El fin de la
 entrada termina el programa:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ./servidor_udp 5052 &
 printf 'hola udp\nsegundo\n' | ./cliente_udp 127.0.0.1 5052
 ```
 
 El cliente muestra los ecos recibidos:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Eco: hola udp
 Eco: segundo
 ```
 
 El servidor registra el origen y el tamaño de cada datagrama:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Datagrama de 127.0.0.1 (8 bytes)
 Datagrama de 127.0.0.1 (7 bytes)
 ```
@@ -509,7 +517,7 @@ Datagrama de 127.0.0.1 (7 bytes)
 Si el servidor no está en marcha, el cliente envía el datagrama sin error y, pasados dos
 segundos, informa de que no hay respuesta:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Sin respuesta del servidor (pérdida o servidor caído)
 ```
 
@@ -571,7 +579,7 @@ conexiones anteriores en el sistema.
     La función crea el _socket_ de conexiones y lo deja escuchando. Termina el programa
     si algún paso falla, ya que un servidor sin _socket_ no tiene nada que hacer.
 
-    ```c linenums="1"
+    ```c title="funcion_crearescucha.c" linenums="1"
     #ifndef ESCUCHA_H
     #define ESCUCHA_H
 
@@ -656,7 +664,7 @@ Cliente y servidor comparten la lógica en la cabecera `protocolo.h`.
     cualquier longitud que no quepa en el _buffer_ y distingue el cierre limpio del
     error.
 
-    ```c linenums="1"
+    ```c title="envio_recepcion_mensajes_longitud.c" linenums="1"
     #ifndef PROTOCOLO_H
     #define PROTOCOLO_H
 
@@ -731,7 +739,7 @@ en los servidores iterativo y concurrente.
     La función lee mensajes hasta que el cliente cierra la conexión y envía cada uno de
     vuelta.
 
-    ```c linenums="1"
+    ```c title="dialogo_eco_cliente.c" linenums="1"
     #ifndef ECO_H
     #define ECO_H
 
@@ -765,7 +773,7 @@ uno en uno.
     Cada vuelta del bucle acepta un cliente, ejecuta el diálogo completo y cierra el
     _socket_ de datos antes de aceptar el siguiente.
 
-    ```c linenums="1"
+    ```c title="servidor_eco_tcp_iterativo.c" linenums="1"
     #include <unistd.h>
     #include "eco.h"
     #include "escucha.h"
@@ -804,7 +812,7 @@ uno en uno.
     El cliente se conecta y envía cada línea como un mensaje con cabecera de longitud.
     Termina con el fin de la entrada.
 
-    ```c linenums="1"
+    ```c title="cliente_eco_tcp.c" linenums="1"
     #include <unistd.h>
     #include "protocolo.h"
 
@@ -844,12 +852,12 @@ Con el servidor en segundo plano, el cliente mantiene el siguiente diálogo. La 
 vacía viaja como un mensaje de longitud 0, y la longitud de `adiós` es de 6 bytes porque
 la `ó` ocupa dos en UTF-8.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ./servidor_eco 5050 &
 printf 'hola mundo\n\nadiós\n' | ./cliente_eco 127.0.0.1 5050
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Eco: hola mundo
 Eco:
 Eco: adiós
@@ -857,7 +865,7 @@ Eco: adiós
 
 La salida del servidor refleja el orden de los acontecimientos:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Servidor esperando conexión...
 Mensaje recibido (10 bytes): hola mundo
 Mensaje recibido (0 bytes):
@@ -913,7 +921,7 @@ completa con la conexión de red. Importan tres detalles:
     El servidor reutiliza `atender_eco` y delega cada conexión en un proceso hijo.
     Primero se define el manejador de `SIGCHLD`.
 
-    ```c linenums="1"
+    ```c title="servidor_eco_concurrente.c" linenums="1"
     #include <signal.h>
     #include <sys/wait.h>
     #include <unistd.h>
@@ -934,7 +942,7 @@ completa con la conexión de red. Importan tres detalles:
     A continuación, el programa principal instala el manejador, ignora `SIGPIPE` y lanza
     un hijo por cada cliente.
 
-    ```c linenums="16"
+    ```c title="servidor_eco_concurrente_2.c" linenums="16"
     int main(int argc, char *argv[]) {
         if (argc != 2) {
             fprintf(stderr, "Uso: %s puerto\n", argv[0]);
@@ -990,7 +998,7 @@ Para comprobar la concurrencia, un primer cliente se conecta, envía un mensaje 
 dos segundos antes de enviar el siguiente. Mientras tanto, un segundo cliente completa
 su sesión. Con un servidor iterativo, el segundo cliente tendría que esperar al primero.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ./servidor_fork 5051 &
 (echo uno; sleep 2; echo dos) | ./cliente_eco 127.0.0.1 5051 &
 sleep 1; echo otro | ./cliente_eco 127.0.0.1 5051
@@ -999,7 +1007,7 @@ sleep 1; echo otro | ./cliente_eco 127.0.0.1 5051
 El servidor atiende al segundo cliente antes de que el primero termine. Esta es la
 salida del servidor, y los identificadores de proceso cambian en cada ejecución:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 [2582220] Cliente atendido
 Mensaje recibido (3 bytes): uno
 [2582232] Cliente atendido
@@ -1017,7 +1025,7 @@ resuelve el problema: bloquea el proceso hasta que alguno de un conjunto de desc
 está listo para una operación, y así el servidor lee o acepta solo cuando no va a
 bloquearse. Este patrón se conoce como **reactor**.
 
-```c linenums="1"
+```c title="multiplexacion_select.c" linenums="1"
 int select(int nfds, fd_set *lectura, fd_set *escritura, fd_set *excepciones,
            struct timeval *plazo);
 ```
@@ -1051,7 +1059,7 @@ servidor concurrente.
     Las dos funciones auxiliares aceptan un cliente nuevo y atienden a uno que tiene
     datos, y el bucle principal solo decide a cuál llamar tras cada `select`.
 
-    ```c linenums="1"
+    ```c title="servidor_eco_select.c" linenums="1"
     #include <signal.h>
     #include <sys/select.h>
     #include <unistd.h>
@@ -1144,13 +1152,13 @@ La comprobación es la misma que con `fork`: un primer cliente envía un mensaje
 dos segundos y envía otro, y un segundo cliente completa su sesión entre medias. Un solo
 proceso atiende a ambos:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ./servidor_select 5055 &
 (echo uno; sleep 2; echo dos) | ./cliente_eco 127.0.0.1 5055 &
 sleep 1; echo otro | ./cliente_eco 127.0.0.1 5055
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Cliente 0 conectado
 Cliente 1 conectado
 Cliente 1 desconectado
@@ -1213,7 +1221,7 @@ longitudes conocidas con `readn` y delimitar los mensajes con una cabecera de lo
 Se puede comprobar con `bash`, que abre un _socket_ TCP con `/dev/tcp` y envía la
 cabecera del mensaje y el texto en tres fragmentos separados por pausas:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ./servidor_eco 5059 &
 bash -c 'exec 3<>/dev/tcp/127.0.0.1/5059
 printf "\x00\x00" >&3; sleep 1
@@ -1225,7 +1233,7 @@ od -An -c -N8 <&3'
 El servidor recompone el mensaje y devuelve el eco completo, con la cabecera y el texto.
 Lo que ve el servidor y lo que devuelve `od` es lo siguiente:
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Mensaje recibido (4 bytes): hola
   \0  \0  \0 004   h   o   l   a
 ```

@@ -83,7 +83,7 @@ constante amortizado.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion.py" linenums="1"
     class Pila:
         """
         Pila de enteros con capacidad opcional y comportamiento LIFO.
@@ -173,7 +173,7 @@ constante amortizado.
 
     El siguiente fragmento apila tres valores y comprueba el orden en que se recuperan:
 
-    ```python linenums="1"
+    ```python title="implementacion_2.py" linenums="1"
     pila = Pila(capacidad=3)
     pila.push(1)
     pila.push(2)
@@ -184,7 +184,7 @@ constante amortizado.
     print(f"Tamaño tras extraer: {pila.size()}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Cima: 3
     Extraído: 3
     Tamaño tras extraer: 2
@@ -222,7 +222,7 @@ el recorrido en anchura de un grafo.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_3.py" linenums="1"
     from collections import deque
 
 
@@ -315,7 +315,7 @@ el recorrido en anchura de un grafo.
 
     El siguiente fragmento muestra cómo el orden de salida coincide con el de entrada:
 
-    ```python linenums="1"
+    ```python title="implementacion_4.py" linenums="1"
     cola = Cola()
     cola.insertar(1)
     cola.insertar(2)
@@ -326,7 +326,7 @@ el recorrido en anchura de un grafo.
     print(f"Tamaño tras eliminar: {cola.size()}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Frente: 1
     Eliminado: 1
     Tamaño tras eliminar: 2
@@ -363,7 +363,7 @@ memoria y el procesador no puede aprovechar la lectura de bloques contiguos.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_5.py" linenums="1"
     class Nodo:
         """
         Nodo de una lista enlazada simple.
@@ -485,7 +485,7 @@ memoria y el procesador no puede aprovechar la lectura de bloques contiguos.
     La comprobación de la estructura se realiza insertando por ambos extremos y
     recorriendo después la secuencia resultante:
 
-    ```python linenums="1"
+    ```python title="implementacion_6.py" linenums="1"
     lista = ListaEnlazada()
     lista.insertar_final(2)
     lista.insertar_final(3)
@@ -496,7 +496,7 @@ memoria y el procesador no puede aprovechar la lectura de bloques contiguos.
     print(f"Contenido tras eliminar: {lista.recorrido()}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Contenido: [1, 2, 3]
     Eliminado: 1
     Contenido tras eliminar: [2, 3]
@@ -528,7 +528,7 @@ elementos según su uso reciente.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_7.py" linenums="1"
     class Nodo:
         """
         Nodo de una lista doblemente enlazada.
@@ -660,7 +660,7 @@ elementos según su uso reciente.
     El siguiente fragmento comprueba que ambos extremos resultan accesibles de forma
     directa:
 
-    ```python linenums="1"
+    ```python title="implementacion_8.py" linenums="1"
     lista_doble = ListaDobleEnlazada()
     lista_doble.insertar_final(1)
     lista_doble.insertar_final(2)
@@ -671,7 +671,7 @@ elementos según su uso reciente.
     print(f"Vacía: {lista_doble.esta_vacia()}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Último: 2
     Primero: 0
     Vacía: False
@@ -748,7 +748,7 @@ orden resultante.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_9.py" linenums="1"
     class Nodo:
         """
         Nodo de un árbol binario de búsqueda.
@@ -914,7 +914,7 @@ orden resultante.
     ordenada, mientras que los otros dos recorridos reflejan la estructura jerárquica
     del árbol:
 
-    ```python linenums="1"
+    ```python title="implementacion_10.py" linenums="1"
     arbol = ArbolBinario()
 
     for valor in [5, 3, 8, 1, 4]:
@@ -926,7 +926,7 @@ orden resultante.
     print(f"Búsqueda del 4: {arbol.buscar(4) is not None}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Inorden: [1, 3, 4, 5, 8]
     Preorden: [5, 3, 1, 4, 8]
     Postorden: [1, 4, 3, 8, 5]
@@ -985,7 +985,7 @@ mantener los valores acotados y produce el mismo resultado que aplicarlo al fina
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_11.py" linenums="1"
     def hash_division(clave: int, n: int) -> int:
         """
         Calcula el índice de una clave entera por el método de la división.
@@ -1026,7 +1026,7 @@ mantener los valores acotados y produce el mismo resultado que aplicarlo al fina
     múltiplos de 10 y comprueba que el polinomio distingue dos cadenas con las
     mismas letras:
 
-    ```python linenums="1"
+    ```python title="implementacion_12.py" linenums="1"
     claves = [10, 20, 30, 40, 50, 60]
     print(f"Con N = 10: {[hash_division(c, 10) for c in claves]}")
     print(f"Con N = 11: {[hash_division(c, 11) for c in claves]}")
@@ -1034,7 +1034,7 @@ mantener los valores acotados y produce el mismo resultado que aplicarlo al fina
     print(f"socram: {hash_polinomico('socram', 11)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Con N = 10: [0, 0, 0, 0, 0, 0]
     Con N = 11: [10, 9, 8, 7, 6, 5]
     marcos: 4
@@ -1111,7 +1111,7 @@ que exigiría una cubeta en forma de lista se desarrollan en C++ en el capítulo
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_13.py" linenums="1"
     class TablaHashEncadenada:
         """
         Tabla hash con encadenamiento y claves enteras.
@@ -1208,7 +1208,7 @@ que exigiría una cubeta en forma de lista se desarrollan en C++ en el capítulo
     Las claves 5 y 15 terminan en 5 y colisionan en la misma cubeta, donde quedan
     encadenadas. La inserción de una clave repetida actualiza su valor:
 
-    ```python linenums="1"
+    ```python title="implementacion_14.py" linenums="1"
     tabla = TablaHashEncadenada()
     tabla.insertar(5, "a")
     tabla.insertar(22, "b")
@@ -1222,7 +1222,7 @@ que exigiría una cubeta en forma de lista se desarrollan en C++ en el capítulo
     print(f"Factor de carga: {tabla.factor_carga()}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Cubeta 5: [(5, 'a'), (15, 'c')]
     Clave nueva: False
     Consulta 22: d
@@ -1259,7 +1259,7 @@ nodos dispersos.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_15.py" linenums="1"
     from collections.abc import Iterator
     from typing import Final
 
@@ -1388,7 +1388,7 @@ nodos dispersos.
     19 sigue siendo posible gracias a la señal de borrado, y una inserción posterior
     reutiliza la casilla liberada:
 
-    ```python linenums="1"
+    ```python title="implementacion_16.py" linenums="1"
     tabla = TablaHashAbierta(8)
 
     for clave in (3, 11, 19):
@@ -1401,7 +1401,7 @@ nodos dispersos.
     print(f"Casilla 4 reutilizada: {tabla.casillas[4]}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Casillas 3 a 5: [(3, 'valor3'), (11, 'valor11'), (19, 'valor19')]
     Buscar 19 tras eliminar 11: valor19
     Casilla 4 reutilizada: (27, 'valor27')
@@ -1474,7 +1474,7 @@ pila basada en _array_ dinámico.
     cubetas, un tamaño impar que evita las potencias de dos aunque no garantiza un
     número primo.
 
-    ```python linenums="1"
+    ```python title="implementacion_17.py" linenums="1"
     class TablaHashDinamica(TablaHashEncadenada):
         """
         Tabla hash encadenada que amplía su tamaño al superar un umbral.
@@ -1533,7 +1533,7 @@ pila basada en _array_ dinámico.
     y el séptimo registro, y los registros siguen siendo localizables tras la
     reconstrucción:
 
-    ```python linenums="1"
+    ```python title="implementacion_18.py" linenums="1"
     tabla = TablaHashDinamica()
     tamano = len(tabla.cubetas)
 
@@ -1548,7 +1548,7 @@ pila basada en _array_ dinámico.
     print(f"Consulta 105: {tabla.consultar(105)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Redispersión al insertar 103: 9 cubetas
     Redispersión al insertar 106: 19 cubetas
     Factor de carga final: 0.63

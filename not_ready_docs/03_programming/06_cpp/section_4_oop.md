@@ -127,7 +127,7 @@ el estado sin modificarlo. La interfaz va en `racional.hpp`. La cabecera `<iosfw
 basta para declarar el operador de salida sin cargar todas las definiciones de los
 flujos.
 
-```cpp linenums="1"
+```cpp title="ejemplo_racionales_clase.cpp" linenums="1"
 #ifndef RACIONAL_HPP
 #define RACIONAL_HPP
 
@@ -175,7 +175,7 @@ La implementación, en `racional.cpp`, define los métodos con el prefijo `Racio
 función auxiliar `mcd` queda en un espacio de nombres anónimo. Como la fracción está
 normalizada, la igualdad se reduce a comparar atributos.
 
-```cpp linenums="1"
+```cpp title="ejemplo_racionales_clase_2.cpp" linenums="1"
 #include "racional.hpp"
 
 #include <cassert>
@@ -257,7 +257,7 @@ Un programa cliente, `main_racional.cpp`, crea objetos, los combina y los muestr
 compilar todo se genera primero el objeto de la clase y después se enlaza con el
 programa.
 
-```cpp linenums="1"
+```cpp title="ejemplo_racionales_clase_3.cpp" linenums="1"
 #include "racional.hpp"
 
 #include <iostream>
@@ -285,13 +285,13 @@ int main() {
 }
 ```
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 g++ -std=c++17 -Wall -Wextra -c racional.cpp -o racional.o
 g++ -std=c++17 -Wall -Wextra main_racional.cpp racional.o -o main
 ./main
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 a = 1/2, b = -1/3
 1/6 -1/6 -3/2
 true true true
@@ -363,7 +363,7 @@ crea `y` y después se le asigna un valor. El patrón habitual es el siguiente:
 2. Copiar los atributos.
 3. Devolver `*this` por referencia, lo que permite encadenar asignaciones.
 
-```cpp linenums="1"
+```cpp title="asignacion.cpp" linenums="1"
 // Forma explícita, solo por ilustración: la versión generada ya hace lo mismo
 Racional &Racional::operator=(const Racional &otro) {
     if (this != &otro) {
@@ -393,7 +393,7 @@ clase `Pareja` ilustra también el orden dentro de un objeto compuesto. Primero 
 construyen los atributos, en orden de declaración, y después se ejecuta el cuerpo del
 constructor. La destrucción sigue el orden inverso.
 
-```cpp linenums="1"
+```cpp title="destructores_vida_objetos.cpp" linenums="1"
 #include <iostream>
 #include <string>
 
@@ -441,7 +441,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 construye a
 construye primero
 construye segundo
@@ -514,7 +514,7 @@ aunque es preferible que use solo la interfaz pública, como hace el operador de
 El ejemplo siguiente combina ambos en una colección de teléfonos. La versión `const` de
 `[]` devuelve el elemento por valor, de modo que sirve para leer en objetos constantes.
 
-```cpp linenums="1"
+```cpp title="sobrecarga_operadores.cpp" linenums="1"
 #include <cassert>
 #include <cstddef>
 #include <iostream>
@@ -553,7 +553,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 610222222 | 952111111 610222222
 ```
 
@@ -573,7 +573,7 @@ son correctos. Los métodos de `Segmento` delegan en los de `Punto`, y las consu
 devuelven copias para que el cliente no modifique los atributos privados. Para abreviar,
 las clases se definen completas en un solo bloque.
 
-```cpp linenums="1"
+```cpp title="composicion.cpp" linenums="1"
 #include <cmath>
 #include <iostream>
 
@@ -638,7 +638,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 distancia a-b: 5
 (-1, 2)
 (2, 6)
@@ -664,7 +664,7 @@ estructura siguiente:
 Las pruebas de `Racional` ilustran la estructura. Se prueba la construcción, cada
 operación y la salida.
 
-```cpp linenums="1"
+```cpp title="pruebas_unitarias_sencillas.cpp" linenums="1"
 #include "racional.hpp"
 
 #include <cassert>
@@ -716,12 +716,12 @@ int main() {
 }
 ```
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 g++ -std=c++17 -Wall -Wextra test_racional.cpp racional.o -o test
 ./test
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 --- OK.
 ```
 
@@ -751,7 +751,7 @@ limpia es hacer que la función reciba un `std::ostream &`, como el operador `<<
 `Racional`. Cuando eso no es posible se redirige el _buffer_ de `std::cout` hacia un
 flujo en memoria mientras dura la prueba.
 
-```cpp linenums="1"
+```cpp title="pruebas_salida_pantalla.cpp" linenums="1"
 #include <cassert>
 #include <iostream>
 #include <sstream>
@@ -779,7 +779,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 --- OK.
 ```
 
@@ -835,7 +835,7 @@ compilación según el tipo del puntero o la referencia, que es el enlace estát
 método se declara `virtual`, la decisión se toma en ejecución según el objeto apuntado,
 y es el enlace dinámico.
 
-```cpp linenums="1"
+```cpp title="polimorfismo.cpp" linenums="1"
 #include <iostream>
 #include <string>
 
@@ -872,7 +872,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 perro/animal
 animal dice guau
 ...
@@ -913,7 +913,7 @@ virtual puro de la base, y `clonar()` devuelve un puntero a la clase concreta, q
 convierte sin más en un puntero a `Empleado`. Los tres bloques de código de este
 apartado y del siguiente forman un único programa.
 
-```cpp linenums="1"
+```cpp title="clases_abstractas.cpp" linenums="1"
 #include <cassert>
 #include <iostream>
 #include <string>
@@ -976,7 +976,7 @@ método virtual `clonar()`, que es el patrón prototipo (_prototype_) y funciona
 constructor de copia virtual. Cada empleado sabe duplicarse sin que quien lo copia
 conozca su clase concreta.
 
-```cpp linenums="1"
+```cpp title="fabricas_propiedad_objetos.cpp" linenums="1"
 // Colección polimórfica que es propietaria de los empleados que contiene
 class Nomina {
 public:
@@ -1034,7 +1034,7 @@ ha tomado posesión del objeto, y solo es `false` con un puntero nulo, como el q
 devuelve la fábrica. El programa final comprueba además que una copia sobrevive al
 borrado de la original.
 
-```cpp linenums="1"
+```cpp title="fabricas_propiedad_objetos_2.cpp" linenums="1"
 // Función fábrica: concentra los new y devuelve la clase base
 Empleado *nuevo_empleado(char categoria, const std::string &nombre, double ventas = 0.0) {
     switch (categoria) {
@@ -1060,7 +1060,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 false
 Ana: 5000
 Pepe: 1200

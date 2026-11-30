@@ -133,7 +133,7 @@ $h^{3}$ frente al $h^{2}$ de la aproximación lineal.
 
     El código compara ambas aproximaciones con el valor exacto:
 
-    ```python linenums="1"
+    ```python title="aproximacion_sqrt_101_uno.py" linenums="1"
     import math
 
 
@@ -162,7 +162,7 @@ $h^{3}$ frente al $h^{2}$ de la aproximación lineal.
     print(f"Orden dos  = {cuadratica:.8f}  error {abs(exacto - cuadratica):.1e}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Exacto     = 10.04987562
     Orden uno  = 10.05000000  error 1.2e-04
     Orden dos  = 10.04987500  error 6.2e-07
@@ -259,7 +259,7 @@ segundas.
     Hessiana es la matriz constante $\mathbf{A}$, con curvaturas $1$ y $10$ en cada eje.
     La cota teórica es $\eta < 2/10 = 0.2$:
 
-    ```python linenums="1"
+    ```python title="descenso_gradiente_frente_newton.py" linenums="1"
     import numpy as np
 
     # Pérdida cuadrática con curvaturas muy distintas en cada eje
@@ -312,7 +312,7 @@ segundas.
     print(f"Newton, un paso: {theta_newton}, óptimo {theta_opt}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Autovalores de H: [ 1. 10.], límite 2/λmax = 0.20
     Descenso con η = 0.05: 297 iteraciones
     Descenso con η = 0.18: 77 iteraciones
@@ -444,7 +444,7 @@ Si $\det \mathbf{H} > 0$, tienen el mismo signo, que coincide con el de $\partia
     matriz diagonal de entradas $6x$ y $6y$. El código calcula los puntos críticos y los
     clasifica con los autovalores:
 
-    ```python linenums="1"
+    ```python title="clasificacion_puntos_criticos_campo.py" linenums="1"
     import sympy as sp
 
     x, y = sp.symbols("x y", real=True)
@@ -478,7 +478,7 @@ Si $\det \mathbf{H} > 0$, tienen el mismo signo, que coincide con el de $\partia
         print(f"{coordenadas}  autovalores {autovalores}  {clasificar(autovalores)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     (-1, -1)  autovalores [-6, -6]  máximo local
     (-1,  1)  autovalores [-6, 6]  punto de silla
     ( 1, -1)  autovalores [-6, 6]  punto de silla
@@ -564,7 +564,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     $h(x) = 36 - x^{2} - (4 - x)^{2}$. Su derivada segunda es $h''(x) = -4 < 0$, así que
     $(2, 2)$ es un máximo. El código resuelve el mismo sistema de forma simbólica:
 
-    ```python linenums="1"
+    ```python title="maximo_paraboloide_sobre_recta.py" linenums="1"
     import sympy as sp
 
     x, y, lam = sp.symbols("x y lambda", real=True)
@@ -583,7 +583,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     print(f"h''(x) = {sp.diff(h, x, 2)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Punto (2, 2), λ = 4, f = 28
     h''(x) = -4
     ```

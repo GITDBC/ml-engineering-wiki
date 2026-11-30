@@ -62,7 +62,7 @@ Por ejemplo, el siguiente código establece semillas para las bibliotecas más u
 en Python para aprendizaje automático y profundo, garantizando la reproducibilidad de
 los experimentos:
 
-```python linenums="1"
+```python title="validacion_cruzada.py" linenums="1"
 import random
 import numpy as np
 import torch
@@ -324,7 +324,7 @@ adelante, en la subsección de asimetría y curtosis de las distribuciones.
     El siguiente código calcula las medidas de posición y de dispersión y los
     coeficientes de Fisher de una muestra de diez observaciones.
 
-    ```python linenums="1"
+    ```python title="estadisticos_descriptivos_numpy.py" linenums="1"
     import numpy as np
 
     # Muestra de diez observaciones
@@ -350,7 +350,7 @@ adelante, en la subsección de asimetría y curtosis de las distribuciones.
     print(f"g1={g1:.4f} g2={g2:.4f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     media=5.00 mediana=5.00 Q1=3.25 Q3=5.75
     varianza=4.80 sigma=2.1909 s2=5.3333
     g1=0.8558 g2=0.2813
@@ -556,7 +556,7 @@ minimiza las distancias horizontales y solo coincide con la anterior cuando $|r|
     más adelante en esta sección, coincide con $r^2$. La recta explica el 77.83% de la
     variabilidad de $Y$.
 
-    ```python linenums="1"
+    ```python title="recta_regresion_diez_puntos.py" linenums="1"
     import numpy as np
 
     # Datos de la muestra bidimensional
@@ -584,7 +584,7 @@ minimiza las distancias horizontales y solo coincide con la anterior cuando $|r|
     print(f"V_r={v_r:.4f} R2={r2:.4f} r^2={r**2:.4f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     a=37.28169 b=-0.34789
     cov=-222.3 r=-0.88223
     V_r=22.0246 R2=0.7783 r^2=0.7783
@@ -621,7 +621,7 @@ originales $e_i = y_i - \hat{y}_i$.
     ocho puntos $(x, y, z)$, el ajuste del plano da $a = 2.2045$, $b = -1.0568$ y
     $c = 1.6591$. Ambos ajustes se resuelven en NumPy con una única función.
 
-    ```python linenums="1"
+    ```python title="ajuste_parabola_plano.py" linenums="1"
     import numpy as np
 
 
@@ -662,7 +662,7 @@ originales $e_i = y_i - \hat{y}_i$.
     print(f"R2={r_cuadrado(z, a + b * px + c * py):.4f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     parábola: a=2.5095 b=-1.2000 c=0.7333
     R2=0.9995
     plano: a=2.2045 b=-1.0568 c=1.6591
@@ -1168,7 +1168,7 @@ distribuciones de probabilidad continuas.
 
     Implementación en Python:
 
-    ```python linenums="1"
+    ```python title="distribucion_normal.py" linenums="1"
     from statistics import NormalDist
 
     # Se calcula la función de distribución acumulada (CDF) en los puntos de interés
@@ -1558,7 +1558,7 @@ características de entrada de un modelo de aprendizaje automático.
     El cálculo con la biblioteca estándar de Python, incluyendo el cuantil que deja a su
     izquierda una probabilidad de 0.975, es el siguiente.
 
-    ```python linenums="1"
+    ```python title="tipificacion_probabilidad_normal.py" linenums="1"
     from statistics import NormalDist
 
     # Probabilidad del intervalo con la CDF de N(170, 10)
@@ -1569,7 +1569,7 @@ características de entrada de un modelo de aprendizaje automático.
     print(f"{NormalDist().inv_cdf(0.975):.2f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     0.7745
     1.96
     ```
@@ -1600,7 +1600,7 @@ justifica que la confianza aumente al disponer de más datos.
     típica es 0.0527, y que alrededor del 68% de ellas queda a menos de una desviación
     típica.
 
-    ```python linenums="1"
+    ```python title="teorema_central_limite_simulacion.py" linenums="1"
     import numpy as np
 
     rng = np.random.default_rng(42)
@@ -1621,7 +1621,7 @@ justifica que la confianza aumente al disponer de más datos.
     print(f"proporción dentro de 1 sigma={dentro:.3f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     media de las medias=0.4999
     desviación observada=0.0525 teórica=0.0527
     proporción dentro de 1 sigma=0.681

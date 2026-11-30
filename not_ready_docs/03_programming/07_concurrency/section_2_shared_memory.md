@@ -63,7 +63,7 @@ La forma más primitiva de imponerlas es la **espera activa**: una variable bool
 `hay_dato` indica si hay un dato pendiente, y cada hilo gira en un bucle vacío hasta que
 la condición le permite continuar.
 
-```c linenums="1"
+```c title="condiciones_sincronizacion.c" linenums="1"
 long dato = 0;
 // 1 si hay un dato pendiente de consumir
 int hay_dato = 0;
@@ -143,7 +143,7 @@ consultando las variables del protocolo. Se busca primero una solución para dos
 `p0` y `p1`, cada uno de los cuales conoce su identificador `yo` y el del otro,
 `otro = 1 - yo`.
 
-```plaintext linenums="1"
+```plaintext title="espera_activa.txt" linenums="1"
 while (1) {
     preprotocolo      // entrar(yo)
     sección crítica
@@ -181,7 +181,7 @@ solo mientras el otro quiera entrar y además tenga el turno. Al salir, baja su 
     `entrar()` y `salir()`. Si el protocolo garantiza la exclusión mutua, el contador
     final vale dos millones.
 
-    ```c linenums="1"
+    ```c title="exclusion_mutua_algoritmo_peterson.c" linenums="1"
     #include <pthread.h>
     #include <stdatomic.h>
     #include <stdio.h>
@@ -237,7 +237,7 @@ solo mientras el otro quiera entrar y además tenga el turno. Al salir, baja su 
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     contador = 2000000 (esperado 2000000)
     ```
 
@@ -362,7 +362,7 @@ demás, y el posprotocolo es `sem_post()`, que lo abre de nuevo.
 
     Tres hilos incrementan un millón de veces cada uno el mismo contador.
 
-    ```c linenums="1"
+    ```c title="contador_protegido_semaforo_binario.c" linenums="1"
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdio.h>
@@ -403,7 +403,7 @@ demás, y el posprotocolo es `sem_post()`, que lo abre de nuevo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     contador = 3000000
     ```
 
@@ -425,7 +425,7 @@ aviso no se pierde.
     El hilo trabajador calcula un resultado y avisa. `main` se bloquea hasta que el
     resultado está disponible.
 
-    ```c linenums="1"
+    ```c title="aviso_entre_dos_hilos.c" linenums="1"
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdio.h>
@@ -462,7 +462,7 @@ aviso no se pierde.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     resultado = 500500
     ```
 
@@ -497,7 +497,7 @@ semáforos:
     Un productor genera los enteros de 0 a 999 y un consumidor los suma. La suma
     obtenida confirma que no se pierde ni se repite ningún dato.
 
-    ```c linenums="1"
+    ```c title="buffer_acotado_tres_semaforos.c" linenums="1"
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdio.h>
@@ -556,7 +556,7 @@ semáforos:
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     suma consumida = 499500
     ```
 
@@ -605,7 +605,7 @@ concurrencia. Un semáforo general `sillas` inicializado a $N - 1$ implementa es
     se queda bloqueado en la práctica y hay que interrumpirlo. Aun así, que una
     ejecución termine no demuestra por sí solo que la solución sea correcta.
 
-    ```c linenums="1"
+    ```c title="filosofos_sin_interbloqueo_semaforo.c" linenums="1"
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdio.h>
@@ -657,7 +657,7 @@ concurrencia. Un semáforo general `sillas` inicializado a $N - 1$ implementa es
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     comidas totales = 50000
     ```
 
@@ -693,7 +693,7 @@ crítica** es una secuencia de instrucciones que, por definición, se ejecuta en
 mutua: el lenguaje inserta de forma transparente los _mutex_ necesarios. En pseudocódigo
 se escribe con un constructor especial que asocia el bloque a un identificador:
 
-```plaintext linenums="1"
+```plaintext title="regiones_criticas.txt" linenums="1"
 region (v) {
     S;
 }
@@ -736,7 +736,7 @@ procesos.
     llamadas a `pthread_mutex_lock()` y `pthread_mutex_unlock()` el total quedaría por
     debajo y sería distinto en cada ejecución.
 
-    ```c linenums="1"
+    ```c title="problema_jardines_mutex.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
 
@@ -774,7 +774,7 @@ procesos.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     visitantes = 7000000
     ```
 
@@ -797,7 +797,7 @@ _mutex_, el propietario hereda temporalmente esa prioridad y `M` ya no puede exp
 con una prioridad techo fijada con `pthread_mutexattr_setprioceiling()`, que debe ser al
 menos la mayor de los hilos que lo usan. La herencia se activa al crear el _mutex_:
 
-```c linenums="1"
+```c title="inversion_prioridad.c" linenums="1"
 pthread_mutexattr_t attr;
 pthread_mutex_t mutex;
 
@@ -819,7 +819,7 @@ de sincronización como las del productor-consumidor. Las **regiones críticas
 condicionales** extienden las regiones críticas con una guarda booleana `B` que debe ser
 cierta antes de ejecutar el cuerpo:
 
-```plaintext linenums="1"
+```plaintext title="regiones_criticas_condicionales.txt" linenums="1"
 region (v) when (B) {
     S;
 }
@@ -832,7 +832,7 @@ podría cambiar el estado, y se bloquea en una cola asociada a `v` hasta que otr
 salga de una región sobre el mismo recurso. Con este constructor el _buffer_ acotado
 queda casi como su especificación:
 
-```plaintext linenums="1"
+```plaintext title="regiones_criticas_condicionales_2.txt" linenums="1"
 productor:   region (buf) when (elem < N) { buffer[i] = dato; i = (i+1) % N; elem++; }
 consumidor:  region (buf) when (elem > 0) { dato = buffer[j]; j = (j+1) % N; elem--; }
 ```
@@ -870,7 +870,7 @@ ningún aviso se pierde entre la comprobación y la suspensión. Otro hilo que m
 estado, con el _mutex_ tomado, llama a `signal` o `broadcast`. El hilo despertado vuelve
 a adquirir el _mutex_ y **reevalúa el predicado**.
 
-```plaintext linenums="1"
+```plaintext title="protocolo_uso.txt" linenums="1"
 espera:                              aviso:
     lock(m);                             lock(m);
     while (!condicion)                   condicion = 1;
@@ -944,7 +944,7 @@ los consumidores, y `sacar()` es simétrica.
     5000 elementos cada uno. La suma total confirma que no se pierde ni se repite ningún
     dato.
 
-    ```c linenums="1"
+    ```c title="buffer_acotado_monitor.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
 
@@ -1033,7 +1033,7 @@ los consumidores, y `sacar()` es simétrica.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     total consumido = 25005000
     ```
 
@@ -1060,7 +1060,7 @@ desplaza, porque ahora son los lectores los que pueden sufrir inanición.
     Cada escritor incrementa por separado dos campos, y un lector que los viera
     distintos demostraría que ha coincidido con un escritor.
 
-    ```c linenums="1"
+    ```c title="lectores_escritores_prioridad_lectores.c" linenums="1"
     #include <pthread.h>
     #include <stdatomic.h>
     #include <stdio.h>
@@ -1175,7 +1175,7 @@ desplaza, porque ahora son los lectores los que pueden sufrir inanición.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     escrituras = 60000, lecturas inconsistentes = 0
     ```
 

@@ -82,7 +82,7 @@ flowchart TD
 conserva `invoke`, `stream`, el _checkpointer_ y los _threads_ de conversación. El
 ejemplo mínimo solo necesita un modelo.
 
-```python linenums="1"
+```python title="arnes_agentes.py" linenums="1"
 from deepagents import create_deep_agent
 from langchain.messages import HumanMessage
 
@@ -164,7 +164,7 @@ de modo que las reglas más específicas deben preceder a las más generales. En
 ejemplo, el agente puede escribir en `/assets/` y en ninguna otra ruta, y lo hace con la
 ayuda de un _backend_ compuesto que guarda esa carpeta en el disco.
 
-```python linenums="1"
+```python title="permisos.py" linenums="1"
 from pathlib import Path
 
 from deepagents import FilesystemPermission, create_deep_agent
@@ -219,7 +219,7 @@ aparece cuando el _backend_ implementa la capacidad de ejecutar comandos. El
 `LocalShellBackend` es el más sencillo, ya que ejecuta los comandos directamente en la
 máquina que corre el agente.
 
-```python linenums="1"
+```python title="comandos_shell_aislamiento.py" linenums="1"
 from pathlib import Path
 
 from deepagents import create_deep_agent
@@ -287,7 +287,7 @@ las del _backend_, de modo que se combina con un `CompositeBackend` en el que la
 normales van al _backend_ por defecto y una ruta concreta, como `/memory/`, se almacena
 de forma persistente.
 
-```python linenums="1"
+```python title="memoria.py" linenums="1"
 from pathlib import Path
 
 from deepagents import create_deep_agent
@@ -333,7 +333,7 @@ usuario se usa un `StoreBackend` respaldado por un almacén de LangGraph, cuyo e
 nombres (_namespace_) se calcula a partir del contexto de la ejecución. El agente solo
 ve los archivos del usuario que figura en el contexto, que se pasa en cada `invoke`.
 
-```python linenums="1"
+```python title="memoria_2.py" linenums="1"
 from dataclasses import dataclass
 
 from deepagents import create_deep_agent
@@ -387,7 +387,7 @@ la descripción de cada _skill_, lo justo para saber que existe y cuándo usarla
 contenido completo únicamente cuando la tarea lo requiere. De este modo se pueden tener
 muchas _skills_ sin saturar el contexto.
 
-```plaintext linenums="1"
+```plaintext title="skills.txt" linenums="1"
 skills/
 └── estandares-python/
     ├── SKILL.md
@@ -395,7 +395,7 @@ skills/
         └── estandares-completos.md
 ```
 
-```plaintext linenums="1" title="skills/estandares-python/SKILL.md"
+```plaintext title="skills/estandares-python/SKILL.md" linenums="1"
 ---
 name: estandares-python
 description:
@@ -413,7 +413,7 @@ El detalle completo está en `references/estandares-completos.md`.
 Las _skills_ se registran con el parámetro `skills`, que recibe la ruta de la carpeta
 dentro del _backend_.
 
-```python linenums="1"
+```python title="skills.py" linenums="1"
 from pathlib import Path
 
 from deepagents import create_deep_agent
@@ -479,7 +479,7 @@ primero abre todo porque el _prompt_ le prohíbe buscar, y el segundo usa las
 herramientas por defecto. La métrica relevante es el **contexto máximo**, el mayor
 número de _tokens_ de entrada que se envía al modelo en una sola llamada.
 
-```python linenums="1"
+```python title="busqueda_ineficiente.py" linenums="1"
 from langchain.messages import AIMessage
 
 
@@ -502,7 +502,7 @@ def contexto_maximo(resultado: dict) -> int:
     )
 ```
 
-```python linenums="1"
+```python title="busqueda_ineficiente_2.py" linenums="1"
 from pathlib import Path
 
 from deepagents import create_deep_agent
@@ -587,11 +587,11 @@ El ejemplo siguiente usa `fastembed`, una biblioteca de _embeddings_ que ejecuta
 modelo pequeño en local, sobre cinco anuncios de alquiler. Se busca «pet-friendly 1BR»
 con las dos técnicas.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 uv add fastembed numpy
 ```
 
-```python linenums="1"
+```python title="busqueda_exacta_busqueda_semantica.py" linenums="1"
 import numpy as np
 from fastembed import TextEmbedding
 
@@ -633,7 +633,7 @@ for indice in np.argsort(similitudes)[::-1]:
     print(f"{similitudes[indice]:.3f} {list(PARRAFOS)[indice]}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 grep: ['alder-avenue.md']
 0.884 alder-avenue.md
 0.754 cedar-court.md
@@ -693,7 +693,7 @@ parámetro `interrupt_on`, y admite los mismos tipos de decisión, `approve`, `e
 `reject` y `respond`. Los permisos de archivos con modo `interrupt` instalan además ese
 _middleware_ de forma automática.
 
-```python linenums="1"
+```python title="aprobacion_humana.py" linenums="1"
 from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 

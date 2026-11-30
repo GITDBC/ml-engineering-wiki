@@ -164,7 +164,7 @@ propia cola.
     envía un número fijo de elementos, porque un bucle infinito nunca terminaría aunque
     `mq_send` se bloquee con la cola llena.
 
-    ```c linenums="1"
+    ```c title="productor_consumidor_cola_mensajes.c" linenums="1"
     #include <fcntl.h>
     #include <mqueue.h>
     #include <pthread.h>
@@ -230,7 +230,7 @@ propia cola.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Dato consumido = 0
 Dato consumido = 1
 Dato consumido = 2
@@ -245,7 +245,7 @@ primero el mensaje de mayor prioridad y, entre los de igual prioridad, el más a
 
     El programa envía tres mensajes, consulta el estado con `mq_getattr` y los recibe.
 
-    ```c linenums="1"
+    ```c title="prioridades_estado_cola.c" linenums="1"
     #include <fcntl.h>
     #include <mqueue.h>
     #include <stdio.h>
@@ -289,7 +289,7 @@ primero el mensaje de mayor prioridad y, entre los de igual prioridad, el más a
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Mensajes en cola: 3 de 10
 prioridad 20: urgente
 prioridad  5: normal
@@ -318,7 +318,7 @@ cualquier canal en cuanto sea posible completar la cita. Su sintaxis, escrita co
 notación de CSP (_Communicating Sequential Processes_), en la que `c?v` recibe un valor
 del canal `c` en la variable `v`, es:
 
-```plaintext linenums="1"
+```plaintext title="espera_selectiva.txt" linenums="1"
 select
     c1?v;
     cont := cont + v;
@@ -341,7 +341,7 @@ Una rama puede ir precedida de una **guarda**, una expresión booleana que model
 condición de sincronización. La rama está abierta solo si la guarda es verdadera y,
 además, se puede completar la cita.
 
-```plaintext linenums="1"
+```plaintext title="espera_selectiva_2.txt" linenums="1"
 select
     when expresion_booleana =>
         rama_or
@@ -373,7 +373,7 @@ productor, y si está vacío, no se aceptan peticiones del consumidor.
     guarda verdadera, espera con `select` y elige al azar una de las ramas abiertas. El
     servidor comprueba que nunca supera su capacidad.
 
-    ```c linenums="1"
+    ```c title="buffer_acotado_espera_selectiva.c" linenums="1"
     #include <fcntl.h>
     #include <mqueue.h>
     #include <pthread.h>
@@ -502,7 +502,7 @@ productor, y si está vacío, no se aceptan peticiones del consumidor.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Consumido 0
 Consumido 1
 Consumido 2
@@ -589,7 +589,7 @@ de evento y el bucle de eventos.
     nuevos eventos, que se ponen al final de la cola y se tratan después de los que ya
     esperaban.
 
-    ```c linenums="1"
+    ```c title="cola_eventos_manejadores_bucle.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -672,7 +672,7 @@ de evento y el bucle de eventos.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Tecla 'a'
 Tic 1
 Tecla 'q'
@@ -783,7 +783,7 @@ valor transportado.
     atienden hasta desbloquearlas, momento en que el manejador se ejecuta una vez por
     señal y en orden de llegada.
 
-    ```c linenums="1"
+    ```c title="senales_tiempo_real_encoladas.c" linenums="1"
     #include <signal.h>
     #include <stdio.h>
     #include <string.h>
@@ -843,7 +843,7 @@ valor transportado.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Atendidas antes de desbloquear: 0
 Señal con valor 10, SI_QUEUE: sí
 Señal con valor 20, SI_QUEUE: sí
@@ -867,7 +867,7 @@ cuya cola es la de señales pendientes del _kernel_.
     El hilo espera señales `SIGRTMIN` y las trata en orden. El valor 0 hace de centinela
     de fin, equivalente a la alternativa `terminate` de la espera selectiva.
 
-    ```c linenums="1"
+    ```c title="hilo_manejador_eventos_sigwaitinfo.c" linenums="1"
     #include <pthread.h>
     #include <signal.h>
     #include <stdio.h>
@@ -912,7 +912,7 @@ cuya cola es la de señales pendientes del _kernel_.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Evento con valor 3
 Evento con valor 2
 Evento con valor 1

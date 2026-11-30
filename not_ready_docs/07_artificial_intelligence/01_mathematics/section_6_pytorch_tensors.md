@@ -14,10 +14,9 @@ title: Tensores en PyTorch
     es posible que esté desordenado, carezca de una estructura clara o incluya notas
     copiadas directamente.
 
-Este capítulo presenta los tensores de PyTorch, la estructura de datos sobre la que se
-implementan los modelos del resto de la wiki. Describe cómo se crean, qué tipos y
-dispositivos admiten, cómo se combinan mediante operaciones y _broadcasting_, cuándo
-comparten memoria y cómo lograr resultados reproducibles.
+El tensor es la estructura de datos sobre la que PyTorch implementa los modelos de
+aprendizaje profundo: un arreglo multidimensional de elementos de un mismo tipo, que
+puede residir tanto en la CPU como en una GPU.
 
 ## Qué es un tensor
 
@@ -64,7 +63,7 @@ los datos.
     El ejemplo muestra los tipos por defecto y la diferencia entre `from_numpy`, que
     comparte memoria con el arreglo, y `torch.tensor`, que la copia.
 
-    ```python linenums="1"
+    ```python title="creacion_tipos_memoria_compartida.py" linenums="1"
     import numpy as np
     import torch
 
@@ -91,7 +90,7 @@ los datos.
     print((enteros + decimales).dtype)
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     torch.int64 torch.float32
     torch.Size([2, 3]) torch.float32 cpu
     Arreglo tras modificar el tensor: [1. 1. 1.]
@@ -127,7 +126,7 @@ un valor que la retropropagación necesita.
     El ejemplo calcula medias por columna y por fila de una matriz de notas, centra sus
     valores y aplica un producto matricial.
 
-    ```python linenums="1"
+    ```python title="reducciones_broadcasting.py" linenums="1"
     import torch
 
     torch.manual_seed(0)
@@ -154,7 +153,7 @@ un valor que la retropropagación necesita.
     print(notas[0].tolist())
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Media por columna: tensor([6.5000, 6.5000, 6.5000])
     Media por fila: [7.0, 6.0]
     Media tras centrar: tensor([0., 0., 0.])
@@ -188,7 +187,7 @@ otros dos tipos devuelven copias.
     no contiguo y que `reshape` produce una copia en ese caso. También muestra
     `unsqueeze`, `cat`, `stack` y los tipos de indexado.
 
-    ```python linenums="1"
+    ```python title="vistas_copias_manipulacion_formas.py" linenums="1"
     import torch
 
     x = torch.arange(12)
@@ -221,7 +220,7 @@ otros dos tipos devuelven copias.
     print(m[:, 1].tolist(), m[m > 8].tolist(), m[[0, 2]].shape)
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     x[0] tras modificar la vista: 100
     Contigua: False
     view falla sobre un tensor no contiguo

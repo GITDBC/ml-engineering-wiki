@@ -127,7 +127,7 @@ bibliotecas de aprendizaje profundo automatizan ambos mecanismos, como en `torch
     `float16` y en `float32`, y después representa un gradiente de $10^{-8}$ en
     `float16` con y sin escalado.
 
-    ```python linenums="1"
+    ```python title="actualizaciones_absorbidas_escalado_perdida.py" linenums="1"
     import numpy as np
 
     # Un peso cercano a uno y una actualización pequeña del orden de lr * gradiente
@@ -146,7 +146,7 @@ bibliotecas de aprendizaje profundo automatizan ambos mecanismos, como en `torch
     print("float16 escalado y recuperado en float32:", np.float32(escalado) / escala)
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     float16: peso tras 1000 pasos = 1.000000
     float32: peso tras 1000 pasos = 1.100017
     float16 sin escalar: 0.0
@@ -185,7 +185,7 @@ incremental de Welford.
     El código calcula en `float32` la varianza de cien mil valores con media $10^4$ y
     varianza uno, y la compara con la referencia en `float64`.
 
-    ```python linenums="1"
+    ```python title="varianza_dos_pasadas.py" linenums="1"
     import numpy as np
 
     rng = np.random.default_rng(0)
@@ -202,7 +202,7 @@ incremental de Welford.
     print(f"referencia:  {referencia:.4f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     una pasada:  -8.0000
     dos pasadas: 1.0003
     referencia:  1.0003
@@ -253,7 +253,7 @@ la magnitud de los _logits_.
     partir de _log-sum-exp_, como $p_i = e^{z_i - \log \sum_j e^{z_j}}$, y obtiene la
     log-probabilidad de la primera clase.
 
-    ```python linenums="1"
+    ```python title="softmax_ingenua_estable.py" linenums="1"
     import numpy as np
 
 
@@ -283,7 +283,7 @@ la magnitud de los _logits_.
     print(f"log p_0 = {z[0] - logsumexp(z):.6f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     softmax ingenua: [nan nan nan]
     softmax estable: ['0.731034', '0.268932', '0.000033']
     logsumexp: 1000.313295
@@ -410,7 +410,7 @@ numérica detrás de la normalización de entradas y de activaciones descrita en
     mediante descenso del gradiente con el paso óptimo, antes y después de
     estandarizar, y cuenta las iteraciones hasta que el gradiente se anula.
 
-    ```python linenums="1"
+    ```python title="efecto_estandarizacion_descenso_gradiente.py" linenums="1"
     import numpy as np
 
 
@@ -457,7 +457,7 @@ numérica detrás de la normalización de entradas y de activaciones descrita en
         print(f"{nombre:>13}: kappa={kappa:.2e} iteraciones={iteraciones}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
          original: kappa=5.23e+05 iteraciones=10000
     estandarizada: kappa=1.00e+00 iteraciones=5
     ```
@@ -514,7 +514,7 @@ condicionado y aun así el método sin pivotaje devolver un resultado inservible
     $(1, 1)$ y número de condición pequeño. El código lo resuelve sin intercambiar
     filas y con `np.linalg.solve`, que aplica LU con pivotaje parcial.
 
-    ```python linenums="1"
+    ```python title="eliminacion_gaussiana_sin_pivotaje.py" linenums="1"
     import numpy as np
 
 
@@ -540,7 +540,7 @@ condicionado y aun así el método sin pivotaje devolver un resultado inservible
     print(f"kappa(A) = {np.linalg.cond(a):.2f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     sin pivotaje: [0. 1.]
     con pivotaje: [1. 1.]
     kappa(A) = 2.62
@@ -668,7 +668,7 @@ a la inversa de $\mathbf{X}^{\top}\mathbf{X}$.
     potencias, o de Vandermonde, está mal condicionada, y el código mide el error
     relativo de los coeficientes obtenidos por cada método.
 
-    ```python linenums="1"
+    ```python title="ajuste_polinomico_tres_caminos.py" linenums="1"
     import numpy as np
 
     # Ajuste polinómico de grado 9 con coeficientes verdaderos conocidos
@@ -692,7 +692,7 @@ a la inversa de $\mathbf{X}^{\top}\mathbf{X}$.
         print(f"{nombre:>8}: error relativo en w = {error:.0e}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     kappa(M) = 3.6e+06, kappa(M^T M) = 1.3e+13
     normales: error relativo en w = 2e-04
           QR: error relativo en w = 4e-11

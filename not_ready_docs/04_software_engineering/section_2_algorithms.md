@@ -111,7 +111,7 @@ y en el segundo se multiplican.
 
 ???+ example "Bucles secuenciales"
 
-    ```python linenums="1"
+    ```python title="bucles_secuenciales.py" linenums="1"
     def funcion(array_a: list[int], array_b: list[int]) -> None:
         """
         Recorre dos listas de forma consecutiva.
@@ -134,7 +134,7 @@ y en el segundo se multiplican.
 
 ???+ example "Bucles anidados"
 
-    ```python linenums="1"
+    ```python title="bucles_anidados.py" linenums="1"
     def funcion(array_a: list[int], array_b: list[int]) -> None:
         """
         Recorre la segunda lista completa para cada elemento de la
@@ -194,7 +194,7 @@ encuentra ya ordenada y la implementación detecta la ausencia de intercambios, 
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion.py" linenums="1"
     def ordenacion_burbuja(lista: list[int]) -> list[int]:
         """
         Ordena una lista de enteros mediante comparaciones de pares
@@ -218,11 +218,11 @@ encuentra ya ordenada y la implementación detecta la ausencia de intercambios, 
         return lista
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_2.py" linenums="1"
     print(f"Resultado: {ordenacion_burbuja([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -243,7 +243,7 @@ uno por iteración.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_3.py" linenums="1"
     def ordenacion_seleccion(lista: list[int]) -> list[int]:
         """
         Ordena una lista de enteros seleccionando el mínimo en cada
@@ -271,11 +271,11 @@ uno por iteración.
         return lista
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_4.py" linenums="1"
     print(f"Resultado: {ordenacion_seleccion([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -297,7 +297,7 @@ subproblemas resultan suficientemente pequeños.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_5.py" linenums="1"
     def ordenacion_insercion(lista: list[int]) -> list[int]:
         """
         Ordena una lista insertando cada elemento en la parte ya
@@ -321,11 +321,11 @@ subproblemas resultan suficientemente pequeños.
         return lista
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_6.py" linenums="1"
     print(f"Resultado: {ordenacion_insercion([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -357,7 +357,7 @@ ordenados.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_7.py" linenums="1"
     def busqueda_lineal(lista: list[int], valor_buscar: int) -> int | None:
         """
         Busca un valor recorriendo la lista de forma secuencial.
@@ -378,12 +378,12 @@ ordenados.
         return None
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_8.py" linenums="1"
     print(f"Índice del 4: {busqueda_lineal([5, 1, 4, 2, 8], 4)}")
     print(f"Índice del 7: {busqueda_lineal([5, 1, 4, 2, 8], 7)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Índice del 4: 2
     Índice del 7: None
     ```
@@ -440,7 +440,7 @@ $$
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_9.py" linenums="1"
     def busqueda_binaria(lista: list[int], valor_buscar: int) -> int | None:
         """
         Busca un valor en una lista ordenada dividiendo el intervalo
@@ -471,12 +471,12 @@ $$
         return None
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_10.py" linenums="1"
     print(f"Índice del 4: {busqueda_binaria([1, 2, 4, 5, 8], 4)}")
     print(f"Índice del 7: {busqueda_binaria([1, 2, 4, 5, 8], 7)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Índice del 4: 2
     Índice del 7: None
     ```
@@ -537,7 +537,7 @@ anteriores.
 
 ???+ tip "Distancias y longitud de un recorrido"
 
-    ```python linenums="1"
+    ```python title="distancias_longitud_recorrido.py" linenums="1"
     import math
     import random
     from dataclasses import dataclass
@@ -613,7 +613,7 @@ anteriores.
         )
     ```
 
-    ```python linenums="1"
+    ```python title="distancias_longitud_recorrido_2.py" linenums="1"
     puntos: list[tuple[float, float]] = generar_puntos(10, 42)
     d: list[list[float]] = matriz_distancias(puntos)
 
@@ -624,7 +624,7 @@ anteriores.
     print(f"Longitud óptima: {optimo_exacto(d):.3f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Primer punto: (63.9, 2.5)
     Orden inicial: 516.759
     Longitud óptima: 264.011
@@ -682,7 +682,7 @@ la ordenación de Python es estable, y la decodificación siempre es determinist
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_11.py" linenums="1"
     def decodificar(genes: list[float]) -> list[int]:
         """
         Convierte un genoma de claves reales en un orden de visita.
@@ -697,13 +697,13 @@ la ordenación de Python es estable, y la decodificación siempre es determinist
         return sorted(range(len(genes)), key=lambda i: genes[i])
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_12.py" linenums="1"
     genes_ejemplo: list[float] = [0.62, 0.11, 0.85, 0.40, 0.27]
 
     print(f"Orden decodificado: {decodificar(genes_ejemplo)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Orden decodificado: [1, 4, 3, 0, 2]
     ```
 
@@ -724,7 +724,7 @@ El sumando 1 evita la división por cero ante un recorrido de longitud nula.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_13.py" linenums="1"
     def aptitud(longitud: float) -> float:
         """
         Transforma una longitud en una aptitud que crece al acortar el recorrido.
@@ -739,12 +739,12 @@ El sumando 1 evita la división por cero ante un recorrido de longitud nula.
         return 1.0 / (longitud + 1.0)
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_14.py" linenums="1"
     print(f"Aptitud con longitud 270: {aptitud(270.0):.5f}")
     print(f"Aptitud con longitud 264: {aptitud(264.0):.5f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Aptitud con longitud 270: 0.00369
     Aptitud con longitud 264: 0.00377
     ```
@@ -775,7 +775,7 @@ Tras elegir al primero se anula su peso y se vuelve a girar la ruleta.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_15.py" linenums="1"
     def seleccionar_pareja(
         aptitudes: list[float], rng: random.Random
     ) -> tuple[int, int]:
@@ -838,7 +838,7 @@ forma drástica.
 
 ???+ tip "Implementación del cruce y la mutación"
 
-    ```python linenums="1"
+    ```python title="implementacion_cruce_mutacion.py" linenums="1"
     def cruzar(
         madre: list[float], padre: list[float], puntos: int, rng: random.Random
     ) -> list[float]:
@@ -888,7 +888,7 @@ forma drástica.
             genes[i] += rng.uniform(-amplitud, amplitud)
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_cruce_mutacion_2.py" linenums="1"
     rng_demo = random.Random(3)
     madre_demo: list[float] = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
     padre_demo: list[float] = [0.95, 0.85, 0.75, 0.65, 0.55, 0.45]
@@ -898,7 +898,7 @@ forma drástica.
     print(f"Orden decodificado: {decodificar(hijo_demo)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Vástago: [0.1, 0.2, 0.75, 0.65, 0.55, 0.6]
     Orden decodificado: [0, 1, 4, 5, 3, 2]
     ```
@@ -940,7 +940,7 @@ algoritmo.
 
 ???+ tip "Parámetros del algoritmo"
 
-    ```python linenums="1"
+    ```python title="parametros_algoritmo.py" linenums="1"
     @dataclass(frozen=True)
     class Parametros:
         """
@@ -970,7 +970,7 @@ algoritmo.
 
 ???+ tip "Implementación"
 
-    ```python linenums="1"
+    ```python title="implementacion_16.py" linenums="1"
     def algoritmo_genetico(
         d: list[list[float]], p: Parametros, semilla: int
     ) -> tuple[list[int], float, list[float]]:
@@ -1035,7 +1035,7 @@ algoritmo.
         return mejor_orden, mejor_longitud, historial
     ```
 
-    ```python linenums="1"
+    ```python title="implementacion_17.py" linenums="1"
     orden_ag, longitud_ag, historial = algoritmo_genetico(d, Parametros(), 1)
 
     for generacion in (1, 10, 20, len(historial)):
@@ -1044,7 +1044,7 @@ algoritmo.
     print(f"Orden: {orden_ag}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Generación  1: 387.686
     Generación 10: 295.530
     Generación 20: 264.011

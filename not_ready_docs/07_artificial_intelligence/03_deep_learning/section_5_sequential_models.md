@@ -67,7 +67,7 @@ los modelos de lenguaje actuales.
     palabras completas con BPE ante una palabra conocida y otra que no aparece en el
     corpus.
 
-    ```python linenums="1"
+    ```python title="tokenizador_bpe_desde_cero.py" linenums="1"
     from collections import Counter
 
     CORPUS = "low low low lower lowest newer newer newest wider widest".split()
@@ -130,7 +130,7 @@ los modelos de lenguaje actuales.
         print(f"{palabra}: palabra completa={indice}, BPE={subpalabras}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Reglas: ['lo', 'low', 'er', 'es', 'ew', 'est']
     lowest: palabra completa=2, BPE=['low', 'est']
     slower: palabra completa=<unk>, BPE=['s', 'low', 'er']
@@ -243,7 +243,7 @@ siempre que la puerta de olvido permanezca cerca de uno.
     pesos de `nn.LSTM` y comprueba que ambas producen los mismos resultados sobre una
     secuencia de 10 pasos.
 
-    ```python linenums="1"
+    ```python title="celda_lstm_frente_nn.py" linenums="1"
     import torch
     from torch import nn
 
@@ -293,7 +293,7 @@ siempre que la puerta de olvido permanezca cerca de uno.
     print("Estado final igual:", torch.allclose(c, c_n[0], atol=1e-6))
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Salidas iguales: True
     Estado final igual: True
     ```
@@ -394,7 +394,7 @@ futuras antes de la softmax, y sus pesos quedan en cero.
     $\mathbf{K}$ y $\mathbf{V}$, comprueba las propiedades de los pesos y contrasta el
     resultado con `F.scaled_dot_product_attention`, la versión fusionada de PyTorch.
 
-    ```python linenums="1"
+    ```python title="atencion_multicabeza_causal.py" linenums="1"
     import math
 
     import torch
@@ -450,7 +450,7 @@ futuras antes de la softmax, y sus pesos quedan en cero.
     print("Igual a PyTorch:", torch.allclose(manual, referencia, atol=1e-6))
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Forma de la salida: (2, 6, 16)
     Forma de los pesos: (2, 4, 6, 6)
     Filas que suman 1: True
@@ -530,7 +530,7 @@ simultáneamente.
 La implementación de un experto individual no difiere de una red densa convencional, con
 una capa oculta y una activación no lineal:
 
-```python linenums="1"
+```python title="mixture_of_experts.py" linenums="1"
 import torch
 import torch.nn as nn
 
@@ -566,7 +566,7 @@ La red de encaminamiento tiene como particularidad que su capa de salida produce
 valores como expertos existan, de forma que cada valor indica el peso asignado al
 experto correspondiente:
 
-```python linenums="1"
+```python title="mixture_of_experts_2.py" linenums="1"
 class Gating(nn.Module):
     """Red de encaminamiento que asigna pesos a cada experto.
 
@@ -612,7 +612,7 @@ class Gating(nn.Module):
 El módulo final combina ambos componentes. Calcula los pesos mediante la red de
 encaminamiento, evalúa todos los expertos y agrega sus salidas ponderadas:
 
-```python linenums="1"
+```python title="mixture_of_experts_3.py" linenums="1"
 class MoE(nn.Module):
     """Combina un conjunto de expertos mediante una red de encaminamiento.
 

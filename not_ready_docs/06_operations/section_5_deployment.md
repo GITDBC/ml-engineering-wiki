@@ -424,7 +424,7 @@ A continuación, se muestra un fragmento de código que inicializa una sesión d
 inferencia con un modelo ONNX, estableciendo un orden de prioridad en los EPs
 (preferencia por CUDA sobre CPU):
 
-```python linenums="1"
+```python title="integracion_configuracion.py" linenums="1"
 import onnxruntime as ort
 
 session = ort.InferenceSession("modelo.onnx", providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
@@ -435,7 +435,7 @@ resultados = session.run(None, inputs)
 También es posible modificar la prioridad de los EPs para utilizar solo el proveedor de
 CPU:
 
-```python linenums="1"
+```python title="integracion_configuracion_2.py" linenums="1"
 session.set_providers(["CPUExecutionProvider"])
 ```
 

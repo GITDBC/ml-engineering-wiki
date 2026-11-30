@@ -884,7 +884,7 @@ vectorial.
 A continuación, se presenta un ejemplo de implementación de la similitud del coseno
 utilizando Python con la biblioteca **NumPy**:
 
-```python linenums="1"
+```python title="ortogonalidad.py" linenums="1"
 import numpy as np
 
 def normalizar_matriz(matriz: np.ndarray) -> np.ndarray:
@@ -921,9 +921,16 @@ similarity_matrix = cosine_similarity(X_normalized)
 print(similarity_matrix)
 ```
 
+```plaintext title="Salida esperada" linenums="1"
+[[1.         0.97463185 0.26726124 0.53452248]
+ [0.97463185 1.         0.45584231 0.56980288]
+ [0.26726124 0.45584231 1.         0.        ]
+ [0.53452248 0.56980288 0.         1.        ]]
+```
+
 El siguiente código muestra el mismo procedimiento utilizando **PyTorch**:
 
-```python linenums="1"
+```python title="ortogonalidad_2.py" linenums="1"
 import torch
 import torch.nn.functional as F
 
@@ -940,6 +947,13 @@ X_norm = F.normalize(X, p=2, dim=1)
 # Cálculo de la matriz de similitud
 similarity = X_norm @ X_norm.T
 print(similarity)
+```
+
+```plaintext title="Salida esperada" linenums="1"
+tensor([[1.0000, 0.9746, 0.2673, 0.5345],
+        [0.9746, 1.0000, 0.4558, 0.5698],
+        [0.2673, 0.4558, 1.0000, 0.0000],
+        [0.5345, 0.5698, 0.0000, 1.0000]])
 ```
 
 El resultado obtenido en ambos casos es una matriz de tamaño $N \times N$ que contiene
@@ -1015,7 +1029,7 @@ optimización de cálculos o el uso de estrategias que reduzcan el coste computa
 Para crear tensores, es posible hacerlo a partir de listas, mediante inicialización
 aleatoria o con valores fijos:
 
-```python linenums="1"
+```python title="operaciones_tensores.py" linenums="1"
 import torch
 
 # Tensores básicos
@@ -1038,6 +1052,24 @@ print("Tensor de unos:\n", unos)
 print("Rango:", rango)
 ```
 
+```plaintext title="Salida esperada" linenums="1"
+Escalar: tensor(7)
+Vector: tensor([1, 2, 3])
+Matriz:
+ tensor([[1, 2, 3],
+        [4, 5, 6]])
+Tensor aleatorio:
+ tensor([[0.2946, 0.4921, 0.6904],
+        [0.1836, 0.2298, 0.4987]])
+Tensor de ceros:
+ tensor([[0., 0., 0.],
+        [0., 0., 0.]])
+Tensor de unos:
+ tensor([[1., 1., 1.],
+        [1., 1., 1.]])
+Rango: tensor([0, 2, 4, 6, 8])
+```
+
 Cada tensor contiene información sobre su **tipo de dato**, sus **dimensiones** y el
 **dispositivo de almacenamiento** (CPU o GPU). El tipo de dato (`dtype`) determina la
 precisión numérica del tensor. A mayor precisión, mayor será el rango de valores
@@ -1045,7 +1077,7 @@ posibles, pero también el consumo de memoria. El dispositivo (`device`) es rele
 porque un tensor ubicado en la GPU no puede ser manipulado directamente desde la CPU,
 por lo que es necesario transferirlo o copiarlo según sea necesario:
 
-```python linenums="1"
+```python title="operaciones_tensores_2.py" linenums="1"
 tensor = torch.rand((2, 3, 4))
 print("Tipo de dato:", tensor.dtype)
 print("Forma:", tensor.shape)
@@ -1059,7 +1091,7 @@ mínimo. El parámetro `dim` indica el eje sobre el cual se aplica la operación
 `dim=0` actúa sobre las filas (por columnas), mientras que `dim=1` actúa sobre las
 columnas (por filas):
 
-```python linenums="1"
+```python title="operaciones_tensores_3.py" linenums="1"
 tensor = torch.tensor([[1., 2., 3.], [4., 5., 6.]])
 
 print("Suma total:", tensor.sum())
@@ -1073,7 +1105,7 @@ modificar la forma del tensor sin alterar sus datos subyacentes. Estas operacion
 fundamentales para adaptar las dimensiones de los tensores según las necesidades de las
 redes neuronales:
 
-```python linenums="1"
+```python title="operaciones_tensores_4.py" linenums="1"
 x = torch.arange(1, 7)
 print("Tensor original:", x)
 
@@ -1094,7 +1126,7 @@ Las funciones `permute()` y `transpose()` permiten reordenar las dimensiones de 
 tensor, lo cual es especialmente útil en el procesamiento de imágenes o secuencias, por
 ejemplo, al desplazar canales de color o mapas de características:
 
-```python linenums="1"
+```python title="operaciones_tensores_5.py" linenums="1"
 tensor = torch.rand((2, 3, 4))
 print("Forma original:", tensor.shape)
 
@@ -1111,7 +1143,7 @@ También es posible combinar tensores mediante funciones como `torch.cat()` y
 `torch.stack()`. La primera une tensores existentes a lo largo de un eje específico,
 mientras que la segunda crea una nueva dimensión para apilarlos:
 
-```python linenums="1"
+```python title="operaciones_tensores_6.py" linenums="1"
 a = torch.tensor([[1, 2], [3, 4]])
 b = torch.tensor([[5, 6], [7, 8]])
 
@@ -1132,7 +1164,7 @@ realizar cálculos sin recurrir a bucles explícitos. Este enfoque no solo mejor
 legibilidad del código, sino que también aprovecha las optimizaciones internas del
 _framework_ y del hardware subyacente, como las implementaciones en CUDA para GPU:
 
-```python linenums="1"
+```python title="operaciones_tensores_7.py" linenums="1"
 x = torch.tensor([1., 2., 3.])
 y = torch.tensor([4., 5., 6.])
 
@@ -1147,7 +1179,7 @@ Estas operaciones resultan especialmente útiles para inspeccionar distribucione
 datos o normalizar tensores antes del entrenamiento, tareas que contribuyen a
 estabilizar el aprendizaje de los modelos:
 
-```python linenums="1"
+```python title="operaciones_tensores_8.py" linenums="1"
 # Distribución normal
 tensor = torch.randn((3, 4))
 print("Tensor aleatorio:\n", tensor)
@@ -1162,7 +1194,7 @@ NumPy**, lo que facilita su integración con bibliotecas de análisis y visualiz
 Esta interoperabilidad permite combinar el poder de cálculo de PyTorch con la
 versatilidad de ecosistemas como NumPy, Matplotlib o Pandas:
 
-```python linenums="1"
+```python title="operaciones_tensores_9.py" linenums="1"
 import numpy as np
 
 # Tensor a NumPy
@@ -1600,7 +1632,7 @@ gradientes que se desvanecen o explotan.
 El siguiente código comprueba con NumPy la diagonalización de la matriz simétrica del
 ejemplo anterior y el cálculo de potencias e inversas a través de ella:
 
-```python linenums="1"
+```python title="diagonalizacion.py" linenums="1"
 import numpy as np
 
 # Matriz simétrica del ejemplo, matriz de paso y matriz diagonal
@@ -1623,7 +1655,7 @@ A_inv = P @ np.diag(1 / np.diag(D)) @ np.linalg.inv(P)
 print(np.allclose(A_inv, np.linalg.inv(A)))
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 True
 [2. 2. 5.]
 True

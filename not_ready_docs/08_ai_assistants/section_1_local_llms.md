@@ -84,7 +84,7 @@ real de esta configuración se realizó sobre Debian, y los pasos son idénticos
 distribuciones. La siguiente orden comprueba que el sistema detecta la GPU y debe
 mostrar la RTX 3060:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 nvidia-smi
 ```
 
@@ -93,7 +93,7 @@ nvidia-smi
 La instalación en el servidor se realiza con el _script_ oficial, y la segunda orden
 verifica que el binario está disponible:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 curl -fsSL https://ollama.com/install.sh | sh
 ollama --version
 ```
@@ -111,7 +111,7 @@ Por defecto, Ollama escucha únicamente en `127.0.0.1:11434`, por lo que el port
 puede alcanzarlo. Para cambiarlo se crea una configuración adicional del servicio con
 `sudo systemctl edit ollama` y se añaden las siguientes variables de entorno:
 
-```ini linenums="1"
+```ini title="acceso_desde_red.ini" linenums="1"
 [Service]
 Environment="OLLAMA_HOST=0.0.0.0:11434"
 Environment="OLLAMA_KEEP_ALIVE=24h"
@@ -123,7 +123,7 @@ descargarlo entre peticiones y acelera las respuestas. Tras guardar los cambios,
 recarga la configuración, se reinicia el servicio y se comprueba que el puerto está
 abierto:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 sudo systemctl daemon-reload
 sudo systemctl restart ollama
 ss -tulnp | grep 11434
@@ -147,7 +147,7 @@ TypeScript, Bash, depuración y flujos de trabajo en terminal. La descarga se re
 `ollama pull`, mientras que `ollama run` abre además una sesión interactiva para
 probarlo:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 ollama pull qwen2.5-coder:7b
 ollama run qwen2.5-coder:7b
 ```
@@ -164,7 +164,7 @@ modelos grandes de la familia Gemma.
 Antes de configurar OpenCode, se comprueba desde el portátil que la API es accesible
 consultando la lista de modelos instalados en el servidor:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 curl http://ip_del_servidor:11434/api/tags
 ```
 
@@ -176,7 +176,7 @@ ningún modelo descargado.
 
 OpenCode requiere Node.js en el portátil y se instala como paquete global de npm:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 npm install -g opencode-ai
 ```
 
@@ -184,7 +184,7 @@ La conexión con el servidor remoto se define en el archivo
 `~/.config/opencode/config.json`, que indica la dirección de Ollama y el modelo a usar.
 El valor `ip_del_servidor` debe sustituirse por la dirección real del servidor.
 
-```json linenums="1"
+```json title="instalacion_configuracion_opencode.json" linenums="1"
 {
     "provider": {
         "ollama": {
@@ -202,7 +202,7 @@ El valor `ip_del_servidor` debe sustituirse por la dirección real del servidor.
 
 Una vez configurado, basta con ejecutar OpenCode en el directorio de cualquier proyecto:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 opencode
 ```
 
@@ -210,7 +210,7 @@ A partir de ese momento, OpenCode se ejecuta en el portátil, el modelo lo hace 
 servidor y los _tokens_ se transmiten por la red local. La API también puede consultarse
 directamente, sin pasar por OpenCode:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 curl http://ip_del_servidor:11434/api/generate -d '{"model": "qwen2.5-coder:7b", "prompt": "Escribe una función en Python que invierta una cadena.", "stream": false}'
 ```
 
@@ -233,7 +233,7 @@ portátil. Ambos equipos pasan a formar parte de una misma red privada y el clie
 alcanzar el servidor desde cualquier ubicación mediante la dirección que Tailscale
 asigna al servidor, que pertenece al rango `100.x.x.x`:
 
-```plaintext linenums="1"
+```plaintext title="acceso_desde_fuera_casa.txt" linenums="1"
 http://ip_de_tailscale:11434
 ```
 

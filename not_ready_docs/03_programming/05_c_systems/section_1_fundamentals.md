@@ -50,7 +50,7 @@ El compilador de GNU, `gcc`, traduce el código fuente a un ejecutable. La orden
 habitual indica el nombre del ejecutable con `-o`, el estándar del lenguaje con `-std` y
 los avisos con `-Wall` y `-Wextra`:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 gcc -Wall -Wextra -std=c11 -o programa programa.c
 ```
 
@@ -69,7 +69,7 @@ argumentos que se añadan llegan a `main`.
     también cambia el comportamiento de `signal()`, como se detalla en el
     [capítulo de señales](section_5_signals.md).
 
-    ```c linenums="1"
+    ```c title="opcion_std_desactiva_extensiones.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <signal.h>
     ```
@@ -80,7 +80,7 @@ incómodo. La herramienta Make, descrita en el
 automatiza el proceso. Para varios programas de un solo archivo basta una regla de
 patrón que construye cada ejecutable a partir de su `.c`:
 
-```makefile linenums="1"
+```makefile title="Makefile" linenums="1"
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -g
 
@@ -121,7 +121,7 @@ debe coincidir con el tipo del argumento correspondiente:
     El valor de `sizeof(cadena)` incluye el terminador `'\0'`, por eso supera en uno el
     número de letras visibles.
 
-    ```c linenums="1"
+    ```c title="tipos_basicos_printf.c" linenums="1"
     #include <stdio.h>
 
     int main(void) {
@@ -143,7 +143,7 @@ debe coincidir con el tipo del argumento correspondiente:
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Entero: 40
     Decimal: 3.141500
     Carácter: a     Código ASCII: 97
@@ -180,7 +180,7 @@ resto de la línea con un bucle que lea con `getchar` hasta el final de línea.
     Con la entrada `Ana Pérez` y `34`, cada una en su línea, el programa muestra los
     datos leídos. Como la entrada no es interactiva, los avisos aparecen seguidos.
 
-    ```c linenums="1"
+    ```c title="lectura_linea_entero.c" linenums="1"
     #include <stdio.h>
     #include <string.h>
 
@@ -212,7 +212,7 @@ resto de la línea con un bucle que lea con `getchar` hasta el final de línea.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Nombre: Edad:
     Nombre: Ana Pérez
     Edad: 34
@@ -273,7 +273,7 @@ argumentos, hay que comprobar `argc` antes de acceder a `argv[1]`.
     El programa muestra sus argumentos y convierte el primero a entero comprobando que
     la cadena sea numérica.
 
-    ```c linenums="1"
+    ```c title="argumentos_conversion_strtol.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -297,7 +297,7 @@ argumentos, hay que comprobar `argc` antes de acceder a `argv[1]`.
 
     Ejecutado como `./programa 41 hola`, imprime lo siguiente:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     argc = 3
     argv[0] = ./programa
     argv[1] = 41
@@ -324,7 +324,7 @@ tampoco puede modificarla, y se accede a sus campos con el operador `->`.
     bytes antes de `numero`, para alinearlo a 4, y siete al final, para que el tamaño
     sea múltiplo de 8, el alineamiento de `double`.
 
-    ```c linenums="1"
+    ```c title="estructuras_relleno_paso_puntero.c" linenums="1"
     #include <stdbool.h>
     #include <stdio.h>
 
@@ -351,7 +351,7 @@ tampoco puede modificarla, y se accede a sus campos con el operador `->`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Suma de los campos: 63 bytes
     sizeof(struct Cuenta): 72 bytes
     Ana (1001): 250.50
@@ -399,7 +399,7 @@ las cuatro situaciones.
     memoria, pero deja `x` con el valor original. La correcta, con `int **`, devuelve la
     reserva al llamante.
 
-    ```c linenums="1"
+    ```c title="valor_referencia_puntero_puntero.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -452,7 +452,7 @@ las cuatro situaciones.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Por valor: 5
     Por referencia: 10
     Reasignando la copia local: 5
@@ -480,7 +480,7 @@ pero también sirve para escoger una operación en tiempo de ejecución.
 
     El programa recorre un _array_ de punteros a función y llama a cada operación.
 
-    ```c linenums="1"
+    ```c title="tabla_punteros_funcion.c" linenums="1"
     #include <stdio.h>
 
     void suma(int a, int b) {
@@ -503,7 +503,7 @@ pero también sirve para escoger una operación en tiempo de ejecución.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     La suma es: 15
     La resta es: -5
     ```
@@ -531,7 +531,7 @@ puede sobrescribirlo.
     archivo `fd` que devuelve se explican en el
     [capítulo de archivos](section_2_files.md).
 
-    ```c linenums="1"
+    ```c title="comprobacion_errores_errno_perror.c" linenums="1"
     #include <errno.h>
     #include <fcntl.h>
     #include <stdio.h>
@@ -561,7 +561,7 @@ puede sobrescribirlo.
 
     Si el archivo no existe, la salida estándar y la de errores contienen lo siguiente:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     errno = 2 (No such file or directory)
     Error al abrir el archivo: No such file or directory
     ```

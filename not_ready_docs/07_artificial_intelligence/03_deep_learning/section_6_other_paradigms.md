@@ -207,7 +207,7 @@ marca como anómala si lo supera.
     El ejemplo entrena con ventanas de una senoide con ruido y evalúa sobre ventanas
     normales y sobre otras con un pico añadido en el centro.
 
-    ```python linenums="1"
+    ```python title="autoencoder_lstm_detectar_picos.py" linenums="1"
     import torch
     from torch import nn
 
@@ -276,7 +276,7 @@ marca como anómala si lo supera.
     print(f"Anomalías detectadas: {(anomalas > umbral).float().mean():.3f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Umbral: 0.0305
     Error medio normal: 0.0155
     Error medio anómalo: 0.1696

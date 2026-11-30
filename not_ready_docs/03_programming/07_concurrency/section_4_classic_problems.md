@@ -83,7 +83,7 @@ dentro de la región hace probable el solapamiento cuando falta protección.
     El programa ejecuta la misma sección crítica con y sin _mutex_. Con el _mutex_ el
     contador de violaciones debe ser cero, y sin él el solapamiento debe detectarse.
 
-    ```c linenums="1"
+    ```c title="oraculo_exclusion_mutua.c" linenums="1"
     #include <pthread.h>
     #include <stdatomic.h>
     #include <stdio.h>
@@ -150,7 +150,7 @@ dentro de la región hace probable el solapamiento cuando falta protección.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     con mutex, violaciones: 0
     sin mutex, se detectó el solapamiento: sí
     ```
@@ -200,7 +200,7 @@ condiciones de espera.
     final que cada uno de los 6000 valores se consumió una vez. El orden de los `wait`
     es siempre primero el semáforo de contar y después el `mutex`.
 
-    ```c linenums="1"
+    ```c title="buffer_acotado_tres_productores.c" linenums="1"
     #include <pthread.h>
     #include <semaphore.h>
     #include <stdatomic.h>
@@ -296,7 +296,7 @@ condiciones de espera.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     valores consumidos una sola vez: 6000 de 6000
     ocupación máxima dentro de 0..8: sí
     elementos que quedan: 0
@@ -349,7 +349,7 @@ que sale. Ningún lado puede adelantarse al otro, por lo que no hay inanición.
     habría coincidido con un escritor. Todas las esperas usan una única variable de
     condición con `broadcast`, porque cada hilo reevalúa su propio predicado.
 
-    ```c linenums="1"
+    ```c title="lectores_escritores_justo_monitor.c" linenums="1"
     #include <pthread.h>
     #include <stdatomic.h>
     #include <stdio.h>
@@ -459,7 +459,7 @@ que sale. Ningún lado puede adelantarse al otro, por lo que no hay inanición.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     escrituras = 6000, lecturas inconsistentes = 0
     ```
 
@@ -497,7 +497,7 @@ _mutex_ en el código real.
     (izquierdo y luego derecho) y una pausa breve entre las dos tomas, el programa se
     bloqueó en las cinco ejecuciones de prueba y hubo que interrumpirlo con `timeout`.
 
-    ```c linenums="1"
+    ```c title="filosofos_orden_global_tenedores.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
 
@@ -545,7 +545,7 @@ _mutex_ en el código real.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     comidas totales = 50000
     ```
 
@@ -568,7 +568,7 @@ $$
     Cinco filósofos comen 200 veces. Un oráculo externo comprueba que dos vecinos no
     comen a la vez y el monitor comprueba que nadie lleva más de una comida de ventaja.
 
-    ```c linenums="1"
+    ```c title="filosofos_monitor_adyacencia_rondas.c" linenums="1"
     #include <pthread.h>
     #include <stdatomic.h>
     #include <stdio.h>
@@ -680,7 +680,7 @@ $$
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     comidas totales: 1000 de 1000
     vecinos comiendo a la vez: 0
     rondas desequilibradas: 0
@@ -722,7 +722,7 @@ intercambian datos mediante las colas.
     programa lo imprime al final, porque el orden de impresión desde los hilos no
     estaría garantizado.
 
-    ```c linenums="1"
+    ```c title="ordenacion_pipeline_colas_mensajes.c" linenums="1"
     #include <fcntl.h>
     #include <mqueue.h>
     #include <pthread.h>
@@ -826,7 +826,7 @@ intercambian datos mediante las colas.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     valores guardados por las etapas 0 a 7: 2 8 17 30 42 65 71 93
     ```
 
@@ -861,7 +861,7 @@ locales. Un proceso hijo creado con `fork()` envía las órdenes con retardos al
     _buffer_ de cuatro posiciones es FIFO (el primero en entrar es el primero en salir)
     y el programa cuenta los elementos que salen fuera de orden.
 
-    ```c linenums="1"
+    ```c title="productor_consumidor_senales_semaforos.c" linenums="1"
     #include <errno.h>
     #include <pthread.h>
     #include <semaphore.h>
@@ -988,7 +988,7 @@ locales. Un proceso hijo creado con `fork()` envía las órdenes con retardos al
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     operaciones atendidas: 200 producciones y 200 consumos
     elementos fuera de orden: 0
     ```

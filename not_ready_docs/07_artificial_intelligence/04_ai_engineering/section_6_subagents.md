@@ -33,7 +33,7 @@ el agente construye y actualiza mientras trabaja, lo que le ayuda a no perder el
 trabajos largos. Se activa con el _middleware_ `TodoListMiddleware`, que añade la
 herramienta `write_todos`.
 
-```python linenums="1"
+```python title="planificacion.py" linenums="1"
 from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
@@ -64,7 +64,7 @@ La definición de un subagente, su **anatomía**, consta de los campos siguiente
 | `model`         | Modelo que utiliza, que puede diferir del principal.                        |
 | `permissions`   | Reglas de acceso al sistema de archivos que sustituyen a las del principal. |
 
-```python linenums="1"
+```python title="subagentes.py" linenums="1"
 from deepagents import create_deep_agent
 from langchain.messages import HumanMessage
 from langchain.tools import tool
@@ -152,7 +152,7 @@ cada una depende del resultado de la anterior. Sin intérprete, el agente necesi
 llamada al modelo por consulta. Con PTC, puede escribir las consultas en un único bloque
 de código y los valores intermedios permanecen en variables.
 
-```python linenums="1"
+```python title="interprete_codigo.py" linenums="1"
 import sqlite3
 from typing import Any
 
@@ -204,7 +204,7 @@ El código que el modelo escribe en `eval` tendría una forma como la siguiente,
 el artista y el álbum de las dos primeras consultas se reutilizan en las siguientes sin
 volver al modelo:
 
-```javascript linenums="1"
+```javascript title="interprete_codigo.js" linenums="1"
 const [top] = await tools.consultarSql({
     consulta:
         "SELECT artista, SUM(importe) AS total FROM ventas GROUP BY artista ORDER BY total DESC LIMIT 1",
@@ -276,7 +276,7 @@ sea validable.
     lee el texto completo en su contexto: el intérprete conserva el archivo y cada
     subagente solo recibe el libro que le corresponde.
 
-    ```python linenums="1"
+    ```python title="busqueda_frases_corruptas_manuscrito.py" linenums="1"
     from pathlib import Path
 
     from deepagents import FilesystemPermission, create_deep_agent
@@ -336,7 +336,7 @@ estado de él mismo y de sus subagentes, identificada por una ruta. La función 
 imprime las herramientas llamadas y sus resultados con el tiempo transcurrido, y se
 aplica al agente del ejemplo anterior.
 
-```python linenums="1"
+```python title="seguimiento_ejecucion.py" linenums="1"
 import time
 from typing import Any
 

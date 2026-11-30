@@ -100,7 +100,7 @@ La lectura de un archivo sigue siempre la misma secuencia:
 El siguiente ejemplo recorre un archivo de enteros. Devuelve `false` tanto si el archivo
 no se puede abrir como si contiene un dato que no es un entero.
 
-```cpp linenums="1"
+```cpp title="lectura_archivos_texto.cpp" linenums="1"
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -141,7 +141,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 numeros.txt: 10 20 30 40 50
 ok = true
 no_existe.txt: ok = false
@@ -180,7 +180,7 @@ fallo, las lecturas posteriores no hacen nada. Para continuar hay que llamar a
 [fundamentos](section_1_fundamentals.md). El siguiente programa muestra cómo cambian los
 bits.
 
-```cpp linenums="1"
+```cpp title="estados_flujo.cpp" linenums="1"
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -210,7 +210,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 tras leer 7: good=1 eof=0 fail=0 bad=0
 tras leer 8: good=1 eof=0 fail=0 bad=0
 tercer intento: good=0 eof=1 fail=1 bad=0
@@ -253,7 +253,7 @@ aperturas o la propia copia. Para trabajar con líneas completas se usa `std::ge
 El bucle `while (std::getline(...))` trata bien la última línea aunque no termine en
 `'\n'`.
 
-```cpp linenums="1"
+```cpp title="lectura_caracteres_lineas.cpp" linenums="1"
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -308,7 +308,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 true false
 [primera]
 [segunda con espacios]
@@ -347,7 +347,7 @@ Los datos se escriben con `<<`, igual que en `std::cout`. Los manipuladores de l
 cabecera `<iomanip>` controlan el formato: `std::fixed` y `std::setprecision(n)` fijan
 los decimales, y `std::setw(n)` reserva un ancho de columna.
 
-```cpp linenums="1"
+```cpp title="escritura_archivos_texto.cpp" linenums="1"
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -383,7 +383,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 | tornillo      0.50
 | tuerca       12.26
 | fin de tabla
@@ -414,7 +414,7 @@ puede ser un texto con espacios, como el nombre del titular, porque se lee con `
 hasta el final de la línea. Tras el número que precede al texto queda un espacio, que
 `std::ws` descarta.
 
-```cpp linenums="1"
+```cpp title="registro_linea.cpp" linenums="1"
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -457,7 +457,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 111 | 1234.56 | Ana Gil
 222 | 2.5 | Luis Mora Ruiz
 ```
@@ -473,7 +473,7 @@ lectura. Con `getline` y la coma como delimitador se extrae cada campo como text
 excepción si el campo no es un número, de modo que la lectura las captura para señalar
 el fallo.
 
-```cpp linenums="1"
+```cpp title="valores_separados_comas.cpp" linenums="1"
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -525,7 +525,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 notas: 1, leídas 2, segunda nota 6
 roto: 0
 ```
@@ -555,7 +555,7 @@ copyable_, y `static_assert` lo comprueba en tiempo de compilación. La función
 `ingresar` abre el archivo con `std::fstream` para leer y escribir, lee un registro, lo
 modifica y vuelve a la misma posición para sobrescribirlo, sin tocar el resto.
 
-```cpp linenums="1"
+```cpp title="archivos_binarios_acceso_aleatorio.cpp" linenums="1"
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -619,7 +619,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 sizeof(Registro) = 48
 222 102.5 Luis Mora
 registro 7 existe: 0
@@ -700,7 +700,7 @@ El ejemplo siguiente es un módulo de números racionales con funciones libres. 
 interfaz declara el tipo y las operaciones, con la precondición documentada junto a la
 declaración de `crear`.
 
-```cpp linenums="1" title="racional.hpp"
+```cpp title="racional.hpp" linenums="1"
 #ifndef RACIONAL_HPP
 #define RACIONAL_HPP
 
@@ -727,7 +727,7 @@ La implementación incluye su propia cabecera y define las funciones. La funció
 `mcd` queda en un espacio de nombres anónimo, lo que la hace invisible fuera de este
 archivo.
 
-```cpp linenums="1" title="racional.cpp"
+```cpp title="racional.cpp" linenums="1"
 #include "racional.hpp"
 
 #include <cassert>
@@ -768,7 +768,7 @@ void escribir(const Racional &r) {
 
 El programa cliente solo conoce la interfaz.
 
-```cpp linenums="1" title="main.cpp"
+```cpp title="main.cpp" linenums="1"
 #include "racional.hpp"
 
 int main() {
@@ -783,14 +783,14 @@ int main() {
 
 La compilación y el enlazado se hacen por pasos.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 g++ -std=c++17 -c racional.cpp -Wall -Wextra -Werror -o racional.o
 g++ -std=c++17 -c main.cpp -Wall -Wextra -Werror -o main.o
 g++ -o main main.o racional.o
 ./main
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 -1/3
 3/0
 ```
@@ -812,7 +812,7 @@ La solución son las **guardas de inclusión**. Se rodea el contenido de la cabe
 directivas del preprocesador que impiden que su texto se procese una segunda vez. El
 nombre de la guarda suele derivarse del nombre del archivo.
 
-```cpp linenums="1"
+```cpp title="guardas_inclusion.cpp" linenums="1"
 #ifndef FIGURA_HPP
 #define FIGURA_HPP
 
@@ -844,7 +844,7 @@ redefinición. Al encerrar cada definición en el suyo, los dos tipos coexisten 
 cliente los distingue con el operador de resolución de ámbito `::`. Cada espacio
 aparecería en la cabecera de su propio módulo, y aquí se reúnen para abreviar.
 
-```cpp linenums="1"
+```cpp title="espacios_nombres.cpp" linenums="1"
 #include <iostream>
 #include <string>
 
@@ -876,7 +876,7 @@ int main() {
 }
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Marta 20 3
 ```
 

@@ -168,7 +168,7 @@ se muestra un ejemplo:
 
 ???+ example "Manifiesto de un _StatefulSet_"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_statefulset.yml" linenums="1"
     apiVersion: apps/v1
     kind: StatefulSet
     metadata:
@@ -230,7 +230,7 @@ A continuación se muestra un ejemplo de manifiesto para crear un _pod_ simple:
 
 ???+ example "Manifiesto de un _pod_ simple"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_pod_simple.yml" linenums="1"
     apiVersion: v1
     kind: Pod
     metadata:
@@ -250,7 +250,7 @@ probe_:
 
 ???+ example "Manifiesto con variables de entorno, recursos y _probes_"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_variables_entorno_recursos.yml" linenums="1"
     apiVersion: v1
     kind: Pod
     metadata:
@@ -330,7 +330,7 @@ que el estado deseado se mantenga, monitorizándolos de forma continua:
 
 ???+ example "Manifiesto de un _deployment_"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_deployment.yml" linenums="1"
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -369,7 +369,7 @@ Con ella, una versión defectuosa nunca alcanza el estado de disponibilidad, la
 actualización se detiene con las réplicas antiguas en servicio y la reversión restaura
 la revisión anterior a partir del historial que el _deployment_ conserva.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 kubectl apply -f deployment.yaml
 kubectl rollout status deployment nginx-deployment
 kubectl rollout undo deployment nginx-deployment
@@ -388,7 +388,7 @@ el número de réplicas dentro de los límites establecidos.
 
 ???+ example "Manifiesto de un `HorizontalPodAutoscaler`"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_horizontalpodautoscaler.yml" linenums="1"
     apiVersion: autoscaling/v2
     kind: HorizontalPodAutoscaler
     metadata:
@@ -430,7 +430,7 @@ monitoreo:
 
 ???+ example "Manifiesto de un _DaemonSet_"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_daemonset.yml" linenums="1"
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -467,7 +467,7 @@ clúster. Suele utilizar puertos dentro del rango 30000 a 32767:
 
 ???+ example "Servicio NodePort"
 
-    ```yaml linenums="1"
+    ```yaml title="servicio_nodeport.yml" linenums="1"
     apiVersion: v1
     kind: Service
     metadata:
@@ -487,7 +487,7 @@ que proporciona una IP estable para el servidor, facilitando su acceso desde Int
 
 ???+ example "Servicio LoadBalancer"
 
-    ```yaml linenums="1"
+    ```yaml title="servicio_loadbalancer.yml" linenums="1"
     apiVersion: v1
     kind: Service
     metadata:
@@ -515,7 +515,7 @@ balanceador de carga por servicio.
 
 ???+ example "Manifiesto de un _Ingress_ con dos rutas"
 
-    ```yaml linenums="1"
+    ```yaml title="manifiesto_ingress_dos_rutas.yml" linenums="1"
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
@@ -585,7 +585,7 @@ _namespace_ `default`.
 La exposición rápida de un _pod_ como servicio durante el desarrollo se realiza mapeando
 el puerto del _host_ al puerto del contenedor:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 kubectl expose pod nombre_del_pod --type=LoadBalancer --port=8080 --target-port=80
 ```
 

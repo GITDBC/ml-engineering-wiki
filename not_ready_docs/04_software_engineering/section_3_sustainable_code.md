@@ -98,7 +98,7 @@ revisión del código.
     importaciones, que separa la biblioteca estándar de las dependencias externas y del
     código propio, junto con la aplicación de las convenciones de nomenclatura:
 
-    ```python linenums="1"
+    ```python title="python.py" linenums="1"
     from typing import Final
 
     from external_lib import some_function
@@ -227,7 +227,7 @@ comunes y de funcionalidad significativa detrás de ellas.
     Un módulo **superficial** expone demasiados detalles internos y obliga a quien lo
     utiliza a orquestar la secuencia completa de operaciones:
 
-    ```python linenums="1"
+    ```python title="modulo_profundo_frente_modulo.py" linenums="1"
     class GestorArchivos:
         """
         Interfaz superficial que expone la mecánica interna de acceso
@@ -247,7 +247,7 @@ comunes y de funcionalidad significativa detrás de ellas.
 
     Un módulo **profundo** oculta esa complejidad tras una interfaz reducida:
 
-    ```python linenums="1"
+    ```python title="modulo_profundo_frente_modulo_2.py" linenums="1"
     class GestorArchivos:
         """
         Interfaz profunda que resuelve el caso de uso común en una sola
@@ -284,7 +284,7 @@ cambios.
 
     El usuario de la clase no necesita saber cómo se almacenan los datos internamente:
 
-    ```python linenums="1"
+    ```python title="ocultacion_informacion_python.py" linenums="1"
     class Carrito:
         """
         Carrito de compra que acumula productos y calcula su importe
@@ -334,7 +334,7 @@ ellos.
     Si el formato de serialización se filtra a varios módulos, un cambio de JSON a YAML
     obliga a modificarlos todos:
 
-    ```python linenums="1"
+    ```python title="fuga_informacion_python.py" linenums="1"
     import json
 
 
@@ -380,7 +380,7 @@ ellos.
 
     La solución consiste en encapsular la decisión de formato en un único módulo:
 
-    ```python linenums="1"
+    ```python title="fuga_informacion_python_2.py" linenums="1"
     import json
 
 
@@ -448,8 +448,8 @@ recordar su orden. Dos prácticas lo mitigan. La primera es llamar a las funcion
 por el nombre del parámetro y la llamada se explica sola. La segunda es agrupar los
 parámetros que viajan juntos en una _dataclass_ inmutable, con
 `@dataclass(frozen=True)`, tal como se describe en el capítulo de
-[POO](../03_programming/01_python/section_4_oop.md), y que además puede exigir que sus
-campos se indiquen por nombre mediante `kw_only=True`.
+[programación orientada a objetos](../03_programming/01_python/section_3_advanced.md#programacion-orientada-a-objetos),
+y que además puede exigir que sus campos se indiquen por nombre mediante `kw_only=True`.
 
 Esta agrupación tiene un límite. Si una función recibe el objeto completo pero solo usa
 dos de sus campos, queda ligada a la estructura entera, de modo que cualquier cambio en
@@ -465,7 +465,7 @@ funciones que de verdad trabajan con toda la configuración.
     por separado y no depende de la estructura completa. La versión acoplada hace lo
     mismo, pero obliga a quien la llama a construir una configuración entera.
 
-    ```python linenums="1"
+    ```python title="configuracion_agrupada_funciones_parametros.py" linenums="1"
     from dataclasses import FrozenInstanceError, dataclass
 
 
@@ -531,7 +531,7 @@ funciones que de verdad trabajan con toda la configuración.
         print("Los campos solo se aceptan por nombre")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     AdamW(lr=0.001, weight_decay=0.0)
     AdamW(lr=0.001, weight_decay=0.0)
     La configuración es inmutable
@@ -563,7 +563,7 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
 
     En lugar de lanzar una excepción cuando la clave no existe:
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia.py" linenums="1"
     # Diseño que genera excepciones innecesarias
     class Configuracion:
         """
@@ -602,7 +602,7 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
 
     La API puede diseñarse de forma que el error no llegue a existir:
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia_2.py" linenums="1"
     # Diseño que elimina la condición de error
     class Configuracion:
         """
@@ -637,14 +637,14 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
             return self._datos.get(clave, por_defecto)
     ```
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia_3.py" linenums="1"
     configuracion = Configuracion({"entorno": "produccion"})
 
     print(f"Entorno: {configuracion.obtener('entorno')}")
     print(f"Región: {configuracion.obtener('region', 'eu-west-1')}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Entorno: produccion
     Región: eu-west-1
     ```
@@ -691,7 +691,7 @@ Los buenos nombres presentan dos propiedades:
     La primera versión obliga a leer el cuerpo completo para entender qué hace la
     función, mientras que la segunda transmite su propósito desde la firma:
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python.py" linenums="1"
     # Nombres vagos que no transmiten intención
     def proc(d: list[dict]) -> list[dict]:
         r = []
@@ -703,7 +703,7 @@ Los buenos nombres presentan dos propiedades:
         return r
     ```
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python_2.py" linenums="1"
     # Nombres descriptivos que documentan el código
     def filtrar_transacciones_positivas(
         transacciones: list[dict[str, float]],
@@ -728,13 +728,13 @@ Los buenos nombres presentan dos propiedades:
         return positivas
     ```
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python_3.py" linenums="1"
     movimientos: list[dict[str, float]] = [{"monto": 120.0}, {"monto": -35.5}]
 
     print(f"Positivas: {filtrar_transacciones_positivas(movimientos)}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Positivas: [{'monto': 120.0}]
     ```
 
@@ -782,7 +782,7 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
 
 ???+ example "Estructura de carpetas siguiendo _Clean Architecture_"
 
-    ```plaintext linenums="1"
+    ```plaintext title="estructura_carpetas_siguiendo_clean.txt" linenums="1"
     mi_proyecto/
     ├── dominio/
     │   ├── entidades.py        # Modelos puros del negocio
@@ -798,7 +798,7 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
     El dominio define la interfaz que necesita mediante un protocolo, sin conocer la
     implementación concreta que la satisface:
 
-    ```python linenums="1"
+    ```python title="estructura_carpetas_siguiendo_clean.py" linenums="1"
     # dominio/repositorios.py
     from typing import Protocol
 
@@ -818,7 +818,7 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
     El caso de uso recibe una implementación de ese contrato, por lo que puede
     sustituirse sin modificar la lógica de negocio:
 
-    ```python linenums="1"
+    ```python title="estructura_carpetas_siguiendo_clean_2.py" linenums="1"
     # aplicacion/casos_de_uso.py
     from dominio.entidades import Usuario
     from dominio.repositorios import RepositorioUsuarios
@@ -916,7 +916,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
     Las pruebas se escriben en primer lugar y describen el comportamiento esperado de
     una función que todavía no está implementada:
 
-    ```python linenums="1"
+    ```python title="python_pytest.py" linenums="1"
     # test_suma.py
     from mi_modulo import suma
 
@@ -939,7 +939,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
 
     A continuación se implementa el código mínimo que satisface esas pruebas:
 
-    ```python linenums="1"
+    ```python title="python_pytest_2.py" linenums="1"
     # mi_modulo.py
     def suma(a: int, b: int) -> int:
         """
@@ -956,7 +956,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
         return a + b
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     ===== 2 passed in 0.01s =====
     ```
 
@@ -969,7 +969,7 @@ que facilita que participen en su definición perfiles no técnicos.
 
 ???+ example "Escenario BDD"
 
-    ```plaintext linenums="1"
+    ```plaintext title="escenario_bdd.txt" linenums="1"
     Feature: Suma de números
       Scenario: Sumar dos números positivos
         Given el número 2

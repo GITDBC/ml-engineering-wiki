@@ -27,7 +27,7 @@ Una **función** agrupa un bloque de código bajo un nombre para reutilizarlo y 
 programa grande en partes pequeñas y comprobables por separado. Se define indicando el
 tipo del valor que devuelve, su nombre y la lista de parámetros con sus tipos:
 
-```plaintext linenums="1"
+```plaintext title="funciones.txt" linenums="1"
 tipo nombre(tipo parametro1, tipo parametro2) {
     // La sentencia return devuelve el resultado al código que llamó
     return resultado;
@@ -52,7 +52,7 @@ indeterminado en las demás.
     divisores hasta la raíz del número, porque si `n` tiene un divisor mayor que su
     raíz, tiene también uno menor.
 
-    ```cpp linenums="1"
+    ```cpp title="funcion_booleana.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -81,7 +81,7 @@ indeterminado en las demás.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     2 3 5 7 11 13 17 19 23 29
     ```
 
@@ -108,7 +108,7 @@ que la función los modifique por error.
     El programa compara una función que incrementa una copia con otra que incrementa el
     original, y usa una tercera para intercambiar dos variables.
 
-    ```cpp linenums="1"
+    ```cpp title="valor_referencia_e_intercambio.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -144,7 +144,7 @@ que la función los modifique por error.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Tras incrementar_copia: 10
     Tras incrementar_referencia: 11
     a = -4, b = 9
@@ -156,7 +156,7 @@ que la función los modifique por error.
     parámetros por referencia y un `bool` que indica si la operación fue posible. La
     segunda devuelve un `pair` que se desempaqueta con un enlace estructurado de C++17.
 
-    ```cpp linenums="1"
+    ```cpp title="varios_resultados.cpp" linenums="1"
     #include <iostream>
     #include <utility>
 
@@ -193,7 +193,7 @@ que la función los modifique por error.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     17 = 5 * 3 + 2
     División por cero
     23 = 4 * 5 + 3
@@ -221,7 +221,7 @@ mismo código para `int`, `double` o `char`.
 
     El programa define el valor absoluto y el máximo para cualquier tipo comparable.
 
-    ```cpp linenums="1"
+    ```cpp title="funciones_genericas.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -245,7 +245,7 @@ mismo código para `int`, `double` o `char`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     7 2.5
     8 2.5 z
     ```
@@ -277,7 +277,7 @@ poder multiplicar.
     Euclides, basado en que $\operatorname{mcd}(a, b) = \operatorname{mcd}(b, a \bmod
     b)$.
 
-    ```cpp linenums="1"
+    ```cpp title="factorial_maximo_comun_divisor.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -307,7 +307,7 @@ poder multiplicar.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     5! = 120
     20! = 2432902008176640000
     mcd(84, 36) = 12
@@ -347,7 +347,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     El programa calcula la suma, la media y la posición del máximo de un _array_ y
     recorre sus elementos con un bucle por rango.
 
-    ```cpp linenums="1"
+    ```cpp title="recorridos_basicos.cpp" linenums="1"
     #include <array>
     #include <iostream>
 
@@ -384,7 +384,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Suma: 15 media: 3
     Máximo 5 en la posición 4
     9 16 4 1 25
@@ -406,7 +406,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     para tamaños que solo se conocen al ejecutar, `std::vector`, que gestiona su memoria
     y crece con `push_back`.
 
-    ```cpp linenums="1"
+    ```cpp title="arrays_longitud_variable.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -421,7 +421,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     programa.cpp: In function ‘int main()’:
     programa.cpp:8:9: warning: ISO C++ forbids variable length array ‘datos’ [-Wvla]
         8 |     int datos[n];
@@ -441,7 +441,7 @@ conserva su tamaño. El capítulo de [memoria](section_5_memory.md) explica el m
     El programa suma un vector y una matriz recibidos como parámetros y calcula la
     longitud de un _array_ con `sizeof`.
 
-    ```cpp linenums="1"
+    ```cpp title="arrays_estilo_c.cpp" linenums="1"
     #include <iostream>
 
     using namespace std;
@@ -478,7 +478,7 @@ conserva su tamaño. El capítulo de [memoria](section_5_memory.md) explica el m
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     15 21
     5
     ```
@@ -497,7 +497,7 @@ tamaño variable es un `vector<vector<T>>`.
     El programa construye un vector con `push_back`, calcula su media en una función que
     no recibe la longitud y crea una matriz de 2 filas y 3 columnas.
 
-    ```cpp linenums="1"
+    ```cpp title="vector_tamano_variable.cpp" linenums="1"
     #include <iostream>
     #include <vector>
 
@@ -533,7 +533,7 @@ tamaño variable es un `vector<vector<T>>`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     4 valores, media 3.75
     2x3, m[1][2] = 7
     ```
@@ -551,7 +551,7 @@ contadores.
     hasta el salto de línea, ignora los que no son dígitos y cuenta las apariciones de
     cada uno.
 
-    ```cpp linenums="1"
+    ```cpp title="frecuencia_digitos.cpp" linenums="1"
     #include <array>
     #include <cctype>
     #include <iostream>
@@ -581,7 +581,7 @@ contadores.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Dígitos: 0:1 1:2 2:2 3:2 4:1 5:1 6:0 7:1 8:0 9:1
     ```
 
@@ -596,7 +596,7 @@ desplaza a la derecha los mayores para abrirle hueco.
 
 ???+ example "Ordenación por inserción"
 
-    ```cpp linenums="1"
+    ```cpp title="ordenacion_insercion.cpp" linenums="1"
     #include <iostream>
     #include <vector>
 
@@ -626,7 +626,7 @@ desplaza a la derecha los mayores para abrirle hueco.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     1 2 2 5 7 9
     ```
 
@@ -648,7 +648,7 @@ de [algoritmos](../../04_software_engineering/section_2_algorithms.md).
     El programa mantiene el intervalo $\lbrack \text{inf}, \text{sup})$ y calcula la
     mitad sin riesgo de desbordamiento. Devuelve la posición del dato o `-1` si no está.
 
-    ```cpp linenums="1"
+    ```cpp title="busqueda_binaria.cpp" linenums="1"
     #include <iostream>
     #include <vector>
 
@@ -681,7 +681,7 @@ de [algoritmos](../../04_software_engineering/section_2_algorithms.md).
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Dato 23: 5
     Dato 7: -1
     ```
@@ -705,7 +705,7 @@ las dimensiones se conocen solo al ejecutar, se usa `vector<vector<T>>` en lugar
     El programa recorre una matriz de 3 por 3 por filas y por columnas, suma ambas
     diagonales y construye su traspuesta.
 
-    ```cpp linenums="1"
+    ```cpp title="sumas_diagonales_traspuesta.cpp" linenums="1"
     #include <array>
     #include <iomanip>
     #include <iostream>
@@ -767,7 +767,7 @@ las dimensiones se conocen solo al ejecutar, se usa `vector<vector<T>>` en lugar
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
       1  2  3
       4  5  6
       7  8  9
@@ -799,7 +799,7 @@ matrices dispersas se reduce a una **mezcla** de dos listas ordenadas: dos índi
 avanzan a la vez, se copia el término de posición menor y, si coinciden, se suman los
 valores.
 
-```cpp linenums="1"
+```cpp title="matrices.cpp" linenums="1"
 // Cada elemento no nulo se guarda con sus coordenadas
 struct Termino {
     int fila;
@@ -835,7 +835,7 @@ biblioteca `<cstring>` ofrece las operaciones.
     El programa concatena, copia y compara cadenas. La función `strcat` exige que el
     destino tenga espacio suficiente.
 
-    ```cpp linenums="1"
+    ```cpp title="funciones_cstring.cpp" linenums="1"
     #include <cstring>
     #include <iostream>
 
@@ -872,7 +872,7 @@ biblioteca `<cstring>` ofrece las operaciones.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     5 4
     30 6
     Daniel Bazo
@@ -908,7 +908,7 @@ con `length()` y `size()`, la búsqueda con `find` y la extracción con
 
     El programa busca, extrae, convierte y transforma una cadena.
 
-    ```cpp linenums="1"
+    ```cpp title="operaciones_string.cpp" linenums="1"
     #include <algorithm>
     #include <cctype>
     #include <iostream>
@@ -957,7 +957,7 @@ con `length()` y `size()`, la búsqueda con `find` y la extracción con
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     18 caracteres, inicial D
     Bazo empieza en 7: Bazo
     7
@@ -988,7 +988,7 @@ sus caracteres y se acercan hasta cruzarse.
 
     El programa normaliza tres frases y las compara con su inversa.
 
-    ```cpp linenums="1"
+    ```cpp title="palindromos_frase.cpp" linenums="1"
     #include <algorithm>
     #include <cctype>
     #include <iostream>
@@ -1026,7 +1026,7 @@ sus caracteres y se acercan hasta cruzarse.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Anita lava la tina: sí
     Dabale arroz a la zorra el abad: sí
     Hola mundo: no
@@ -1053,7 +1053,7 @@ lectura.
     El programa define un empleado con una dirección, copia el registro y modifica la
     copia mediante una función con parámetro por referencia.
 
-    ```cpp linenums="1"
+    ```cpp title="estructuras_anidadas.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -1095,7 +1095,7 @@ lectura.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Ana (1800 euros) vive en Calle Mayor 3, Málaga
     Ana (1980 euros) vive en Calle Mayor 3, Málaga
     ```
@@ -1110,7 +1110,7 @@ cuando el primer argumento debe colocarse antes que el segundo.
 
     El programa ordena una colección de discos por precio creciente.
 
-    ```cpp linenums="1"
+    ```cpp title="ordenar_registros_campo.cpp" linenums="1"
     #include <algorithm>
     #include <array>
     #include <iostream>
@@ -1138,7 +1138,7 @@ cuando el primer argumento debe colocarse antes que el segundo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Brisa 9.9
     Aurora 12.5
     Cima 15
@@ -1167,7 +1167,7 @@ operaciones habituales son insertar, buscar por clave y borrar.
     El programa gestiona una lista de capacidad 3. La tercera alta falla por duplicado y
     la quinta por falta de espacio, y el borrado mueve el último vendedor al hueco.
 
-    ```cpp linenums="1"
+    ```cpp title="nomina_vendedores.cpp" linenums="1"
     #include <array>
     #include <iostream>
     #include <string>
@@ -1233,7 +1233,7 @@ operaciones habituales son insertar, buscar por clave y borrar.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     11010
     Borrado de 111A: 1
     333C 800
@@ -1272,7 +1272,7 @@ convierte de forma explícita con `static_cast<int>`.
     `g++` avisa si se olvida un valor. Además calcula el día siguiente con aritmética
     modular.
 
-    ```cpp linenums="1"
+    ```cpp title="dias_semana.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -1316,7 +1316,7 @@ convierte de forma explícita con `static_cast<int>`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     viernes: laborable
     sábado: festivo
     domingo: festivo
@@ -1340,7 +1340,7 @@ a $\pi / 4$.
     El programa estima $\pi$ con un millón de puntos y simula cinco tiradas. Los valores
     exactos dependen de la implementación de la biblioteca estándar.
 
-    ```cpp linenums="1"
+    ```cpp title="aproximacion_pi_tiradas_dado.cpp" linenums="1"
     #include <iostream>
     #include <random>
 
@@ -1374,7 +1374,7 @@ a $\pi / 4$.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     pi aproximado: 3.14216
     4 4 4 6 2
     ```

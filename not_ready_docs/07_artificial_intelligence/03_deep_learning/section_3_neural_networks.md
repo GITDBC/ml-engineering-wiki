@@ -253,7 +253,7 @@ sintético. Este código ilustra de manera práctica cómo construir, entrenar y
 red neuronal simple utilizando **ReLU** en la capa oculta y **sigmoide** en la capa de
 salida para un problema de clasificación binaria:
 
-```python linenums="1"
+```python title="implementacion_red_neuronal.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -351,6 +351,20 @@ acc = np.mean(Y_pred == Y) * 100
 print(f"Precisión final: {acc:.2f}%")
 ```
 
+```plaintext title="Salida esperada" linenums="1"
+Iteración 0, pérdida: 0.6932
+Iteración 1000, pérdida: 0.4465
+Iteración 2000, pérdida: 0.3941
+Iteración 3000, pérdida: 0.3769
+Iteración 4000, pérdida: 0.3665
+Iteración 5000, pérdida: 0.3599
+Iteración 6000, pérdida: 0.3553
+Iteración 7000, pérdida: 0.3514
+Iteración 8000, pérdida: 0.3488
+Iteración 9000, pérdida: 0.3468
+Precisión final: 81.50%
+```
+
 Una red análoga se entrena con PyTorch, junto con la división de los datos y la
 detención temprana, en el ejemplo de la sección siguiente.
 
@@ -440,7 +454,7 @@ normalización por lotes, que esta red no tiene, y `torch.no_grad()` evita const
 grafo de cálculo al evaluar. La exactitud se calcula comparando las predicciones con las
 etiquetas, ya que un logit positivo equivale a una probabilidad superior a 0.5.
 
-```python linenums="1"
+```python title="division_conjunto_datos.py" linenums="1"
 import copy
 
 import matplotlib.pyplot as plt
@@ -539,7 +553,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Época  10 | val_loss 0.0850 | val_acc 1.000
 Época  20 | val_loss 0.0802 | val_acc 0.975
 Época  30 | val_loss 0.0477 | val_acc 1.000
@@ -674,7 +688,7 @@ El siguiente ejemplo guarda un punto de control en un directorio temporal, lo ca
 un modelo y un optimizador nuevos y comprueba que el siguiente paso produce la misma
 pérdida que el entrenamiento sin interrumpir.
 
-```python linenums="1"
+```python title="estrategia_proceso_optimizacion.py" linenums="1"
 import tempfile
 from pathlib import Path
 
@@ -733,7 +747,7 @@ print(f"Pérdida original:  {step(model, optimizer, X, Y):.6f}")
 print(f"Pérdida reanudada: {step(restored, restored_optimizer, X, Y):.6f}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Época guardada: 4
 Pérdida original:  0.452131
 Pérdida reanudada: 0.452131
@@ -811,7 +825,7 @@ contemporáneos.
 El siguiente ejemplo compara la diferencia centrada con la derivada exacta que devuelve
 `torch.autograd.grad` para $f(x) = e^x \sin x$ en $x = 1$, con precisión `float64`.
 
-```python linenums="1"
+```python title="diferenciacion_automatica.py" linenums="1"
 import torch
 
 
@@ -832,7 +846,7 @@ with torch.no_grad():
         print(f"h = {h:.0e} | error = {abs(approx - grad).item():.2e}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Autograd: 3.756049227095
 h = 1e-01 | error = 2.74e-03
 h = 1e-04 | error = 2.73e-09

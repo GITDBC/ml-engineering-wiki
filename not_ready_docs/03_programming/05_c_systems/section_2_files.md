@@ -125,7 +125,7 @@ comprueba después si terminó por un error.
     El _buffer_ es de solo 10 bytes para que se vea cómo se reparte la lectura. Los
     mensajes entre corchetes salen por la salida de errores.
 
-    ```c linenums="1"
+    ```c title="volcado_archivo_bloques.c" linenums="1"
     #include <fcntl.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -168,7 +168,7 @@ comprueba después si terminó por un error.
 
     Con un archivo de 24 bytes, la lectura se reparte en tres llamadas:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     [read: 10 bytes]
     linea uno
     [read: 10 bytes]
@@ -222,7 +222,7 @@ recupera del mismo archivo.
     compara con el tamaño esperado, porque un resultado menor significa que el archivo
     está truncado o que no tiene el formato previsto.
 
-    ```c linenums="1"
+    ```c title="escritura_lectura_variables_binario.c" linenums="1"
     #include <fcntl.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -290,7 +290,7 @@ recupera del mismo archivo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     sizeof(struct Estructura) = 12
     x = 7
     enteros = { 0, 1, 2, 3 }
@@ -302,11 +302,11 @@ recupera del mismo archivo.
     4 + 16 + 12 = 32 bytes. La orden `od` permite comprobarlo, y se aprecia que los
     enteros se almacenan con el byte menos significativo primero (_little endian_):
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     od -A d -t x1 datos.bin
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     0000000 07 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00
     0000016 03 00 00 00 01 00 00 00 00 00 00 40 33 00 00 00
     0000032
@@ -337,7 +337,7 @@ envían campos de longitud variable por una tubería.
     El programa guarda en el archivo las palabras recibidas como argumentos y después
     las lee de vuelta.
 
-    ```c linenums="1"
+    ```c title="palabras_prefijo_longitud.c" linenums="1"
     #include <fcntl.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -410,7 +410,7 @@ envían campos de longitud variable por una tubería.
 
     Ejecutado como `./programa palabras.bin gato perro canario`, imprime lo siguiente:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     gato (4 bytes)
     perro (5 bytes)
     canario (7 bytes)
@@ -471,7 +471,7 @@ del propio enlace simbólico en lugar del archivo al que apunta.
     lo que se convierte a `long long` antes de imprimirlo con `%lld`. Usar `%d` produce
     comportamiento indefinido.
 
-    ```c linenums="1"
+    ```c title="tipo_tamano_permisos_archivo.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <stdio.h>
     #include <sys/stat.h>
@@ -515,7 +515,7 @@ del propio enlace simbólico en lugar del archivo al que apunta.
 
     Aplicado a un archivo de cinco bytes creado con la máscara habitual, imprime:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Tipo: archivo regular
     Tamaño: 5 bytes
     Permisos: 644
@@ -552,7 +552,7 @@ utilidades como `ls`, que añade el formato de los permisos y el tamaño.
     preparan un directorio de pruebas y se ordena la salida, porque `readdir` no
     garantiza ningún orden.
 
-    ```c linenums="1"
+    ```c title="recorrido_directorio_readdir_stat.c" linenums="1"
     #include <dirent.h>
     #include <stdio.h>
     #include <sys/stat.h>
@@ -604,7 +604,7 @@ utilidades como `ls`, que añade el formato de los permisos y el tamaño.
     }
     ```
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     mkdir -p demo/sub
     printf 'hola\n' > demo/a.txt
     head -c 120 /dev/zero | tr '\0' 'x' > demo/b.txt
@@ -613,7 +613,7 @@ utilidades como `ls`, que añade el formato de los permisos y el tamaño.
     ./listdir demo | LC_ALL=C sort
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     ..: directorio
     .: directorio
     .oculto: regular, 0 bytes

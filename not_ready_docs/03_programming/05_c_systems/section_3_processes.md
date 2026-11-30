@@ -94,7 +94,7 @@ puede suponer cuál se ejecutará antes.
     muestra que las memorias son independientes. El padre espera al hijo con `waitpid`
     para que la salida salga siempre en el mismo orden.
 
-    ```c linenums="1"
+    ```c title="zonas_exclusivas_padre_e.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <sys/types.h>
@@ -129,7 +129,7 @@ puede suponer cuál se ejecutará antes.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     [hijo]  x = 10, mi padre es el original: sí
     [padre] x = 5, el hijo ha terminado
     ```
@@ -156,7 +156,7 @@ detalla a continuación.
     un PID concreto y rellena un estado del que se extrae el código de salida con
     `WIFEXITED` y `WEXITSTATUS`.
 
-    ```c linenums="1"
+    ```c title="creacion_varios_hijos_recogida.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <sys/types.h>
@@ -194,7 +194,7 @@ detalla a continuación.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Hijo 0 terminó con código 10
     Hijo 1 terminó con código 11
     Hijo 2 terminó con código 12
@@ -242,7 +242,7 @@ instalar un manejador que ejecute `wait`.
     todos los hijos disponibles. El programa principal espera a que se hayan recogido
     todos.
 
-    ```c linenums="1"
+    ```c title="recogida_hijos_manejador_sigchld.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <errno.h>
     #include <signal.h>
@@ -293,7 +293,7 @@ instalar un manejador que ejecute `wait`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Hijos recogidos: 5
     ```
 
@@ -347,7 +347,7 @@ conoce solo en tiempo de ejecución.
     completa. El argumento `-d @0` fija la fecha en el instante cero para que la salida
     sea reproducible. El padre espera a cada hijo antes de crear el siguiente.
 
-    ```c linenums="1"
+    ```c title="hijos_mutan_otros_programas.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <sys/types.h>
@@ -380,7 +380,7 @@ conoce solo en tiempo de ejecución.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Thu Jan  1 00:00:00 UTC 1970
     hijo impar
     ```
@@ -417,7 +417,7 @@ argumentos, ilustra las tres piezas juntas.
     código que usa la _shell_ para un comando no encontrado. El padre espera a que el
     hijo termine y devuelve su código de salida.
 
-    ```c linenums="1"
+    ```c title="implementacion_minima_system.c" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
     #include <sys/types.h>
@@ -457,12 +457,12 @@ argumentos, ilustra las tres piezas juntas.
     }
     ```
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ./mi_system false
     ./mi_system noexiste
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Código de salida de false: 1
     noexiste: No such file or directory
     Código de salida de noexiste: 127
@@ -490,7 +490,7 @@ inmediato a esperar la siguiente. Se combina con un manejador de `SIGCHLD` para 
 hijos no queden como zombis. El esquema siguiente usa funciones auxiliares que dependen
 del tipo de petición y no se definen aquí.
 
-```c linenums="1"
+```c title="servidor_concurrente_fork.c" linenums="1"
 // Manejador de SIGCHLD que recoge a los hijos con waitpid y WNOHANG
 instalar_manejador_sigchld();
 

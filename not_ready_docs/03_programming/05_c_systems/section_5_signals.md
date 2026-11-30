@@ -74,7 +74,7 @@ no llegar a su destino y entonces `kill` falla.
     El PID se convierte con `strtol`, que a diferencia de `atoi` permite detectar una
     entrada no numérica. Se prueba sobre un proceso `sleep` en segundo plano.
 
-    ```c linenums="1"
+    ```c title="envio_sigterm_pid.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <errno.h>
     #include <signal.h>
@@ -107,14 +107,14 @@ no llegar a su destino y entonces `kill` falla.
     }
     ```
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sleep 60 &
     ./enviar_sigterm $!
     wait $!
     echo "estado $?"
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     SIGTERM enviada
     estado 143
     ```
@@ -175,7 +175,7 @@ programa siguiente registra el manejador una sola vez y se envía dos señales.
 
     El resultado depende de las opciones de compilación, no del código.
 
-    ```c linenums="1"
+    ```c title="dos_senales_solo_registro.c" linenums="1"
     #include <signal.h>
     #include <unistd.h>
 
@@ -198,7 +198,7 @@ programa siguiente registra el manejador una sola vez y se envía dos señales.
 
     Con `gcc -std=gnu11` (modo BSD) el manejador sigue activo y se atienden las dos:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     recibida
     recibida
     fin
@@ -208,7 +208,7 @@ programa siguiente registra el manejador una sola vez y se envía dos señales.
     y termina el proceso, de modo que solo aparece una línea y la _shell_ informa de
     `User defined signal 1`:
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     recibida
     ```
 
@@ -247,7 +247,7 @@ consulta, termina la tarea en curso, libera sus recursos y sale con código `0`.
     señal, y el bucle termina al comprobarlo. Se prueba enviando `SIGTERM` a los dos
     segundos y medio.
 
-    ```c linenums="1"
+    ```c title="cierre_ordenado_sigterm.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <signal.h>
     #include <stdio.h>
@@ -280,7 +280,7 @@ consulta, termina la tarea en curso, libera sus recursos y sale con código `0`.
     }
     ```
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ./cierre_ordenado &
     sleep 2.5
     kill -TERM $!
@@ -288,7 +288,7 @@ consulta, termina la tarea en curso, libera sus recursos y sale con código `0`.
     echo "estado $?"
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Tarea 1
     Tarea 2
     Tarea 3
@@ -326,7 +326,7 @@ máximo sobre una lectura, se registra sin esa opción.
     El manejador no hace nada, y lo que interesa es su efecto sobre `read`. La alarma
     vence al cabo de un segundo, con la entrada aún vacía.
 
-    ```c linenums="1"
+    ```c title="lectura_interrumpida_alarma.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <errno.h>
     #include <signal.h>
@@ -366,11 +366,11 @@ máximo sobre una lectura, se registra sin esa opción.
     En la ejecución con una entrada que tarda tres segundos en cerrarse, `read` se
     interrumpe una vez y, al reintentarla, devuelve 0 al terminar la entrada:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sleep 3 | ./lectura_eintr
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     read interrumpida por una señal, se reintenta
     Lectura terminada con 0 bytes
     ```
@@ -421,7 +421,7 @@ sola vez.
     escribe un punto con `write` y cuenta los avisos, y el programa principal espera con
     `pause` sin consumir CPU.
 
-    ```c linenums="1"
+    ```c title="temporizador_periodico.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <signal.h>
     #include <stdio.h>
@@ -463,7 +463,7 @@ sola vez.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     .....
     5 avisos recibidos
     ```
@@ -490,7 +490,7 @@ terminar cada término, de modo que el último puede tardar algo más que el lí
     El temporizador se dispara una sola vez a los 0,5 segundos, porque `it_interval`
     queda a cero.
 
-    ```c linenums="1"
+    ```c title="fibonacci_recursivo_limite_tiempo.c" linenums="1"
     #define _DEFAULT_SOURCE
     #include <signal.h>
     #include <stdio.h>
@@ -531,7 +531,7 @@ terminar cada término, de modo que el último puede tardar algo más que el lí
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Límite de tiempo alcanzado antes del término 93: sí
     ```
 

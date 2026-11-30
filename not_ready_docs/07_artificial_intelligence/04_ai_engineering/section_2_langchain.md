@@ -42,7 +42,7 @@ observabilidad de LangChain.
 Las dependencias de los ejemplos se instalan con uv, descrito en el capítulo de
 [entornos de Python](../../03_programming/01_python/section_1_environments.md):
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 uv add "langchain==1.4.9" "langchain-openai==1.3.4" "langgraph==1.2.20" python-dotenv pillow
 ```
 
@@ -55,7 +55,7 @@ compatible con OpenAI mediante `base_url`. La función siguiente centraliza la
 configuración a partir de variables de entorno, de forma que el resto de los ejemplos de
 este y de los siguientes capítulos la reutilizan sin cambios.
 
-```python linenums="1" title="modelos.py"
+```python title="modelos.py" linenums="1"
 import os
 from typing import Any
 
@@ -89,7 +89,7 @@ def crear_modelo(nombre: str | None = None, **parametros: Any) -> BaseChatModel:
     )
 ```
 
-```plaintext linenums="1" title="Contenido del archivo .env (excluido del control de versiones)"
+```plaintext title=".env" linenums="1"
 LLM_MODEL=nombre_del_modelo
 LLM_BASE_URL=http://servidor_del_modelo:8000/v1
 LLM_API_KEY=clave_de_la_api
@@ -111,7 +111,7 @@ Con el modelo creado, `invoke` envía una pregunta y devuelve un mensaje de tipo
 proveedor, el modelo utilizado y el consumo de _tokens_, en `response_metadata` y
 `usage_metadata`.
 
-```python linenums="1"
+```python title="invocacion_modelo.py" linenums="1"
 from modelos import crear_modelo
 
 modelo = crear_modelo(temperature=0.2, max_tokens=512, timeout=60, max_retries=3)
@@ -129,7 +129,7 @@ en el capítulo de fundamentos. Para reducir la latencia percibida, `stream` ent
 respuesta por fragmentos conforme el modelo los genera, en lugar de esperar a que
 termine:
 
-```python linenums="1"
+```python title="invocacion_modelo_2.py" linenums="1"
 for fragmento in modelo.stream("Explica el interés compuesto en dos frases."):
     print(fragmento.content, end="", flush=True)
 ```
@@ -160,7 +160,7 @@ descripción depende que el modelo sepa cuándo y para qué usarlas. Con
 `parse_docstring=True`, la sección `Args` del _docstring_ se convierte en la descripción
 de cada argumento.
 
-```python linenums="1"
+```python title="herramientas_agentes.py" linenums="1"
 import math
 
 from langchain.agents import create_agent
@@ -202,12 +202,12 @@ un `AIMessage` cuyo atributo `tool_calls` solicita la herramienta con sus argume
 `ToolMessage` incluye el `tool_call_id` de la petición a la que responde, que es lo que
 permite al modelo asociar resultados con peticiones.
 
-```python linenums="1"
+```python title="herramientas_agentes_2.py" linenums="1"
 # Herramienta solicitada y datos de entrada que el modelo ha elegido
 print(respuesta["messages"][1].tool_calls)
 ```
 
-```plaintext linenums="1" title="Forma de la salida"
+```plaintext title="Forma de la salida" linenums="1"
 [{'name': 'raiz_cuadrada', 'args': {'valor': 36.0}, 'id': '...', 'type': 'tool_call'}]
 ```
 
@@ -248,7 +248,7 @@ una _dataclass_, un `TypedDict` o un esquema JSON, y el resultado queda en la cl
 `structured_response` del diccionario devuelto. Los tres primeros devuelven el objeto
 con el tipo declarado, lo que evita analizar texto a mano.
 
-```python linenums="1"
+```python title="salida_estructurada.py" linenums="1"
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
 from pydantic import BaseModel, Field
@@ -288,7 +288,7 @@ del estado tras cada paso. Cada conversación se identifica con un `thread_id` q
 pasa en la configuración: mientras el identificador se repita, el agente continúa la
 misma conversación, y con un identificador distinto comienza una limpia.
 
-```python linenums="1"
+```python title="memoria_corto_plazo.py" linenums="1"
 from langchain.agents import create_agent
 from langchain.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
@@ -326,7 +326,7 @@ la configuración (`config`), la fecha de creación (`created_at`) y los nodos p
 de ejecutar (`next`). Esa historia permite comprobar que dos conversaciones con
 identificadores distintos no comparten nada.
 
-```python linenums="1"
+```python title="memoria_corto_plazo_2.py" linenums="1"
 for instantanea in agente.get_state_history(conversacion):
     print(instantanea.created_at, instantanea.next, len(instantanea.values["messages"]))
 ```
@@ -341,7 +341,7 @@ Las herramientas acceden a él mediante el parámetro especial `runtime` de tipo
 `Command` con las actualizaciones, que debe incluir un `ToolMessage` asociado a la
 llamada para que el historial siga siendo coherente.
 
-```python linenums="1"
+```python title="estado_personalizado.py" linenums="1"
 from langchain.agents import AgentState, create_agent
 from langchain.messages import HumanMessage, ToolMessage
 from langchain.tools import ToolRuntime, tool
@@ -410,7 +410,7 @@ ejecución, como el idioma del usuario, su identificador o las credenciales que 
 herramienta necesita. Se declara con un `context_schema`, normalmente una _dataclass_, y
 se lee desde las herramientas con `runtime.context`.
 
-```python linenums="1"
+```python title="contexto_ejecucion.py" linenums="1"
 from dataclasses import dataclass
 
 from langchain.agents import create_agent
@@ -468,7 +468,7 @@ puede indicar una URL pública, referenciar un archivo subido previamente median
 identificador o transmitirlo como binario en _streaming_. Cada forma requiere adaptar el
 código de la aplicación y depende de lo que acepte el proveedor.
 
-```python linenums="1"
+```python title="contenido_multimodal.py" linenums="1"
 import base64
 from io import BytesIO
 from pathlib import Path
@@ -519,7 +519,7 @@ recibe una herramienta por cada subagente cuya descripción indica cuándo deleg
 La función siguiente envuelve un subagente en una herramienta y devuelve solo el texto
 final, que es lo que el orquestador necesita.
 
-```python linenums="1"
+```python title="varios_agentes.py" linenums="1"
 import math
 
 from langchain.agents import create_agent
@@ -595,7 +595,7 @@ cada delegación añade una llamada completa a un modelo.
 las herramientas llamadas con sus argumentos, el consumo de _tokens_ y la latencia de
 cada paso. Se activa con variables de entorno, sin modificar el código:
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 export LANGSMITH_TRACING=true
 export LANGSMITH_API_KEY=clave_de_langsmith
 ```

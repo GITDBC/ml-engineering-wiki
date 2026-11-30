@@ -362,7 +362,7 @@ $$
 El objetivo consiste en aplicar el descenso del gradiente sobre esta función, calculando
 explícitamente las derivadas parciales respecto a $x_1$ y $x_2$:
 
-```python linenums="1"
+```python title="descenso_gradiente.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -423,7 +423,7 @@ operaciones realizadas sobre los tensores, y al invocar el método `backward()`,
 la regla de la cadena para calcular las derivadas necesarias. Este mecanismo se conoce
 también como el modo inverso de diferenciación automática:
 
-```python linenums="1"
+```python title="descenso_gradiente_2.py" linenums="1"
 import torch
 
 x = torch.tensor([2.0, 3.0], requires_grad=True)
@@ -433,6 +433,10 @@ z.backward()
 
 # Derivadas parciales de z respecto a x
 print(x.grad)
+```
+
+```plaintext title="Salida esperada" linenums="1"
+tensor([6., 8.])
 ```
 
 Además, PyTorch permite desactivar el cálculo de gradientes cuando no es necesario, como
@@ -447,7 +451,7 @@ actualización no se registre en el grafo computacional. Como `backward()` acumu
 gradientes, estos se reinician al final de cada iteración. El siguiente ejemplo, además,
 comprueba que el gradiente de `autograd` coincide con el analítico:
 
-```python linenums="1"
+```python title="descenso_gradiente_3.py" linenums="1"
 import torch
 
 torch.manual_seed(0)
@@ -500,7 +504,7 @@ for _ in range(30):
 print("Valor medio de f después:", round(function(X).mean().item(), 4))
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Gradiente de autograd igual al analítico: True
 Valor medio de f antes: -0.4098
 Valor medio de f después: -0.4344
@@ -648,7 +652,7 @@ A modo de ilustración, se presenta una implementación de los principales optim
 aplicada a la función de prueba $f(\theta) = \theta^2$, cuyo mínimo global se encuentra
 en $\theta=0$:
 
-```python linenums="1"
+```python title="optimizadores_basados_gradiente.py" linenums="1"
 import numpy as np
 
 # Función de pérdida y gradiente
@@ -699,13 +703,20 @@ print("RMSprop:", rmsprop(theta_init, grad))
 print("Adam:", adam(theta_init, grad))
 ```
 
+```plaintext title="Salida esperada" linenums="1"
+SGD: 0.057646075230342354
+Momentum: -1.3533566908039512
+RMSprop: 2.451835572498659
+Adam: 3.060338887144194
+```
+
 En PyTorch, estos optimizadores se encuentran en `torch.optim` y comparten la misma
 interfaz. Cada iteración sigue el patrón `zero_grad()`, `backward()` y `step()`. La
 primera operación reinicia los gradientes acumulados, la segunda calcula las derivadas
 con `autograd` y la tercera actualiza los parámetros. El siguiente ejemplo repite el
 experimento anterior sobre $f(\theta) = \theta^2$:
 
-```python linenums="1"
+```python title="optimizadores_basados_gradiente_2.py" linenums="1"
 import torch
 
 torch.manual_seed(0)
@@ -742,7 +753,7 @@ for nombre, (clase, hiperparametros) in configuraciones.items():
     print(f"{nombre}: {minimizar(clase, **hiperparametros):.4f}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 SGD: 0.0576
 Momentum (PyTorch): -1.7463
 Momentum (fórmula del texto): -1.3534
@@ -775,7 +786,7 @@ con `mode="max"` puede vigilar una métrica que debe aumentar, como la exactitud
 siguiente ejemplo muestra la evolución de la tasa de aprendizaje con ambos
 programadores, usando una secuencia de pérdidas sintética:
 
-```python linenums="1"
+```python title="programacion_tasa_aprendizaje.py" linenums="1"
 import torch
 
 torch.manual_seed(0)
@@ -811,7 +822,7 @@ for epoca, perdida in enumerate(perdidas):
     print(f"ReduceLROnPlateau, época {epoca + 1}: lr = {scheduler.get_last_lr()[0]:.4f}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 StepLR, época 1: lr = 0.1000
 StepLR, época 2: lr = 0.1000
 StepLR, época 3: lr = 0.0100
@@ -940,7 +951,7 @@ esperado de la salida. Este escalado equivale al ajuste proporcional de los peso
 se realiza durante el entrenamiento. El comportamiento de la capa depende del modo del
 modelo, como muestra el siguiente ejemplo sobre un vector de unos:
 
-```python linenums="1"
+```python title="metodos_regularizacion.py" linenums="1"
 import torch
 from torch import nn
 
@@ -958,7 +969,7 @@ dropout.eval()
 print("Inferencia:   ", dropout(x))
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Entrenamiento: tensor([0., 0., 2., 0., 0., 0., 2., 2.])
 Inferencia:    tensor([1., 1., 1., 1., 1., 1., 1., 1.])
 ```
@@ -1037,7 +1048,7 @@ igual en ambos modos.
     cae fuera del rango visto. Después reproduce a mano `BatchNorm1d` y `LayerNorm` y
     comprueba el efecto de las estadísticas acumuladas.
 
-    ```python linenums="1"
+    ```python title="normalizacion_entradas_activaciones.py" linenums="1"
     import torch
     from torch import nn
 
@@ -1078,7 +1089,7 @@ igual en ambos modos.
     print("Media acumulada:", bn.running_mean)
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Desviación del z-score de entrenamiento: tensor([1.0000, 1.0000])
     z-score de validación: [2.2360680103302, 2.2360680103302]
     min-max de validación: [1.3333333730697632, 1.3333333730697632]
@@ -1249,7 +1260,7 @@ inicialización de parámetros, _forward propagation_, _backward propagation_, l
 actualización de los parámetros mediante descenso del gradiente y, finalmente, la
 generación de predicciones y la evaluación del modelo:
 
-```python linenums="1"
+```python title="implementacion_regresion_logistica.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -1343,6 +1354,21 @@ plt.title("Reducción del coste durante el entrenamiento")
 plt.show()
 ```
 
+```plaintext title="Salida esperada" linenums="1"
+Iteración 0: coste = 0.6931
+Iteración 100: coste = 0.0375
+Iteración 200: coste = 0.0272
+Iteración 300: coste = 0.0234
+Iteración 400: coste = 0.0213
+Iteración 500: coste = 0.0199
+Iteración 600: coste = 0.0189
+Iteración 700: coste = 0.0182
+Iteración 800: coste = 0.0176
+Iteración 900: coste = 0.0171
+
+Exactitud del modelo: 99.50%
+```
+
 La misma regresión logística se expresa en PyTorch con una capa `nn.Linear`, que calcula
 $z = \mathbf{w}^\top \mathbf{x} + b$, y la pérdida `nn.BCEWithLogitsLoss`, que combina
 la sigmoide con la entropía cruzada binaria en una única operación, más estable
@@ -1351,7 +1377,7 @@ numéricamente que aplicar la sigmoide y calcular después el logaritmo. Las fun
 gradientes y `torch.optim.SGD` actualiza los parámetros. El siguiente ejemplo entrena el
 modelo sobre el mismo conjunto de datos sintético:
 
-```python linenums="1"
+```python title="implementacion_regresion_logistica_2.py" linenums="1"
 import numpy as np
 import torch
 from torch import nn
@@ -1385,7 +1411,7 @@ with torch.no_grad():
 print(f"Exactitud del modelo: {(Y_pred == Y).float().mean().item() * 100:.2f}%")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Iteración 0: coste = 0.4318
 Iteración 250: coste = 0.0258
 Iteración 500: coste = 0.0205

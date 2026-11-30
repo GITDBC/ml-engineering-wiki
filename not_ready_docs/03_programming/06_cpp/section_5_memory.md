@@ -40,7 +40,7 @@ añade lo específico de C++. Los ejemplos se compilan con C++17 y con los desin
 (_sanitizers_) de GCC, que instrumentan el programa para detectar en ejecución accesos a
 memoria liberada, dobles liberaciones, desbordamientos y fugas.
 
-```bash linenums="1"
+```bash title="Terminal" linenums="1"
 g++ -std=c++17 -Wall -Wextra -fsanitize=address,undefined -g programa.cpp -o programa
 ./programa
 ```
@@ -98,7 +98,7 @@ alias de tipo con `using`.
     El programa declara un puntero a un entero, modifica la variable a través de él y lo
     compara con `nullptr`.
 
-    ```cpp linenums="1"
+    ```cpp title="direcciones_desreferencia.cpp" linenums="1"
     #include <iostream>
 
     // Alias del tipo "puntero a int".
@@ -119,7 +119,7 @@ alias de tipo con `using`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     x = 5, *px = 5
     px apunta a x: true
     nulo es nullptr: true
@@ -161,7 +161,7 @@ elementos que los separa, con tipo `std::ptrdiff_t`.
 
     El programa recorre un _array_ con un puntero, mide una distancia y suma un tramo.
 
-    ```cpp linenums="1"
+    ```cpp title="aritmetica_sobre_array.cpp" linenums="1"
     #include <cstddef>
     #include <iostream>
 
@@ -194,7 +194,7 @@ elementos que los separa, con tipo `std::ptrdiff_t`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     10 30 30
     distancia: 3
     suma = 150
@@ -235,7 +235,7 @@ además de la referencia a puntero.
     que reasignar el parámetro no afecta al llamador y crea un objeto con una referencia
     a puntero.
 
-    ```cpp linenums="1"
+    ```cpp title="formas_pasar_puntero.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -276,7 +276,7 @@ además de la referencia a puntero.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Juan
     en reasignar, p es nulo: true
     p1 válido: true
@@ -312,7 +312,7 @@ gestionar objetos en C++. Cada forma de reserva exige su liberación correspondi
     El programa reserva un objeto y un _array_ en el montón y los libera con `delete` y
     `delete[]`.
 
-    ```cpp linenums="1"
+    ```cpp title="reserva_liberacion.cpp" linenums="1"
     #include <iostream>
 
     class Numero {
@@ -345,7 +345,7 @@ gestionar objetos en C++. Cada forma de reserva exige su liberación correspondi
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Valor: 5
     0 1 4 9
     ```
@@ -374,7 +374,7 @@ posterior actúa sobre un puntero nulo.
     El programa reserva una `Persona`, asigna `nullptr` a su único puntero y después
     llama a `delete`.
 
-    ```cpp linenums="1"
+    ```cpp title="fuga_anular_unico_puntero.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -393,7 +393,7 @@ posterior actúa sobre un puntero nulo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Ptr apunta a Alba
 
     ==4165412==ERROR: LeakSanitizer: detected memory leaks
@@ -416,7 +416,7 @@ garantice cuál de los tres ocurre. ASan lo detecta en ejecución.
 
     El programa lee un campo de un objeto después de haberlo liberado con `delete`.
 
-    ```cpp linenums="1"
+    ```cpp title="acceso_tras_liberar.cpp" linenums="1"
     #include <iostream>
     #include <string>
 
@@ -434,7 +434,7 @@ garantice cuál de los tres ocurre. ASan lo detecta en ejecución.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Pepe
     ==4165420==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000000030
     READ of size 4 at 0x504000000030 thread T0
@@ -471,7 +471,7 @@ apuntan al mismo recurso y lo liberan los dos.
     La clase `Numero` guarda su entero en el montón y lo libera en el destructor, pero
     no define constructor de copia.
 
-    ```cpp linenums="1"
+    ```cpp title="copia_superficial.cpp" linenums="1"
     #include <iostream>
 
     class Numero {
@@ -492,7 +492,7 @@ apuntan al mismo recurso y lo liberan los dos.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     1 1
     ==4165428==ERROR: AddressSanitizer: attempting double-free on 0x502000000010
         #0 0x7b93f82b724f in operator delete(void*, unsigned long)
@@ -531,7 +531,7 @@ contenido antes de copiarlo.
     La clase completa los tres miembros especiales, de modo que cada objeto posee su
     propio entero.
 
-    ```cpp linenums="1"
+    ```cpp title="numero_regla_tres.cpp" linenums="1"
     #include <iostream>
 
     class Numero {
@@ -573,7 +573,7 @@ contenido antes de copiarlo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     a = 1, b = 2
     a = 7, c = 1
     a = 7
@@ -632,7 +632,7 @@ vacía.
     El programa inserta por ambos extremos, busca un dato, elimina todas sus apariciones
     y libera la lista.
 
-    ```cpp linenums="1"
+    ```cpp title="operaciones_sobre_lista_nodos.cpp" linenums="1"
     #include <cstddef>
     #include <iostream>
 
@@ -726,7 +726,7 @@ vacía.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     1 4 8 15 8 16
     buscar 15: true
     eliminados 8: 2
@@ -774,7 +774,7 @@ especial del primer nodo.
     El programa comprueba que las copias, tanto por constructor como por asignación, son
     independientes de la lista original.
 
-    ```cpp linenums="1"
+    ```cpp title="lista_enlazada_regla_tres.cpp" linenums="1"
     #include <cassert>
     #include <cstddef>
     #include <iostream>
@@ -890,7 +890,7 @@ especial del primer nodo.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     10 20 30
     10 20 30
     20 30
@@ -923,7 +923,7 @@ con el mismo esquema de auxiliares privados.
 La pila es una lista en la que solo se opera en la cabeza, que es la cima. Las tres
 operaciones tienen coste constante y no necesitan el puntero a puntero.
 
-```cpp linenums="1"
+```cpp title="pilas_colas_nodos.cpp" linenums="1"
 // Pila LIFO de enteros. Por brevedad se omiten el constructor de copia, la asignación y
 // el destructor, que siguen el esquema de ListaInt.
 class Pila {
@@ -988,7 +988,7 @@ constante.
     El programa instancia la cola con enteros y con cadenas y define una plantilla de
     función cuyo parámetro `T` se deduce a partir del argumento.
 
-    ```cpp linenums="1"
+    ```cpp title="cola_generica_nodos.cpp" linenums="1"
     #include <cassert>
     #include <iostream>
     #include <string>
@@ -1089,7 +1089,7 @@ constante.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     3 1 4
     hola adiós
     frente original: 3
@@ -1146,7 +1146,7 @@ propio método `sort`.
     El programa recorre un `std::deque` con iteradores, lo invierte y ordena con
     algoritmos, y elimina elementos de un `std::list` durante un recorrido.
 
-    ```cpp linenums="1"
+    ```cpp title="iteradores_deque_list.cpp" linenums="1"
     #include <algorithm>
     #include <deque>
     #include <iostream>
@@ -1188,7 +1188,7 @@ propio método `sort`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     5 3 1 2 4
     4 2 1 3 5
     1 2 3 4 5
@@ -1213,7 +1213,7 @@ modo que se consulta primero con `top` o `front`.
 
     El programa usa `std::stack` de enteros y `std::queue` de cadenas.
 
-    ```cpp linenums="1"
+    ```cpp title="pila_cola_estandar.cpp" linenums="1"
     #include <iostream>
     #include <queue>
     #include <stack>
@@ -1238,7 +1238,7 @@ modo que se consulta primero con `top` o `front`.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     cima: 3
     cima: 2, tamaño: 2
     frente: uno, final: dos
@@ -1274,7 +1274,7 @@ el objeto y el puntero en una sola operación segura frente a excepciones.
     El programa transfiere un `unique_ptr`, lo guarda en un vector y comparte un objeto
     con `shared_ptr`. El destructor de `Persona` anuncia cuándo se libera cada objeto.
 
-    ```cpp linenums="1"
+    ```cpp title="propiedad_punteros_inteligentes.cpp" linenums="1"
     #include <iostream>
     #include <memory>
     #include <string>
@@ -1314,7 +1314,7 @@ el objeto y el puntero en una sola operación segura frente a excepciones.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     p nulo: true
     propietarios: 2
     propietarios: 1

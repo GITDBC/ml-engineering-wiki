@@ -121,7 +121,7 @@ actúan. Existen dos mecanismos básicos de comunicación. En el modelo de **mem
 compartida** los procesos escriben y leen variables globales. En el de **paso de
 mensajes** se envían datos explícitamente.
 
-```plaintext linenums="1"
+```plaintext title="comunicacion_sincronizacion.txt" linenums="1"
 // Memoria compartida
 global x
 emisor   { ...  x = m ... }
@@ -145,7 +145,7 @@ de la concurrencia. Se ilustra con varias taquillas que venden entradas de un te
 Cada taquilla es un proceso. Todas ejecutan el mismo código y comparten un _array_
 `asientos` que indica qué butacas están vendidas.
 
-```plaintext linenums="1"
+```plaintext title="problemas_programacion_concurrente.txt" linenums="1"
 while (1) {
     mostrar butacas libres al usuario
     a = asiento seleccionado
@@ -170,7 +170,7 @@ lenguaje de alto nivel se compila en varias de ellas, y el sistema puede cambiar
 proceso entre dos cualesquiera. La sentencia `if (!asientos[a]) asientos[a] = 1;`
 equivale a una secuencia como esta:
 
-```plaintext linenums="1"
+```plaintext title="instrucciones_atomicas.txt" linenums="1"
 load asientos[a] to CPU register
 test the value of CPU register
 jump to L1 if true
@@ -217,7 +217,7 @@ de veces, de modo que con cuatro hilos el resultado esperado es 4000000.
     detalla más adelante en la API de hilos. Se compila con
     `gcc -Wall -Wextra -pthread -o carrera carrera.c` y se ejecuta con `./carrera`.
 
-    ```c linenums="1"
+    ```c title="contador_compartido_sin_proteccion.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
 
@@ -253,12 +253,17 @@ de veces, de modo que con cuatro hilos el resultado esperado es 4000000.
     }
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Esperado: 4000000
+    Obtenido: 1554452
+    ```
+
 El valor obtenido es casi siempre inferior a 4000000 y distinto en cada ejecución, por
 lo que no se reproduce aquí. La causa es que `contador++` no es una instrucción atómica.
 Compilada sin optimización para x86-64 (`gcc -S`), el cuerpo del bucle contiene tres
 instrucciones sobre esa variable:
 
-```plaintext linenums="1"
+```plaintext title="condicion_carrera_real.txt" linenums="1"
 movq  contador(%rip), %rax
 addq  $1, %rax
 movq  %rax, contador(%rip)
@@ -295,7 +300,7 @@ crítica. Con un **_mutex_** (_mutual exclusion_) de POSIX basta rodearla con
 `pthread_mutex_lock` y `pthread_mutex_unlock`, cuyo funcionamiento se explica en
 [memoria compartida](section_2_shared_memory.md). Solo cambia la función de los hilos:
 
-```c linenums="1"
+```c title="condicion_carrera_real.c" linenums="1"
 pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 
 void *incrementar(void *arg)
@@ -515,7 +520,7 @@ necesarias en la compilación como la biblioteca de hilos en el enlazado.
 
 La función `pthread_create` tiene el prototipo:
 
-```c linenums="1"
+```c title="creacion_paso_parametros.c" linenums="1"
 int pthread_create(pthread_t *thread, const pthread_attr_t *attr,
                    void *(*start_routine)(void *), void *arg);
 ```
@@ -538,7 +543,7 @@ en su estructura el rango asignado y escribe en ella su resultado parcial.
     estructura, de modo que no hay datos compartidos que se escriban a la vez. `main`
     espera con `pthread_join` y combina los resultados.
 
-    ```c linenums="1"
+    ```c title="suma_parcial_repartida_entre.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -598,7 +603,7 @@ en su estructura el rango asignado y escribe en ella su resultado parcial.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 Hilo 0: 31375
 Hilo 1: 93875
 Hilo 2: 156375
@@ -638,7 +643,7 @@ terminar y no puede esperarse.
     El hilo calcula un factorial, lo guarda en memoria dinámica y lo devuelve con
     `pthread_exit`. `main` lo recoge con `pthread_join` y libera la memoria.
 
-    ```c linenums="1"
+    ```c title="valor_retorno_hilo.c" linenums="1"
     #include <pthread.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -675,7 +680,7 @@ terminar y no puede esperarse.
     }
     ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 10! = 3628800
 ```
 

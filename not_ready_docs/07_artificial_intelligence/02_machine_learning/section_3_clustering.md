@@ -77,7 +77,7 @@ K-Means múltiples veces con diferentes inicializaciones aleatorias y selecciona
 ejecución con menor función de coste. El número de clusters $k$ debe ser menor que el
 número total de muestras $M$ y su elección es un aspecto crítico del algoritmo.
 
-```python linenums="1"
+```python title="k_means.py" linenums="1"
 import numpy as np
 from sklearn.datasets import make_blobs
 from sklearn.cluster import KMeans
@@ -143,7 +143,7 @@ puntos como centroide, selecciona un punto real del conjunto de datos como repre
 de cada cluster (denominado **medoide**). Esta característica lo hace más robusto frente
 a valores atípicos, ya que el medoide siempre es un punto existente en los datos.
 
-```python linenums="1"
+```python title="k_medoids.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn_extra.cluster import KMedoids
@@ -174,7 +174,7 @@ a un único cluster o se alcanza el número deseado de agrupaciones. La distanci
 clusters se puede medir mediante diferentes criterios de enlace (_linkage_), como el
 enlace simple, completo, promedio o el método de Ward.
 
-```python linenums="1"
+```python title="metodos_basados_jerarquias.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import AgglomerativeClustering
@@ -241,7 +241,7 @@ Una vez obtenido el grafo de similitud, el objetivo es dividir los nodos en $k$ 
 minimizando las conexiones entre grupos y maximizando las conexiones dentro de cada
 grupo.
 
-```python linenums="1"
+```python title="metodos_basados_grafos.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import SpectralClustering
@@ -309,7 +309,7 @@ de $k$ y calcular el WCSS para cada uno. El valor óptimo de $k$ se identifica e
 punto donde la reducción del WCSS deja de ser significativa, formando un "codo" en la
 gráfica.
 
-```python linenums="1"
+```python title="metodo_codo.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -350,7 +350,7 @@ valor máximo de ambas. Esto produce una puntuación entre $[-1, 1]$, donde 1 co
 a clusters muy densos y bien separados, 0 indica solapamiento entre clusters y -1 señala
 una agrupación incorrecta.
 
-```python linenums="1"
+```python title="puntuacion_silueta.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -402,7 +402,7 @@ No existe un valor de corte universalmente aceptable, por lo que se buscan soluc
 que presenten un cambio abrupto en la gráfica del índice CH. Si la gráfica es suave, no
 hay razón para preferir una solución sobre otra.
 
-```python linenums="1"
+```python title="indice_calinski_harabasz.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -444,7 +444,7 @@ obtener un rango de valores óptimos más fiable. A continuación, se muestra un
 que integra las gráficas del método del codo, la puntuación de silueta y el índice CH en
 una única visualización normalizada:
 
-```python linenums="1"
+```python title="combinacion_metodos.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans

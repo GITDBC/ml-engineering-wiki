@@ -66,7 +66,7 @@ La clave de una API no debe aparecer en el código, porque terminaría en el rep
 En desarrollo, lo adecuado es leerla de una variable de entorno, cargada desde un
 archivo `.env` excluido del control de versiones con una biblioteca como
 `python-dotenv`, presentada en el capítulo de
-[bibliotecas de Python](../../03_programming/01_python/section_6_libraries.md). En
+[bibliotecas de Python](../../03_programming/01_python/section_5_libraries.md). En
 producción, el valor se obtiene de un gestor de secretos como AWS Secrets Manager, que
 además permite rotarlo sin tocar la aplicación.
 
@@ -84,7 +84,7 @@ de un país a otro. Por último, indica el **formato de salida** adecuado al des
 respuesta que se muestra en una terminal que no interpreta Markdown no debe contener
 asteriscos, almohadillas ni tablas.
 
-```python linenums="1"
+```python title="diseno_system_prompt.py" linenums="1"
 PROMPT_ASISTENTE_FINANCIERO: str = (
     "Eres un asistente especializado en finanzas. Explicas conceptos, analizas "
     "situaciones económicas y respondes consultas con precisión y claridad.\n\n"
@@ -120,7 +120,7 @@ La biblioteca `tiktoken` cuenta los _tokens_ de un texto con los tokenizadores d
 OpenAI. Para otros modelos el resultado es solo una estimación, pero resulta suficiente
 para presupuestar el consumo y comparar alternativas de _prompt_.
 
-```python linenums="1"
+```python title="tokens_ventana_contexto.py" linenums="1"
 import tiktoken
 
 # Tokenizador usado por varias familias de modelos de OpenAI
@@ -130,7 +130,7 @@ texto: str = "La caché de prompts reduce la latencia y el coste."
 print(len(codificador.encode(texto)))
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 14
 ```
 
@@ -164,7 +164,7 @@ $$
 La siguiente función implementa los tres mecanismos sobre un vocabulario de cuatro
 _tokens_ para comprobar su efecto.
 
-```python linenums="1"
+```python title="parametros_generacion.py" linenums="1"
 import numpy as np
 
 
@@ -212,7 +212,7 @@ print(np.round(distribucion_final(logits, top_k=2), 3))
 print(np.round(distribucion_final(logits, top_p=0.8), 3))
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 [0.644 0.237 0.087 0.032]
 [0.865 0.117 0.016 0.002]
 [0.731 0.269 0.    0.   ]
@@ -241,7 +241,7 @@ aplicación puede reintentar la llamada o devolver un error controlado. Pydantic
 en el capítulo de bibliotecas de Python, cubre ambos lados: genera el esquema JSON a
 partir de una clase y valida el texto recibido.
 
-```python linenums="1"
+```python title="salida_estructurada.py" linenums="1"
 from pydantic import BaseModel, Field, ValidationError
 
 
@@ -265,7 +265,7 @@ except ValidationError as error:
     print(error.errors()[0]["type"], error.errors()[0]["loc"])
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 ['nombre', 'pais']
 nombre='París' pais='Francia'
 missing ('pais',)
@@ -292,7 +292,7 @@ $$
 donde $n$ son los _tokens_ de entrada no cacheados, de entrada cacheados y de salida, y
 $p$ sus precios por millón. La función siguiente lo calcula con una tarifa ficticia.
 
-```python linenums="1"
+```python title="coste_finops.py" linenums="1"
 from dataclasses import dataclass
 
 
@@ -337,7 +337,7 @@ print(f"{coste_peticion(tarifa, 20_000, 500):.4f}")
 print(f"{coste_peticion(tarifa, 20_000, 500, tokens_cacheados=18_000):.4f}")
 ```
 
-```plaintext linenums="1" title="Expected output"
+```plaintext title="Salida esperada" linenums="1"
 0.0675
 0.0189
 ```

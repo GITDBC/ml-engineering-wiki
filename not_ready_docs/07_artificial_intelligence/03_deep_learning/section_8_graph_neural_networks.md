@@ -345,7 +345,7 @@ sobre los nodos.
     matrices densas. La exactitud es la media sobre los nodos sin etiqueta en cinco
     semillas.
 
-    ```python linenums="1"
+    ```python title="gcn_gat_pocas_etiquetas.py" linenums="1"
     import torch
     import torch.nn.functional as F
     from torch import nn
@@ -453,7 +453,7 @@ sobre los nodos.
         print(f"{tipo}: {sum(exactitudes) / len(exactitudes):.3f}")
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     MLP: 0.556
     GCN: 0.922
     GAT: 0.856
@@ -472,7 +472,7 @@ arista, e incluye capas como `GCNConv` y `GATConv` que operan sobre esa lista.
 
 ???+ example "Grafo y capa GCN en PyTorch Geometric"
 
-    ```python linenums="1"
+    ```python title="grafo_capa_gcn_pytorch.py" linenums="1"
     import torch
     from torch_geometric.data import Data
     from torch_geometric.nn import GCNConv
@@ -486,7 +486,7 @@ arista, e incluye capas como `GCNConv` y `GATConv` que operan sobre esa lista.
     print(tuple(capa(grafo.x, grafo.edge_index).shape))
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Data(x=[3, 4], edge_index=[2, 4])
     (3, 2)
     ```

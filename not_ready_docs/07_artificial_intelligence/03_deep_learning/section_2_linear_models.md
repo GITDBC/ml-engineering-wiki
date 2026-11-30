@@ -1,5 +1,4 @@
 ---
-icon: lucide/chart-line
 authors: Daniel Bazo Correa
 description: Regresión lineal y logística en el contexto del aprendizaje profundo.
 title: Regresión lineal y logística
@@ -501,7 +500,7 @@ for _ in range(30):
 print("Valor medio de f después:", round(function(X).mean().item(), 4))
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Gradiente de autograd igual al analítico: True
 Valor medio de f antes: -0.4098
 Valor medio de f después: -0.4344
@@ -743,7 +742,7 @@ for nombre, (clase, hiperparametros) in configuraciones.items():
     print(f"{nombre}: {minimizar(clase, **hiperparametros):.4f}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 SGD: 0.0576
 Momentum (PyTorch): -1.7463
 Momentum (fórmula del texto): -1.3534
@@ -812,7 +811,7 @@ for epoca, perdida in enumerate(perdidas):
     print(f"ReduceLROnPlateau, época {epoca + 1}: lr = {scheduler.get_last_lr()[0]:.4f}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 StepLR, época 1: lr = 0.1000
 StepLR, época 2: lr = 0.1000
 StepLR, época 3: lr = 0.0100
@@ -959,7 +958,7 @@ dropout.eval()
 print("Inferencia:   ", dropout(x))
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Entrenamiento: tensor([0., 0., 2., 0., 0., 0., 2., 2.])
 Inferencia:    tensor([1., 1., 1., 1., 1., 1., 1., 1.])
 ```
@@ -990,6 +989,111 @@ busca mantener distribuciones equilibradas de las activaciones a lo largo de la 
   arquitecturas secuenciales, como los _Transformers_, y en escenarios de entrenamiento
   distribuido, ya que no requiere compartir estadísticas entre lotes, facilitando la
   paralelización y la escalabilidad.
+
+### Normalización de entradas y de activaciones
+
+Las entradas suelen normalizarse de dos formas. La **normalización min-max** reescala
+cada característica al intervalo $\lbrack 0, 1 \rbrack$, y el **z-score** la centra en
+cero con desviación típica uno:
+
+$$
+x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}},
+\qquad
+z = \frac{x - \mu}{\sigma}.
+$$
+
+En ambos casos las estadísticas $x_{\min}$, $x_{\max}$, $\mu$ y $\sigma$ se calculan
+solo con el conjunto de entrenamiento y se reutilizan sin cambios en validación y
+prueba. Si se calcularan con todos los datos, el modelo recibiría información de
+validación durante el entrenamiento, una fuga de datos (_data leakage_). El método
+min-max es sensible a los valores atípicos, porque un único extremo comprime al resto de
+valores, mientras que el z-score no acota el rango.
+
+La _Batch Normalization_ y la _Layer Normalization_ aplican la misma idea a las
+activaciones intermedias. Ambas restan una media, dividen por una desviación y luego
+aplican una escala y un desplazamiento aprendibles:
+
+$$
+\hat{x}_{b,j} = \frac{x_{b,j} - \mu}{\sqrt{\sigma^2 + \epsilon}},
+\qquad
+y_{b,j} = \gamma_j \, \hat{x}_{b,j} + \beta_j.
+$$
+
+Aquí $b$ indexa los ejemplos del lote y $j$ las características, $\epsilon$ es una
+constante pequeña que evita dividir por cero y $\gamma_j$ y $\beta_j$ son parámetros
+aprendibles que permiten a la red recuperar la distribución original si resulta útil. La
+diferencia está en sobre qué eje se calculan $\mu$ y $\sigma^2$. En la normalización por
+lotes se calculan para cada característica $j$ a lo largo del lote, y en la de capa,
+para cada ejemplo $b$ a lo largo de las características. En las capas convolucionales,
+la primera promedia además sobre las posiciones espaciales de cada canal. Como la
+normalización por lotes depende del lote, acumula medias móviles durante el
+entrenamiento y las usa en inferencia, por lo que su comportamiento cambia entre
+`train()` y `eval()`. La normalización de capa no tiene esa dependencia y se comporta
+igual en ambos modos.
+
+???+ example "Normalización de entradas y de activaciones"
+
+    El ejemplo normaliza con las estadísticas de entrenamiento un dato de validación que
+    cae fuera del rango visto. Después reproduce a mano `BatchNorm1d` y `LayerNorm` y
+    comprueba el efecto de las estadísticas acumuladas.
+
+    ```python linenums="1"
+    import torch
+    from torch import nn
+
+    torch.manual_seed(0)
+
+    # Normalización de entradas con las estadísticas del conjunto de entrenamiento
+    entrenamiento = torch.tensor(
+        [[1.0, 100.0], [2.0, 200.0], [3.0, 300.0], [4.0, 400.0]]
+    )
+    validacion = torch.tensor([[5.0, 500.0]])
+    media = entrenamiento.mean(dim=0)
+    desviacion = entrenamiento.std(dim=0, correction=0)
+    minimo, maximo = entrenamiento.min(dim=0).values, entrenamiento.max(dim=0).values
+    z_entrenamiento = (entrenamiento - media) / desviacion
+    z_validacion = (validacion - media) / desviacion
+    minmax_validacion = (validacion - minimo) / (maximo - minimo)
+    desviacion_z = z_entrenamiento.std(dim=0, correction=0)
+    print("Desviación del z-score de entrenamiento:", desviacion_z)
+    print("z-score de validación:", z_validacion[0].tolist())
+    print("min-max de validación:", minmax_validacion[0].tolist())
+
+    # BatchNorm promedia cada característica sobre el lote y LayerNorm, cada muestra
+    x = 5 * torch.randn(4, 3) + 2
+    epsilon = 1e-5
+    manual_bn = (x - x.mean(dim=0)) / torch.sqrt(x.var(dim=0, correction=0) + epsilon)
+    manual_ln = (x - x.mean(dim=1, keepdim=True)) / torch.sqrt(
+        x.var(dim=1, keepdim=True, correction=0) + epsilon
+    )
+    bn = nn.BatchNorm1d(3, affine=False)
+    ln = nn.LayerNorm(3, elementwise_affine=False)
+    print("BatchNorm manual igual:", torch.allclose(manual_bn, bn(x), atol=1e-6))
+    print("LayerNorm manual igual:", torch.allclose(manual_ln, ln(x), atol=1e-6))
+
+    # En inferencia BatchNorm usa las estadísticas acumuladas durante el entrenamiento
+    bn.eval()
+    coinciden = torch.allclose(bn(x), manual_bn, atol=1e-6)
+    print("Entrenamiento e inferencia coinciden:", coinciden)
+    print("Media acumulada:", bn.running_mean)
+    ```
+
+    ```plaintext linenums="1" title="Expected output"
+    Desviación del z-score de entrenamiento: tensor([1.0000, 1.0000])
+    z-score de validación: [2.2360680103302, 2.2360680103302]
+    min-max de validación: [1.3333333730697632, 1.3333333730697632]
+    BatchNorm manual igual: True
+    LayerNorm manual igual: True
+    Entrenamiento e inferencia coinciden: False
+    Media acumulada: tensor([ 0.4637,  0.0579, -0.3143])
+    ```
+
+    El dato de validación queda a 2,24 desviaciones de la media y fuera del intervalo
+    $\lbrack 0, 1 \rbrack$ con min-max, lo que es normal porque las estadísticas
+    proceden de entrenamiento. Las dos capas manuales coinciden con las de PyTorch. Tras
+    una sola pasada en entrenamiento, la media acumulada es solo el 10 % de la media del
+    lote (`momentum=0.1`), por lo que en inferencia el resultado difiere del manual. Con
+    muchas iteraciones las estadísticas acumuladas convergen a las de los datos.
 
 ## Sistemas de clasificación multiclase y la función Softmax
 
@@ -1281,7 +1385,7 @@ with torch.no_grad():
 print(f"Exactitud del modelo: {(Y_pred == Y).float().mean().item() * 100:.2f}%")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Iteración 0: coste = 0.4318
 Iteración 250: coste = 0.0258
 Iteración 500: coste = 0.0205

@@ -1,5 +1,4 @@
 ---
-icon: lucide/mountain
 authors: Daniel Bazo Correa
 description:
     Fundamentos de optimización para el entrenamiento de modelos, desde la aproximación
@@ -163,7 +162,7 @@ $h^{3}$ frente al $h^{2}$ de la aproximación lineal.
     print(f"Orden dos  = {cuadratica:.8f}  error {abs(exacto - cuadratica):.1e}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Exacto     = 10.04987562
     Orden uno  = 10.05000000  error 1.2e-04
     Orden dos  = 10.04987500  error 6.2e-07
@@ -313,7 +312,7 @@ segundas.
     print(f"Newton, un paso: {theta_newton}, óptimo {theta_opt}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Autovalores de H: [ 1. 10.], límite 2/λmax = 0.20
     Descenso con η = 0.05: 297 iteraciones
     Descenso con η = 0.18: 77 iteraciones
@@ -479,7 +478,7 @@ Si $\det \mathbf{H} > 0$, tienen el mismo signo, que coincide con el de $\partia
         print(f"{coordenadas}  autovalores {autovalores}  {clasificar(autovalores)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     (-1, -1)  autovalores [-6, -6]  máximo local
     (-1,  1)  autovalores [-6, 6]  punto de silla
     ( 1, -1)  autovalores [-6, 6]  punto de silla
@@ -584,7 +583,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     print(f"h''(x) = {sp.diff(h, x, 2)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Punto (2, 2), λ = 4, f = 28
     h''(x) = -4
     ```

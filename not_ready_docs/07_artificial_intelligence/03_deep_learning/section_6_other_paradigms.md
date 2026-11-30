@@ -1,5 +1,4 @@
 ---
-icon: lucide/shuffle
 authors: Daniel Bazo Correa
 description: Otros paradigmas de aprendizaje y flujo de trabajo.
 title: Otros paradigmas
@@ -192,6 +191,103 @@ término de divergencia. Al ajustar ese factor se favorece el **desenredado del 
 latente** (_latent space disentanglement_), de forma que dimensiones distintas de la
 representación capturen factores de variación independientes, lo que produce una
 codificación más eficiente e interpretable.
+
+### Detección de anomalías con un autoencoder recurrente
+
+En series temporales, un autoencoder entrenado solo con datos normales aprende a
+reconstruirlos bien y reconstruye mal lo que no ha visto. El **error de reconstrucción**
+sirve entonces como puntuación de anomalía. La serie se divide en ventanas deslizantes,
+un codificador recurrente comprime cada ventana en un vector y un decodificador
+recurrente la reconstruye. El umbral se fija con los errores del conjunto de
+entrenamiento, por ejemplo como la media más tres desviaciones típicas, y una ventana se
+marca como anómala si lo supera.
+
+???+ example "Autoencoder LSTM para detectar picos"
+
+    El ejemplo entrena con ventanas de una senoide con ruido y evalúa sobre ventanas
+    normales y sobre otras con un pico añadido en el centro.
+
+    ```python linenums="1"
+    import torch
+    from torch import nn
+
+    torch.manual_seed(0)
+    VENTANA = 30
+
+
+    def ventanas(n: int, anomala: bool = False) -> torch.Tensor:
+        """Genera ventanas de una senoide con fase aleatoria y ruido.
+
+        Args:
+            n: Número de ventanas.
+            anomala: Si es verdadero, añade un pico en mitad de cada ventana.
+
+        Returns:
+            Tensor de forma (n, VENTANA, 1).
+        """
+        t = torch.linspace(0, 4 * torch.pi, VENTANA)
+        fase = 2 * torch.pi * torch.rand(n, 1)
+        x = torch.sin(t[None, :] + fase) + 0.05 * torch.randn(n, VENTANA)
+        if anomala:
+            x[:, VENTANA // 2] += 2.0
+        return x.unsqueeze(-1)
+
+
+    class AutoencoderLSTM(nn.Module):
+        """Codifica la ventana en un vector y la reconstruye paso a paso."""
+
+        def __init__(self, oculto: int = 8) -> None:
+            super().__init__()
+            self.codificador = nn.LSTM(1, oculto, batch_first=True)
+            self.decodificador = nn.LSTM(oculto, oculto, batch_first=True)
+            self.salida = nn.Linear(oculto, 1)
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            _, (h, _) = self.codificador(x)
+            repetido = h[-1].unsqueeze(1).repeat(1, x.shape[1], 1)
+            decodificado, _ = self.decodificador(repetido)
+            return self.salida(decodificado)
+
+
+    def error(modelo: nn.Module, x: torch.Tensor) -> torch.Tensor:
+        """Error cuadrático medio de reconstrucción de cada ventana."""
+        with torch.no_grad():
+            return ((modelo(x) - x) ** 2).mean(dim=(1, 2))
+
+
+    modelo = AutoencoderLSTM()
+    optimizador = torch.optim.Adam(modelo.parameters(), lr=0.01)
+    entrenamiento = ventanas(512)
+    for _ in range(150):
+        perdida = nn.functional.mse_loss(modelo(entrenamiento), entrenamiento)
+        optimizador.zero_grad()
+        perdida.backward()
+        optimizador.step()
+
+    errores = error(modelo, entrenamiento)
+    umbral = errores.mean() + 3 * errores.std()
+    normales = error(modelo, ventanas(200))
+    anomalas = error(modelo, ventanas(200, anomala=True))
+
+    print(f"Umbral: {umbral:.4f}")
+    print(f"Error medio normal: {normales.mean():.4f}")
+    print(f"Error medio anómalo: {anomalas.mean():.4f}")
+    print(f"Falsos positivos: {(normales > umbral).float().mean():.3f}")
+    print(f"Anomalías detectadas: {(anomalas > umbral).float().mean():.3f}")
+    ```
+
+    ```plaintext linenums="1" title="Expected output"
+    Umbral: 0.0305
+    Error medio normal: 0.0155
+    Error medio anómalo: 0.1696
+    Falsos positivos: 0.010
+    Anomalías detectadas: 1.000
+    ```
+
+    El error medio de las ventanas anómalas es unas once veces el de las normales, y el
+    umbral separa ambos grupos con un 1 % de falsos positivos. El pico es muy marcado,
+    de modo que la detección perfecta de este ejemplo no refleja la dificultad de
+    anomalías sutiles.
 
 ## Flujo de trabajo para el desarrollo de modelos
 

@@ -1,5 +1,4 @@
 ---
-icon: lucide/brain-circuit
 authors: Daniel Bazo Correa
 description:
     Agentes de propósito general con DeepAgents, que equipan a un modelo con sistema de
@@ -22,7 +21,7 @@ ejecución y sus _backends_, los permisos sobre el sistema de archivos, la ejecu
 comandos con aislamiento, la memoria, las _skills_, las técnicas para gestionar el
 contexto y las de recuperación de información. La coordinación de varios agentes y el
 intérprete de código se tratan en el capítulo siguiente. Presupone los capítulos de
-[LangChain](section_3_langchain.md) y de [_middleware_](section_4_middleware.md). Los
+[LangChain](section_2_langchain.md) y de [_middleware_](section_3_middleware.md). Los
 ejemplos se probaron con `deepagents==0.7.34`.
 
 ## Bibliografía
@@ -634,7 +633,7 @@ for indice in np.argsort(similitudes)[::-1]:
     print(f"{similitudes[indice]:.3f} {list(PARRAFOS)[indice]}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 grep: ['alder-avenue.md']
 0.884 alder-avenue.md
 0.754 cedar-court.md
@@ -684,7 +683,7 @@ recuperadores. Por otro lado están las formas de **dar forma** al contexto una 
 traído: descarga al disco, resumen, subagentes que aíslan el trabajo y memoria de largo
 plazo. Un buen diseño elige de cada grupo lo que su problema necesita. Cuando los datos
 cambian con frecuencia, la fuente debe ser una API o un servidor MCP en tiempo real,
-como el descrito en el [capítulo de MCP](section_5_mcp.md), porque de lo contrario el
+como el descrito en el [capítulo de MCP](section_4_mcp.md), porque de lo contrario el
 agente trabajaría con copias antiguas.
 
 ## Aprobación humana
@@ -708,5 +707,5 @@ agente = create_deep_agent(
 )
 ```
 
-El siguiente capítulo describe cómo [coordinar varios agentes](section_7_subagents.md) y
+El siguiente capítulo describe cómo [coordinar varios agentes](section_6_subagents.md) y
 cómo programar flujos de trabajo desde un intérprete de código.

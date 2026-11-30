@@ -1,5 +1,4 @@
 ---
-icon: lucide/binary
 authors: Daniel Bazo Correa
 description:
     Fundamentos de cálculo numérico para el aprendizaje automático, desde la aritmética
@@ -147,7 +146,7 @@ bibliotecas de aprendizaje profundo automatizan ambos mecanismos, como en `torch
     print("float16 escalado y recuperado en float32:", np.float32(escalado) / escala)
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     float16: peso tras 1000 pasos = 1.000000
     float32: peso tras 1000 pasos = 1.100017
     float16 sin escalar: 0.0
@@ -203,7 +202,7 @@ incremental de Welford.
     print(f"referencia:  {referencia:.4f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     una pasada:  -8.0000
     dos pasadas: 1.0003
     referencia:  1.0003
@@ -284,7 +283,7 @@ la magnitud de los _logits_.
     print(f"log p_0 = {z[0] - logsumexp(z):.6f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     softmax ingenua: [nan nan nan]
     softmax estable: ['0.731034', '0.268932', '0.000033']
     logsumexp: 1000.313295
@@ -458,7 +457,7 @@ numérica detrás de la normalización de entradas y de activaciones descrita en
         print(f"{nombre:>13}: kappa={kappa:.2e} iteraciones={iteraciones}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
          original: kappa=5.23e+05 iteraciones=10000
     estandarizada: kappa=1.00e+00 iteraciones=5
     ```
@@ -541,7 +540,7 @@ condicionado y aun así el método sin pivotaje devolver un resultado inservible
     print(f"kappa(A) = {np.linalg.cond(a):.2f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     sin pivotaje: [0. 1.]
     con pivotaje: [1. 1.]
     kappa(A) = 2.62
@@ -693,7 +692,7 @@ a la inversa de $\mathbf{X}^{\top}\mathbf{X}$.
         print(f"{nombre:>8}: error relativo en w = {error:.0e}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     kappa(M) = 3.6e+06, kappa(M^T M) = 1.3e+13
     normales: error relativo en w = 2e-04
           QR: error relativo en w = 4e-11
@@ -797,3 +796,6 @@ _softmax_ estable y la entropía cruzada en
 [modelos lineales](../03_deep_learning/section_2_linear_models.md), y la explosión de
 gradientes, la inicialización y la normalización en
 [redes neuronales](../03_deep_learning/section_3_neural_networks.md).
+
+El [siguiente capítulo](section_6_pytorch_tensors.md) presenta los tensores de PyTorch,
+la estructura de datos con la que se implementan estas operaciones.

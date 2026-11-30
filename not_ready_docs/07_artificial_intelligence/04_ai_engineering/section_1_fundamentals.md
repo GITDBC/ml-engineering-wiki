@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Conceptos para integrar modelos de lenguaje en aplicaciones, desde el protocolo de
@@ -57,9 +56,9 @@ tasa (_rate limits_). Un servicio gestionado de una nube pública, como Amazon B
 ofrece varios modelos tras la autenticación y la facturación de la propia nube, tal como
 se describe en el capítulo de [AWS](../../05_infrastructure/02_cloud/section_2_aws.md).
 Por último, un servidor propio, como el montado en el capítulo de
-[modelos locales](section_2_local_llms.md), suele publicar una API compatible con la de
-OpenAI, de modo que el mismo código cliente sirve para todas las rutas cambiando
-únicamente la dirección base y el nombre del modelo.
+[modelos locales](../../08_ai_assistants/section_1_local_llms.md), suele publicar una
+API compatible con la de OpenAI, de modo que el mismo código cliente sirve para todas
+las rutas cambiando únicamente la dirección base y el nombre del modelo.
 
 ### Credenciales
 
@@ -67,7 +66,7 @@ La clave de una API no debe aparecer en el código, porque terminaría en el rep
 En desarrollo, lo adecuado es leerla de una variable de entorno, cargada desde un
 archivo `.env` excluido del control de versiones con una biblioteca como
 `python-dotenv`, presentada en el capítulo de
-[bibliotecas de Python](../../03_programming/01_python/section_5_libraries.md). En
+[bibliotecas de Python](../../03_programming/01_python/section_6_libraries.md). En
 producción, el valor se obtiene de un gestor de secretos como AWS Secrets Manager, que
 además permite rotarlo sin tocar la aplicación.
 
@@ -131,7 +130,7 @@ texto: str = "La caché de prompts reduce la latencia y el coste."
 print(len(codificador.encode(texto)))
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 14
 ```
 
@@ -213,7 +212,7 @@ print(np.round(distribucion_final(logits, top_k=2), 3))
 print(np.round(distribucion_final(logits, top_p=0.8), 3))
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 [0.644 0.237 0.087 0.032]
 [0.865 0.117 0.016 0.002]
 [0.731 0.269 0.    0.   ]
@@ -266,7 +265,7 @@ except ValidationError as error:
     print(error.errors()[0]["type"], error.errors()[0]["loc"])
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 ['nombre', 'pais']
 nombre='París' pais='Francia'
 missing ('pais',)
@@ -338,7 +337,7 @@ print(f"{coste_peticion(tarifa, 20_000, 500):.4f}")
 print(f"{coste_peticion(tarifa, 20_000, 500, tokens_cacheados=18_000):.4f}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 0.0675
 0.0189
 ```
@@ -374,5 +373,8 @@ Para aprovechar el _prompt caching_ conviene situar al principio de la entrada l
 cambia entre llamadas y al final lo variable, ya que la coincidencia se evalúa sobre el
 prefijo.
 
-El [siguiente capítulo](section_2_local_llms.md) describe cómo montar un servidor propio
-de modelos de lenguaje, la ruta alternativa a los proveedores externos.
+El [siguiente capítulo](section_2_langchain.md) presenta LangChain, la biblioteca con la
+que se construyen aplicaciones y agentes sobre cualquiera de estas rutas. El capítulo de
+[modelos locales](../../08_ai_assistants/section_1_local_llms.md) describe cómo montar
+un servidor propio de modelos de lenguaje, la ruta alternativa a los proveedores
+externos.

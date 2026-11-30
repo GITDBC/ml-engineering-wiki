@@ -1,5 +1,4 @@
 ---
-icon: lucide/rocket
 authors: Daniel Bazo Correa
 description:
     Despliegue de agentes de LangChain y DeepAgents como servicios, con un servidor
@@ -20,8 +19,8 @@ y convertirlo en un servicio al que se conecta una interfaz de usuario por HTTP.
 presentan dos vías, un servidor propio con FastAPI y el servidor de LangGraph, se
 introducen los subagentes asíncronos y los agentes gestionados, y se recogen las medidas
 de seguridad que exige una aplicación real. Presupone los capítulos de
-[LangChain](section_3_langchain.md), de [DeepAgents](section_6_deepagents.md) y de
-[subagentes](section_7_subagents.md). Los ejemplos de FastAPI se probaron con
+[LangChain](section_2_langchain.md), de [DeepAgents](section_5_deepagents.md) y de
+[subagentes](section_6_subagents.md). Los ejemplos de FastAPI se probaron con
 `fastapi==0.165.0`. El servidor de LangGraph y los agentes gestionados se describen a
 partir de su documentación y no se ejecutaron.
 

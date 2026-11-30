@@ -1,5 +1,4 @@
 ---
-icon: lucide/plug
 authors: Daniel Bazo Correa
 description:
     Protocolo MCP para ofrecer herramientas, recursos y _prompts_ a un agente, con la
@@ -20,7 +19,7 @@ estandariza cómo un agente accede a herramientas y a datos externos. Se describ
 arquitectura, se construye un servidor con FastMCP, se prueba sin procesos ni red y se
 integra en un agente de LangChain. Cierra con las consecuencias que tiene sobre la
 ventana de contexto y sobre la seguridad. Presupone el capítulo de
-[LangChain](section_3_langchain.md), en particular las herramientas.
+[LangChain](section_2_langchain.md), en particular las herramientas.
 
 ## Bibliografía
 
@@ -155,7 +154,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Herramientas: ['suma']
 suma(2, 3) = 5
 Recursos: ['resource://readme']
@@ -305,7 +304,7 @@ seleccionar las relevantes antes de la llamada principal.
     dirigidas al modelo, un ataque conocido como _prompt injection_. Los servidores solo
     deben instalarse desde fuentes de confianza, con los permisos mínimos, y las
     acciones con efectos externos deben pasar por una aprobación humana como la descrita
-    en el capítulo de [_middleware_](section_4_middleware.md).
+    en el capítulo de [_middleware_](section_3_middleware.md).
 
 ???+ example "Arquitectura de un asistente de documentación"
 
@@ -326,5 +325,5 @@ seleccionar las relevantes antes de la llamada principal.
         V --> U
     ```
 
-El siguiente capítulo presenta [DeepAgents](section_6_deepagents.md), un _framework_ que
+El siguiente capítulo presenta [DeepAgents](section_5_deepagents.md), un _framework_ que
 equipa a un agente con sistema de archivos, subagentes, memoria y gestión del contexto.

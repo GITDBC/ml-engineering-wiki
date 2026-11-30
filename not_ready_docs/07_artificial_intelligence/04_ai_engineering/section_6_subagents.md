@@ -1,5 +1,4 @@
 ---
-icon: lucide/workflow
 authors: Daniel Bazo Correa
 description:
     Coordinación de varios agentes con DeepAgents mediante planificación y subagentes, y
@@ -20,7 +19,7 @@ trabajar con varios agentes, la planificación y los subagentes, y el intérpret
 código que permite programar esa coordinación. Se explica la diferencia entre subagentes
 síncronos y asíncronos, la anatomía de un subagente, la llamada programática a
 herramientas y los subagentes dinámicos orquestados con código. Presupone el capítulo de
-[DeepAgents](section_6_deepagents.md). Los ejemplos se probaron con `deepagents==0.7.34`
+[DeepAgents](section_5_deepagents.md). Los ejemplos se probaron con `deepagents==0.7.34`
 y `langchain-quickjs==0.3.12`.
 
 ## Bibliografía
@@ -125,7 +124,7 @@ a la vez, la espera la marca el más lento. Uno asíncrono se ejecuta en segundo
 modo que el principal sigue trabajando y recoge el resultado cuando el subagente
 termina. Los asíncronos se ejecutan en un servidor aparte, por lo que requieren la
 infraestructura de despliegue que se describe en el
-[último capítulo](section_8_agent_deployment.md).
+[último capítulo](section_7_agent_deployment.md).
 
 ## Intérprete de código
 
@@ -407,6 +406,6 @@ como haga falta, de modo que cada llamada al modelo trabaja con un contexto pequ
 aunque el problema global sea enorme. Los subagentes dinámicos con `task()` son la
 herramienta con la que se programa este reparto.
 
-El siguiente capítulo trata [el despliegue de agentes](section_8_agent_deployment.md) en
+El siguiente capítulo trata [el despliegue de agentes](section_7_agent_deployment.md) en
 un servidor, los subagentes asíncronos y los aspectos de seguridad de una aplicación
 real.

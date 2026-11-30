@@ -1,5 +1,4 @@
 ---
-icon: lucide/sigma
 authors: Daniel Bazo Correa
 description:
     Fundamentos matemáticos del aprendizaje profundo, desde los tensores y el álgebra
@@ -1624,7 +1623,7 @@ A_inv = P @ np.diag(1 / np.diag(D)) @ np.linalg.inv(P)
 print(np.allclose(A_inv, np.linalg.inv(A)))
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 True
 [2. 2. 5.]
 True

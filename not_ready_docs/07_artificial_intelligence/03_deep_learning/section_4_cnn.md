@@ -1,5 +1,4 @@
 ---
-icon: lucide/scan-eye
 authors: Daniel Bazo Correa
 description: Redes neuronales convolucionales y procesamiento de imágenes.
 title: Redes convolucionales
@@ -13,7 +12,8 @@ title: Redes convolucionales
     copiadas directamente.
 
 Este capítulo presenta las redes neuronales convolucionales, su inspiración biológica,
-los componentes fundamentales de la convolución y las arquitecturas más relevantes.
+los componentes fundamentales de la convolución, las arquitecturas más relevantes, los
+mecanismos de atención y las técnicas de interpretabilidad.
 
 ## Procesamiento visual humano y su analogía con las redes convolucionales
 
@@ -247,7 +247,7 @@ termina con un _Global Average Pooling_ y una capa lineal como cabeza.
     print(f"Parámetros de la primera capa: {n_parametros}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Entrada           (8, 3, 32, 32)
     Conv2d            (8, 10, 32, 32)
     ReLU              (8, 10, 32, 32)
@@ -283,6 +283,13 @@ procesamiento:
   MobileNet.
 
 ## Evolución de las arquitecturas
+
+Las redes **VGG** (2014) demostraron que la profundidad con filtros pequeños resulta más
+eficiente que los filtros grandes. Dos convoluciones $3 \times 3$ consecutivas cubren el
+mismo campo receptivo que una de $5 \times 5$, pero con $18C^2$ parámetros en lugar de
+$25C^2$ para $C$ canales de entrada y de salida, y añaden una no linealidad más. VGG-16
+apila 13 capas convolucionales de $3 \times 3$ y tres capas densas, con unos 138
+millones de parámetros, la mayoría en las capas densas.
 
 El incremento en la profundidad de las redes neuronales ha permitido avances
 significativos en la visión computacional. Sin embargo, a partir de cierto punto, el
@@ -397,7 +404,7 @@ de aprendizaje menor (_fine-tuning_).
     print(f"layer4 cambia: {paso_entrenamiento(modelo, optimizador)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Parámetros totales: 11689512
     Entrenables con la cabeza nueva: 1539
     layer4 cambia: False
@@ -409,6 +416,156 @@ de aprendizaje menor (_fine-tuning_).
     · 3 + 3) y `layer4` no cambia. Tras descongelar `layer4` se entrenan 8395267
     parámetros y sus pesos sí se actualizan. Congelar con `requires_grad` no detiene las
     estadísticas de `BatchNorm`, que se siguen actualizando en modo `train()`.
+
+## Mecanismos de atención en convoluciones
+
+Los mecanismos de atención permiten que una red convolucional recalibre sus activaciones
+intermedias, asignando pesos de importancia distintos a los canales o a las posiciones
+espaciales. Se denominan **atención por canal** (_channel attention_) y **atención
+espacial** (_spatial attention_), respectivamente. Aumentan la capacidad de
+representación con muy pocos parámetros adicionales y se integran como módulos en
+bloques existentes, como los bloques residuales de ResNet.
+
+El bloque **Squeeze-and-Excitation** (SE), propuesto en
+[Squeeze-and-Excitation Networks](https://arxiv.org/abs/1709.01507), modela la
+dependencia entre canales en dos fases. En la fase _squeeze_ se reduce cada mapa de
+características a un escalar mediante una agrupación media global. Si $\mathbf{X} \in
+\mathbb{R}^{B \times C \times H \times W}$ es el tensor de entrada, con tamaño de lote
+$B$, $C$ canales y dimensiones espaciales $H \times W$, el resumen del canal $c$ es
+
+$$
+z_c = \frac{1}{HW} \sum_{i=1}^{H} \sum_{j=1}^{W} X_c(i, j).
+$$
+
+En la fase _excitation_, el vector $\mathbf{z} \in \mathbb{R}^{C}$ atraviesa una red
+densa de dos capas con un cuello de botella. La salida es un vector de pesos en el
+intervalo $(0, 1)$ que reescala cada canal:
+
+$$
+\mathbf{s} = \sigma\left(\mathbf{W}_2 \, \mathrm{ReLU}(\mathbf{W}_1 \mathbf{z})\right),
+\qquad \tilde{X}_c(i, j) = s_c \cdot X_c(i, j).
+$$
+
+Aquí $\mathbf{W}_1 \in \mathbb{R}^{C/r \times C}$ y $\mathbf{W}_2 \in \mathbb{R}^{C
+\times C/r}$ son los pesos de las dos capas, $r$ es la razón de reducción que fija el
+tamaño del cuello de botella y $\sigma$ es la función sigmoide. Valores mayores de $r$
+reducen el coste a cambio de capacidad, y $r = 16$ suele dar un buen equilibrio.
+
+El **Convolutional Block Attention Module** (CBAM), descrito en
+[CBAM](https://arxiv.org/abs/1807.06521), encadena ambos tipos de atención. La atención
+por canal es similar a la de SE, pero combina un resumen de agrupación media y otro de
+agrupación máxima, procesados por un mismo perceptrón de convoluciones $1 \times 1$ y
+sumados antes de la sigmoide. La atención espacial se aplica después sobre el mapa ya
+recalibrado. Calcula la media y el máximo a lo largo de los canales, concatena ambos
+mapas y los procesa con una convolución de tamaño $k \times k$, habitualmente con $k =
+7$, seguida de una sigmoide. El resultado pondera la importancia de cada posición $(i,
+j)$.
+
+???+ example "Bloques SE y CBAM"
+
+    El ejemplo implementa ambos módulos y comprueba que conservan la forma del tensor.
+    También muestra su coste en parámetros para 64 canales y $r = 16$.
+
+    ```python linenums="1"
+    import torch
+    from torch import nn
+
+
+    class SqueezeExcitation(nn.Module):
+        """Bloque de atención por canal Squeeze-and-Excitation.
+
+        Args:
+            canales: Número de canales de entrada y de salida.
+            reduccion: Factor de reducción del cuello de botella.
+        """
+
+        def __init__(self, canales: int, reduccion: int = 16) -> None:
+            super().__init__()
+            oculto = max(canales // reduccion, 1)
+            self.excitacion = nn.Sequential(
+                nn.Linear(canales, oculto),
+                nn.ReLU(),
+                nn.Linear(oculto, canales),
+                nn.Sigmoid(),
+            )
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            # Squeeze: media espacial de cada canal
+            resumen = x.mean(dim=(2, 3))
+            # Excitation: un peso en (0, 1) por canal
+            pesos = self.excitacion(resumen)
+            return x * pesos[:, :, None, None]
+
+
+    class AtencionCanal(nn.Module):
+        """Atención por canal de CBAM con agrupación media y máxima."""
+
+        def __init__(self, canales: int, reduccion: int = 16) -> None:
+            super().__init__()
+            oculto = max(canales // reduccion, 1)
+            self.mlp = nn.Sequential(
+                nn.Conv2d(canales, oculto, kernel_size=1),
+                nn.ReLU(),
+                nn.Conv2d(oculto, canales, kernel_size=1),
+            )
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            media = self.mlp(x.mean(dim=(2, 3), keepdim=True))
+            maximo = self.mlp(x.amax(dim=(2, 3), keepdim=True))
+            return x * torch.sigmoid(media + maximo)
+
+
+    class AtencionEspacial(nn.Module):
+        """Atención espacial de CBAM sobre la media y el máximo por canal."""
+
+        def __init__(self, kernel: int = 7) -> None:
+            super().__init__()
+            self.conv = nn.Conv2d(2, 1, kernel_size=kernel, padding=kernel // 2)
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            media = x.mean(dim=1, keepdim=True)
+            maximo = x.amax(dim=1, keepdim=True)
+            mapas = torch.cat([media, maximo], dim=1)
+            return x * torch.sigmoid(self.conv(mapas))
+
+
+    class CBAM(nn.Module):
+        """Atención por canal seguida de atención espacial."""
+
+        def __init__(self, canales: int, reduccion: int = 16) -> None:
+            super().__init__()
+            self.canal = AtencionCanal(canales, reduccion)
+            self.espacial = AtencionEspacial()
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.espacial(self.canal(x))
+
+
+    def parametros(modulo: nn.Module) -> int:
+        """Cuenta los parámetros entrenables de un módulo."""
+        return sum(p.numel() for p in modulo.parameters())
+
+
+    torch.manual_seed(0)
+    x = torch.randn(4, 64, 32, 32)
+    for nombre, modulo in [("SE", SqueezeExcitation(64)), ("CBAM", CBAM(64))]:
+        y = modulo(x)
+        print(f"{nombre}: forma={tuple(y.shape)}, parámetros={parametros(modulo)}")
+    ```
+
+    ```plaintext linenums="1" title="Expected output"
+    SE: forma=(4, 64, 32, 32), parámetros=580
+    CBAM: forma=(4, 64, 32, 32), parámetros=679
+    ```
+
+    SE añade 580 parámetros, de los cuales 260 pertenecen a la capa de reducción y 320 a
+    la de expansión. CBAM añade 99 más para la convolución espacial de $7 \times 7$ con
+    dos canales de entrada. Ambos módulos se insertan normalmente tras las convoluciones
+    de un bloque residual y antes de sumar el atajo.
+
+La atención espacial resulta especialmente útil cuando la localización de los objetos es
+determinante, como en la detección, la segmentación o el reconocimiento de varias
+instancias por imagen.
 
 ## Sistemas de detección de objetos
 
@@ -488,7 +645,7 @@ regiones.
     print(f"Índices conservados: {conservadas}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     IoU manual: 0.6807
     IoU de torchvision: 0.6807
     Puntuaciones: tensor([0.8550, 0.7200, 0.5600])
@@ -707,7 +864,7 @@ normalizar) para que la métrica sea comparable entre épocas. En `torchvision`,
     print(f"Validación repetible: {igual_validacion}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     original: forma=(3, 64, 64), tipo=torch.uint8, rango=(0.00, 255.00)
     entrenamiento: forma=(3, 32, 32), tipo=torch.float32, rango=(-0.91, 0.59)
     validación: forma=(3, 32, 32), tipo=torch.float32, rango=(-0.62, 0.62)
@@ -727,6 +884,232 @@ de imágenes (como gatos), es posible utilizar sistemas de búsqueda por similit
 _embeddings_ para ampliar el conjunto de datos, eliminar duplicados o filtrar imágenes
 no apropiadas, reduciendo así el coste de almacenamiento y refinando la calidad del
 conjunto de datos.
+
+## Interpretabilidad de las redes convolucionales
+
+Las redes convolucionales combinan muchas capas y no linealidades, por lo que sus
+decisiones no se pueden inspeccionar directamente. Las técnicas de **interpretabilidad**
+estiman qué regiones de la entrada influyen más en una predicción. Ayudan a detectar
+sesgos, como un clasificador que se apoya en el fondo de la imagen, y a evaluar la
+robustez ante perturbaciones. Cada familia ofrece un equilibrio distinto entre coste,
+resolución y fundamento teórico:
+
+| Método                | Enfoque                                                | Limitación principal                            |
+| --------------------- | ------------------------------------------------------ | ----------------------------------------------- |
+| Mapas de saliencia    | Gradiente de la salida respecto a los píxeles.         | Ruidosos y poco claros semánticamente.          |
+| Grad-CAM              | Mapas de activación ponderados por gradientes.         | Resolución limitada por la capa elegida.        |
+| Análisis de oclusión  | Enmascarar regiones y medir el cambio en la confianza. | Coste alto y sensibilidad al tamaño del parche. |
+| Gradientes integrados | Integral del gradiente desde una referencia.           | Varias pasadas y dependencia de la referencia.  |
+
+### Mapas de saliencia
+
+Un **mapa de saliencia** (_saliency map_) usa el gradiente de la puntuación de una clase
+respecto a cada píxel de entrada. Si una variación pequeña de un píxel cambia mucho la
+puntuación, ese píxel se considera importante. Para un modelo $f$, una imagen
+$\mathbf{x}$ y una clase $c$, la importancia del píxel $(i, j)$ se agrega sobre los
+canales $k$ tomando el máximo del valor absoluto:
+
+$$
+S_{i,j} = \max_{k} \left| \frac{\partial f_c(\mathbf{x})}{\partial x_{k,i,j}} \right|.
+$$
+
+Solo requiere una pasada hacia atrás, pero el resultado suele ser ruidoso. La
+**retropropagación guiada** (_guided backpropagation_) lo mejora al conservar en cada
+ReLU únicamente los gradientes positivos que corresponden a activaciones positivas. Su
+combinación con Grad-CAM, denominada Guided Grad-CAM, produce mapas de alta resolución,
+aunque se ha cuestionado que reflejen el comportamiento del modelo y no solo los bordes
+de la entrada.
+
+### Grad-CAM
+
+**Grad-CAM** (_Gradient-weighted Class Activation Mapping_) trabaja sobre los mapas de
+activación $\mathbf{A}^k \in \mathbb{R}^{H \times W}$ de una capa convolucional,
+normalmente la última, que conservan información espacial y semántica. La importancia
+del canal $k$ para la clase $c$ es la media espacial del gradiente de la puntuación
+respecto a ese mapa:
+
+$$
+\alpha_k^c = \frac{1}{HW} \sum_{i=1}^{H} \sum_{j=1}^{W} \frac{\partial f_c}{\partial A_{ij}^k}.
+$$
+
+El mapa de calor es la combinación lineal de los mapas de activación con esos pesos, y
+la ReLU descarta las posiciones que influyen negativamente en la clase:
+
+$$
+L_{\text{Grad-CAM}}^c = \mathrm{ReLU}\left( \sum_{k} \alpha_k^c \, \mathbf{A}^k \right).
+$$
+
+Como $L_{\text{Grad-CAM}}^c$ tiene la resolución de la capa elegida, se escala después
+al tamaño de la imagen para superponerlo.
+
+### Análisis de oclusión
+
+El **análisis de oclusión** (_occlusion analysis_) modifica la entrada en lugar de
+inspeccionar el modelo. Se desliza un parche sobre la imagen, se oculta cada región y se
+mide cuánto cae la probabilidad de la clase. Para la posición $(i, j)$ del parche,
+
+$$
+\Delta p_c^{(i,j)} = p_c(\mathbf{x}) - p_c\left(\mathbf{x}^{(i,j)}\right),
+$$
+
+donde $\mathbf{x}^{(i,j)}$ es la imagen con esa región ocluida. No necesita gradientes
+ni conocer la arquitectura, de modo que sirve para cualquier modelo, pero requiere una
+pasada hacia delante por cada posición del parche.
+
+### Gradientes integrados
+
+Los **gradientes integrados** (_integrated gradients_) acumulan el gradiente a lo largo
+de un camino recto entre una referencia $\mathbf{x}'$, por ejemplo una imagen negra, y
+la imagen real $\mathbf{x}$. Esto mitiga la saturación del gradiente y cumple
+propiedades deseables de atribución como la sensibilidad. La integral se aproxima con
+$m$ pasos uniformes:
+
+$$
+\text{IG}_i(\mathbf{x}) \approx (x_i - x'_i) \cdot \frac{1}{m} \sum_{k=1}^{m}
+\frac{\partial f_c\left(\mathbf{x}' + \tfrac{k}{m}(\mathbf{x} - \mathbf{x}')\right)}{\partial x_i}.
+$$
+
+La elección de la referencia condiciona el resultado. Entre las habituales están la
+imagen nula, una versión desenfocada de la entrada o ruido aleatorio.
+
+???+ example "Comparación de métodos sobre una tarea sintética"
+
+    La red se entrena para decidir si un cuadrado brillante de $4 \times 4$ píxeles está
+    en la mitad izquierda o en la derecha de una imagen de $16 \times 16$ con ruido. Con
+    la red entrenada, cada método asigna importancia a los píxeles de una imagen con el
+    cuadrado a la izquierda. La métrica es la fracción de la atribución total que cae
+    dentro del cuadrado, que ocupa el 6,2 % de la imagen.
+
+    ```python linenums="1"
+    import torch
+    import torch.nn.functional as F
+    from torch import nn
+
+    torch.manual_seed(0)
+    LADO = 16
+    CUADRADO = 4
+
+
+    def generar(n: int) -> tuple[torch.Tensor, torch.Tensor]:
+        """Genera imágenes con ruido y un cuadrado a la izquierda (0) o derecha (1)."""
+        x = 0.1 * torch.randn(n, 1, LADO, LADO)
+        y = torch.randint(0, 2, (n,))
+        for i in range(n):
+            fila = torch.randint(0, LADO - CUADRADO + 1, (1,)).item()
+            mitad = LADO // 2
+            col = torch.randint(0, mitad - CUADRADO + 1, (1,)).item()
+            col += int(y[i]) * mitad
+            x[i, 0, fila : fila + CUADRADO, col : col + CUADRADO] += 1.0
+        return x, y
+
+
+    class RedPequena(nn.Module):
+        """CNN mínima con dos convoluciones, agrupación media global y capa lineal."""
+
+        def __init__(self) -> None:
+            super().__init__()
+            self.conv1 = nn.Conv2d(1, 8, 3, padding=1)
+            self.conv2 = nn.Conv2d(8, 16, 3, padding=1)
+            self.clasificador = nn.Linear(16, 2)
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            self.mapas = F.relu(self.conv2(F.relu(self.conv1(x))))
+            return self.clasificador(self.mapas.mean(dim=(2, 3)))
+
+
+    modelo = RedPequena()
+    optimizador = torch.optim.Adam(modelo.parameters(), lr=1e-2)
+    for _ in range(150):
+        x, y = generar(64)
+        perdida = F.cross_entropy(modelo(x), y)
+        optimizador.zero_grad()
+        perdida.backward()
+        optimizador.step()
+    modelo.eval()
+
+    # Imagen de prueba con el cuadrado en filas 6-9 y columnas 2-5 (clase 0)
+    imagen = 0.1 * torch.randn(1, 1, LADO, LADO)
+    imagen[0, 0, 6:10, 2:6] += 1.0
+    clase = 0
+    region = torch.zeros(LADO, LADO, dtype=torch.bool)
+    region[6:10, 2:6] = True
+
+
+    def saliencia(x: torch.Tensor) -> torch.Tensor:
+        """Valor absoluto del gradiente de la puntuación respecto a la imagen."""
+        x = x.clone().requires_grad_(True)
+        modelo(x)[0, clase].backward()
+        return x.grad.abs()[0, 0]
+
+
+    def grad_cam(x: torch.Tensor) -> torch.Tensor:
+        """Grad-CAM sobre los mapas de activación de la última convolución."""
+        puntuacion = modelo(x)[0, clase]
+        gradientes = torch.autograd.grad(puntuacion, modelo.mapas)[0]
+        pesos = gradientes.mean(dim=(2, 3), keepdim=True)
+        return F.relu((pesos * modelo.mapas).sum(dim=1))[0].detach()
+
+
+    def oclusion(x: torch.Tensor, parche: int = 4, paso: int = 2) -> torch.Tensor:
+        """Caída media de probabilidad al ocultar cada región con un parche."""
+        with torch.no_grad():
+            base = F.softmax(modelo(x), dim=1)[0, clase]
+            mapa = torch.zeros(LADO, LADO)
+            cuenta = torch.zeros(LADO, LADO)
+            for i in range(0, LADO - parche + 1, paso):
+                for j in range(0, LADO - parche + 1, paso):
+                    ocluida = x.clone()
+                    ocluida[:, :, i : i + parche, j : j + parche] = 0
+                    caida = base - F.softmax(modelo(ocluida), dim=1)[0, clase]
+                    mapa[i : i + parche, j : j + parche] += caida
+                    cuenta[i : i + parche, j : j + parche] += 1
+        return (mapa / cuenta).clamp(min=0)
+
+
+    def gradientes_integrados(x: torch.Tensor, pasos: int = 32) -> torch.Tensor:
+        """Gradientes integrados con una imagen nula como referencia."""
+        alfas = torch.linspace(1 / pasos, 1, pasos).view(-1, 1, 1, 1)
+        camino = (alfas * x).requires_grad_(True)
+        modelo(camino)[:, clase].sum().backward()
+        return (x * camino.grad.mean(dim=0, keepdim=True)).abs()[0, 0]
+
+
+    def proporcion(mapa: torch.Tensor) -> float:
+        """Fracción de la atribución total que cae dentro del cuadrado."""
+        return (mapa[region].sum() / mapa.sum()).item()
+
+
+    print(f"Superficie del cuadrado: {region.float().mean().item():.3f}")
+    for nombre, metodo in [
+        ("Saliencia", saliencia),
+        ("Grad-CAM", grad_cam),
+        ("Oclusión", oclusion),
+        ("Gradientes integrados", gradientes_integrados),
+    ]:
+        print(f"{nombre}: {proporcion(metodo(imagen)):.3f}")
+    ```
+
+    ```plaintext linenums="1" title="Expected output"
+    Superficie del cuadrado: 0.062
+    Saliencia: 0.249
+    Grad-CAM: 0.484
+    Oclusión: 0.481
+    Gradientes integrados: 0.843
+    ```
+
+    Los cuatro métodos concentran la atribución en el cuadrado muy por encima de lo que
+    correspondería a un reparto uniforme. Los gradientes integrados son los que más
+    concentran la atribución en este caso, y la saliencia, la más dispersa, algo
+    coherente con su ruido. El resultado procede de una tarea sintética y de una única
+    imagen, por lo que no sirve para clasificar los métodos en general.
+
+!!! warning "Las atribuciones no son explicaciones causales"
+
+    Un mapa de calor muestra dónde mira el modelo, pero no demuestra por qué decide así.
+    Distintos métodos pueden dar mapas diferentes para la misma predicción, y algunos
+    pueden parecer correctos sin reflejar el comportamiento real de la red. Conviene
+    contrastar varios métodos y verificar las conclusiones con intervenciones, como la
+    oclusión.
 
 ## Cierre
 

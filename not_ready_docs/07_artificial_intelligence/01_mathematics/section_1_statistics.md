@@ -1,5 +1,4 @@
 ---
-icon: lucide/chart-bar
 authors: Daniel Bazo Correa
 description:
     Estadística necesaria para el aprendizaje automático, desde la validación cruzada,
@@ -351,7 +350,7 @@ adelante, en la subsección de asimetría y curtosis de las distribuciones.
     print(f"g1={g1:.4f} g2={g2:.4f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     media=5.00 mediana=5.00 Q1=3.25 Q3=5.75
     varianza=4.80 sigma=2.1909 s2=5.3333
     g1=0.8558 g2=0.2813
@@ -585,7 +584,7 @@ minimiza las distancias horizontales y solo coincide con la anterior cuando $|r|
     print(f"V_r={v_r:.4f} R2={r2:.4f} r^2={r**2:.4f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     a=37.28169 b=-0.34789
     cov=-222.3 r=-0.88223
     V_r=22.0246 R2=0.7783 r^2=0.7783
@@ -663,7 +662,7 @@ originales $e_i = y_i - \hat{y}_i$.
     print(f"R2={r_cuadrado(z, a + b * px + c * py):.4f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     parábola: a=2.5095 b=-1.2000 c=0.7333
     R2=0.9995
     plano: a=2.2045 b=-1.0568 c=1.6591
@@ -1570,7 +1569,7 @@ características de entrada de un modelo de aprendizaje automático.
     print(f"{NormalDist().inv_cdf(0.975):.2f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     0.7745
     1.96
     ```
@@ -1622,7 +1621,7 @@ justifica que la confianza aumente al disponer de más datos.
     print(f"proporción dentro de 1 sigma={dentro:.3f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     media de las medias=0.4999
     desviación observada=0.0525 teórica=0.0527
     proporción dentro de 1 sigma=0.681

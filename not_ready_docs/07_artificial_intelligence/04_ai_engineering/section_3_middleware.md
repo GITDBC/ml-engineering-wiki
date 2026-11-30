@@ -1,5 +1,4 @@
 ---
-icon: lucide/layers
 authors: Daniel Bazo Correa
 description:
     Interceptación del bucle de un agente de LangChain con _middleware_, incluidos el
@@ -20,7 +19,7 @@ interceptar y modificar el comportamiento de un agente en cada paso de su ejecuc
 presentan los ganchos disponibles, los dos estilos con que se escriben y varios usos
 habituales: cambiar el modelo o el _prompt_ durante la conversación, controlar el tamaño
 del historial mediante recortes y resúmenes, y pedir aprobación humana antes de ejecutar
-una herramienta. Presupone el capítulo de [LangChain](section_3_langchain.md), en
+una herramienta. Presupone el capítulo de [LangChain](section_2_langchain.md), en
 particular la función `crear_modelo`, el estado y el contexto de ejecución.
 
 ## Bibliografía
@@ -251,7 +250,7 @@ El filtro por `langgraph_node` es necesario al hacer _streaming_, porque el mode
 resumen también emite fragmentos y, sin él, el usuario vería el resumen mezclado con la
 respuesta. En DeepAgents este mecanismo viene activado por defecto con un umbral
 relativo a la ventana del modelo, como se describe en el capítulo de
-[DeepAgents](section_6_deepagents.md).
+[DeepAgents](section_5_deepagents.md).
 
 ## Aprobación humana
 
@@ -345,5 +344,5 @@ frecuentes sin escribir ganchos propios.
 | `ContextEditingMiddleware` | Poda los resultados de herramientas antiguos para ahorrar contexto. |
 | `TodoListMiddleware`       | Da al agente una lista de tareas con la que planificar el trabajo.  |
 
-El siguiente capítulo presenta el [_Model Context Protocol_](section_5_mcp.md), que
+El siguiente capítulo presenta el [_Model Context Protocol_](section_4_mcp.md), que
 estandariza cómo se ofrecen herramientas a un agente desde servidores externos.

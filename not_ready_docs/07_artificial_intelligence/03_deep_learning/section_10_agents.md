@@ -1,5 +1,4 @@
 ---
-icon: lucide/bot
 authors: Daniel Bazo Correa
 description: Fundamentos y arquitecturas de agentes basados en LLMs.
 title: Agentes
@@ -42,7 +41,7 @@ requerir el uso de múltiples herramientas.
 | **Interacción con el entorno** | Manipulación de interfaces o del entorno.                              |
 | **Comunicación**               | Colaboración entre agentes y usuarios.                                 |
 
-Los capítulos de [desarrollo con IA](../04_ai_development/section_1_fundamentals.md)
+Los capítulos de [ingeniería de IA](../04_ai_engineering/section_1_fundamentals.md)
 llevan estos conceptos a la práctica. Parten de los fundamentos de la integración de
 modelos de lenguaje y construyen agentes con herramientas, memoria, _middleware_, MCP y
 subagentes mediante LangChain y DeepAgents.

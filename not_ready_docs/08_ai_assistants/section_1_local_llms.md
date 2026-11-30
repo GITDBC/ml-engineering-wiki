@@ -1,5 +1,4 @@
 ---
-icon: lucide/server
 authors: Daniel Bazo Correa
 description:
     Montaje de un entorno de desarrollo asistido por un modelo de lenguaje local con
@@ -80,9 +79,9 @@ ejecución simultánea de varios agentes.
 
 Lo recomendable es Ubuntu Server 24.04 con los _drivers_ de NVIDIA instalados y CUDA
 operativo, tal como se describe en el capítulo de
-[fundamentos de CUDA](../../03_programming/03_cuda/section_1_fundamentals.md). El
-montaje real de esta configuración se realizó sobre Debian, y los pasos son idénticos en
-ambas distribuciones. La siguiente orden comprueba que el sistema detecta la GPU y debe
+[fundamentos de CUDA](../03_programming/03_cuda/section_1_fundamentals.md). El montaje
+real de esta configuración se realizó sobre Debian, y los pasos son idénticos en ambas
+distribuciones. La siguiente orden comprueba que el sistema detecta la GPU y debe
 mostrar la RTX 3060:
 
 ```bash linenums="1"
@@ -104,7 +103,7 @@ mantenerse activo en segundo plano. En el montaje real el servicio no existía t
 instalación, por lo que fue necesario crear manualmente el archivo
 `/etc/systemd/system/ollama.service`. El manejo de servicios con `systemctl` se describe
 en el capítulo de
-[fundamentos de Linux](../../01_operative_systems/01_linux/section_1_fundamentals.md).
+[fundamentos de Linux](../01_operative_systems/01_linux/section_1_fundamentals.md).
 
 ### Acceso desde la red
 
@@ -234,7 +233,7 @@ portátil. Ambos equipos pasan a formar parte de una misma red privada y el clie
 alcanzar el servidor desde cualquier ubicación mediante la dirección que Tailscale
 asigna al servidor, que pertenece al rango `100.x.x.x`:
 
-```plaintext
+```plaintext linenums="1"
 http://ip_de_tailscale:11434
 ```
 
@@ -292,6 +291,7 @@ OpenCode, reconectar automáticamente si el servidor cae, alternar de forma auto
 entre modelos de 3B y de 7B, o habilitar un modo de agente que edite código de forma
 autónoma, al estilo de Claude Code.
 
-El [siguiente capítulo](section_3_langchain.md) presenta LangChain, la biblioteca con la
-que se construyen aplicaciones y agentes sobre cualquiera de estos modelos, ya sean
-externos o servidos desde infraestructura propia.
+Para construir aplicaciones y agentes sobre cualquiera de estos modelos, ya sean
+externos o servidos desde infraestructura propia, el capítulo de
+[LangChain](../07_artificial_intelligence/04_ai_engineering/section_2_langchain.md)
+presenta la biblioteca que se utiliza para ello.

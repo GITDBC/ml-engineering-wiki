@@ -1,5 +1,4 @@
 ---
-icon: lucide/network
 authors: Daniel Bazo Correa
 description: Neurona artificial, redes neuronales y diferenciación automática.
 title: Redes neuronales
@@ -540,7 +539,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Época  10 | val_loss 0.0850 | val_acc 1.000
 Época  20 | val_loss 0.0802 | val_acc 0.975
 Época  30 | val_loss 0.0477 | val_acc 1.000
@@ -734,7 +733,7 @@ print(f"Pérdida original:  {step(model, optimizer, X, Y):.6f}")
 print(f"Pérdida reanudada: {step(restored, restored_optimizer, X, Y):.6f}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Época guardada: 4
 Pérdida original:  0.452131
 Pérdida reanudada: 0.452131
@@ -833,7 +832,7 @@ with torch.no_grad():
         print(f"h = {h:.0e} | error = {abs(approx - grad).item():.2e}")
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Autograd: 3.756049227095
 h = 1e-01 | error = 2.74e-03
 h = 1e-04 | error = 2.73e-09

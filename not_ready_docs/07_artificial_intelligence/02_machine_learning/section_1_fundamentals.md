@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description: Fundamentos del Machine Learning.
 title: Fundamentos
@@ -174,7 +173,7 @@ de la clase $i$, y la operación inversa se obtiene con `argmax` sobre cada fila
     print(decodificar_one_hot(y_one_hot))
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     [[1. 0. 0.]
      [0. 0. 1.]
      [0. 1. 0.]

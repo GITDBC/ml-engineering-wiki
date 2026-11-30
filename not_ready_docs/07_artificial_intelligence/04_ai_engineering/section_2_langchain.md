@@ -1,5 +1,4 @@
 ---
-icon: lucide/link
 authors: Daniel Bazo Correa
 description:
     Construcción de aplicaciones y agentes con LangChain, desde la invocación del modelo
@@ -90,7 +89,7 @@ def crear_modelo(nombre: str | None = None, **parametros: Any) -> BaseChatModel:
     )
 ```
 
-```plaintext title="Contenido del archivo .env (excluido del control de versiones)"
+```plaintext linenums="1" title="Contenido del archivo .env (excluido del control de versiones)"
 LLM_MODEL=nombre_del_modelo
 LLM_BASE_URL=http://servidor_del_modelo:8000/v1
 LLM_API_KEY=clave_de_la_api
@@ -208,7 +207,7 @@ permite al modelo asociar resultados con peticiones.
 print(respuesta["messages"][1].tool_calls)
 ```
 
-```plaintext title="Forma de la salida"
+```plaintext linenums="1" title="Forma de la salida"
 [{'name': 'raiz_cuadrada', 'args': {'valor': 36.0}, 'id': '...', 'type': 'tool_call'}]
 ```
 
@@ -238,7 +237,7 @@ herramientas en una misma respuesta. Si no existen dependencias entre ellas, se 
 en paralelo. Conviene extremar la precaución con las herramientas que actúan sobre el
 exterior, como enviar un correo o borrar un registro, porque modifican un estado ajeno
 al agente y una llamada equivocada no se puede deshacer. El capítulo de
-[_middleware_](section_4_middleware.md) describe cómo exigir una aprobación humana
+[_middleware_](section_3_middleware.md) describe cómo exigir una aprobación humana
 previa.
 
 ## Salida estructurada
@@ -318,7 +317,7 @@ pierde al reiniciar el proceso. Esta memoria es de **corto plazo**, ya que cubre
 único _thread_ y no se comparte entre ellos. Para persistirla existen _checkpointers_
 respaldados por bases de datos, y para compartir información entre conversaciones se
 emplean los almacenes de memoria de largo plazo que describe el capítulo de
-[DeepAgents](section_6_deepagents.md).
+[DeepAgents](section_5_deepagents.md).
 
 Cada paso del agente deja un _checkpoint_ que puede inspeccionarse. El método
 `get_state_history` recorre los estados de un _thread_, del más reciente al más antiguo,
@@ -608,5 +607,5 @@ export LANGSMITH_API_KEY=clave_de_langsmith
     entornos con datos sensibles o restricciones de confidencialidad hay que valorar
     una instalación autoalojada o desactivar el seguimiento.
 
-El siguiente capítulo describe el [_middleware_](section_4_middleware.md), el mecanismo
+El siguiente capítulo describe el [_middleware_](section_3_middleware.md), el mecanismo
 con el que se intercepta y modifica el comportamiento del agente en cada paso.

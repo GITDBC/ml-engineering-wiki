@@ -49,7 +49,7 @@ bases de datos, la autenticación y la exposición de APIs.
 La web se sustenta en el modelo **cliente-servidor**. En este esquema, múltiples
 clientes, entre ellos ordenadores y dispositivos móviles, se comunican a través de
 Internet con un servidor centralizado, habitualmente alojado en un centro de datos. El
-flujo de comunicación sigue un patrón definido: el cliente realiza una petición
+flujo de comunicación sigue un patrón definido. El cliente realiza una petición
 (_request_) al servidor. Este la procesa y devuelve una respuesta (_response_) que el
 cliente recibe y presenta al usuario.
 
@@ -69,7 +69,7 @@ transportar la información.
 
     La petición solicita el recurso raíz del servidor indicado en la cabecera `Host`.
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     GET / HTTP/1.1
     Host: ejemplo.com
     ```
@@ -130,7 +130,7 @@ un _script_ declarado sin los atributos `defer` o `async` detiene el análisis d
 documento mientras se descarga y se ejecuta, de modo que retrasa la aparición de todo el
 contenido que va detrás.
 
-## Tipos de recursos y contenido
+### Tipos de recursos y contenido
 
 Dentro del ecosistema web conviene distinguir entre distintos tipos de recursos. Una
 **_webpage_** es una única página web. Un **_website_** es un conjunto de _webpages_
@@ -152,7 +152,7 @@ de nuevo. Esta estrategia disminuye la latencia percibida y la carga sobre el se
 a cambio de introducir la necesidad de invalidar los recursos cuando su contenido
 cambia.
 
-## _Hosting_
+### _Hosting_
 
 El **_hosting_** es el servicio que permite alojar una aplicación o sitio web en un
 servidor accesible a través de Internet. Existen varias modalidades, cuya elección
@@ -250,7 +250,7 @@ pestaña, la codificación de caracteres o los enlaces a hojas de estilo. El seg
     El documento declara su codificación y su idioma, y separa los metadatos del
     contenido visible.
 
-    ```html linenums="1"
+    ```html title="esqueleto_documento_html.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -302,7 +302,7 @@ los motores de búsqueda.
 
     El fragmento recoge una muestra de cada categoría de etiqueta descrita en la tabla.
 
-    ```html linenums="1"
+    ```html title="etiquetas_html_basicas.html" linenums="1"
     <!-- Párrafo -->
     <p>Texto del párrafo.</p>
 
@@ -360,7 +360,7 @@ combina listas anidadas con enlaces hacia otras dos páginas.
     La página anida una lista dentro de otra y enlaza dos documentos del mismo proyecto
     mediante rutas relativas.
 
-    ```html linenums="1"
+    ```html title="pagina_principal_enlaces_listas.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -398,7 +398,7 @@ y enlaces de retorno hacia el documento de origen.
     La imagen se acompaña de un texto alternativo descriptivo y de un pie asociado
     mediante `<figcaption>`, que es el elemento previsto para ello.
 
-    ```html linenums="1"
+    ```html title="pagina_imagen.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -436,7 +436,7 @@ esencial para la accesibilidad.
 
     Cada campo se asocia a su etiqueta descriptiva mediante los atributos `for` e `id`.
 
-    ```html linenums="1"
+    ```html title="formulario_registro.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -528,7 +528,7 @@ CSS define el aspecto visual de los elementos HTML. Su sintaxis básica consiste
 
     La regla aplica un color a todos los elementos `<h1>` del documento.
 
-    ```css linenums="1"
+    ```css title="sintaxis_basica_css.css" linenums="1"
     h1 {
       color: purple;
     }
@@ -543,7 +543,7 @@ páginas.
 
     El elemento `<link>` asocia al documento una hoja de estilos externa.
 
-    ```html linenums="1"
+    ```html title="vincular_hoja_estilos.html" linenums="1"
     <head>
       <link rel="stylesheet" href="style.css" />
     </head>
@@ -569,7 +569,7 @@ ID. Entre reglas de igual especificidad prevalece la declarada más adelante en 
     Cada regla ilustra una forma distinta de seleccionar los elementos a los que se
     aplica el estilo.
 
-    ```css linenums="1"
+    ```css title="tipos_selectores_css.css" linenums="1"
     /* Selector de elemento */
     p {
       color: blue;
@@ -608,7 +608,7 @@ ID. Entre reglas de igual especificidad prevalece la declarada más adelante en 
 
     La correspondencia en HTML es la siguiente:
 
-    ```html linenums="1"
+    ```html title="tipos_selectores_css.html" linenums="1"
     <p>Selector de elemento</p>
     <p id="mi-id">Selector de ID</p>
     <p class="mi-clase">Selector de clase</p>
@@ -630,7 +630,7 @@ hoja de estilos externa que define los bordes de una tabla.
     La tabla separa la cabecera del cuerpo y declara el ámbito de cada celda de
     cabecera.
 
-    ```html linenums="1"
+    ```html title="pagina_tabla.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -667,7 +667,7 @@ hoja de estilos externa que define los bordes de una tabla.
 
     La hoja de estilos asociada (`stylesheet.css`) es la siguiente:
 
-    ```css linenums="1"
+    ```css title="pagina_tabla.css" linenums="1"
     /* border-collapse solo actúa sobre el elemento table */
     table {
       border-collapse: collapse;
@@ -740,14 +740,14 @@ Esta distinción condiciona la disposición de los elementos y explica por qué 
 propiedades de tamaño o de margen no surten efecto sobre algunos de ellos. La propiedad
 `display` permite cambiar el comportamiento por defecto de cualquier elemento.
 
-## Diseño _responsive_
+### Diseño _responsive_
 
 El **diseño _responsive_** consiste en adaptar la presentación de una web a distintos
 tamaños de pantalla y resoluciones. Se apoya en tres pilares, que son los _flexible
 grids_ o rejillas flexibles, las _fluid images_ o imágenes fluidas y las _media
 queries_, consultas que aplican estilos según las características del dispositivo.
 
-### Bootstrap
+#### Bootstrap
 
 **Bootstrap** es un _framework_ de CSS y JavaScript que facilita la creación de
 interfaces _responsive_ mediante componentes reutilizables y un sistema de rejilla
@@ -773,7 +773,7 @@ al nombre de la clase:
     La columna ocupa el ancho completo en pantallas pequeñas y la mitad en pantallas
     grandes.
 
-    ```html linenums="1"
+    ```html title="sistema_rejilla_bootstrap.html" linenums="1"
     <div class="container">
       <div class="row">
         <!-- Ocupa 12 columnas en móvil y 6 en pantallas grandes -->
@@ -808,7 +808,7 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
     _script_ de Bootstrap se declara al final del `<body>` para no bloquear el análisis
     del documento.
 
-    ```html linenums="1"
+    ```html title="pagina_principal_bootstrap.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -847,7 +847,7 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
     La segunda página reutiliza sin cambios el `<head>` y el _script_ del ejemplo
     anterior, de modo que solo se muestra el contenido del contenedor.
 
-    ```html linenums="1"
+    ```html title="segunda_pagina_bootstrap.html" linenums="1"
     <div class="container">
       <h1>Página 2</h1>
       <p>Contenido de la segunda página del ejemplo.</p>

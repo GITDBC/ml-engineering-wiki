@@ -46,46 +46,48 @@ de los objetos de Python que no son numéricos.
 Cuando se invoca una función decorada con `@jit` o `@njit`, el compilador de Numba
 traduce el código de Python a código máquina para el tipo específico de los datos
 recibidos. Numba conserva además la función original en el atributo `.py_func`, lo que
-permite invocarla sin compilar para comparar resultados:
+permite invocarla sin compilar para comparar resultados.
 
-```python linenums="1"
-import math
+???+ example "Comparar con la función original mediante `.py_func`"
 
-from numba import jit
+    ```python title="comparar_funcion_original_pyfunc.py" linenums="1"
+    import math
 
-@jit
-def hipotenusa(x: float, y: float) -> float:
-    """
-    Calcula la hipotenusa de un triángulo rectángulo evitando
-    desbordamientos.
+    from numba import jit
 
-    Args:
-        x: Longitud del primer cateto.
-        y: Longitud del segundo cateto.
+    @jit
+    def hipotenusa(x: float, y: float) -> float:
+        """
+        Calcula la hipotenusa de un triángulo rectángulo evitando
+        desbordamientos.
 
-    Returns:
-        La longitud de la hipotenusa.
-    """
+        Args:
+            x: Longitud del primer cateto.
+            y: Longitud del segundo cateto.
 
-    x = abs(x)
-    y = abs(y)
-    menor = min(x, y)
-    mayor = max(x, y)
+        Returns:
+            La longitud de la hipotenusa.
+        """
 
-    # El caso (0, 0) se trata por separado para no dividir entre cero
-    if mayor == 0.0:
-        return 0.0
+        x = abs(x)
+        y = abs(y)
+        menor = min(x, y)
+        mayor = max(x, y)
 
-    razon = menor / mayor
+        # El caso (0, 0) se trata por separado para no dividir entre cero
+        if mayor == 0.0:
+            return 0.0
 
-    return mayor * math.sqrt(1 + razon * razon)
+        razon = menor / mayor
 
-# Ejecución de la versión compilada con Numba
-hipotenusa(3.0, 4.0)
+        return mayor * math.sqrt(1 + razon * razon)
 
-# Ejecución de la función original de Python
-hipotenusa.py_func(3.0, 4.0)
-```
+    # Ejecución de la versión compilada con Numba
+    hipotenusa(3.0, 4.0)
+
+    # Ejecución de la función original de Python
+    hipotenusa.py_func(3.0, 4.0)
+    ```
 
 El cálculo se organiza dividiendo el cateto menor por el mayor, en lugar de elevar ambos
 al cuadrado directamente, para evitar el desbordamiento cuando los valores son grandes.
@@ -106,11 +108,13 @@ El proceso interno de compilación se resume en el siguiente diagrama.
 </figure>
 
 Para inspeccionar el resultado de la inferencia de tipos se utiliza el método
-`.inspect_types()`, que imprime el código fuente anotado con los tipos deducidos:
+`.inspect_types()`, que imprime el código fuente anotado con los tipos deducidos.
 
-```python linenums="1"
-hipotenusa.inspect_types()
-```
+???+ example "Inspeccionar los tipos deducidos"
+
+    ```python title="inspeccionar_tipos_deducidos.py" linenums="1"
+    hipotenusa.inspect_types()
+    ```
 
 ### Decoradores
 
@@ -130,7 +134,7 @@ para maximizar la velocidad de ejecución.
 !!! note "Desaparición del _object mode_"
 
     En versiones antiguas de Numba, `@jit` recurría al _object mode_ cuando encontraba
-    una construcción que no sabía compilar: mantenía los objetos de Python sin
+    una construcción que no sabía compilar. En ese modo mantenía los objetos de Python sin
     especializar y la aceleración era escasa o nula, pero el programa seguía
     funcionando. Ese comportamiento resultaba difícil de diagnosticar, porque el código
     se ejecutaba sin avisar de que no se había optimizado.
@@ -146,7 +150,7 @@ para maximizar la velocidad de ejecución.
     que el valor del primero es mayor o igual que uno y el del segundo menor o igual que
     cinco.
 
-    ```python linenums="1"
+    ```python title="compilacion_jit_njit.py" linenums="1"
     import numpy as np
     from numba import njit
 
@@ -181,9 +185,11 @@ para maximizar la velocidad de ejecución.
     lista1: np.ndarray = np.array([1, 2, 3])
     lista2: np.ndarray = np.array([4, 5, 6])
     resultado: list[float] = media_de_pares(lista1, lista2, len(lista1))
-
-    # Imprime: [2.5, 3.5]
     print(resultado)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [2.5, 3.5]
     ```
 
 ### Vectorización para GPU
@@ -199,7 +205,7 @@ naturales a ejecutarse en el dispositivo.
     El decorador `@vectorize` sin argumentos genera una _ufunc_ que se ejecuta en la
     CPU.
 
-    ```python linenums="1"
+    ```python title="funcion_vectorizada_cpu.py" linenums="1"
     import numpy as np
     from numba import vectorize
 
@@ -219,9 +225,11 @@ naturales a ejecutarse en el dispositivo.
 
     numeros: np.ndarray = np.arange(10)
     resultado: np.ndarray = suma_diez(numeros)
-
-    # Imprime: [10 11 12 13 14 15 16 17 18 19]
     print(resultado)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [10 11 12 13 14 15 16 17 18 19]
     ```
 
 ???+ example "Función vectorizada para GPU"
@@ -229,7 +237,7 @@ naturales a ejecutarse en el dispositivo.
     La misma operación se traslada al dispositivo indicando el destino y la firma de
     tipos.
 
-    ```python linenums="1"
+    ```python title="funcion_vectorizada_gpu.py" linenums="1"
     import numpy as np
     from numba import vectorize
 
@@ -251,9 +259,11 @@ naturales a ejecutarse en el dispositivo.
     a: np.ndarray = np.array([1, 2, 3, 4, 5])
     b: np.ndarray = np.array([10, 20, 30, 40, 50])
     resultado: np.ndarray = suma_elementos(a, b)
-
-    # Imprime: [11 22 33 44 55]
     print(resultado)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [11 22 33 44 55]
     ```
 
 Para la GPU se especifica el destino con `target="cuda"` junto con la firma de tipos de
@@ -282,51 +292,57 @@ consideraciones:
   NumPy utiliza 64 bits por defecto, por lo que el parámetro `dtype` o el método
   `ndarray.astype()` permiten reducir la precisión a 32 bits cuando resulta apropiado.
 
-## _Kernels_ personalizados
+### _Kernels_ personalizados
 
 La jerarquía de ejecución en CUDA agrupa los hilos en bloques, y los bloques en una
 malla (_grid_). Para escribir _kernels_ personalizados se utiliza el decorador
 `@cuda.jit`, que a diferencia de `@vectorize` no devuelve valores, sino que escribe el
-resultado en un argumento de salida:
+resultado en un argumento de salida.
 
-```python linenums="1"
-import numpy as np
-from numba import cuda
+???+ example "Función generalizada con `@guvectorize`"
 
-@cuda.jit
-def suma_vectores(x: np.ndarray, y: np.ndarray, salida: np.ndarray) -> None:
-    """
-    Suma elemento a elemento dos vectores y escribe el resultado en el
-    vector de salida.
+    ```python title="funcion_generalizada_guvectorize.py" linenums="1"
+    import numpy as np
+    from numba import cuda
 
-    Args:
-        x: Primer vector de entrada.
-        y: Segundo vector de entrada.
-        salida: Vector de salida donde se almacena el resultado.
-    """
+    @cuda.jit
+    def suma_vectores(x: np.ndarray, y: np.ndarray, salida: np.ndarray) -> None:
+        """
+        Suma elemento a elemento dos vectores y escribe el resultado en el
+        vector de salida.
 
-    idx = cuda.grid(1)
+        Args:
+            x: Primer vector de entrada.
+            y: Segundo vector de entrada.
+            salida: Vector de salida donde se almacena el resultado.
+        """
 
-    # Guarda de límites: el número de hilos lanzados puede superar el de datos
-    if idx < salida.size:
-        salida[idx] = x[idx] + y[idx]
+        idx = cuda.grid(1)
 
-n: int = 4096
-x: np.ndarray = np.arange(n).astype(np.int32)
-y: np.ndarray = np.ones_like(x)
+        # Guarda de límites: el número de hilos lanzados puede superar el de datos
+        if idx < salida.size:
+            salida[idx] = x[idx] + y[idx]
 
-# Copia de los datos al dispositivo y reserva del vector de salida
-d_x = cuda.to_device(x)
-d_y = cuda.to_device(y)
-d_salida = cuda.device_array_like(d_x)
+    n: int = 4096
+    x: np.ndarray = np.arange(n).astype(np.int32)
+    y: np.ndarray = np.ones_like(x)
 
-hilos_por_bloque: int = 128
-bloques_por_malla: int = 32
+    # Copia de los datos al dispositivo y reserva del vector de salida
+    d_x = cuda.to_device(x)
+    d_y = cuda.to_device(y)
+    d_salida = cuda.device_array_like(d_x)
 
-suma_vectores[bloques_por_malla, hilos_por_bloque](d_x, d_y, d_salida)
-cuda.synchronize()
-print(d_salida.copy_to_host())
-```
+    hilos_por_bloque: int = 128
+    bloques_por_malla: int = 32
+
+    suma_vectores[bloques_por_malla, hilos_por_bloque](d_x, d_y, d_salida)
+    cuda.synchronize()
+    print(d_salida.copy_to_host())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [   1    2    3 ... 4094 4095 4096]
+    ```
 
 El prefijo `d_` de los nombres es una convención habitual para distinguir los _arrays_
 que residen en el dispositivo de los que residen en el _host_. La guarda
@@ -339,101 +355,105 @@ El tamaño de bloque sigue las mismas reglas descritas en el capítulo de
 la GPU quede completamente ocupada, y un buen punto de partida consiste en lanzar entre
 dos y cuatro veces el número de multiprocesadores del dispositivo.
 
-### _Grid stride loop_
+#### _Grid stride loop_
 
 El patrón _grid stride loop_ permite trabajar con conjuntos de datos mayores que el
 número total de hilos lanzados, al tiempo que preserva la coalescencia de la memoria
 global, que se trata más adelante en este mismo capítulo, ya que en cada paso los hilos
-consecutivos de un _warp_ acceden a posiciones contiguas:
+consecutivos de un _warp_ acceden a posiciones contiguas.
 
-```python linenums="1"
-import numpy as np
-from numba import cuda
+???+ example "Accesos coalescentes a memoria"
 
-@cuda.jit
-def suma_vectores_con_salto(
-    x: np.ndarray, y: np.ndarray, salida: np.ndarray
-) -> None:
-    """
-    Suma dos vectores recorriendo los datos con el patrón grid stride
-    loop.
+    ```python title="accesos_coalescentes_memoria.py" linenums="1"
+    import numpy as np
+    from numba import cuda
 
-    Args:
-        x: Primer vector de entrada.
-        y: Segundo vector de entrada.
-        salida: Vector de salida donde se almacena el resultado.
-    """
+    @cuda.jit
+    def suma_vectores_con_salto(
+        x: np.ndarray, y: np.ndarray, salida: np.ndarray
+    ) -> None:
+        """
+        Suma dos vectores recorriendo los datos con el patrón grid stride
+        loop.
 
-    inicio = cuda.grid(1)
-    salto = cuda.gridsize(1)
+        Args:
+            x: Primer vector de entrada.
+            y: Segundo vector de entrada.
+            salida: Vector de salida donde se almacena el resultado.
+        """
 
-    for i in range(inicio, x.shape[0], salto):
-        salida[i] = x[i] + y[i]
-```
+        inicio = cuda.grid(1)
+        salto = cuda.gridsize(1)
+
+        for i in range(inicio, x.shape[0], salto):
+            salida[i] = x[i] + y[i]
+    ```
 
 Igual que en su equivalente en C, la condición del bucle cumple la función de la guarda
 de límites, de modo que el patrón es correcto para cualquier combinación de tamaño de
 malla y volumen de datos.
 
-### Funciones de dispositivo
+#### Funciones de dispositivo
 
 Además de escribir _kernels_ completos, `@cuda.jit` admite el parámetro `device=True`,
 que restringe la invocación de la función a código que ya se ejecuta en la GPU. La
 función deja entonces de ser un punto de entrada y pasa a ser una pieza reutilizable
-desde el interior de un _kernel_ o de una _ufunc_:
+desde el interior de un _kernel_ o de una _ufunc_.
 
-```python linenums="1"
-import math
+???+ example "Función de dispositivo reutilizable"
 
-from numba import cuda, vectorize
+    ```python title="funcion_dispositivo_reutilizable.py" linenums="1"
+    import math
 
-@cuda.jit(device=True)
-def polares_a_cartesianas(rho: float, theta: float) -> tuple[float, float]:
-    """
-    Convierte unas coordenadas polares en coordenadas cartesianas.
+    from numba import cuda, vectorize
 
-    Args:
-        rho: Radio de la coordenada polar.
-        theta: Ángulo de la coordenada polar en radianes.
+    @cuda.jit(device=True)
+    def polares_a_cartesianas(rho: float, theta: float) -> tuple[float, float]:
+        """
+        Convierte unas coordenadas polares en coordenadas cartesianas.
 
-    Returns:
-        Las componentes x e y de la coordenada cartesiana equivalente.
-    """
+        Args:
+            rho: Radio de la coordenada polar.
+            theta: Ángulo de la coordenada polar en radianes.
 
-    x = rho * math.cos(theta)
-    y = rho * math.sin(theta)
+        Returns:
+            Las componentes x e y de la coordenada cartesiana equivalente.
+        """
 
-    return x, y
+        x = rho * math.cos(theta)
+        y = rho * math.sin(theta)
 
-@vectorize(["float32(float32, float32, float32, float32)"], target="cuda")
-def distancia_polar(
-    rho1: float, theta1: float, rho2: float, theta2: float
-) -> float:
-    """
-    Calcula la distancia euclídea entre dos puntos expresados en
-    coordenadas polares.
+        return x, y
 
-    Args:
-        rho1: Radio del primer punto.
-        theta1: Ángulo del primer punto en radianes.
-        rho2: Radio del segundo punto.
-        theta2: Ángulo del segundo punto en radianes.
+    @vectorize(["float32(float32, float32, float32, float32)"], target="cuda")
+    def distancia_polar(
+        rho1: float, theta1: float, rho2: float, theta2: float
+    ) -> float:
+        """
+        Calcula la distancia euclídea entre dos puntos expresados en
+        coordenadas polares.
 
-    Returns:
-        La distancia euclídea entre ambos puntos.
-    """
+        Args:
+            rho1: Radio del primer punto.
+            theta1: Ángulo del primer punto en radianes.
+            rho2: Radio del segundo punto.
+            theta2: Ángulo del segundo punto en radianes.
 
-    x1, y1 = polares_a_cartesianas(rho1, theta1)
-    x2, y2 = polares_a_cartesianas(rho2, theta2)
+        Returns:
+            La distancia euclídea entre ambos puntos.
+        """
 
-    return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
-```
+        x1, y1 = polares_a_cartesianas(rho1, theta1)
+        x2, y2 = polares_a_cartesianas(rho2, theta2)
 
-## Operaciones atómicas y condiciones de carrera
+        return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+    ```
+
+### Operaciones atómicas y condiciones de carrera
 
 Una **condición de carrera** se produce cuando varios hilos acceden sin sincronización a
 la misma posición de memoria y al menos uno de ellos escribe en ella. El caso más
-habitual es el ciclo de lectura, modificación y escritura: dos hilos leen el mismo
+habitual es el ciclo de lectura, modificación y escritura. Dos hilos leen el mismo
 valor, ambos calculan el incremento sobre ese valor y el segundo sobrescribe el
 resultado del primero, con lo que una de las dos actualizaciones se pierde.
 
@@ -447,7 +467,7 @@ modificación y la escritura como una unidad indivisible.
     Todos los hilos lanzados incrementan un único contador, por lo que el valor final
     coincide con el número total de hilos.
 
-    ```python linenums="1"
+    ```python title="contador_compartido_operacion_atomica.py" linenums="1"
     import numpy as np
     from numba import cuda
 
@@ -471,12 +491,14 @@ modificación y la escritura como una unidad indivisible.
     contador_atomico[4, 128](d_contador)
 
     resultado: np.ndarray = d_contador.copy_to_host()
-
-    # Imprime: Valor final del contador: 512
     print(f"Valor final del contador: {resultado[0]}")
     ```
 
-## Coalescencia de memoria
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor final del contador: 512
+    ```
+
+### Coalescencia de memoria
 
 La coalescencia de los accesos a memoria es un factor determinante en el rendimiento.
 Los bloques de hilos se dividen en _warps_ de 32 hilos, y el subsistema de memoria no
@@ -519,46 +541,53 @@ número de transacciones necesarias para obtenerlo. De ahí que el orden en que 
 las dimensiones del hilo a los índices de los datos sea una decisión de rendimiento y no
 de estilo.
 
-### Trabajo con matrices en 2D
+#### Trabajo con matrices en 2D
 
 CUDA permite organizar los hilos en mallas bidimensionales, que en Numba se consultan
-con `cuda.grid(2)`:
+con `cuda.grid(2)`.
 
-```python linenums="1"
-import numpy as np
-from numba import cuda
+???+ example "Malla bidimensional con `cuda.grid(2)`"
 
-@cuda.jit
-def indices_2d(matriz: np.ndarray) -> None:
-    """
-    Escribe en cada posición de la matriz un valor derivado de sus
-    índices 2D.
+    ```python title="malla_bidimensional_cuda_grid.py" linenums="1"
+    import numpy as np
+    from numba import cuda
 
-    Args:
-        matriz: Matriz de salida sobre la que escribe cada hilo.
-    """
+    @cuda.jit
+    def indices_2d(matriz: np.ndarray) -> None:
+        """
+        Escribe en cada posición de la matriz un valor derivado de sus
+        índices 2D.
 
-    # La dimensión x se asocia a la columna, de forma que los hilos
-    # consecutivos de un warp escriban en posiciones contiguas
-    col, fila = cuda.grid(2)
+        Args:
+            matriz: Matriz de salida sobre la que escribe cada hilo.
+        """
 
-    if fila < matriz.shape[0] and col < matriz.shape[1]:
-        matriz[fila, col] = fila + col / 10
+        # La dimensión x se asocia a la columna, de forma que los hilos
+        # consecutivos de un warp escriban en posiciones contiguas
+        col, fila = cuda.grid(2)
 
-matriz: np.ndarray = np.zeros((4, 4))
-d_matriz = cuda.to_device(matriz)
-indices_2d[(2, 2), (2, 2)](d_matriz)
-resultado: np.ndarray = d_matriz.copy_to_host()
+        if fila < matriz.shape[0] and col < matriz.shape[1]:
+            matriz[fila, col] = fila + col / 10
 
-# Imprime una matriz cuyo elemento (fila, columna) vale fila + columna / 10
-print(resultado)
-```
+    matriz: np.ndarray = np.zeros((4, 4))
+    d_matriz = cuda.to_device(matriz)
+    indices_2d[(2, 2), (2, 2)](d_matriz)
+    resultado: np.ndarray = d_matriz.copy_to_host()
+    print(resultado)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [[0.  0.1 0.2 0.3]
+     [1.  1.1 1.2 1.3]
+     [2.  2.1 2.2 2.3]
+     [3.  3.1 3.2 3.3]]
+    ```
 
 !!! warning "Orden de las dimensiones en una malla 2D"
 
     `cuda.grid(2)` devuelve las coordenadas del hilo en el orden `(x, y)`. Dado que los
     _arrays_ de NumPy se almacenan por filas, asociar la dimensión `x` a la columna es
-    lo que produce accesos coalescentes: los hilos consecutivos de un _warp_ difieren en
+    lo que produce accesos coalescentes, ya que los hilos consecutivos de un _warp_ difieren en
     `x` y por tanto recorren posiciones contiguas en memoria.
 
     Invertir esa correspondencia y usar `x` como índice de fila es un error frecuente.
@@ -566,7 +595,7 @@ print(resultado)
     distinta y el acceso se serializa en tantas transacciones como hilos, lo que
     desperdicia la mayor parte del ancho de banda disponible.
 
-## Memoria compartida
+### Memoria compartida
 
 La **memoria compartida** reside en un área _on-chip_ del dispositivo. Su tamaño es
 limitado, pero ofrece un ancho de banda muy superior al de la memoria global. La
@@ -586,7 +615,7 @@ realiza con `cuda.syncthreads()`.
     Cada hilo copia su elemento a la memoria compartida y, tras la sincronización, lee
     la posición simétrica dentro del bloque.
 
-    ```python linenums="1"
+    ```python title="inversion_vector_memoria_compartida.py" linenums="1"
     import numpy as np
     from numba import cuda, types
 
@@ -623,9 +652,11 @@ realiza con `cuda.syncthreads()`.
     d_vector = cuda.to_device(vector)
     d_invertido = cuda.to_device(invertido)
     invierte_con_memoria_compartida[1, 4](d_vector, d_invertido)
-
-    # Imprime: [3 2 1 0]
     print(d_invertido.copy_to_host())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [3 2 1 0]
     ```
 
     La memoria compartida se indexa siempre con el identificador local del hilo dentro
@@ -640,7 +671,7 @@ realiza con `cuda.syncthreads()`.
     transpuesto también de forma coalescente. Sin ese paso intermedio, una de las dos
     operaciones tendría que recorrer la memoria a saltos.
 
-    ```python linenums="1"
+    ```python title="transposicion_matriz_tiling.py" linenums="1"
     import numpy as np
     from numba import cuda, types
 
@@ -682,20 +713,24 @@ realiza con `cuda.syncthreads()`.
 GPU. Ofrece una API que reproduce la de NumPy, lo que permite migrar código existente
 con muy pocos cambios, en muchos casos limitados a la sentencia de importación.
 
-```python linenums="1"
-import cupy as cp
-import numpy as np
+???+ example "Interfaz de NumPy en la GPU con CuPy"
 
-a: cp.ndarray = cp.array([1, 2, 3, 4, 5])
-b: cp.ndarray = cp.array([6, 7, 8, 9, 10])
+    ```python title="interfaz_numpy_gpu_cupy.py" linenums="1"
+    import cupy as cp
+    import numpy as np
 
-# La suma se calcula en la GPU y el resultado se transfiere después a la CPU
-c: cp.ndarray = a + b
-c_numpy: np.ndarray = cp.asnumpy(c)
+    a: cp.ndarray = cp.array([1, 2, 3, 4, 5])
+    b: cp.ndarray = cp.array([6, 7, 8, 9, 10])
 
-# Imprime: [ 7  9 11 13 15]
-print(c_numpy)
-```
+    # La suma se calcula en la GPU y el resultado se transfiere después a la CPU
+    c: cp.ndarray = a + b
+    c_numpy: np.ndarray = cp.asnumpy(c)
+    print(c_numpy)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [ 7  9 11 13 15]
+    ```
 
 Las transferencias entre el _host_ y el dispositivo son explícitas. `cp.asarray` sube un
 _array_ de NumPy a la GPU y `cp.asnumpy` baja el resultado, mientras que las operaciones
@@ -709,7 +744,7 @@ puede dominar el tiempo total.
     en NumPy, de modo que el mismo código sirve para ambas bibliotecas cambiando la
     importación.
 
-    ```python linenums="1"
+    ```python title="reducciones_algebra_lineal_interfaz.py" linenums="1"
     import cupy as cp
     import numpy as np
 
@@ -736,7 +771,7 @@ puede dominar el tiempo total.
     de Python. El primer argumento declara los parámetros de entrada, el segundo los de
     salida y el tercero el cuerpo, escrito en CUDA C.
 
-    ```python linenums="1"
+    ```python title="kernel_elementwise_cupy.py" linenums="1"
     import cupy as cp
 
     diferencia_cuadrados = cp.ElementwiseKernel(
@@ -748,9 +783,11 @@ puede dominar el tiempo total.
 
     a: cp.ndarray = cp.arange(5, dtype=cp.float32)
     b: cp.ndarray = cp.full(5, 2.0, dtype=cp.float32)
-
-    # Imprime: [-4. -3.  0.  5. 12.]
     print(cp.asnumpy(diferencia_cuadrados(a, b)))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [-4. -3.  0.  5. 12.]
     ```
 
 En comparación con Numba, CuPy resulta más adecuado para operar sobre matrices y

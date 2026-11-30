@@ -26,11 +26,13 @@ trabajo en la GPU. Presupone los conceptos de arquitectura descritos en el capí
 
 En CUDA, una función que se ejecuta de forma paralela en la GPU se denomina
 **_kernel_**. Para conocer la GPU disponible y sus características se puede utilizar el
-siguiente comando en la terminal:
+siguiente comando en la terminal.
 
-```bash linenums="1"
-nvidia-smi
-```
+???+ example "Consultar la GPU con `nvidia-smi`"
+
+    ```bash title="Terminal" linenums="1"
+    nvidia-smi
+    ```
 
 !!! note "Requisitos previos"
 
@@ -41,27 +43,29 @@ nvidia-smi
     seleccionado.
 
 También es posible consultar las especificaciones de la GPU de forma programática desde
-el propio código CUDA:
+el propio código CUDA.
 
-```c linenums="1"
-#include <stdio.h>
+???+ example "Consultar las propiedades de la GPU desde CUDA"
 
-int main(void)
-{
-    int deviceId;
-    cudaGetDevice(&deviceId);
+    ```c title="propiedades_gpu.cu" linenums="1"
+    #include <stdio.h>
 
-    cudaDeviceProp props;
-    cudaGetDeviceProperties(&props, deviceId);
+    int main(void)
+    {
+        int deviceId;
+        cudaGetDevice(&deviceId);
 
-    printf("GPU: %s\n", props.name);
-    printf("Tamaño del warp: %d\n", props.warpSize);
-    printf("Hilos máximos por bloque: %d\n", props.maxThreadsPerBlock);
-    printf("Número de multiprocesadores: %d\n", props.multiProcessorCount);
+        cudaDeviceProp props;
+        cudaGetDeviceProperties(&props, deviceId);
 
-    return 0;
-}
-```
+        printf("GPU: %s\n", props.name);
+        printf("Tamaño del warp: %d\n", props.warpSize);
+        printf("Hilos máximos por bloque: %d\n", props.maxThreadsPerBlock);
+        printf("Número de multiprocesadores: %d\n", props.multiProcessorCount);
+
+        return 0;
+    }
+    ```
 
 Durante la ejecución de un programa CUDA, la CPU y la GPU trabajan de forma simultánea,
 de modo que resulta necesario sincronizar ambos componentes en los puntos en los que uno
@@ -81,11 +85,13 @@ depende del resultado del otro.
     la suma de las dos ramas.
 
 La programación en CUDA se realiza utilizando C o C++, y los archivos fuente emplean la
-extensión `.cu`. La compilación del código se lleva a cabo con el siguiente comando:
+extensión `.cu`. La compilación del código se lleva a cabo con el siguiente comando.
 
-```bash linenums="1"
-nvcc -arch=sm_70 -o resultado_nombre programa.cu -run
-```
+???+ example "Compilar y ejecutar un programa CUDA"
+
+    ```bash title="Terminal" linenums="1"
+    nvcc -arch=sm_70 -o resultado_nombre programa.cu -run
+    ```
 
 En este comando, `-arch=sm_70` especifica la arquitectura objetivo de la compilación,
 `-o` indica el nombre del ejecutable generado y `-run` ejecuta el binario resultante una
@@ -103,7 +109,7 @@ vez finalizada la compilación.
     El programa invoca una función que se ejecuta en la CPU y un _kernel_ que se ejecuta
     en la GPU.
 
-    ```c linenums="1"
+    ```c title="codigo_basico_cuda.cu" linenums="1"
     #include <stdio.h>
 
     void hola_cpu(void)
@@ -153,7 +159,7 @@ herramienta de sincronización entre ambos.
     La posición de `cudaDeviceSynchronize()` determina el orden en que se completan las
     operaciones. En el siguiente ejemplo la GPU ejecuta primero y la CPU después.
 
-    ```c linenums="1"
+    ```c title="orden_ejecucion_cpu_gpu.cu" linenums="1"
     #include <stdio.h>
 
     void hola_cpu(void)
@@ -179,37 +185,39 @@ herramienta de sincronización entre ambos.
 
 CUDA permite acelerar los bucles cuyas iteraciones son independientes entre sí. Sirva
 como punto de partida el incremento de un valor `b` sobre los `N` elementos de un
-vector, resuelto en la CPU:
+vector, resuelto en la CPU.
 
-```c linenums="1"
-#include <stdlib.h>
+???+ example "Incremento de un vector en la CPU"
 
-#define N (1 << 20)
+    ```c title="incremento_vector_cpu.c" linenums="1"
+    #include <stdlib.h>
 
-void incremento_en_cpu(float *a, float b, int n)
-{
-    for (int idx = 0; idx < n; idx++)
+    #define N (1 << 20)
+
+    void incremento_en_cpu(float *a, float b, int n)
     {
-        a[idx] = a[idx] + b;
-    }
-}
-
-int main(void)
-{
-    float *a = (float *)malloc(N * sizeof(float));
-    float b = 2.0f;
-
-    for (int idx = 0; idx < N; idx++)
-    {
-        a[idx] = 1.0f;
+        for (int idx = 0; idx < n; idx++)
+        {
+            a[idx] = a[idx] + b;
+        }
     }
 
-    incremento_en_cpu(a, b, N);
-    free(a);
+    int main(void)
+    {
+        float *a = (float *)malloc(N * sizeof(float));
+        float b = 2.0f;
 
-    return 0;
-}
-```
+        for (int idx = 0; idx < N; idx++)
+        {
+            a[idx] = 1.0f;
+        }
+
+        incremento_en_cpu(a, b, N);
+        free(a);
+
+        return 0;
+    }
+    ```
 
 Este bucle es adecuado para la paralelización porque cada índice se calcula de forma
 independiente y el resultado no depende del orden en que se procesen los elementos. Esa
@@ -236,47 +244,49 @@ de ajustarse al número de iteraciones mediante una elección adecuada del núme
 bloques y del número de hilos por bloque. A continuación se presenta el código
 paralelizado del bucle anterior. La reserva se realiza con `cudaMallocManaged()`, que
 devuelve un puntero accesible tanto desde la CPU como desde la GPU y cuyo funcionamiento
-se detalla en la sección de asignación de memoria:
+se detalla en la sección de asignación de memoria.
 
-```c linenums="1"
-#include <math.h>
+???+ example "Incremento de un vector en la GPU con memoria unificada"
 
-#define N (1 << 20)
+    ```c title="incremento_vector_gpu_memoria.cu" linenums="1"
+    #include <math.h>
 
-__global__ void incremento_en_gpu(float *a, float b, int n)
-{
-    int idx = blockIdx.x * blockDim.x + threadIdx.x;
+    #define N (1 << 20)
 
-    if (idx < n)
+    __global__ void incremento_en_gpu(float *a, float b, int n)
     {
-        a[idx] = a[idx] + b;
-    }
-}
+        int idx = blockIdx.x * blockDim.x + threadIdx.x;
 
-int main(void)
-{
-    float *a;
-    float b = 2.0f;
-    int blocksize = 256;
-
-    cudaMallocManaged(&a, N * sizeof(float));
-
-    for (int idx = 0; idx < N; idx++)
-    {
-        a[idx] = 1.0f;
+        if (idx < n)
+        {
+            a[idx] = a[idx] + b;
+        }
     }
 
-    // Configuración de la malla a partir del número de datos y del tamaño de bloque
-    dim3 dimBlock(blocksize);
-    dim3 dimGrid(ceil(N / (float)blocksize));
+    int main(void)
+    {
+        float *a;
+        float b = 2.0f;
+        int blocksize = 256;
 
-    incremento_en_gpu<<<dimGrid, dimBlock>>>(a, b, N);
-    cudaDeviceSynchronize();
-    cudaFree(a);
+        cudaMallocManaged(&a, N * sizeof(float));
 
-    return 0;
-}
-```
+        for (int idx = 0; idx < N; idx++)
+        {
+            a[idx] = 1.0f;
+        }
+
+        // Configuración de la malla a partir del número de datos y del tamaño de bloque
+        dim3 dimBlock(blocksize);
+        dim3 dimGrid(ceil(N / (float)blocksize));
+
+        incremento_en_gpu<<<dimGrid, dimBlock>>>(a, b, N);
+        cudaDeviceSynchronize();
+        cudaFree(a);
+
+        return 0;
+    }
+    ```
 
 Cada hilo realiza una iteración del bucle. La fórmula que asocia cada hilo a un índice
 del bucle es la siguiente:
@@ -313,37 +323,41 @@ bloque.
 ## Asignación de memoria
 
 La asignación y liberación de memoria se realiza de forma diferente en la CPU y en la
-GPU. En la CPU se utilizan las funciones `malloc()` y `free()`:
+GPU. En la CPU se utilizan las funciones `malloc()` y `free()`.
 
-```c linenums="1"
-#include <stdlib.h>
+???+ example "Reservar memoria en la CPU"
 
-void reserva_en_cpu(void)
-{
-    int N = 1 << 20;
-    size_t size = N * sizeof(int);
+    ```c title="reservar_memoria_cpu.c" linenums="1"
+    #include <stdlib.h>
 
-    int *a = (int *)malloc(size);
+    void reserva_en_cpu(void)
+    {
+        int N = 1 << 20;
+        size_t size = N * sizeof(int);
 
-    free(a);
-}
-```
+        int *a = (int *)malloc(size);
+
+        free(a);
+    }
+    ```
 
 En la GPU se emplean `cudaMallocManaged()` y `cudaFree()`, que reservan y liberan
-memoria unificada accesible desde la CPU y desde la GPU:
+memoria unificada accesible desde la CPU y desde la GPU.
 
-```c linenums="1"
-void reserva_en_gpu(void)
-{
-    int N = 1 << 20;
-    size_t size = N * sizeof(int);
+???+ example "Reservar memoria unificada en la GPU"
 
-    int *a;
-    cudaMallocManaged(&a, size);
+    ```c title="reservar_memoria_unificada_gpu.cu" linenums="1"
+    void reserva_en_gpu(void)
+    {
+        int N = 1 << 20;
+        size_t size = N * sizeof(int);
 
-    cudaFree(a);
-}
-```
+        int *a;
+        cudaMallocManaged(&a, size);
+
+        cudaFree(a);
+    }
+    ```
 
 Gracias a los avances en el hardware de interconexión, la tasa de transferencia entre la
 CPU y la GPU ha mejorado de forma sustancial. Las versiones recientes de CUDA permiten
@@ -382,7 +396,7 @@ La siguiente imagen recoge los tipos de memoria que expone la plataforma.
     en el dispositivo, ya que el _runtime_ la pagina bajo demanda, y la CPU puede
     acceder de forma concurrente a regiones que la GPU no esté utilizando siempre que la
     propiedad `concurrentManagedAccess` esté activa. En arquitecturas anteriores a
-    Pascal ninguna de las dos cosas es posible: la GPU adquiere acceso exclusivo a toda
+    Pascal ninguna de las dos cosas es posible, ya que la GPU adquiere acceso exclusivo a toda
     la memoria unificada mientras ejecuta un _kernel_, de modo que cualquier acceso de
     la CPU exige un `cudaDeviceSynchronize()` previo.
 
@@ -402,7 +416,7 @@ la CPU continúa ejecutando código mientras la GPU trabaja.
     La CPU escribe en una variable gestionada sin haber esperado a que la GPU termine,
     lo que produce un acceso concurrente no sincronizado.
 
-    ```c linenums="1"
+    ```c title="uso_incorrecto_memoria_unificada.cu" linenums="1"
     __device__ __managed__ int x, y = 2;
 
     __global__ void ejemplo_kernel(void)
@@ -426,7 +440,7 @@ la CPU continúa ejecutando código mientras la GPU trabaja.
 
     La versión correcta sincroniza antes de que la CPU acceda a la variable.
 
-    ```c linenums="1"
+    ```c title="uso_correcto_memoria_unificada.cu" linenums="1"
     __device__ __managed__ int x, y = 2;
 
     __global__ void ejemplo_kernel(void)
@@ -454,8 +468,8 @@ gestión explícita que separa de forma visible los datos del _host_ y los del _
 La reserva en la memoria global del dispositivo se realiza con `cudaMalloc()`, que
 recibe la dirección del puntero y el tamaño en bytes, y la liberación con `cudaFree()`.
 Los datos viajan entre ambas memorias con `cudaMemcpy()`, cuyo último argumento fija el
-sentido de la copia: `cudaMemcpyHostToDevice`, `cudaMemcpyDeviceToHost` o
-`cudaMemcpyDeviceToDevice`. Un puntero obtenido con `cudaMalloc()` solo es válido en el
+sentido de la copia (`cudaMemcpyHostToDevice`, `cudaMemcpyDeviceToHost` o
+`cudaMemcpyDeviceToDevice`). Un puntero obtenido con `cudaMalloc()` solo es válido en el
 dispositivo, por lo que desreferenciarlo desde la CPU es un error.
 
 El patrón completo consta de cuatro pasos: reservar memoria en ambos lados, copiar las
@@ -469,7 +483,7 @@ dependencias entre las posiciones.
     manejo de errores. Los vectores del _host_ se reservan en el montón con `malloc()`
     porque $2^{20}$ elementos desbordarían la pila.
 
-    ```c linenums="1"
+    ```c title="producto_elemento_elemento_memoria.cu" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -537,7 +551,7 @@ dependencias entre las posiciones.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     c[7] = 14.0
     Errores: 0
     ```
@@ -560,21 +574,23 @@ Cuando la cantidad de datos excede el número de hilos disponibles, es necesario
 el trabajo en porciones que se ajusten al número de hilos lanzados. Tras procesar una
 porción, cada hilo avanza a la siguiente aplicando un desplazamiento igual al número
 total de hilos de la malla, esto es, $\text{blockDim.x} \cdot \text{gridDim.x}$. Este
-patrón se conoce como **_grid stride loop_**:
+patrón se conoce como **_grid stride loop_**.
 
-```c linenums="1"
-__global__ void duplica_elementos(int *a, int N)
-{
-    int indice_global = (blockIdx.x * blockDim.x) + threadIdx.x;
-    int salto = blockDim.x * gridDim.x;
+???+ example "Patrón _grid stride loop_"
 
-    for (int i = indice_global; i < N; i += salto)
+    ```c title="patron_grid_stride_loop.cu" linenums="1"
+    __global__ void duplica_elementos(int *a, int N)
     {
-        // Cada hilo duplica el elemento que le corresponde en esta pasada
-        a[i] = a[i] * 2;
+        int indice_global = (blockIdx.x * blockDim.x) + threadIdx.x;
+        int salto = blockDim.x * gridDim.x;
+
+        for (int i = indice_global; i < N; i += salto)
+        {
+            // Cada hilo duplica el elemento que le corresponde en esta pasada
+            a[i] = a[i] * 2;
+        }
     }
-}
-```
+    ```
 
 La condición `i < N` del bucle cumple aquí la misma función que la guarda de límites del
 apartado anterior, de modo que el patrón es correcto para cualquier combinación de
@@ -583,21 +599,23 @@ tamaño de malla y volumen de datos.
 ## Manejo de errores
 
 Las funciones de CUDA devuelven un valor de tipo `cudaError_t` que indica si se ha
-producido un error. A continuación se muestra cómo gestionarlo al reservar memoria:
+producido un error. A continuación se muestra cómo gestionarlo al reservar memoria.
 
-```c linenums="1"
-#include <stdio.h>
+???+ example "Gestionar errores al reservar memoria"
 
-void reserva_con_control_de_errores(int **a, size_t size)
-{
-    cudaError_t err = cudaMallocManaged(a, size);
+    ```c title="gestionar_errores_reservar_memoria.cu" linenums="1"
+    #include <stdio.h>
 
-    if (err != cudaSuccess)
+    void reserva_con_control_de_errores(int **a, size_t size)
     {
-        printf("Error: %s\n", cudaGetErrorString(err));
+        cudaError_t err = cudaMallocManaged(a, size);
+
+        if (err != cudaSuccess)
+        {
+            printf("Error: %s\n", cudaGetErrorString(err));
+        }
     }
-}
-```
+    ```
 
 !!! warning "Doble indirección al reservar memoria"
 
@@ -610,42 +628,43 @@ void reserva_con_control_de_errores(int **a, size_t size)
 El lanzamiento de un _kernel_ requiere un tratamiento distinto, porque no devuelve un
 código de error. Los errores de configuración se recuperan con `cudaGetLastError()`
 inmediatamente después del lanzamiento, mientras que los errores producidos durante la
-ejecución del _kernel_ solo afloran en la siguiente llamada de sincronización:
+ejecución del _kernel_ solo afloran en la siguiente llamada de sincronización.
 
-```c linenums="1"
-#include <stdio.h>
+???+ example "Detectar los errores de un _kernel_"
 
-__global__ void algun_kernel(void)
-{
-}
+    ```c title="detectar_errores_kernel.cu" linenums="1"
+    #include <stdio.h>
 
-void lanza_kernel_con_control_de_errores(void)
-{
-    // El valor -1 no es válido para el número de hilos por bloque
-    algun_kernel<<<1, -1>>>();
-
-    // Errores síncronos: configuración de ejecución inválida
-    cudaError_t err = cudaGetLastError();
-
-    if (err != cudaSuccess)
+    __global__ void algun_kernel(void)
     {
-        printf("Error de lanzamiento: %s\n", cudaGetErrorString(err));
     }
 
-    // Errores asíncronos: fallos durante la ejecución del kernel
-    err = cudaDeviceSynchronize();
-
-    if (err != cudaSuccess)
+    void lanza_kernel_con_control_de_errores(void)
     {
-        printf("Error de ejecución: %s\n", cudaGetErrorString(err));
+        // El valor -1 no es válido para el número de hilos por bloque
+        algun_kernel<<<1, -1>>>();
+
+        // Errores síncronos: configuración de ejecución inválida
+        cudaError_t err = cudaGetLastError();
+
+        if (err != cudaSuccess)
+        {
+            printf("Error de lanzamiento: %s\n", cudaGetErrorString(err));
+        }
+
+        // Errores asíncronos: fallos durante la ejecución del kernel
+        err = cudaDeviceSynchronize();
+
+        if (err != cudaSuccess)
+        {
+            printf("Error de ejecución: %s\n", cudaGetErrorString(err));
+        }
     }
-}
-```
+    ```
 
 !!! note "`cudaGetLastError()` frente a `cudaPeekAtLastError()`"
 
-    Ambas funciones consultan el último error registrado por el _runtime_, con una
-    diferencia relevante: `cudaGetLastError()` restablece el estado de error a
+    Ambas funciones consultan el último error registrado por el _runtime_, con una diferencia relevante. `cudaGetLastError()` restablece el estado de error a
     `cudaSuccess`, mientras que `cudaPeekAtLastError()` lo conserva. Conviene emplear la
     primera cuando el error ya se ha tratado y la segunda cuando se desea consultarlo
     sin consumirlo.
@@ -656,7 +675,7 @@ void lanza_kernel_con_control_de_errores(void)
     mismo bloque condicional. Se implementa como macro y no como función para poder
     informar del archivo y de la línea donde se produjo el fallo.
 
-    ```c linenums="1"
+    ```c title="macro_auxiliar_verificar_errores.cu" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -707,22 +726,24 @@ para hacer visible la estructura de dependencias de cada uno.
 
 Representan la forma más simple de un bucle _forall_. CUDA puede emplear tantos hilos
 como elementos haya, ya que cada uno se procesa de manera independiente, como ocurre al
-calcular la luminancia de una imagen a partir de sus tres canales de color:
+calcular la luminancia de una imagen a partir de sus tres canales de color.
 
-```c linenums="1"
-#define N (1920 * 1080)
+???+ example "Luminancia de una imagen"
 
-float r[N], g[N], b[N], luminancia[N];
+    ```c title="luminancia_imagen.c" linenums="1"
+    #define N (1920 * 1080)
 
-void calcula_luminancia(void)
-{
-    for (int i = 0; i < N; i++)
+    float r[N], g[N], b[N], luminancia[N];
+
+    void calcula_luminancia(void)
     {
-        // Coeficientes de luminancia de la recomendación BT.601
-        luminancia[i] = 255 * (0.299 * r[i] + 0.587 * g[i] + 0.114 * b[i]);
+        for (int i = 0; i < N; i++)
+        {
+            // Coeficientes de luminancia de la recomendación BT.601
+            luminancia[i] = 255 * (0.299 * r[i] + 0.587 * g[i] + 0.114 * b[i]);
+        }
     }
-}
-```
+    ```
 
 Aunque los ejemplos de este apartado son secuenciales, el operador _streaming_ admite
 una traducción casi directa a la GPU. Basta asignar un hilo a cada elemento, y cuando el
@@ -744,7 +765,7 @@ sin que exista ninguna dependencia entre píxeles.
     _kernel_ descarta los hilos que caen fuera de la imagen. La macro `CHECK_CUDA` es la
     definida en el apartado de manejo de errores.
 
-    ```c linenums="1"
+    ```c title="negativo_imagen_gpu.cu" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -808,7 +829,7 @@ sin que exista ninguna dependencia entre píxeles.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Entrada:  R=20 G=60 B=30
     Negativo: R=235 G=195 B=225
     ```
@@ -841,21 +862,23 @@ A diferencia del operador _streaming_, que realiza varias operaciones por cada e
 leído, el operador sobre vectores efectúa una sola. Su rendimiento queda por tanto
 limitado por el ancho de banda de la memoria global y no por la capacidad de cálculo.
 Cada iteración del bucle puede asignarse a un hilo distinto, lo que maximiza el
-paralelismo y la escalabilidad al no existir comunicación entre iteraciones:
+paralelismo y la escalabilidad al no existir comunicación entre iteraciones.
 
-```c linenums="1"
-#define N (1 << 20)
+???+ example "Suma de vectores"
 
-float a[N], b[N], c[N];
+    ```c title="suma_vectores.c" linenums="1"
+    #define N (1 << 20)
 
-void suma_vectores(void)
-{
-    for (int i = 0; i < N; i++)
+    float a[N], b[N], c[N];
+
+    void suma_vectores(void)
     {
-        c[i] = a[i] + b[i];
+        for (int i = 0; i < N; i++)
+        {
+            c[i] = a[i] + b[i];
+        }
     }
-}
-```
+    ```
 
 !!! note "Tamaño de los _arrays_ declarados de forma estática"
 
@@ -869,37 +892,39 @@ void suma_vectores(void)
 Los operadores patrón (_stencil operators_) calculan cada elemento a partir de sus
 vecinos. Las iteraciones externas deben serializarse debido a las dependencias entre
 pasos temporales, pero el cálculo de cada elemento dentro de un mismo paso sí puede
-paralelizarse. La carga computacional depende del número de iteraciones:
+paralelizarse. La carga computacional depende del número de iteraciones.
 
-```c linenums="1"
-#define N 1024
-#define NITERS 100
+???+ example "Cálculo de un _stencil_"
 
-float in[N][N], out[N][N];
+    ```c title="calculo_stencil.c" linenums="1"
+    #define N 1024
+    #define NITERS 100
 
-void aplica_stencil(void)
-{
-    for (int iter = 0; iter < NITERS; iter++)
+    float in[N][N], out[N][N];
+
+    void aplica_stencil(void)
     {
-        for (int i = 1; i < N - 1; i++)
+        for (int iter = 0; iter < NITERS; iter++)
         {
-            for (int j = 1; j < N - 1; j++)
+            for (int i = 1; i < N - 1; i++)
             {
-                out[i][j] = 0.2 * (in[i][j] + in[i - 1][j] + in[i + 1][j] +
-                                   in[i][j - 1] + in[i][j + 1]);
+                for (int j = 1; j < N - 1; j++)
+                {
+                    out[i][j] = 0.2 * (in[i][j] + in[i - 1][j] + in[i + 1][j] +
+                                       in[i][j - 1] + in[i][j + 1]);
+                }
             }
-        }
 
-        for (int i = 1; i < N - 1; i++)
-        {
-            for (int j = 1; j < N - 1; j++)
+            for (int i = 1; i < N - 1; i++)
             {
-                in[i][j] = out[i][j];
+                for (int j = 1; j < N - 1; j++)
+                {
+                    in[i][j] = out[i][j];
+                }
             }
         }
     }
-}
-```
+    ```
 
 El grado de paralelismo disponible en cada paso temporal está determinado por el tamaño
 de la matriz bidimensional, esto es, $N^2$.
@@ -910,25 +935,27 @@ Aunque el código presenta dependencias entre iteraciones, el paralelismo puede
 desplegarse mediante una estructura en árbol binario. El número de pasos necesarios es
 $\lceil \log_2 N \rceil$, y en cada uno de ellos el grado de paralelismo se reduce a la
 mitad hasta llegar a un único hilo. Resulta fundamental emplear un patrón de acceso a
-memoria que aproveche la jerarquía del dispositivo:
+memoria que aproveche la jerarquía del dispositivo.
 
-```c linenums="1"
-#define N (1 << 20)
+???+ example "Reducción con acceso eficiente a memoria"
 
-float x[N];
+    ```c title="reduccion_acceso_eficiente_memoria.c" linenums="1"
+    #define N (1 << 20)
 
-float reduce_suma(void)
-{
-    float suma = 0;
+    float x[N];
 
-    for (int i = 0; i < N; i++)
+    float reduce_suma(void)
     {
-        suma += x[i];
-    }
+        float suma = 0;
 
-    return suma;
-}
-```
+        for (int i = 0; i < N; i++)
+        {
+            suma += x[i];
+        }
+
+        return suma;
+    }
+    ```
 
 #### Reducción en un bloque con memoria compartida
 
@@ -964,7 +991,7 @@ elemento neutro de la suma.
     La suma de un bloque se encapsula en una función de dispositivo reutilizable, y el
     _kernel_ la aplica a un tramo del vector. Cada bloque produce una suma parcial.
 
-    ```c linenums="1"
+    ```c title="reduccion_bloque.cu" linenums="1"
     // Máximo de hilos por bloque admitido por la memoria compartida reservada
     #define HILOS 1024
 
@@ -1017,7 +1044,7 @@ elemento neutro de la suma.
     donde $n$ es el número de elementos y $B$ el tamaño de bloque. Con $n = 60000$ y
     $B = 1024$ bastan dos, que reducen 60000 valores a 59 y estos a 1.
 
-    ```c linenums="1"
+    ```c title="suma_varios_bloques.cu" linenums="1"
     #include <stdio.h>
     #include <stdlib.h>
 
@@ -1071,7 +1098,7 @@ elemento neutro de la suma.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Suma en GPU: 270000
     ```
 
@@ -1096,7 +1123,7 @@ que evitan la memoria compartida y las barreras.
 El producto escalar de dos vectores combina un operador _streaming_ y una reducción. La
 versión directa lanza primero un _kernel_ que multiplica elemento a elemento y escribe
 el vector intermedio en memoria global, y después otro que lo reduce. Fusionar ambos
-pasos elimina esa escritura y la lectura posterior: el producto se calcula en un
+pasos elimina esa escritura y la lectura posterior, ya que el producto se calcula en un
 registro del hilo y entra directamente en la reducción del bloque.
 
 ???+ example "Producto escalar con multiplicación y reducción en un solo _kernel_"
@@ -1104,7 +1131,7 @@ registro del hilo y entra directamente en la reducción del bloque.
     El primer lanzamiento multiplica y reduce por bloques. El resto de las pasadas
     reutilizan `reduce_en_gpu()` del ejemplo anterior, que ya no necesita multiplicar.
 
-    ```c linenums="1"
+    ```c title="producto_escalar_multiplicacion_reduccion.cu" linenums="1"
     // Cada bloque multiplica un tramo de a y b y deja la suma de los productos
     __global__ void producto_escalar_parcial(const float *a, const float *b,
                                              float *parciales, int n)
@@ -1151,31 +1178,33 @@ convolución discreta, que se aborda tras los histogramas.
 
 Los histogramas constituyen un patrón en el que los bucles presentan dependencias en la
 escritura, ya que varios hilos pueden incrementar la misma posición del histograma. Las
-lecturas, en cambio, pueden realizarse en paralelo si se asignan a hilos distintos:
+lecturas, en cambio, pueden realizarse en paralelo si se asignan a hilos distintos.
 
-```c linenums="1"
-#define N 1024
-#define NBINS 256
+???+ example "Cálculo de un histograma"
 
-unsigned int histo[NBINS];
-unsigned char image[N][N];
+    ```c title="calculo_histograma.c" linenums="1"
+    #define N 1024
+    #define NBINS 256
 
-void calcula_histograma(void)
-{
-    for (int i = 0; i < NBINS; i++)
+    unsigned int histo[NBINS];
+    unsigned char image[N][N];
+
+    void calcula_histograma(void)
     {
-        histo[i] = 0;
-    }
-
-    for (int i = 0; i < N; i++)
-    {
-        for (int j = 0; j < N; j++)
+        for (int i = 0; i < NBINS; i++)
         {
-            histo[image[i][j]]++;
+            histo[i] = 0;
+        }
+
+        for (int i = 0; i < N; i++)
+        {
+            for (int j = 0; j < N; j++)
+            {
+                histo[image[i][j]]++;
+            }
         }
     }
-}
-```
+    ```
 
 La versión paralela no puede utilizar el incremento habitual, porque dos hilos que
 procesen píxeles del mismo nivel leerían el mismo valor y escribirían el mismo
@@ -1220,11 +1249,11 @@ transacción. Si leen direcciones distintas, los accesos se serializan.
 ???+ example "Filtro FIR con un hilo por muestra y coeficientes en memoria constante"
 
     El filtro es una media móvil de 64 coeficientes iguales y la señal de entrada es
-    constante, lo que permite anticipar la salida: crece de forma lineal mientras la
+    constante, lo que permite anticipar la salida, que crece de forma lineal mientras la
     ventana se llena y se estabiliza en el valor de la señal. Un único lanzamiento
     cubre todas las muestras.
 
-    ```c linenums="1"
+    ```c title="filtro_fir_hilo_muestra.cu" linenums="1"
     #include <stdio.h>
 
     // Macro CHECK_CUDA definida en el apartado de manejo de errores
@@ -1290,7 +1319,7 @@ transacción. Si leen direcciones distintas, los accesos se serializan.
     }
     ```
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     y[0] = 1.0
     y[9] = 10.0
     y[1000] = 64.0
@@ -1302,27 +1331,29 @@ reducción en un bloque descrita antes. Resulta adecuada cuando el filtro tiene 
 coeficientes, hasta el máximo de hilos por bloque, y las muestras son pocas, porque
 aprovecha el paralelismo dentro de cada salida. A cambio, los hilos de un _warp_ leen
 coeficientes distintos y la memoria constante pierde su ventaja de difusión. Requiere
-que `NUM_COEFICIENTES` sea una potencia de 2 por la restricción de la reducción:
+que `NUM_COEFICIENTES` sea una potencia de 2 por la restricción de la reducción.
 
-```c linenums="1"
-// Un bloque por muestra de salida y un hilo por coeficiente.
-// Usa suma_del_bloque() de la reducción en un bloque.
-// Lanzamiento: filtro_fir_por_bloque<<<N, NUM_COEFICIENTES>>>(x, y);
-__global__ void filtro_fir_por_bloque(const float *x, float *y)
-{
-    int muestra = blockIdx.x;
-    int k = threadIdx.x;
-    int j = muestra - k;
+???+ example "Filtro FIR por bloque"
 
-    float producto = (j >= 0) ? coeficientes[k] * x[j] : 0.0f;
-    float total = suma_del_bloque(producto);
-
-    if (k == 0)
+    ```c title="filtro_fir_bloque.cu" linenums="1"
+    // Un bloque por muestra de salida y un hilo por coeficiente.
+    // Usa suma_del_bloque() de la reducción en un bloque.
+    // Lanzamiento: filtro_fir_por_bloque<<<N, NUM_COEFICIENTES>>>(x, y);
+    __global__ void filtro_fir_por_bloque(const float *x, float *y)
     {
-        y[muestra] = total;
+        int muestra = blockIdx.x;
+        int k = threadIdx.x;
+        int j = muestra - k;
+
+        float producto = (j >= 0) ? coeficientes[k] * x[j] : 0.0f;
+        float total = suma_del_bloque(producto);
+
+        if (k == 0)
+        {
+            y[muestra] = total;
+        }
     }
-}
-```
+    ```
 
 !!! tip "Un lanzamiento para todas las muestras"
 
@@ -1346,67 +1377,69 @@ independiente.
 La clave consiste en calcular los índices de fila y de columna a partir de las
 coordenadas del hilo en la malla. Cada hilo calcula un único elemento del resultado
 acumulando el producto escalar de la fila correspondiente de la primera matriz con la
-columna correspondiente de la segunda:
+columna correspondiente de la segunda.
 
-```c linenums="1"
-#include <stdio.h>
+???+ example "Multiplicación de matrices"
 
-#define N 64
+    ```c title="multiplicacion_matrices.cu" linenums="1"
+    #include <stdio.h>
 
-__global__ void multiplica_matrices(int *a, int *b, int *c)
-{
-    int val = 0;
+    #define N 64
 
-    // La dimensión x se asocia a la columna para que los hilos consecutivos de un
-    // warp accedan a posiciones de memoria contiguas
-    int col = (blockDim.x * blockIdx.x) + threadIdx.x;
-    int fila = (blockDim.y * blockIdx.y) + threadIdx.y;
-
-    if (fila < N && col < N)
+    __global__ void multiplica_matrices(int *a, int *b, int *c)
     {
-        for (int k = 0; k < N; ++k)
+        int val = 0;
+
+        // La dimensión x se asocia a la columna para que los hilos consecutivos de un
+        // warp accedan a posiciones de memoria contiguas
+        int col = (blockDim.x * blockIdx.x) + threadIdx.x;
+        int fila = (blockDim.y * blockIdx.y) + threadIdx.y;
+
+        if (fila < N && col < N)
         {
-            val += a[fila * N + k] * b[k * N + col];
-        }
+            for (int k = 0; k < N; ++k)
+            {
+                val += a[fila * N + k] * b[k * N + col];
+            }
 
-        c[fila * N + col] = val;
-    }
-}
-
-int main(void)
-{
-    int *a, *b, *c;
-    size_t size = N * N * sizeof(int);
-
-    cudaMallocManaged(&a, size);
-    cudaMallocManaged(&b, size);
-    cudaMallocManaged(&c, size);
-
-    // Inicializar matrices
-    for (int fila = 0; fila < N; ++fila)
-    {
-        for (int col = 0; col < N; ++col)
-        {
-            a[fila * N + col] = fila;
-            b[fila * N + col] = col + 2;
-            c[fila * N + col] = 0;
+            c[fila * N + col] = val;
         }
     }
 
-    // Configuración 2D: bloques de 32x32 hilos y una malla de 2x2 bloques
-    dim3 hilos_por_bloque(N / 2, N / 2, 1);
-    dim3 numero_de_bloques(2, 2, 1);
+    int main(void)
+    {
+        int *a, *b, *c;
+        size_t size = N * N * sizeof(int);
 
-    multiplica_matrices<<<numero_de_bloques, hilos_por_bloque>>>(a, b, c);
-    cudaDeviceSynchronize();
+        cudaMallocManaged(&a, size);
+        cudaMallocManaged(&b, size);
+        cudaMallocManaged(&c, size);
 
-    cudaFree(a);
-    cudaFree(b);
-    cudaFree(c);
+        // Inicializar matrices
+        for (int fila = 0; fila < N; ++fila)
+        {
+            for (int col = 0; col < N; ++col)
+            {
+                a[fila * N + col] = fila;
+                b[fila * N + col] = col + 2;
+                c[fila * N + col] = 0;
+            }
+        }
 
-    return 0;
-}
-```
+        // Configuración 2D: bloques de 32x32 hilos y una malla de 2x2 bloques
+        dim3 hilos_por_bloque(N / 2, N / 2, 1);
+        dim3 numero_de_bloques(2, 2, 1);
+
+        multiplica_matrices<<<numero_de_bloques, hilos_por_bloque>>>(a, b, c);
+        cudaDeviceSynchronize();
+
+        cudaFree(a);
+        cudaFree(b);
+        cudaFree(c);
+
+        return 0;
+    }
+    ```
 
 !!! tip "Distribución de hilos en bloques multidimensionales"
 
@@ -1451,29 +1484,31 @@ int main(void)
 La función `cudaMemPrefetchAsync()` permite migrar datos a la memoria de la GPU, o de
 vuelta a la CPU, de forma anticipada. Con ello se reducen los fallos de página (_page
 faults_) que provocan migraciones bajo demanda durante la ejecución, y mejora el
-rendimiento del _kernel_:
+rendimiento del _kernel_.
 
-```c linenums="1"
-// Kernel definido en la sección de identificación de hilos, bloques y mallas
-__global__ void incremento_en_gpu(float *a, float b, int n);
+???+ example "Precarga de memoria con `cudaMemPrefetchAsync`"
 
-void procesa_con_precarga(float *datos, size_t size, int N, int bloques, int hilos)
-{
-    int deviceId;
-    cudaGetDevice(&deviceId);
+    ```c title="precarga_memoria_cudamemprefetchasync.cu" linenums="1"
+    // Kernel definido en la sección de identificación de hilos, bloques y mallas
+    __global__ void incremento_en_gpu(float *a, float b, int n);
 
-    // Precarga de datos hacia la GPU antes de lanzar el kernel
-    cudaMemPrefetchAsync(datos, size, deviceId);
+    void procesa_con_precarga(float *datos, size_t size, int N, int bloques, int hilos)
+    {
+        int deviceId;
+        cudaGetDevice(&deviceId);
 
-    incremento_en_gpu<<<bloques, hilos>>>(datos, 2.0f, N);
+        // Precarga de datos hacia la GPU antes de lanzar el kernel
+        cudaMemPrefetchAsync(datos, size, deviceId);
 
-    // Precarga de resultados hacia la CPU antes de acceder desde el host
-    cudaMemPrefetchAsync(datos, size, cudaCpuDeviceId);
+        incremento_en_gpu<<<bloques, hilos>>>(datos, 2.0f, N);
 
-    // La precarga es asíncrona: hay que sincronizar antes de leer desde la CPU
-    cudaDeviceSynchronize();
-}
-```
+        // Precarga de resultados hacia la CPU antes de acceder desde el host
+        cudaMemPrefetchAsync(datos, size, cudaCpuDeviceId);
+
+        // La precarga es asíncrona: hay que sincronizar antes de leer desde la CPU
+        cudaDeviceSynchronize();
+    }
+    ```
 
 El sufijo `Async` del nombre indica que la función encola la migración y retorna de
 inmediato, sin esperar a que esta se complete. Por ello la sincronización posterior es
@@ -1486,17 +1521,19 @@ del _kernel_.
 ## Perfilado de aplicaciones
 
 NVIDIA recomienda abordar la optimización mediante el ciclo **APOD** (_Assess,
-Parallelize, Optimize, Deploy_), que aplica las mejoras de forma incremental: evaluar
+Parallelize, Optimize, Deploy_), que aplica las mejoras de forma incremental al evaluar
 dónde está el cuello de botella, paralelizar esa parte, optimizar la implementación
 resultante y desplegarla antes de abordar el siguiente punto caliente. El perfilado es
 la herramienta que sustenta la primera y la tercera fase.
 
 El perfilador `nsys`, incluido en NVIDIA Nsight Systems, permite analizar el rendimiento
-de las aplicaciones CUDA. Se ejecuta con el siguiente comando:
+de las aplicaciones CUDA. Se ejecuta con el siguiente comando.
 
-```bash linenums="1"
-nsys profile --stats=true ./nombre_del_ejecutable
-```
+???+ example "Perfilado con Nsight Systems"
+
+    ```bash title="Terminal" linenums="1"
+    nsys profile --stats=true ./nombre_del_ejecutable
+    ```
 
 Entre la información que proporciona se encuentra el tiempo medio de ejecución del
 _kernel_, lo que resulta útil para comparar distintas configuraciones de bloques e hilos

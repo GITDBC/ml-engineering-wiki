@@ -35,3 +35,13 @@ table {
 [data-md-color-scheme="slate"] .md-typeset pre > code {
     background-color: #30353b;
 }
+
+.md-typeset p:not(.admonition-title),
+.md-typeset li {
+    text-align: justify;
+    hyphens: auto;
+}
+
+.md-typeset code {
+    hyphens: none;
+}

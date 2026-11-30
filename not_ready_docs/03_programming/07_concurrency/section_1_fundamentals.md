@@ -1,5 +1,4 @@
 ---
-icon: lucide/split
 authors: Daniel Bazo Correa
 description:
     Fundamentos de la programación concurrente, intercalación de instrucciones,
@@ -599,7 +598,7 @@ en su estructura el rango asignado y escribe en ella su resultado parcial.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Hilo 0: 31375
 Hilo 1: 93875
 Hilo 2: 156375
@@ -676,7 +675,7 @@ terminar y no puede esperarse.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 10! = 3628800
 ```
 

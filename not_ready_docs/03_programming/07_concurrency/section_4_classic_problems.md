@@ -1,5 +1,4 @@
 ---
-icon: lucide/puzzle
 authors: Daniel Bazo Correa
 description:
     Método para plantear problemas de sincronización y su aplicación a los problemas
@@ -151,7 +150,7 @@ dentro de la región hace probable el solapamiento cuando falta protección.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     con mutex, violaciones: 0
     sin mutex, se detectó el solapamiento: sí
     ```
@@ -297,7 +296,7 @@ condiciones de espera.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     valores consumidos una sola vez: 6000 de 6000
     ocupación máxima dentro de 0..8: sí
     elementos que quedan: 0
@@ -460,7 +459,7 @@ que sale. Ningún lado puede adelantarse al otro, por lo que no hay inanición.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     escrituras = 6000, lecturas inconsistentes = 0
     ```
 
@@ -546,7 +545,7 @@ _mutex_ en el código real.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     comidas totales = 50000
     ```
 
@@ -681,7 +680,7 @@ $$
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     comidas totales: 1000 de 1000
     vecinos comiendo a la vez: 0
     rondas desequilibradas: 0
@@ -827,7 +826,7 @@ intercambian datos mediante las colas.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     valores guardados por las etapas 0 a 7: 2 8 17 30 42 65 71 93
     ```
 
@@ -989,7 +988,7 @@ locales. Un proceso hijo creado con `fork()` envía las órdenes con retardos al
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     operaciones atendidas: 200 producciones y 200 consumos
     elementos fuera de orden: 0
     ```

@@ -1,5 +1,4 @@
 ---
-icon: lucide/memory-stick
 authors: Daniel Bazo Correa
 description:
     Memoria de un programa en C++, punteros, memoria dinámica, regla de tres, listas
@@ -120,7 +119,7 @@ alias de tipo con `using`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     x = 5, *px = 5
     px apunta a x: true
     nulo es nullptr: true
@@ -195,7 +194,7 @@ elementos que los separa, con tipo `std::ptrdiff_t`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     10 30 30
     distancia: 3
     suma = 150
@@ -277,7 +276,7 @@ además de la referencia a puntero.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Juan
     en reasignar, p es nulo: true
     p1 válido: true
@@ -346,7 +345,7 @@ gestionar objetos en C++. Cada forma de reserva exige su liberación correspondi
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Valor: 5
     0 1 4 9
     ```
@@ -394,7 +393,7 @@ posterior actúa sobre un puntero nulo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Ptr apunta a Alba
 
     ==4165412==ERROR: LeakSanitizer: detected memory leaks
@@ -435,7 +434,7 @@ garantice cuál de los tres ocurre. ASan lo detecta en ejecución.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Pepe
     ==4165420==ERROR: AddressSanitizer: heap-use-after-free on address 0x504000000030
     READ of size 4 at 0x504000000030 thread T0
@@ -493,7 +492,7 @@ apuntan al mismo recurso y lo liberan los dos.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     1 1
     ==4165428==ERROR: AddressSanitizer: attempting double-free on 0x502000000010
         #0 0x7b93f82b724f in operator delete(void*, unsigned long)
@@ -574,7 +573,7 @@ contenido antes de copiarlo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     a = 1, b = 2
     a = 7, c = 1
     a = 7
@@ -727,7 +726,7 @@ vacía.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     1 4 8 15 8 16
     buscar 15: true
     eliminados 8: 2
@@ -891,7 +890,7 @@ especial del primer nodo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     10 20 30
     10 20 30
     20 30
@@ -1090,7 +1089,7 @@ constante.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     3 1 4
     hola adiós
     frente original: 3
@@ -1189,7 +1188,7 @@ propio método `sort`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     5 3 1 2 4
     4 2 1 3 5
     1 2 3 4 5
@@ -1239,7 +1238,7 @@ modo que se consulta primero con `top` o `front`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     cima: 3
     cima: 2, tamaño: 2
     frente: uno, final: dos
@@ -1315,7 +1314,7 @@ el objeto y el puntero en una sola operación segura frente a excepciones.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     p nulo: true
     propietarios: 2
     propietarios: 1

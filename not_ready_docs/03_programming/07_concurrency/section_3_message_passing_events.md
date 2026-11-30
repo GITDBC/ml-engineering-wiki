@@ -1,5 +1,4 @@
 ---
-icon: lucide/messages-square
 authors: Daniel Bazo Correa
 description:
     Comunicación entre procesos mediante paso de mensajes, colas de mensajes POSIX y
@@ -231,7 +230,7 @@ propia cola.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Dato consumido = 0
 Dato consumido = 1
 Dato consumido = 2
@@ -290,7 +289,7 @@ primero el mensaje de mayor prioridad y, entre los de igual prioridad, el más a
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Mensajes en cola: 3 de 10
 prioridad 20: urgente
 prioridad  5: normal
@@ -301,7 +300,7 @@ Las tuberías (_pipes_) son el canal indirecto más sencillo, unidireccional y s
 estructura de mensajes, pues transportan un flujo de bytes. Los _sockets_ permiten el
 mismo patrón entre procesos de máquinas distintas. Ambos se tratan en el capítulo de
 [comunicación entre procesos](../05_c_systems/section_4_ipc.md) y en el de
-[_sockets_](../05_c_systems/section_7_sockets.md). Lo relevante aquí es que, en Linux,
+[_sockets_](../05_c_systems/section_6_sockets.md). Lo relevante aquí es que, en Linux,
 tuberías, _sockets_ y colas POSIX son descriptores de archivo y se pueden esperar con
 una única llamada a `select`.
 
@@ -360,7 +359,7 @@ elegidas no se pierden, sino que se atienden en la siguiente espera. Las guardas
 simulan añadiendo al conjunto solo las colas cuya guarda es verdadera. Una cola omitida
 no se escucha, y sus mensajes esperan hasta que la guarda se cumpla. Los argumentos de
 `select` y las macros que manipulan el conjunto de descriptores se describen en el
-capítulo de [_sockets_](../05_c_systems/section_7_sockets.md).
+capítulo de [_sockets_](../05_c_systems/section_6_sockets.md).
 
 El ejemplo clásico es un _buffer_ acotado gestionado por un hilo servidor, con tres
 canales. El productor envía datos por uno, el consumidor envía peticiones por otro y el
@@ -503,7 +502,7 @@ productor, y si está vacío, no se aceptan peticiones del consumidor.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Consumido 0
 Consumido 1
 Consumido 2
@@ -673,7 +672,7 @@ de evento y el bucle de eventos.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Tecla 'a'
 Tic 1
 Tecla 'q'
@@ -693,9 +692,7 @@ manera que el comportamiento que depende de lo ocurrido antes se representa con 
 estado. Cada evento provoca una transición, una acción y, posiblemente, un cambio de
 estado. Así, un servidor basado en eventos mantiene una máquina de estados por cada
 petición en curso, y el planificador la hace avanzar cuando llega el evento que espera,
-como la lectura de un disco terminada. La construcción sistemática de estas máquinas,
-con diagramas, tablas de transición y generación de código, se desarrolla en el capítulo
-de [máquinas de estado](../05_c_systems/section_6_state_machines.md).
+como la lectura de un disco terminada.
 
 ### Fuentes de eventos externas
 
@@ -705,7 +702,7 @@ como bucle de eventos. El hilo se bloquea en una única llamada hasta que alguna
 tiene datos y despacha al manejador de esa fuente. Es el mismo mecanismo de la espera
 selectiva, visto como un despachador. Con tuberías, _sockets_ o colas de mensajes como
 fuentes, se obtiene la base de un servidor de red con eventos, que se describe en el
-capítulo de [_sockets_](../05_c_systems/section_7_sockets.md).
+capítulo de [_sockets_](../05_c_systems/section_6_sockets.md).
 
 ### Patrones de interacción basados en eventos
 
@@ -846,7 +843,7 @@ valor transportado.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Atendidas antes de desbloquear: 0
 Señal con valor 10, SI_QUEUE: sí
 Señal con valor 20, SI_QUEUE: sí
@@ -915,7 +912,7 @@ cuya cola es la de señales pendientes del _kernel_.
     }
     ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Evento con valor 3
 Evento con valor 2
 Evento con valor 1

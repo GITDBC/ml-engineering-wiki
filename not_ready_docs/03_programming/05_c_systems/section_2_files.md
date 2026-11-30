@@ -1,10 +1,9 @@
 ---
-icon: lucide/folder-open
 authors: Daniel Bazo Correa
 description:
     Entrada y salida de archivos en C sobre Linux, con llamadas al sistema y
-    descriptores, archivos binarios, la biblioteca estándar stdio, metadatos con stat,
-    directorios y una implementación de cp.
+    descriptores, archivos binarios, la biblioteca estándar stdio, metadatos con stat y
+    directorios.
 title: Archivos y directorios en C
 ---
 
@@ -18,8 +17,8 @@ title: Archivos y directorios en C
 Este capítulo describe cómo un programa C realiza la entrada y salida (E/S) de archivos
 en Linux. Presenta las llamadas al sistema `open`, `read`, `write` y `close` y el
 concepto de descriptor, el almacenamiento de datos en formato binario, la biblioteca
-estándar `stdio` como alternativa con _buffer_, la consulta de metadatos con `stat`, el
-recorrido de directorios y, como aplicación, la implementación de `cp`.
+estándar `stdio` como alternativa con _buffer_, la consulta de metadatos con `stat` y el
+recorrido de directorios.
 
 ## Introducción
 
@@ -169,7 +168,7 @@ comprueba después si terminó por un error.
 
     Con un archivo de 24 bytes, la lectura se reparte en tres llamadas:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     [read: 10 bytes]
     linea uno
     [read: 10 bytes]
@@ -291,7 +290,7 @@ recupera del mismo archivo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     sizeof(struct Estructura) = 12
     x = 7
     enteros = { 0, 1, 2, 3 }
@@ -307,7 +306,7 @@ recupera del mismo archivo.
     od -A d -t x1 datos.bin
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     0000000 07 00 00 00 00 00 00 00 01 00 00 00 02 00 00 00
     0000016 03 00 00 00 01 00 00 00 00 00 00 40 33 00 00 00
     0000032
@@ -411,7 +410,7 @@ envían campos de longitud variable por una tubería.
 
     Ejecutado como `./programa palabras.bin gato perro canario`, imprime lo siguiente:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     gato (4 bytes)
     perro (5 bytes)
     canario (7 bytes)
@@ -516,7 +515,7 @@ del propio enlace simbólico en lugar del archivo al que apunta.
 
     Aplicado a un archivo de cinco bytes creado con la máscara habitual, imprime:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Tipo: archivo regular
     Tamaño: 5 bytes
     Permisos: 644
@@ -614,7 +613,7 @@ utilidades como `ls`, que añade el formato de los permisos y el tamaño.
     ./listdir demo | LC_ALL=C sort
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     ..: directorio
     .: directorio
     .oculto: regular, 0 bytes
@@ -622,82 +621,6 @@ utilidades como `ls`, que añade el formato de los permisos y el tamaño.
     b.txt: regular, 120 bytes
     sub: directorio
     tuberia: otro
-    ```
-
-## Implementación de cp
-
-La utilidad `cp` copia un archivo y se reduce a un bucle de lectura y escritura. Las
-decisiones relevantes son abrir primero el origen, de modo que un origen inexistente no
-deje un destino vacío, y escribir tantos bytes como se leyeron. Un bloque de 4096 bytes
-equilibra el número de llamadas y el uso de memoria.
-
-???+ example "Implementación de cp con llamadas al sistema"
-
-    La función cierra los dos descriptores en todos los caminos de salida y devuelve el
-    estado a `main`, que lo traduce en el código de salida del programa.
-
-    ```c linenums="1"
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <stdlib.h>
-    #include <unistd.h>
-
-    #define TAM_BUFFER 4096
-
-    int copia_archivo(const char *origen, const char *destino) {
-        int fd_origen = open(origen, O_RDONLY);
-        if (fd_origen < 0) {
-            perror(origen);
-            return -1;
-        }
-
-        // Equivale a creat(destino, 0666): crear, vaciar y abrir para escribir
-        int fd_destino = open(destino, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-        if (fd_destino < 0) {
-            perror(destino);
-            close(fd_origen);
-            return -1;
-        }
-
-        char buffer[TAM_BUFFER];
-        ssize_t leidos;
-        int resultado = 0;
-        while ((leidos = read(fd_origen, buffer, sizeof(buffer))) > 0) {
-            // Se escriben los bytes leídos, que pueden ser menos que el buffer
-            if (write(fd_destino, buffer, leidos) != leidos) {
-                perror("Error al escribir en el destino");
-                resultado = -1;
-                break;
-            }
-        }
-        if (leidos < 0) {
-            perror("Error al leer el origen");
-            resultado = -1;
-        }
-
-        close(fd_origen);
-        close(fd_destino);
-        return resultado;
-    }
-
-    int main(int argc, char *argv[]) {
-        if (argc != 3) {
-            fprintf(stderr, "Uso: %s origen destino\n", argv[0]);
-            return 1;
-        }
-        return copia_archivo(argv[1], argv[2]) == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
-    }
-    ```
-
-    ```bash linenums="1"
-    ./mi_cp demo/b.txt copia.txt
-    cmp demo/b.txt copia.txt && echo iguales
-    ./mi_cp nada x
-    ```
-
-    ```plaintext title="Expected output"
-    iguales
-    nada: No such file or directory
     ```
 
 !!! danger "Delegar la copia o el listado en `system()` es inseguro"

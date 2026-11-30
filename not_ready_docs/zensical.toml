@@ -14,7 +14,8 @@ nav = [
         ]},
         {"Git" = [
             "02_dev_tools/01_git/section_1_fundamentals.md",
-            "02_dev_tools/01_git/section_2_practical_cases.md"
+            "02_dev_tools/01_git/section_2_hooks.md",
+            "02_dev_tools/01_git/section_3_scenarios.md"
         ]},
         {"Scripting" = [
             "02_dev_tools/02_scripting/section_1_bash.md",
@@ -25,9 +26,10 @@ nav = [
         {"Python" = [
             "03_programming/01_python/section_1_environments.md",
             "03_programming/01_python/section_2_fundamentals.md",
-            "03_programming/01_python/section_3_oop_and_advanced.md",
-            "03_programming/01_python/section_4_standard_library.md",
-            "03_programming/01_python/section_5_libraries.md",
+            "03_programming/01_python/section_3_advanced.md",
+            "03_programming/01_python/section_4_oop.md",
+            "03_programming/01_python/section_5_standard_library.md",
+            "03_programming/01_python/section_6_libraries.md",
         ]},
         {"Rust" = [
             "03_programming/02_rust/section_1_fundamentals.md",
@@ -47,8 +49,7 @@ nav = [
             "03_programming/05_c_systems/section_3_processes.md",
             "03_programming/05_c_systems/section_4_ipc.md",
             "03_programming/05_c_systems/section_5_signals.md",
-            "03_programming/05_c_systems/section_6_state_machines.md",
-            "03_programming/05_c_systems/section_7_sockets.md"
+            "03_programming/05_c_systems/section_6_sockets.md"
         ]},
         {"C++" = [
             "03_programming/06_cpp/section_1_fundamentals.md",
@@ -95,7 +96,8 @@ nav = [
             "07_artificial_intelligence/01_mathematics/section_2_deep_learning_math.md",
             "07_artificial_intelligence/01_mathematics/section_3_vector_calculus.md",
             "07_artificial_intelligence/01_mathematics/section_4_optimization.md",
-            "07_artificial_intelligence/01_mathematics/section_5_numerical_computing.md"
+            "07_artificial_intelligence/01_mathematics/section_5_numerical_computing.md",
+            "07_artificial_intelligence/01_mathematics/section_6_pytorch_tensors.md"
         ]},
         {"Machine Learning" = [
             "07_artificial_intelligence/02_machine_learning/section_1_fundamentals.md",
@@ -117,19 +119,21 @@ nav = [
             "07_artificial_intelligence/03_deep_learning/section_9_reinforcement_learning.md",
             "07_artificial_intelligence/03_deep_learning/section_10_agents.md"
         ]},
-        {"Desarrollo con IA" = [
-            "07_artificial_intelligence/04_ai_development/section_1_fundamentals.md",
-            "07_artificial_intelligence/04_ai_development/section_2_local_llms.md",
-            "07_artificial_intelligence/04_ai_development/section_3_langchain.md",
-            "07_artificial_intelligence/04_ai_development/section_4_middleware.md",
-            "07_artificial_intelligence/04_ai_development/section_5_mcp.md",
-            "07_artificial_intelligence/04_ai_development/section_6_deepagents.md",
-            "07_artificial_intelligence/04_ai_development/section_7_subagents.md",
-            "07_artificial_intelligence/04_ai_development/section_8_agent_deployment.md"
+        {"AI Engineering" = [
+            "07_artificial_intelligence/04_ai_engineering/section_1_fundamentals.md",
+            "07_artificial_intelligence/04_ai_engineering/section_2_langchain.md",
+            "07_artificial_intelligence/04_ai_engineering/section_3_middleware.md",
+            "07_artificial_intelligence/04_ai_engineering/section_4_mcp.md",
+            "07_artificial_intelligence/04_ai_engineering/section_5_deepagents.md",
+            "07_artificial_intelligence/04_ai_engineering/section_6_subagents.md",
+            "07_artificial_intelligence/04_ai_engineering/section_7_agent_deployment.md"
         ]}
     ]},
+    {"Asistentes de código con IA" = [
+        "08_ai_assistants/section_1_local_llms.md"
+    ]},
     {"Carrera profesional" = [
-        "08_career/cv_guide.md"
+        "09_career/section_1_cv_guide.md"
     ]},
 ]
 extra_css = ["assets/stylesheets/extra.css"]

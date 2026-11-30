@@ -1,5 +1,4 @@
 ---
-icon: lucide/leaf
 authors: Daniel Bazo Correa
 description:
     Principios de diseño, código limpio, modularidad, gestión de la complejidad,
@@ -449,8 +448,8 @@ recordar su orden. Dos prácticas lo mitigan. La primera es llamar a las funcion
 por el nombre del parámetro y la llamada se explica sola. La segunda es agrupar los
 parámetros que viajan juntos en una _dataclass_ inmutable, con
 `@dataclass(frozen=True)`, tal como se describe en el capítulo de
-[POO y características avanzadas](../03_programming/01_python/section_3_oop_and_advanced.md),
-y que además puede exigir que sus campos se indiquen por nombre mediante `kw_only=True`.
+[POO](../03_programming/01_python/section_4_oop.md), y que además puede exigir que sus
+campos se indiquen por nombre mediante `kw_only=True`.
 
 Esta agrupación tiene un límite. Si una función recibe el objeto completo pero solo usa
 dos de sus campos, queda ligada a la estructura entera, de modo que cualquier cambio en
@@ -532,7 +531,7 @@ funciones que de verdad trabajan con toda la configuración.
         print("Los campos solo se aceptan por nombre")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     AdamW(lr=0.001, weight_decay=0.0)
     AdamW(lr=0.001, weight_decay=0.0)
     La configuración es inmutable
@@ -645,7 +644,7 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
     print(f"Región: {configuracion.obtener('region', 'eu-west-1')}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Entorno: produccion
     Región: eu-west-1
     ```
@@ -735,7 +734,7 @@ Los buenos nombres presentan dos propiedades:
     print(f"Positivas: {filtrar_transacciones_positivas(movimientos)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Positivas: [{'monto': 120.0}]
     ```
 
@@ -957,7 +956,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
         return a + b
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     ===== 2 passed in 0.01s =====
     ```
 

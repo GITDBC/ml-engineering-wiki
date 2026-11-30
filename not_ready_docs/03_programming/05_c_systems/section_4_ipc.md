@@ -1,5 +1,4 @@
 ---
-icon: lucide/arrow-left-right
 authors: Daniel Bazo Correa
 description:
     Comunicación entre procesos en C sobre Linux con tuberías anónimas y FIFOs, la
@@ -32,7 +31,7 @@ procesos** (IPC, _Inter-Process Communication_). Algunas de ellas permiten adem�
 sincronizar los procesos.
 
 Este capítulo se centra en el mecanismo más sencillo, las tuberías. Otros mecanismos
-tienen su propio capítulo: los [_sockets_](section_7_sockets.md) comunican procesos de
+tienen su propio capítulo: los [_sockets_](section_6_sockets.md) comunican procesos de
 máquinas distintas, y la memoria compartida y los semáforos se tratan en el capítulo de
 [memoria compartida](../07_concurrency/section_2_shared_memory.md) del módulo de
 concurrencia. Los ejemplos suponen la gestión de errores y los descriptores de los
@@ -128,7 +127,7 @@ escritores, por lo que escribir un entero de cuatro bytes nunca queda partido.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     write falló: Broken pipe
     ```
 
@@ -298,7 +297,7 @@ sección siguiente.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     El usuario es: ana lopez
     La clave es: 123456
     ```
@@ -351,7 +350,7 @@ Cuando el escritor cierra, el lector recibe `read` igual a 0 y termina.
     rm mi_fifo
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     mensaje por la FIFO
     ```
 
@@ -423,7 +422,7 @@ salida de `echo` a un archivo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     El archivo contiene:
     texto redirigido
     ```
@@ -492,7 +491,7 @@ estándar al extremo de lectura y ejecuta `sort`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     a
     b
     c
@@ -503,4 +502,4 @@ Las tuberías sirven para comunicar procesos de una misma máquina. El
 los temporizadores. Cuando los procesos se encuentran en máquinas distintas, el canal
 pasa a ser un _socket_, y las funciones `readn` y `writen` y los protocolos con cabecera
 de este capítulo se reutilizan tal cual en el
-[capítulo de _sockets_](section_7_sockets.md).
+[capítulo de _sockets_](section_6_sockets.md).

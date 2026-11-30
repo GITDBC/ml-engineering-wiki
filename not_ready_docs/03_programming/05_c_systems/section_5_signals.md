@@ -1,5 +1,4 @@
 ---
-icon: lucide/bell
 authors: Daniel Bazo Correa
 description:
     Señales POSIX en C sobre Linux, con su envío, su tratamiento con signal y sigaction,
@@ -115,7 +114,7 @@ no llegar a su destino y entonces `kill` falla.
     echo "estado $?"
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     SIGTERM enviada
     estado 143
     ```
@@ -199,7 +198,7 @@ programa siguiente registra el manejador una sola vez y se envía dos señales.
 
     Con `gcc -std=gnu11` (modo BSD) el manejador sigue activo y se atienden las dos:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     recibida
     recibida
     fin
@@ -209,7 +208,7 @@ programa siguiente registra el manejador una sola vez y se envía dos señales.
     y termina el proceso, de modo que solo aparece una línea y la _shell_ informa de
     `User defined signal 1`:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     recibida
     ```
 
@@ -289,7 +288,7 @@ consulta, termina la tarea en curso, libera sus recursos y sale con código `0`.
     echo "estado $?"
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Tarea 1
     Tarea 2
     Tarea 3
@@ -305,8 +304,8 @@ queda dormido aunque el evento ya ocurrió. En el programa de los hijos del cap�
 procesos se mitigó acotando la espera con `sleep(1)`. La solución correcta consiste en
 bloquear la señal con `sigprocmask`, comprobar la variable y suspenderse con
 `sigsuspend`, que desbloquea y duerme en una sola operación atómica, o en convertir las
-señales en eventos de una tubería, como se describe en las
-[máquinas de estados](section_6_state_machines.md).
+señales en eventos de una tubería, de modo que el bucle principal los lea como cualquier
+otro descriptor.
 
 ## Señales y llamadas bloqueantes
 
@@ -371,7 +370,7 @@ máximo sobre una lectura, se registra sin esa opción.
     sleep 3 | ./lectura_eintr
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     read interrumpida por una señal, se reintenta
     Lectura terminada con 0 bytes
     ```
@@ -464,7 +463,7 @@ sola vez.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     .....
     5 avisos recibidos
     ```
@@ -532,7 +531,7 @@ terminar cada término, de modo que el último puede tardar algo más que el lí
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Límite de tiempo alcanzado antes del término 93: sí
     ```
 
@@ -547,16 +546,12 @@ Las herramientas de tiempo vistas se complementan y conviene elegir según la ne
 | `setitimer` | Microsegundos | Envía `SIGALRM` o `SIGVTALRM`, una vez o de forma periódica.                       |
 
 Hay otra técnica sin señales, que consiste en guardar la hora del evento anterior y
-compararla con la actual al llegar el siguiente, como hacen las máquinas de estados con
-transiciones por tiempo transcurrido que se describen en el
-[capítulo siguiente](section_6_state_machines.md). Esa técnica no puede avisar de que un
+compararla con la actual al llegar el siguiente. Esa técnica no puede avisar de que un
 tiempo ha vencido si no llega ningún evento, y para eso se necesita un temporizador con
 señal. En un servidor con varios clientes, los temporizadores se combinan con la espera
 simultánea sobre varios descriptores que presenta el
-[capítulo de _sockets_](section_7_sockets.md).
+[capítulo de _sockets_](section_6_sockets.md).
 
 Con las señales y el tiempo, los capítulos anteriores forman el conjunto de piezas con
 el que se construyen las aplicaciones de comunicaciones. El
-[siguiente capítulo](section_6_state_machines.md), sobre máquinas de estados, las
-organiza alrededor de un bucle de eventos, y el de [_sockets_](section_7_sockets.md) las
-lleva a la red.
+[siguiente capítulo](section_6_sockets.md), sobre _sockets_, las lleva a la red.

@@ -1,5 +1,4 @@
 ---
-icon: lucide/plug
 authors: Daniel Bazo Correa
 description:
     Programación de aplicaciones de red en C con la API de sockets BSD, el modelo
@@ -21,11 +20,10 @@ los servidores concurrentes y la multiplexación con `select`. Todos los ejemplo
 compilado con `gcc -Wall -Wextra` y se han ejecutado en `localhost`. La teoría de los
 protocolos que hay debajo, como las capas, el direccionamiento, los rangos de puertos o
 el establecimiento de la conexión, se desarrolla en el capítulo de
-[TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md), y aquí solo se
-resume lo imprescindible para programar. Presupone los capítulos de
-[procesos](section_3_processes.md), de [comunicación entre procesos](section_4_ipc.md),
-de [señales](section_5_signals.md) y de
-[máquinas de estados](section_6_state_machines.md).
+[redes y TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md), y aquí solo
+se resume lo imprescindible para programar. Presupone los capítulos de
+[procesos](section_3_processes.md), de [comunicación entre procesos](section_4_ipc.md) y
+de [señales](section_5_signals.md).
 
 ## Introducción
 
@@ -55,8 +53,8 @@ sistemas operativos. Según el protocolo se distinguen dos tipos:
   varios destinatarios y recibir de varios emisores, como un buzón.
 
 Las diferencias de fiabilidad, orden y cabeceras entre ambos protocolos se resumen en la
-[comparativa entre UDP y TCP](../../05_infrastructure/03_networking/section_1_tcpip.md)
-del capítulo de TCP/IP. Aquí interesa cómo se programan.
+[capítulo de redes y TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).
+Aquí interesa cómo se programan.
 
 ## Modelo cliente-servidor
 
@@ -199,7 +197,7 @@ orden de red.
     La salida corresponde a un procesador x86-64 con GCC, que es _little-endian_. En una
     arquitectura _big-endian_ las dos primeras líneas serían idénticas.
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     host       0D 0C 0B 0A
     red        0A 0B 0C 0D
     sizeof(struct Mensaje) = 12
@@ -496,14 +494,14 @@ printf 'hola udp\nsegundo\n' | ./cliente_udp 127.0.0.1 5052
 
 El cliente muestra los ecos recibidos:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Eco: hola udp
 Eco: segundo
 ```
 
 El servidor registra el origen y el tamaño de cada datagrama:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Datagrama de 127.0.0.1 (8 bytes)
 Datagrama de 127.0.0.1 (7 bytes)
 ```
@@ -511,7 +509,7 @@ Datagrama de 127.0.0.1 (7 bytes)
 Si el servidor no está en marcha, el cliente envía el datagrama sin error y, pasados dos
 segundos, informa de que no hay respuesta:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Sin respuesta del servidor (pérdida o servidor caído)
 ```
 
@@ -524,7 +522,7 @@ de los datagramas de UDP, que conservan los límites entre mensajes. Cliente y s
 se sincronizan en `connect` y `accept`: `connect` no vuelve hasta que la conexión queda
 establecida y `accept` espera hasta que hay una conexión establecida. El intercambio de
 segmentos que la crea se describe en el capítulo de
-[TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).
+[redes y TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).
 
 ```mermaid
 sequenceDiagram
@@ -851,7 +849,7 @@ la `ó` ocupa dos en UTF-8.
 printf 'hola mundo\n\nadiós\n' | ./cliente_eco 127.0.0.1 5050
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Eco: hola mundo
 Eco:
 Eco: adiós
@@ -859,7 +857,7 @@ Eco: adiós
 
 La salida del servidor refleja el orden de los acontecimientos:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Servidor esperando conexión...
 Mensaje recibido (10 bytes): hola mundo
 Mensaje recibido (0 bytes):
@@ -1001,7 +999,7 @@ sleep 1; echo otro | ./cliente_eco 127.0.0.1 5051
 El servidor atiende al segundo cliente antes de que el primero termine. Esta es la
 salida del servidor, y los identificadores de proceso cambian en cada ejecución:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 [2582220] Cliente atendido
 Mensaje recibido (3 bytes): uno
 [2582232] Cliente atendido
@@ -1152,7 +1150,7 @@ proceso atiende a ambos:
 sleep 1; echo otro | ./cliente_eco 127.0.0.1 5055
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Cliente 0 conectado
 Cliente 1 conectado
 Cliente 1 desconectado
@@ -1169,9 +1167,7 @@ Cliente 0 desconectado
     descriptores, normalmente 1024, y para más conexiones existen `poll` y `epoll`.
 
 `select` sirve igualmente con tuberías y FIFO, que son descriptores de archivo como
-cualquier otro. El capítulo de [máquinas de estados](section_6_state_machines.md) trata
-la combinación con señales para despertar un bucle `select` y la organización de un
-programa en torno a un bucle de eventos.
+cualquier otro.
 
 ## Errores típicos
 
@@ -1229,7 +1225,7 @@ od -An -c -N8 <&3'
 El servidor recompone el mensaje y devuelve el eco completo, con la cabecera y el texto.
 Lo que ve el servidor y lo que devuelve `od` es lo siguiente:
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Mensaje recibido (4 bytes): hola
   \0  \0  \0 004   h   o   l   a
 ```
@@ -1253,6 +1249,6 @@ su corrección.
 Este capítulo ha mostrado cómo una aplicación en C crea un extremo de comunicación,
 intercambia datos con UDP y TCP y atiende a varios clientes con `fork` o con `select`.
 Los protocolos y el direccionamiento sobre los que se apoya todo esto se explican en el
-capítulo de [TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md), y la
-coordinación de procesos mediante mensajes y eventos, en el de
+capítulo de [redes y TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md),
+y la coordinación de procesos mediante mensajes y eventos, en el de
 [paso de mensajes y eventos](../07_concurrency/section_3_message_passing_events.md).

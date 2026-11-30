@@ -1,5 +1,4 @@
 ---
-icon: lucide/cloud-cog
 authors: Daniel Bazo Correa
 description:
     Conceptos fundamentales de Amazon Web Services, desde la infraestructura global
@@ -965,7 +964,7 @@ proveedores, con soporte multimodal y mecanismos de personalización, sin que el
 gestione en ningún momento la infraestructura que los ejecuta. Es una de las rutas de
 acceso a modelos de lenguaje que se comparan, junto con los SDK nativos y las pasarelas,
 en el capítulo de
-[fundamentos del desarrollo con modelos de lenguaje](../../07_artificial_intelligence/04_ai_development/section_1_fundamentals.md).
+[fundamentos del desarrollo con modelos de lenguaje](../../07_artificial_intelligence/04_ai_engineering/section_1_fundamentals.md).
 
 En el nivel de infraestructura, las instancias de computación acelerada descritas en la
 sección de cómputo aportan la capacidad de cálculo necesaria para el entrenamiento,

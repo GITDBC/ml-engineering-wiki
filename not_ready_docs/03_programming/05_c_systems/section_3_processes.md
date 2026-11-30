@@ -1,5 +1,4 @@
 ---
-icon: lucide/git-fork
 authors: Daniel Bazo Correa
 description:
     Creación y sustitución de procesos en C sobre Linux, con fork, wait y waitpid, el
@@ -130,7 +129,7 @@ puede suponer cuál se ejecutará antes.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     [hijo]  x = 10, mi padre es el original: sí
     [padre] x = 5, el hijo ha terminado
     ```
@@ -195,7 +194,7 @@ detalla a continuación.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Hijo 0 terminó con código 10
     Hijo 1 terminó con código 11
     Hijo 2 terminó con código 12
@@ -294,7 +293,7 @@ instalar un manejador que ejecute `wait`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Hijos recogidos: 5
     ```
 
@@ -381,7 +380,7 @@ conoce solo en tiempo de ejecución.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Thu Jan  1 00:00:00 UTC 1970
     hijo impar
     ```
@@ -463,7 +462,7 @@ argumentos, ilustra las tres piezas juntas.
     ./mi_system noexiste
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Código de salida de false: 1
     noexiste: No such file or directory
     Código de salida de noexiste: 127
@@ -514,7 +513,7 @@ while (1) {
 }
 ```
 
-El [capítulo de _sockets_](section_7_sockets.md) lo completa con `accept`, donde la
+El [capítulo de _sockets_](section_6_sockets.md) lo completa con `accept`, donde la
 petición es una conexión de red. Por la herencia de descriptores, cada copia debe
 cerrarse en los dos procesos: el padre cierra el descriptor de la conexión tras el
 `fork` y el hijo cierra el del _socket_ de escucha. Si el padre no cierra el suyo, la

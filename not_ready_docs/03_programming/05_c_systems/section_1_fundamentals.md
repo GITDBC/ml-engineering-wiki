@@ -1,5 +1,4 @@
 ---
-icon: lucide/code
 authors: Daniel Bazo Correa
 description:
     Fundamentos del lenguaje C necesarios para la programación de sistemas, con tipos de
@@ -34,8 +33,8 @@ Tras este capítulo, el de [archivos y directorios](section_2_files.md) trata la
 y salida, el de [procesos](section_3_processes.md) la creación y sustitución de
 programas, el de [comunicación entre procesos](section_4_ipc.md) las tuberías y el de
 [señales](section_5_signals.md) los avisos asíncronos y los temporizadores. Los de
-[máquinas de estados](section_6_state_machines.md), [_sockets_](section_7_sockets.md) y
-[TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md) construyen
+[_sockets_](section_6_sockets.md) y
+[redes](../../05_infrastructure/03_networking/section_1_tcpip.md) construyen
 aplicaciones de comunicaciones sobre esas piezas, y el módulo de
 [concurrencia](../07_concurrency/section_1_fundamentals.md) explica cómo coordinar
 varias líneas de ejecución.
@@ -144,7 +143,7 @@ debe coincidir con el tipo del argumento correspondiente:
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Entero: 40
     Decimal: 3.141500
     Carácter: a     Código ASCII: 97
@@ -213,7 +212,7 @@ resto de la línea con un bucle que lea con `getchar` hasta el final de línea.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Nombre: Edad:
     Nombre: Ana Pérez
     Edad: 34
@@ -298,7 +297,7 @@ argumentos, hay que comprobar `argc` antes de acceder a `argv[1]`.
 
     Ejecutado como `./programa 41 hola`, imprime lo siguiente:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     argc = 3
     argv[0] = ./programa
     argv[1] = 41
@@ -352,7 +351,7 @@ tampoco puede modificarla, y se accede a sus campos con el operador `->`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Suma de los campos: 63 bytes
     sizeof(struct Cuenta): 72 bytes
     Ana (1001): 250.50
@@ -453,7 +452,7 @@ las cuatro situaciones.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Por valor: 5
     Por referencia: 10
     Reasignando la copia local: 5
@@ -504,7 +503,7 @@ pero también sirve para escoger una operación en tiempo de ejecución.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     La suma es: 15
     La resta es: -5
     ```
@@ -562,7 +561,7 @@ puede sobrescribirlo.
 
     Si el archivo no existe, la salida estándar y la de errores contienen lo siguiente:
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     errno = 2 (No such file or directory)
     Error al abrir el archivo: No such file or directory
     ```

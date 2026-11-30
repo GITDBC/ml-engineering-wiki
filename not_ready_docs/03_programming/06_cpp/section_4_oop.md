@@ -1,5 +1,4 @@
 ---
-icon: lucide/box
 authors: Daniel Bazo Correa
 description:
     Tipos abstractos de datos y clases en C++, con encapsulación, constructores,
@@ -292,7 +291,7 @@ g++ -std=c++17 -Wall -Wextra main_racional.cpp racional.o -o main
 ./main
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 a = 1/2, b = -1/3
 1/6 -1/6 -3/2
 true true true
@@ -442,7 +441,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 construye a
 construye primero
 construye segundo
@@ -554,7 +553,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 610222222 | 952111111 610222222
 ```
 
@@ -639,7 +638,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 distancia a-b: 5
 (-1, 2)
 (2, 6)
@@ -722,7 +721,7 @@ g++ -std=c++17 -Wall -Wextra test_racional.cpp racional.o -o test
 ./test
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 --- OK.
 ```
 
@@ -780,7 +779,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 --- OK.
 ```
 
@@ -873,7 +872,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 perro/animal
 animal dice guau
 ...
@@ -1061,7 +1060,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 false
 Ana: 5000
 Pepe: 1200

@@ -1,5 +1,4 @@
 ---
-icon: lucide/arrow-down-up
 authors: Daniel Bazo Correa
 description:
     Notación Big O para el análisis de complejidad, métodos clásicos de ordenación y
@@ -223,7 +222,7 @@ encuentra ya ordenada y la implementación detecta la ausencia de intercambios, 
     print(f"Resultado: {ordenacion_burbuja([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -276,7 +275,7 @@ uno por iteración.
     print(f"Resultado: {ordenacion_seleccion([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -326,7 +325,7 @@ subproblemas resultan suficientemente pequeños.
     print(f"Resultado: {ordenacion_insercion([5, 1, 4, 2, 8])}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Resultado: [1, 2, 4, 5, 8]
     ```
 
@@ -384,7 +383,7 @@ ordenados.
     print(f"Índice del 7: {busqueda_lineal([5, 1, 4, 2, 8], 7)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Índice del 4: 2
     Índice del 7: None
     ```
@@ -477,7 +476,7 @@ $$
     print(f"Índice del 7: {busqueda_binaria([1, 2, 4, 5, 8], 7)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Índice del 4: 2
     Índice del 7: None
     ```
@@ -625,7 +624,7 @@ anteriores.
     print(f"Longitud óptima: {optimo_exacto(d):.3f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Primer punto: (63.9, 2.5)
     Orden inicial: 516.759
     Longitud óptima: 264.011
@@ -704,7 +703,7 @@ la ordenación de Python es estable, y la decodificación siempre es determinist
     print(f"Orden decodificado: {decodificar(genes_ejemplo)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Orden decodificado: [1, 4, 3, 0, 2]
     ```
 
@@ -745,7 +744,7 @@ El sumando 1 evita la división por cero ante un recorrido de longitud nula.
     print(f"Aptitud con longitud 264: {aptitud(264.0):.5f}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Aptitud con longitud 270: 0.00369
     Aptitud con longitud 264: 0.00377
     ```
@@ -899,7 +898,7 @@ forma drástica.
     print(f"Orden decodificado: {decodificar(hijo_demo)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Vástago: [0.1, 0.2, 0.75, 0.65, 0.55, 0.6]
     Orden decodificado: [0, 1, 4, 5, 3, 2]
     ```
@@ -1045,7 +1044,7 @@ algoritmo.
     print(f"Orden: {orden_ag}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Generación  1: 387.686
     Generación 10: 295.530
     Generación 20: 264.011

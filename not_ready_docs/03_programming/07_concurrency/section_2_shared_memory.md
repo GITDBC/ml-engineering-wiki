@@ -1,5 +1,4 @@
 ---
-icon: lucide/lock
 authors: Daniel Bazo Correa
 description:
     Mecanismos de comunicación y sincronización entre hilos que comparten memoria, desde
@@ -238,7 +237,7 @@ solo mientras el otro quiera entrar y además tenga el turno. Al salir, baja su 
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     contador = 2000000 (esperado 2000000)
     ```
 
@@ -404,7 +403,7 @@ demás, y el posprotocolo es `sem_post()`, que lo abre de nuevo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     contador = 3000000
     ```
 
@@ -463,7 +462,7 @@ aviso no se pierde.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     resultado = 500500
     ```
 
@@ -557,7 +556,7 @@ semáforos:
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     suma consumida = 499500
     ```
 
@@ -658,7 +657,7 @@ concurrencia. Un semáforo general `sillas` inicializado a $N - 1$ implementa es
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     comidas totales = 50000
     ```
 
@@ -775,7 +774,7 @@ procesos.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     visitantes = 7000000
     ```
 
@@ -1034,7 +1033,7 @@ los consumidores, y `sacar()` es simétrica.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     total consumido = 25005000
     ```
 
@@ -1176,7 +1175,7 @@ desplaza, porque ahora son los lectores los que pueden sufrir inanición.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     escrituras = 60000, lecturas inconsistentes = 0
     ```
 

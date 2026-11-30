@@ -1,5 +1,4 @@
 ---
-icon: lucide/binary
 authors: Daniel Bazo Correa
 description:
     Pilas, colas, listas enlazadas, listas doblemente enlazadas, árboles binarios de
@@ -185,7 +184,7 @@ constante amortizado.
     print(f"Tamaño tras extraer: {pila.size()}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Cima: 3
     Extraído: 3
     Tamaño tras extraer: 2
@@ -327,7 +326,7 @@ el recorrido en anchura de un grafo.
     print(f"Tamaño tras eliminar: {cola.size()}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Frente: 1
     Eliminado: 1
     Tamaño tras eliminar: 2
@@ -497,7 +496,7 @@ memoria y el procesador no puede aprovechar la lectura de bloques contiguos.
     print(f"Contenido tras eliminar: {lista.recorrido()}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Contenido: [1, 2, 3]
     Eliminado: 1
     Contenido tras eliminar: [2, 3]
@@ -672,7 +671,7 @@ elementos según su uso reciente.
     print(f"Vacía: {lista_doble.esta_vacia()}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Último: 2
     Primero: 0
     Vacía: False
@@ -927,7 +926,7 @@ orden resultante.
     print(f"Búsqueda del 4: {arbol.buscar(4) is not None}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Inorden: [1, 3, 4, 5, 8]
     Preorden: [5, 3, 1, 4, 8]
     Postorden: [1, 4, 3, 8, 5]
@@ -1035,7 +1034,7 @@ mantener los valores acotados y produce el mismo resultado que aplicarlo al fina
     print(f"socram: {hash_polinomico('socram', 11)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Con N = 10: [0, 0, 0, 0, 0, 0]
     Con N = 11: [10, 9, 8, 7, 6, 5]
     marcos: 4
@@ -1223,7 +1222,7 @@ que exigiría una cubeta en forma de lista se desarrollan en C++ en el capítulo
     print(f"Factor de carga: {tabla.factor_carga()}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Cubeta 5: [(5, 'a'), (15, 'c')]
     Clave nueva: False
     Consulta 22: d
@@ -1402,7 +1401,7 @@ nodos dispersos.
     print(f"Casilla 4 reutilizada: {tabla.casillas[4]}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Casillas 3 a 5: [(3, 'valor3'), (11, 'valor11'), (19, 'valor19')]
     Buscar 19 tras eliminar 11: valor19
     Casilla 4 reutilizada: (27, 'valor27')
@@ -1549,7 +1548,7 @@ pila basada en _array_ dinámico.
     print(f"Consulta 105: {tabla.consultar(105)}")
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Redispersión al insertar 103: 9 cubetas
     Redispersión al insertar 106: 19 cubetas
     Factor de carga final: 0.63

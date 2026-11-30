@@ -1,5 +1,4 @@
 ---
-icon: lucide/code-xml
 authors: Daniel Bazo Correa
 description:
     Núcleo del lenguaje C++17, desde la estructura de un programa y la compilación con
@@ -105,7 +104,7 @@ caracteres que no se pueden escribir directamente.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Hola, mundo
     Primera línea
     Segunda línea
@@ -168,7 +167,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 programa.cpp: In function ‘int main()’:
 programa.cpp:7:5: error: expected ‘,’ or ‘;’ before ‘cout’
     7 |     cout << x << endl;
@@ -236,7 +235,7 @@ permite comprobarlos en cada plataforma.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     char: 1
     bool: 1
     short: 2
@@ -300,7 +299,7 @@ y `1.222e-3` a $1{,}222 \cdot 10^{-3}$.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     25 0 1.75 D 1
     59.97 3000 0.001222
     ```
@@ -354,7 +353,7 @@ y `'a' + k` obtiene la letra de índice `k`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     100000000
     -7936
     3
@@ -399,7 +398,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 programa.cpp: In function ‘int main()’:
 programa.cpp:7:8: error: assignment of read-only variable ‘pi’
     7 |     pi = 3.0;
@@ -458,7 +457,7 @@ El formato de los números se controla con manipuladores de `<iomanip>` y de
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Precio y unidades: Total: 59.97 euros
          19.99     3
     ```
@@ -513,7 +512,7 @@ lectura ha fallado o la entrada ha terminado.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Número: Entrada no numérica, valor leído: 0
     Otro número: Leído: 42
     ```
@@ -550,7 +549,7 @@ una numérica.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Edad: Nombre: Edad=25 nombre=[]
     ```
 
@@ -630,7 +629,7 @@ expresión.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     3
     -3 -1 1
     5 6
@@ -721,7 +720,7 @@ llaves, incluso con una sola sentencia, porque evitan errores al añadir código
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Nota final: 7.95 -> notable
     ```
 
@@ -790,7 +789,7 @@ contempla.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Mes y año: Días: 29
     ```
 
@@ -869,7 +868,7 @@ como la suma o el producto.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     15 15 15
     1 3 5 7
     ```
@@ -913,7 +912,7 @@ debe contarse ni sumarse. Combinar la lectura con la condición, como en
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Valores terminados en 0: Media de 3 valores: 6
     ```
 
@@ -947,7 +946,7 @@ completo en cada vuelta del externo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
        1   2   3   4
        2   4   6   8
        3   6   9  12
@@ -999,7 +998,7 @@ que compara antes de decrementar.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     3 2 1 0
     3 2 1 0
     ```

@@ -1,5 +1,4 @@
 ---
-icon: lucide/braces
 authors: Daniel Bazo Correa
 description:
     Funciones, recursión, arrays, std::vector, cadenas de caracteres, estructuras,
@@ -82,7 +81,7 @@ indeterminado en las demás.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     2 3 5 7 11 13 17 19 23 29
     ```
 
@@ -145,7 +144,7 @@ que la función los modifique por error.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Tras incrementar_copia: 10
     Tras incrementar_referencia: 11
     a = -4, b = 9
@@ -194,7 +193,7 @@ que la función los modifique por error.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     17 = 5 * 3 + 2
     División por cero
     23 = 4 * 5 + 3
@@ -246,7 +245,7 @@ mismo código para `int`, `double` o `char`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     7 2.5
     8 2.5 z
     ```
@@ -308,7 +307,7 @@ poder multiplicar.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     5! = 120
     20! = 2432902008176640000
     mcd(84, 36) = 12
@@ -385,7 +384,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Suma: 15 media: 3
     Máximo 5 en la posición 4
     9 16 4 1 25
@@ -422,7 +421,7 @@ ejemplos del capítulo emplean `std::array`, salvo cuando se indica.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     programa.cpp: In function ‘int main()’:
     programa.cpp:8:9: warning: ISO C++ forbids variable length array ‘datos’ [-Wvla]
         8 |     int datos[n];
@@ -479,7 +478,7 @@ conserva su tamaño. El capítulo de [memoria](section_5_memory.md) explica el m
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     15 21
     5
     ```
@@ -534,7 +533,7 @@ tamaño variable es un `vector<vector<T>>`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     4 valores, media 3.75
     2x3, m[1][2] = 7
     ```
@@ -582,7 +581,7 @@ contadores.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Dígitos: 0:1 1:2 2:2 3:2 4:1 5:1 6:0 7:1 8:0 9:1
     ```
 
@@ -627,7 +626,7 @@ desplaza a la derecha los mayores para abrirle hueco.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     1 2 2 5 7 9
     ```
 
@@ -682,7 +681,7 @@ de [algoritmos](../../04_software_engineering/section_2_algorithms.md).
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Dato 23: 5
     Dato 7: -1
     ```
@@ -768,7 +767,7 @@ las dimensiones se conocen solo al ejecutar, se usa `vector<vector<T>>` en lugar
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
       1  2  3
       4  5  6
       7  8  9
@@ -873,7 +872,7 @@ biblioteca `<cstring>` ofrece las operaciones.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     5 4
     30 6
     Daniel Bazo
@@ -958,7 +957,7 @@ con `length()` y `size()`, la búsqueda con `find` y la extracción con
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     18 caracteres, inicial D
     Bazo empieza en 7: Bazo
     7
@@ -1027,7 +1026,7 @@ sus caracteres y se acercan hasta cruzarse.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Anita lava la tina: sí
     Dabale arroz a la zorra el abad: sí
     Hola mundo: no
@@ -1096,7 +1095,7 @@ lectura.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Ana (1800 euros) vive en Calle Mayor 3, Málaga
     Ana (1980 euros) vive en Calle Mayor 3, Málaga
     ```
@@ -1139,7 +1138,7 @@ cuando el primer argumento debe colocarse antes que el segundo.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Brisa 9.9
     Aurora 12.5
     Cima 15
@@ -1234,7 +1233,7 @@ operaciones habituales son insertar, buscar por clave y borrar.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     11010
     Borrado de 111A: 1
     333C 800
@@ -1317,7 +1316,7 @@ convierte de forma explícita con `static_cast<int>`.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     viernes: laborable
     sábado: festivo
     domingo: festivo
@@ -1375,7 +1374,7 @@ a $\pi / 4$.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     pi aproximado: 3.14216
     4 4 4 6 2
     ```

@@ -1,5 +1,4 @@
 ---
-icon: lucide/file-text
 authors: Daniel Bazo Correa
 description:
     Lectura y escritura de archivos de texto y binarios con los flujos de C++, los
@@ -142,7 +141,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 numeros.txt: 10 20 30 40 50
 ok = true
 no_existe.txt: ok = false
@@ -211,7 +210,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 tras leer 7: good=1 eof=0 fail=0 bad=0
 tras leer 8: good=1 eof=0 fail=0 bad=0
 tercer intento: good=0 eof=1 fail=1 bad=0
@@ -309,7 +308,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 true false
 [primera]
 [segunda con espacios]
@@ -384,7 +383,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 | tornillo      0.50
 | tuerca       12.26
 | fin de tabla
@@ -458,7 +457,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 111 | 1234.56 | Ana Gil
 222 | 2.5 | Luis Mora Ruiz
 ```
@@ -526,7 +525,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 notas: 1, leídas 2, segunda nota 6
 roto: 0
 ```
@@ -620,7 +619,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 sizeof(Registro) = 48
 222 102.5 Luis Mora
 registro 7 existe: 0
@@ -791,7 +790,7 @@ g++ -o main main.o racional.o
 ./main
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 -1/3
 3/0
 ```
@@ -877,7 +876,7 @@ int main() {
 }
 ```
 
-```plaintext title="Expected output"
+```plaintext linenums="1" title="Expected output"
 Marta 20 3
 ```
 

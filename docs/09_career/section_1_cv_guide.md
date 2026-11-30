@@ -1,15 +1,14 @@
 ---
-icon: lucide/briefcase
 authors: Daniel Bazo Correa
 description:
     Guía para la búsqueda de empleo en tecnología, cubriendo el currículum, la carta de
     presentación, LinkedIn, la entrevista y la negociación salarial.
-title: Estrategias de empleo
+title: Empleo
 ---
 
-Este capítulo reúne estrategias prácticas para la búsqueda de empleo en el sector
-tecnológico, cubriendo la elaboración del currículum, la optimización de la presencia
-profesional en LinkedIn, la preparación de entrevistas y la negociación salarial.
+Más allá de las competencias técnicas, conseguir un empleo en el sector depende de cómo
+se comunican y se demuestran. Este capítulo reúne estrategias prácticas para afrontar
+esa búsqueda.
 
 ## Bibliografía
 

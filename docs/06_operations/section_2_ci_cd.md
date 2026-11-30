@@ -1,5 +1,4 @@
 ---
-icon: lucide/refresh-cw
 authors: Daniel Bazo Correa
 description:
     Prácticas de integración y despliegue continuos, con la definición de pipelines en
@@ -7,9 +6,9 @@ description:
 title: CI/CD
 ---
 
-Este capítulo aborda las prácticas de integración y despliegue continuos, el papel que
-desempeñan dentro del ciclo de desarrollo y la definición de _pipelines_ en las dos
-plataformas más extendidas, GitHub Actions y GitLab CI/CD.
+La integración y el despliegue continuos automatizan la construcción, la comprobación y
+la entrega del software cada vez que cambia el código. Con ello se reducen los errores y
+se acorta el tiempo entre una modificación y su puesta en producción.
 
 ## Bibliografía
 
@@ -22,9 +21,10 @@ La **integración continua** (_Continuous Integration_, CI) consiste en incorpor
 cambios en la rama principal con la mayor frecuencia posible, acompañando cada
 incorporación de procesos automáticos de construcción y de pruebas. El **despliegue
 continuo** (_Continuous Deployment_, CD) extiende esa automatización hasta la
-publicación del software en producción o en entornos equivalentes. Ambas prácticas
-persiguen el mismo objetivo: detectar los errores lo antes posible y reducir el coste de
-cada entrega.
+publicación del software en producción o en entornos equivalentes. Cuando esa
+publicación exige una aprobación manual, se habla de entrega continua (_Continuous
+Delivery_). Ambas prácticas persiguen el mismo objetivo: detectar los errores lo antes
+posible y reducir el coste de cada entrega.
 
 Una implementación madura combina _commits_ frecuentes, pruebas automatizadas y revisión
 de código mediante _pull requests_. A ello se añaden técnicas como las **_feature
@@ -88,9 +88,8 @@ Los _workflows_ se declaran en archivos `.yml` ubicados en el directorio
 
 ### Elementos de un _workflow_
 
-El campo `name` asigna un nombre descriptivo al _workflow_. Aunque es opcional, resulta
-recomendable para facilitar su identificación en la interfaz de GitHub y su
-reutilización desde otros _workflows_:
+El campo `name` asigna un nombre descriptivo al _workflow_. Aunque es opcional, conviene
+indicarlo para identificar el _workflow_ en la interfaz de GitHub:
 
 ```yaml linenums="1"
 name: Nombre del Workflow
@@ -111,12 +110,12 @@ _jobs_ del _workflow_.
     name: Nombre del Workflow
 
     on:
-      push:
-        branches: ["main"]
-      workflow_call:
+        push:
+            branches: ["main"]
+        workflow_call:
 
     permissions:
-      contents: write
+        contents: write
     ```
 
     El evento `workflow_call` habilita la invocación de este _workflow_ desde otro, lo
@@ -131,22 +130,22 @@ definición para limitar el alcance de los privilegios concedidos.
     name: Nombre del Workflow
 
     on:
-      push:
-        branches: ["main"]
-      workflow_call:
+        push:
+            branches: ["main"]
+        workflow_call:
 
     jobs:
-      build-mkdocs:
-        name: Build MkDocs Wiki
-        runs-on: ubuntu-latest
-        needs: setup-lint-test
+        build-mkdocs:
+            name: Build MkDocs Wiki
+            runs-on: ubuntu-latest
+            needs: setup-lint-test
 
-        permissions:
-          contents: write
+            permissions:
+                contents: write
 
-        steps:
-          - name: Checkout repository
-            uses: actions/checkout@v4
+            steps:
+                - name: Checkout repository
+                  uses: actions/checkout@v4
     ```
 
     El _job_ `build-mkdocs` recibe permiso de escritura sobre el contenido del
@@ -163,18 +162,16 @@ con Linux, macOS y Windows entre las opciones disponibles.
 
     ```yaml linenums="1"
     jobs:
-      nombre-del-job:
-        runs-on: ubuntu-latest
+        nombre-del-job:
+            runs-on: ubuntu-latest
     ```
 
     La etiqueta `ubuntu-latest` designa la última versión estable de Ubuntu disponible
     entre los _runners_ alojados por GitHub.
 
-!!! note "_Runners_ disponibles"
-
-    El catálogo completo de _runners_ alojados por GitHub, con sus sistemas operativos y
-    sus recursos asignados, se detalla en la [documentación
-    oficial](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners).
+El catálogo completo de _runners_ alojados por GitHub, con sus sistemas operativos y sus
+recursos asignados, se detalla en la
+[documentación oficial](https://docs.github.com/en/actions/using-github-hosted-runners/using-github-hosted-runners/about-github-hosted-runners).
 
 Dentro de los _steps_ es posible integrar acciones predefinidas, disponibles en el
 [repositorio oficial de acciones](https://github.com/actions) y en el
@@ -192,21 +189,21 @@ para las tareas posteriores.
     name: Workflow básico
 
     on:
-      push:
-        branches: ["main"]
-      pull_request:
-        branches: ["main"]
+        push:
+            branches: ["main"]
+        pull_request:
+            branches: ["main"]
 
     permissions:
-      contents: read
+        contents: read
 
     jobs:
-      build:
-        runs-on: ubuntu-latest
+        build:
+            runs-on: ubuntu-latest
 
-        steps:
-          - name: Checkout repository
-            uses: actions/checkout@v4
+            steps:
+                - name: Checkout repository
+                  uses: actions/checkout@v4
     ```
 
     La ejecución se dispara ante un `push` o un `pull_request` sobre la rama `main`, y
@@ -228,35 +225,35 @@ Flake8.
     name: Verificación con Flake8
 
     on:
-      push:
-        branches: ["main"]
-      pull_request:
-        branches: ["main"]
+        push:
+            branches: ["main"]
+        pull_request:
+            branches: ["main"]
 
     permissions:
-      contents: read
+        contents: read
 
     jobs:
-      build:
-        runs-on: ubuntu-latest
+        build:
+            runs-on: ubuntu-latest
 
-        steps:
-          - name: Checkout repository
-            uses: actions/checkout@v4
+            steps:
+                - name: Checkout repository
+                  uses: actions/checkout@v4
 
-          - name: Instalar Python
-            uses: actions/setup-python@v5
-            with:
-              python-version: "3.10"
+                - name: Instalar Python
+                  uses: actions/setup-python@v5
+                  with:
+                      python-version: "3.13"
 
-          - name: Instalar Poetry
-            uses: snok/install-poetry@v1
+                - name: Instalar Poetry
+                  uses: snok/install-poetry@v1
 
-          - name: Instalar dependencias con Poetry
-            run: poetry install
+                - name: Instalar dependencias con Poetry
+                  run: poetry install
 
-          - name: Verificar código con Flake8
-            run: poetry run flake8 src/
+                - name: Verificar código con Flake8
+                  run: poetry run flake8 src/
     ```
 
     Cada _step_ se apoya en el anterior: primero se descarga el código, después se
@@ -273,42 +270,42 @@ han cambiado.
     name: Workflow con caché
 
     on:
-      push:
-        branches: ["main"]
-      pull_request:
-        branches: ["main"]
+        push:
+            branches: ["main"]
+        pull_request:
+            branches: ["main"]
 
     permissions:
-      contents: read
+        contents: read
 
     jobs:
-      build:
-        runs-on: ubuntu-latest
+        build:
+            runs-on: ubuntu-latest
 
-        steps:
-          - name: Checkout repository
-            uses: actions/checkout@v4
+            steps:
+                - name: Checkout repository
+                  uses: actions/checkout@v4
 
-          - name: Instalar Python
-            uses: actions/setup-python@v5
-            with:
-              python-version: "3.10"
+                - name: Instalar Python
+                  uses: actions/setup-python@v5
+                  with:
+                      python-version: "3.13"
 
-          - name: Instalar Poetry
-            uses: snok/install-poetry@v1
-            with:
-              virtualenvs-in-project: true
+                - name: Instalar Poetry
+                  uses: snok/install-poetry@v1
+                  with:
+                      virtualenvs-in-project: true
 
-          - name: Cargar caché de dependencias
-            uses: actions/cache@v4
-            id: cached-poetry-dependencies
-            with:
-              path: .venv
-              key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
+                - name: Cargar caché de dependencias
+                  uses: actions/cache@v4
+                  id: cached-poetry-dependencies
+                  with:
+                      path: .venv
+                      key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
 
-          - name: Instalar dependencias con Poetry
-            if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-            run: poetry install
+                - name: Instalar dependencias con Poetry
+                  if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+                  run: poetry install
     ```
 
     La opción `virtualenvs-in-project` sitúa el entorno virtual en el directorio `.venv`
@@ -343,23 +340,22 @@ lugar. La estructura del proyecto refleja esta separación:
 ```
 
 Cada acción personalizada reside en su propio directorio y se declara en un archivo que
-debe llamarse `action.yml`. El tipo `composite` indica que la acción agrupa una
-secuencia de _steps_ reutilizables:
+debe llamarse `action.yml`, con un nombre y una descripción. El tipo `composite` indica
+que la acción agrupa una secuencia de _steps_ reutilizables, y cada _step_ que ejecuta
+un comando con `run` debe declarar además el intérprete con `shell`:
 
 ```yaml linenums="1"
 name: Build Application
+description: Prepara Python y las dependencias del proyecto con Poetry.
 
 runs:
     using: composite
 
     steps:
-        - name: Checkout repository
-          uses: actions/checkout@v4
-
-        - name: Set up Python
+        - name: Instalar Python
           uses: actions/setup-python@v5
           with:
-              python-version: "3.10.7"
+              python-version: "3.13"
 
         - name: Instalar Poetry
           uses: snok/install-poetry@v1
@@ -375,21 +371,23 @@ runs:
 
         - name: Instalar dependencias con Poetry
           if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+          shell: bash
           run: poetry install
 ```
 
 Los _workflows_ invocan después esta acción con
-`uses: ./.github/actions/build-application` en lugar de repetir sus _steps_. Este
-enfoque divide la complejidad del _pipeline_, facilita la incorporación de nuevas
-funcionalidades sin modificar los _workflows_ principales y mantiene una única
-definición de cada tarea compartida.
+`uses: ./.github/actions/build-application` en lugar de repetir sus _steps_. Como la
+acción reside en el repositorio, el _workflow_ debe descargar antes el código con
+`actions/checkout`. Este enfoque divide la complejidad del _pipeline_, facilita la
+incorporación de nuevas funcionalidades sin modificar los _workflows_ principales y
+mantiene una única definición de cada tarea compartida.
 
 ### Matrices de estrategia
 
 Las matrices de estrategia ejecutan un mismo _job_ en múltiples combinaciones de
-entornos, lo que resulta especialmente útil para validar el software en distintos
-sistemas operativos, versiones o configuraciones. El bloque `matrix` declara las
-dimensiones de la combinación y el bloque `exclude` descarta los casos que no interesan:
+entornos, lo que es especialmente útil para validar el software en distintos sistemas
+operativos, versiones o configuraciones. El bloque `matrix` declara las dimensiones de
+la combinación y el bloque `exclude` descarta los casos que no interesan:
 
 ```yaml linenums="1"
 name: Workflow
@@ -469,24 +467,24 @@ todos los _jobs_.
 
     ```yaml linenums="1"
     workflow:
-      rules:
-        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-        - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
-          when: never
-        - if: $CI_COMMIT_BRANCH == "develop"
+        rules:
+            - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+            - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+              when: never
+            - if: $CI_COMMIT_BRANCH == "develop"
 
     stages:
-      - lint
-      - test
-      - deploy
+        - lint
+        - test
+        - deploy
 
     variables:
-      PATH_SRC: src
-      PATH_TESTS: tests
-      GIT_STRATEGY: fetch
-      GIT_DEPTH: 1
+        PATH_SRC: src
+        PATH_TESTS: tests
+        GIT_STRATEGY: fetch
+        GIT_DEPTH: 1
 
-    image: ghcr.io/astral-sh/uv:python3.11-bookworm
+    image: ghcr.io/astral-sh/uv:python3.13-bookworm
     ```
 
     Las reglas ejecutan el _pipeline_ en los eventos de _merge request_ y en los
@@ -497,14 +495,14 @@ todos los _jobs_.
 
 !!! note "Imagen por defecto"
 
-    Cuando no se especifica ninguna imagen, GitLab recurre a una por defecto, por lo que
-    conviene declararla de forma explícita para garantizar la reproducibilidad del
-    entorno. Las imágenes se obtienen de Docker Hub o de otros registros de contenedores
-    y, como se indica en el capítulo de
-    [contenedores](section_1_containers.md), resulta preferible fijar una versión
-    concreta en lugar de recurrir a etiquetas como `latest`. La directiva `image`
-    declarada a nivel global se aplica a todos los _jobs_, y para que uno concreto
-    utilice otra imagen basta con redefinirla en su interior.
+    Cuando no se especifica ninguna imagen, el _runner_ recurre a la que tenga
+    configurada por defecto, por lo que conviene declararla de forma explícita para
+    garantizar la reproducibilidad del entorno. Las imágenes se obtienen de Docker Hub o
+    de otros _registries_ y, como se indica en el capítulo de
+    [contenedores](section_1_containers.md), conviene fijar una versión concreta en
+    lugar de recurrir a etiquetas como `latest`. La directiva `image` declarada a nivel
+    global se aplica a todos los _jobs_, y para que uno concreto utilice otra imagen
+    basta con redefinirla en su interior.
 
 !!! warning "Asignación implícita de _stage_"
 
@@ -526,32 +524,32 @@ _pipeline_.
 
     ```yaml linenums="1"
     quality_check:
-      stage: lint
-      before_script:
-        - uv sync --only-group pipeline
-      script:
-        - uv run ruff format --check ${PATH_SRC}
-        - uv run ruff check ${PATH_SRC}
-        - uv run mypy ${PATH_SRC}
+        stage: lint
+        before_script:
+            - uv sync --only-group pipeline
+        script:
+            - uv run ruff format --check ${PATH_SRC}
+            - uv run ruff check ${PATH_SRC}
+            - uv run mypy ${PATH_SRC}
 
     unit_tests:
-      stage: test
-      needs:
-        - quality_check
-      before_script:
-        - |
-          if [ ! -d "${PATH_TESTS}" ]; then
-            echo "${PATH_TESTS} no disponible. Omitiendo job..."
-            exit 0
-          fi
-        - uv sync --all-extras
-      script:
-        - uv run pytest ${PATH_TESTS} --maxfail=1 --durations=0
-          --cov=${PATH_SRC} --cov-report=xml:coverage.xml
-      artifacts:
-        paths:
-          - coverage.xml
-        expire_in: 1 hour
+        stage: test
+        needs:
+            - quality_check
+        before_script:
+            - |
+                if [ ! -d "${PATH_TESTS}" ]; then
+                  echo "${PATH_TESTS} no disponible. Omitiendo job..."
+                  exit 0
+                fi
+            - uv sync --all-extras
+        script:
+            - uv run pytest ${PATH_TESTS} --maxfail=1 --durations=0 --cov=${PATH_SRC}
+              --cov-report=xml:coverage.xml
+        artifacts:
+            paths:
+                - coverage.xml
+            expire_in: 1 hour
     ```
 
     El _job_ `unit_tests` solo se ejecuta tras la finalización correcta de
@@ -561,16 +559,15 @@ _pipeline_.
 
 Además de las variables declaradas en el archivo `.gitlab-ci.yml`, GitLab permite
 definir variables de CI/CD desde los ajustes del repositorio, en la sección
-`Settings > CI/CD > Variables`. Esta vía resulta indicada para almacenar valores
-sensibles como _tokens_ de acceso, credenciales o direcciones de correo que no deben
-figurar en el código fuente. Estas variables quedan disponibles de forma automática en
-todos los _pipelines_ del repositorio y se referencian igual que las variables globales
-del archivo YAML.
+`Settings > CI/CD > Variables`. Esta vía es la adecuada para almacenar valores
+sensibles, como _tokens_ de acceso o credenciales, que no deben figurar en el código
+fuente. Estas variables quedan disponibles de forma automática en todos los _pipelines_
+del repositorio y se referencian igual que las variables globales del archivo YAML.
 
 ### Opciones de control de _jobs_
 
 GitLab dispone de varias directivas para ajustar el comportamiento de un _job_. La
-directiva `when: manual` exige una activación manual desde la interfaz, lo que resulta
+directiva `when: manual` exige una activación manual desde la interfaz, lo que es
 adecuado para los despliegues a producción que requieren aprobación. La directiva
 `retry` fija el número de reintentos ante un fallo, con un máximo de dos intentos
 adicionales. Por último, `allow_failure: true` permite que un _job_ falle sin bloquear
@@ -589,14 +586,14 @@ Las propiedades declaradas en el propio _job_ sobrescriben las heredadas.
 
     ```yaml linenums="1"
     .job_template: &anchor
-      image: alpine
-      before_script:
-        - echo "Preparando entorno"
+        image: alpine
+        before_script:
+            - echo "Preparando entorno"
 
     job_1:
-      <<: *anchor
-      script:
-        - echo "Ejecutando job_1"
+        <<: *anchor
+        script:
+            - echo "Ejecutando job_1"
     ```
 
     La plantilla oculta `.job_template` declara la imagen y el _script_ de preparación,
@@ -610,13 +607,13 @@ completos.
 
     ```yaml linenums="1"
     .dependencies: &dependencies
-      - echo "Instalando dependencias"
+        - echo "Instalando dependencias"
 
     job_1:
-      image: alpine
-      before_script: *dependencies
-      script:
-        - echo "Ejecutando job_1"
+        image: alpine
+        before_script: *dependencies
+        script:
+            - echo "Ejecutando job_1"
     ```
 
     En este caso el _anchor_ contiene una lista de comandos que se reutiliza como bloque
@@ -627,36 +624,41 @@ completos.
 Junto a las _anchors_, GitLab proporciona la directiva `extends`, cuyo comportamiento
 difiere en un aspecto importante. Mientras que las _anchors_ sobrescriben las
 propiedades de forma completa, `extends` realiza una fusión profunda de los atributos y
-combina las propiedades del _job_ con las de la plantilla. La diferencia resulta
-relevante al trabajar con estructuras anidadas, ya que `extends` preserva las
-propiedades que no se redefinen en los niveles internos.
+combina las propiedades del _job_ con las de la plantilla. La diferencia importa al
+trabajar con estructuras anidadas, ya que `extends` preserva las propiedades que no se
+redefinen en los niveles internos.
 
 ???+ example "Herencia mediante _extends_"
 
     ```yaml linenums="1"
+    .template:
+        image: alpine
+        script:
+            - echo "Ejecutando desde la plantilla"
+
     nuevo_job:
-      extends: .template
-      stage: production
+        extends: .template
+        stage: deploy
     ```
 
-    El _job_ `nuevo_job` hereda todas las propiedades de la plantilla `.template` y
-    redefine únicamente el _stage_ en el que se ejecuta.
+    El _job_ `nuevo_job` hereda la imagen y el _script_ de la plantilla `.template` y
+    define únicamente el _stage_ en el que se ejecuta.
 
 ### Modularización de la configuración
 
-A medida que un proyecto crece resulta recomendable dividir el archivo `.gitlab-ci.yml`
-en varios archivos para mejorar la organización y el mantenimiento. La directiva
-`include` importa configuraciones desde distintas fuentes. Los archivos locales se
-referencian desde la raíz del repositorio, mientras que los remotos deben ser accesibles
-públicamente, salvo que pertenezcan a la misma instancia o grupo de GitLab, caso en el
-que pueden ser privados.
+A medida que un proyecto crece conviene dividir el archivo `.gitlab-ci.yml` en varios
+archivos para mejorar la organización y el mantenimiento. La directiva `include` importa
+configuraciones desde distintas fuentes. Los archivos locales se referencian desde la
+raíz del repositorio y los remotos, mediante una URL, deben ser accesibles públicamente.
+Para incluir archivos de otro proyecto de la misma instancia de GitLab, incluso privado,
+se emplea la clave `project`.
 
 ???+ example "Inclusión de archivos locales y remotos"
 
     ```yaml linenums="1"
     include:
-      - local: "ci/build.yml"
-      - remote: "https://gitlab.com/grupo/proyecto/-/raw/main/ci/shared.yml"
+        - local: "ci/build.yml"
+        - remote: "https://gitlab.com/grupo/proyecto/-/raw/main/ci/shared.yml"
     ```
 
     La clave `local` importa un archivo del propio repositorio y la clave `remote` toma
@@ -675,9 +677,9 @@ correspondiente.
 
     ```yaml linenums="1"
     include:
-      - component: gitlab.com/grupo/componente@version
-        inputs:
-          stage: build
+        - component: gitlab.com/grupo/proyecto/nombre_componente@1.0.0
+          inputs:
+              stage: build
     ```
 
     La referencia incluye la versión del componente, lo que fija su comportamiento, y el
@@ -694,22 +696,23 @@ GitLab.
 ### Gestión de artefactos y caché
 
 La directiva `dependencies: []` evita que un _job_ descargue los artefactos de los
-_jobs_ anteriores, lo que reduce su tiempo de ejecución cuando esos artefactos no
-resultan necesarios.
+_jobs_ anteriores, lo que reduce su tiempo de ejecución cuando no se necesitan.
 
-Para la caché de dependencias existen dos estrategias principales. La primera consiste
-en dirigir los _jobs_ a un mismo _runner_ mediante _tags_, de modo que la caché persista
-localmente. La segunda emplea un sistema de caché distribuido al que pueden acceder
-varios _runners_. Conviene recordar que, con el Docker _executor_, cada _job_ se ejecuta
-en un contenedor efímero que se destruye al finalizar, por lo que la caché debe
-almacenarse fuera del contenedor.
+La caché de dependencias se declara con la directiva `cache`, que indica una clave y las
+rutas que se conservan entre ejecuciones, y para almacenarla existen dos estrategias
+principales. La primera consiste en dirigir los _jobs_ a un mismo _runner_ mediante
+_tags_, de modo que la caché persista localmente. La segunda emplea un sistema de caché
+distribuido al que pueden acceder varios _runners_. Conviene recordar que, con el Docker
+_executor_, cada _job_ se ejecuta en un contenedor efímero que se destruye al finalizar,
+por lo que la caché debe almacenarse fuera del contenedor.
 
 !!! note "Docker-in-Docker"
 
     El Docker _executor_ admite además el modo Docker-in-Docker (DinD) mediante imágenes
     específicas como `docker:dind`, que habilita la ejecución de comandos de Docker
-    dentro de los propios _jobs_. Esta capacidad resulta útil para construir, etiquetar
-    y publicar imágenes de contenedores directamente desde el _pipeline_.
+    dentro de los propios _jobs_. Esta capacidad permite construir, etiquetar y publicar
+    imágenes de contenedores directamente desde el _pipeline_, aunque exige ejecutar el
+    _runner_ en modo privilegiado.
 
 !!! note "Submódulos y permisos"
 
@@ -724,20 +727,21 @@ otro y el _stage_ `.post` después de todos. Para que el _pipeline_ se cree corr
 debe existir al menos un _job_ en un _stage_ regular, además de los declarados en `.pre`
 o en `.post`.
 
-Algunas imágenes de contenedor, como la de AWS CLI, definen un _entrypoint_
-personalizado que interfiere con la ejecución de los comandos del _job_. El _stage_
-`.pre` es el lugar natural para preparar el entorno en estos casos.
+El _stage_ `.pre` es el lugar natural para comprobar o preparar el entorno antes del
+resto del _pipeline_. Algunas imágenes de contenedor, como la de AWS CLI, definen un
+_entrypoint_ personalizado que interfiere con la ejecución de los comandos del _job_ y
+debe anularse al declarar la imagen.
 
 ???+ example "Preparación del entorno en el _stage_ `.pre`"
 
     ```yaml linenums="1"
     preparar_entorno:
-      stage: .pre
-      image:
-        name: amazon/aws-cli
-        entrypoint: [""]
-      script:
-        - aws --version
+        stage: .pre
+        image:
+            name: amazon/aws-cli
+            entrypoint: [""]
+        script:
+            - aws --version
     ```
 
     La sobrescritura del _entrypoint_ con un valor vacío devuelve el control al bloque
@@ -747,4 +751,4 @@ Los _pipelines_ descritos automatizan la validación y la publicación de los ar
 de un proyecto, aunque su ejecución se limita al entorno efímero que proporciona el
 _runner_. La gestión de esos artefactos una vez desplegados, repartidos entre varias
 máquinas y con requisitos de escalado y resiliencia, se aborda en el capítulo de
-[orquestación](section_3_orchestrators.md).
+orquestación.

@@ -47,14 +47,16 @@ otras.
 ### Estructura de una regla
 
 Una regla define el proceso de construcción de un objetivo (_target_) a partir de sus
-prerrequisitos. La estructura básica es la siguiente:
+prerrequisitos. La estructura básica es la siguiente.
 
-```makefile linenums="1"
-targets: prerequisites
-	comando
-	comando
-	comando
-```
+!!! note "Sintaxis"
+
+    ```makefile title="Makefile" linenums="1"
+    targets: prerequisites
+    	comando
+    	comando
+    	comando
+    ```
 
 El campo _targets_ contiene los nombres de los archivos o tareas que se generarán,
 separados por espacios, aunque habitualmente se define un único _target_ por regla. Los
@@ -65,32 +67,55 @@ de tabulación, nunca con espacios.
 
 ???+ example "Regla sin prerrequisitos"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     setup:
-    	@echo "Installing dependencies..."
-    	@uv sync --all-groups
-    	@uv run pre-commit install
-    	@echo "✅ Dependencies installed."
+    	echo "Installing dependencies..."
+    	@echo "Dependencies installed."
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    echo "Installing dependencies..."
+    Installing dependencies...
+    Dependencies installed.
     ```
 
     En este ejemplo, `setup` es el _target_ que representa la tarea a realizar. Al no
     generar ningún archivo con ese nombre, la tarea se ejecuta siempre que se invoca,
-    tal como se detalla en la directiva `.PHONY`. Los comandos precedidos por `@` se
-    ejecutan sin mostrar la línea del comando en la salida, de modo que únicamente
-    aparece su resultado.
-
-    Al ejecutar `make setup`, Make procesa los comandos de forma secuencial y, en este
-    caso, sincroniza las dependencias con uv e instala los _hooks_ de `pre-commit`.
+    tal como se detalla en la directiva `.PHONY`. Make procesa los comandos de forma
+    secuencial. Los precedidos por `@` se ejecutan sin mostrar la línea del comando en
+    la salida, de modo que el primero aparece escrito antes de su resultado y el segundo
+    muestra únicamente su resultado.
 
 ???+ example "Regla con prerrequisitos"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
+    setup:
+    	@echo "setup"
+
+    clean:
+    	@echo "clean"
+
+    lint:
+    	@echo "lint"
+
+    test:
+    	@echo "test"
+
     pipeline: setup clean lint test
-    	@echo "✅ Pipeline complete."
+    	@echo "pipeline"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    setup
+    clean
+    lint
+    test
+    pipeline
     ```
 
     En este caso, `pipeline` depende de varios _targets_ previos. Make ejecuta cada
-    prerrequisito en orden antes de ejecutar el comando propio del _target_.
+    prerrequisito en el orden en que se declaran antes de ejecutar el comando propio del
+    _target_.
 
 ### Comentarios
 
@@ -99,10 +124,14 @@ archivo y sirven para documentar el propósito de las reglas o de los comandos.
 
 ???+ example "Comentarios en un _Makefile_"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     # Esta regla instala las dependencias del proyecto
     setup:
-    	@uv sync --all-groups
+    	@echo "Instalando dependencias..."
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Instalando dependencias...
     ```
 
 ### Variables
@@ -112,13 +141,15 @@ personalización de comandos y rutas sin necesidad de repetir información.
 
 ???+ example "Definir variables"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     PATH_TESTS ?= tests
 
     test:
-    	@echo "Running tests..."
-    	@uv run pytest $(PATH_TESTS) --maxfail=1 --durations=0
-    	@echo "✅ Tests complete."
+    	@echo "Ejecutando pruebas en $(PATH_TESTS)"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Ejecutando pruebas en tests
     ```
 
     La sintaxis `?=` asigna un valor por defecto a la variable, lo que permite
@@ -127,8 +158,12 @@ personalización de comandos y rutas sin necesidad de repetir información.
     con indicar otro valor en la llamada para ejecutar la batería sobre un directorio
     diferente:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     make test PATH_TESTS=./tests/unit
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Ejecutando pruebas en ./tests/unit
     ```
 
 #### Variables automáticas
@@ -148,13 +183,24 @@ regla.
 
 ???+ example "Variables automáticas"
 
-    ```makefile linenums="1"
-    output.zip: processed_data/input1.csv processed_data/input2.csv
-    	zip $@ $^
+    ```makefile title="Makefile" linenums="1"
+    resultado.txt: entrada1.txt entrada2.txt
+    	@echo "Target: $@"
+    	@echo "Primer prerrequisito: $<"
+    	@echo "Todos los prerrequisitos: $^"
     ```
 
-    En este caso, `$@` representa el _target_ actual (`output.zip`) y `$^` contiene
-    todos los prerrequisitos (`processed_data/input1.csv processed_data/input2.csv`).
+    Con los archivos `entrada1.txt` y `entrada2.txt` ya creados, `make` produce la
+    salida siguiente.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Target: resultado.txt
+    Primer prerrequisito: entrada1.txt
+    Todos los prerrequisitos: entrada1.txt entrada2.txt
+    ```
+
+    En este caso, `$@` representa el _target_ actual (`resultado.txt`), `$<` el primer
+    prerrequisito y `$^` todos ellos.
 
 #### Variables específicas de objetivo y patrones
 
@@ -164,13 +210,20 @@ resto del proyecto.
 
 ???+ example "Variables por objetivo"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     # Se añade una opción de optimización para la generación de archivos intermedios
     %.txt: PYTHONFLAGS += --optimize
 
     # Regla para procesar archivos .csv y convertirlos en .txt
     %.txt: %.csv
-    	python3 process_data.py $(PYTHONFLAGS) $< $@
+    	@echo "python3 process_data.py $(PYTHONFLAGS) $< $@"
+    ```
+
+    Con un archivo `datos.csv` existente, `make datos.txt` muestra el comando
+    construido.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    python3 process_data.py --optimize datos.csv datos.txt
     ```
 
     El patrón `%.txt: %.csv` indica que cualquier archivo con extensión `.csv` puede
@@ -194,7 +247,7 @@ cadena.
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     $(subst from,to,text)
     ```
 
@@ -203,9 +256,16 @@ cadena.
 
 ???+ example "Sustitución con `subst`"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     SOURCES = file1.cpp file2.cpp file3.cpp
     OBJECTS = $(subst .cpp,.o,$(SOURCES))
+
+    mostrar:
+    	@echo $(OBJECTS)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    file1.o file2.o file3.o
     ```
 
     La función reemplaza `.cpp` por `.o` en la lista de archivos, lo que genera
@@ -218,7 +278,7 @@ para obtener una mayor flexibilidad.
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     $(patsubst pattern,replacement,text)
     ```
 
@@ -229,9 +289,16 @@ para obtener una mayor flexibilidad.
 
 ???+ example "Sustitución de patrones"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     SOURCES = file1.cpp file2.cpp file3.cpp
     OBJECTS = $(patsubst %.cpp,%.o,$(SOURCES))
+
+    mostrar:
+    	@echo $(OBJECTS)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    file1.o file2.o file3.o
     ```
 
     Este ejemplo produce el mismo resultado que `subst`, pero la sintaxis basada en
@@ -246,7 +313,7 @@ Estas funciones permiten filtrar listas de elementos. La función `filter` conse
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     $(filter pattern...,text)
     $(filter-out pattern...,text)
     ```
@@ -256,9 +323,16 @@ Estas funciones permiten filtrar listas de elementos. La función `filter` conse
 
 ???+ example "Filtrado de listas"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     SOURCES = file1.c file2.cpp file3.h
     C_FILES = $(filter %.c,$(SOURCES))
+
+    mostrar:
+    	@echo $(C_FILES)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    file1.c
     ```
 
     La función `filter` selecciona únicamente los archivos con extensión `.c`, lo que
@@ -271,7 +345,7 @@ elemento.
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     $(foreach var,list,text)
     ```
 
@@ -281,9 +355,16 @@ elemento.
 
 ???+ example "Iteración con `foreach`"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     DIRS = dir1 dir2 dir3
     CLEAN_DIRS = $(foreach d,$(DIRS),$(d)/clean)
+
+    mostrar:
+    	@echo $(CLEAN_DIRS)
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    dir1/clean dir2/clean dir3/clean
     ```
 
     Este ejemplo genera la lista `dir1/clean dir2/clean dir3/clean`. Conviene evitar
@@ -297,7 +378,7 @@ resultado.
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     $(if condition,then-part[,else-part])
     ```
 
@@ -307,9 +388,22 @@ resultado.
 
 ???+ example "Condicional con `if`"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     USE_DEBUG = yes
     CFLAGS = $(if $(USE_DEBUG),-g,-O2)
+
+    mostrar:
+    	@echo $(CFLAGS)
+    ```
+
+    Con `make mostrar` se obtiene la opción de depuración. Si la variable se deja vacía
+    en la llamada, con `make mostrar USE_DEBUG=`, se usa la de optimización.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ make mostrar
+    -g
+    $ make mostrar USE_DEBUG=
+    -O2
     ```
 
     Si `USE_DEBUG` tiene un valor no vacío, se asigna `-g` para habilitar la depuración.
@@ -327,8 +421,19 @@ principal, lo que facilita la organización modular de proyectos grandes.
 
 ???+ example "Incluir otros _Makefiles_"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     include config.mk
+
+    mostrar:
+    	@echo "Proyecto: $(PROYECTO)"
+    ```
+
+    ```makefile title="config.mk" linenums="1"
+    PROYECTO = wiki
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Proyecto: wiki
     ```
 
     Make inserta el contenido de `config.mk` en el punto donde aparece la directiva, de
@@ -342,8 +447,18 @@ necesarios cuando no los encuentre en el directorio actual.
 
 ???+ example "Búsqueda con `VPATH`"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     VPATH = src:include
+
+    copia.txt: datos.txt
+    	cp $< $@
+    ```
+
+    Con el archivo `datos.txt` dentro de `src`, Make lo localiza y construye el comando
+    con su ruta completa.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    cp src/datos.txt copia.txt
     ```
 
     Make busca primero en `src` y después en `include` para localizar los archivos
@@ -357,13 +472,22 @@ nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoqu
 
 ???+ example "Objetivos `.PHONY`"
 
-    ```makefile linenums="1"
-    .PHONY: setup clean lint test pipeline all
+    ```makefile title="Makefile" linenums="1"
+    .PHONY: test
+
+    test:
+    	@echo "Ejecutando pruebas"
     ```
 
-    Todos los _targets_ se declaran como objetivos ficticios, ya que representan tareas
-    y no archivos reales. Esto resulta especialmente importante en proyectos donde los
-    nombres de los _targets_ podrían coincidir con directorios existentes, como `test`.
+    ```plaintext title="Salida esperada" linenums="1"
+    Ejecutando pruebas
+    ```
+
+    En el ejemplo existe un archivo llamado `test`. Sin la directiva, Make lo
+    consideraría el resultado del objetivo y respondería `make: 'test' is up to date.`
+    sin ejecutar la receta. Declararlo como objetivo ficticio garantiza que la tarea se
+    ejecute, lo que resulta especialmente importante cuando los nombres de los _targets_
+    coinciden con archivos o directorios existentes, como `test` o `docs`.
 
 #### `.DEFAULT_GOAL`
 
@@ -372,8 +496,19 @@ argumentos.
 
 ???+ example "Objetivo por defecto"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     .DEFAULT_GOAL := pipeline
+
+    setup:
+    	@echo "setup"
+
+    pipeline: setup
+    	@echo "pipeline"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    setup
+    pipeline
     ```
 
     Con esta configuración, ejecutar `make` sin argumentos equivale a ejecutar
@@ -387,16 +522,22 @@ incompletos o corruptos en el sistema.
 
 ???+ example "Eliminación de objetivos incompletos"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     .DELETE_ON_ERROR:
 
     output.csv: input.csv
-    	python3 process_data.py $< $@
+    	echo "datos parciales" > $@ && false
     ```
 
-    Si el _script_ de procesamiento termina con un error después de haber creado
-    `output.csv` de forma parcial, Make elimina el archivo resultante, de modo que la
-    siguiente invocación vuelve a construirlo desde el principio.
+    ```plaintext title="Salida esperada" linenums="1"
+    echo "datos parciales" > output.csv && false
+    make: *** [Makefile:4: output.csv] Error 1
+    make: *** Deleting file 'output.csv'
+    ```
+
+    El comando crea `output.csv` de forma parcial y después falla. Make elimina entonces
+    el archivo resultante, de modo que la siguiente invocación vuelve a construirlo
+    desde el principio.
 
 ### Condicionales
 
@@ -405,7 +546,7 @@ diferentes entornos o configuraciones del proyecto.
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     ifeq (arg1,arg2)
         acción
     else
@@ -419,7 +560,7 @@ diferentes entornos o configuraciones del proyecto.
 
 ???+ example "Condicionales `ifeq` e `ifdef`"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     ifeq ($(USE_DEBUG),yes)
         CFLAGS = -g
     else
@@ -431,6 +572,16 @@ diferentes entornos o configuraciones del proyecto.
     else
         OUTPUT =
     endif
+
+    mostrar:
+    	@echo "CFLAGS=$(CFLAGS) OUTPUT=$(OUTPUT)"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ make mostrar
+    CFLAGS=-O2 OUTPUT=
+    $ make mostrar USE_DEBUG=yes VERBOSE=1
+    CFLAGS=-g OUTPUT=--verbose
     ```
 
     En el primer bloque, `ifeq` asigna `-g` cuando la variable `USE_DEBUG` tiene el
@@ -444,7 +595,7 @@ que mejora la legibilidad y reduce la duplicación de código en _Makefiles_ ext
 
 !!! note "Sintaxis"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     define nombre_de_macro
         comandos
     endef
@@ -452,13 +603,19 @@ que mejora la legibilidad y reduce la duplicación de código en _Makefiles_ ext
 
 ???+ example "Macro personalizada"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     define compile_rule
-    	$(CC) $(CFLAGS) -c $< -o $@
+    	@echo "Compilando $< en $@"
     endef
 
     %.o: %.c
     	$(call compile_rule)
+    ```
+
+    Con un archivo `main.c` existente, `make main.o` expande la macro para ese objetivo.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Compilando main.c en main.o
     ```
 
     El bloque `define` almacena el cuerpo de la macro sin evaluarlo. La función `call`
@@ -484,7 +641,7 @@ más general a lo más específico.
 
 ???+ example "_Makefile_ completo"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     .PHONY: setup clean lint test pipeline all
 
     .DEFAULT_GOAL := pipeline
@@ -539,19 +696,44 @@ más general a lo más específico.
 
 Existen varias técnicas útiles para depurar un _Makefile_ cuando su comportamiento no es
 el esperado. La ejecución en seco mediante la opción `-n` muestra qué comandos se
-ejecutarían sin llevarlos a cabo realmente:
+ejecutarían sin llevarlos a cabo realmente.
 
-```bash linenums="1"
-make -n
-```
+???+ example "Ejecución en seco"
+
+    ```bash title="Terminal" linenums="1"
+    make -n
+    ```
+
+    Aplicada al _Makefile_ completo del apartado anterior, la ejecución en seco muestra
+    los comandos de cada _target_ en el orden en que se ejecutarían.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    echo "Installing dependencies..."
+    uv sync --all-groups
+    uv run pre-commit install
+    echo "✅ Dependencies installed."
+    echo "Cleaning cache and temporary files..."
+    find . -type d -name __pycache__ -exec rm -rf {} +
+    find . -type d -name .pytest_cache -exec rm -rf {} +
+    find . -type d -name .mypy_cache -exec rm -rf {} +
+    find . -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
+    echo "✅ Clean complete."
+    echo "Running lint checks..."
+    uv run ruff format .
+    uv run ruff check --fix .
+    echo "✅ Linting complete."
+    echo "✅ Pipeline complete."
+    ```
 
 La opción `-d` proporciona una salida detallada sobre cómo Make procesa las reglas y
 resuelve las dependencias, lo que resulta especialmente útil para comprender por qué un
-_target_ se reconstruye o se considera actualizado:
+_target_ se reconstruye o se considera actualizado.
 
-```bash linenums="1"
-make -d
-```
+???+ example "Salida detallada del procesamiento"
+
+    ```bash title="Terminal" linenums="1"
+    make -d
+    ```
 
 Con la automatización cubierta, el módulo de programación desarrolla los lenguajes y las
 herramientas que estas recetas invocan, empezando por los

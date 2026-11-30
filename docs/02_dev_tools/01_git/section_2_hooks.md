@@ -32,11 +32,13 @@ extensión y que pueden modificarse según las necesidades del proyecto.
 
 Estos _scripts_ deben ser ejecutables y llevar el nombre del evento que los activa, como
 `pre-commit`, `pre-push` o `post-merge`. Los permisos de ejecución se conceden con el
-comando `chmod`:
+comando `chmod`.
 
-```bash linenums="1"
-chmod +x .git/hooks/pre-commit
-```
+???+ example "Conceder permisos de ejecución a un _hook_"
+
+    ```bash title="Terminal" linenums="1"
+    chmod +x .git/hooks/pre-commit
+    ```
 
 Una vez ubicados en el directorio correcto y con los permisos necesarios, Git ejecuta
 automáticamente estos _scripts_ cuando se produce el evento correspondiente.
@@ -81,7 +83,7 @@ de los mensajes de _commit_ corresponde, en cambio, al _hook_ `commit-msg`.
     El siguiente _hook_ comprueba el formato del código con Ruff únicamente cuando la
     rama activa es `main`, y bloquea el _commit_ si detecta desviaciones de estilo:
 
-    ```bash linenums="1"
+    ```bash title="pre-commit" linenums="1"
     #!/bin/bash
 
     # Obtener la rama actual
@@ -105,6 +107,30 @@ de los mensajes de _commit_ corresponde, en cambio, al _hook_ `commit-msg`.
     echo "Style check passed."
     ```
 
+    En un repositorio con la rama `main`, un archivo mal formateado bloquea el _commit_.
+    Tras formatearlo con `ruff format` y volver a prepararlo, el _commit_ se completa.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ git commit -m "Añadir suma"
+    unformatted: File would be reformatted
+     --> app.py:1:12
+      |
+      - def suma(a,b):
+      -   return a+b
+    1 + def suma(a, b):
+    2 +     return a + b
+      |
+
+    1 file would be reformatted
+    Style errors detected. Commit blocked.
+    $ git commit -m "Añadir suma"
+    1 file already formatted
+    Style check passed.
+    [main 582882d] Añadir suma
+     1 file changed, 2 insertions(+)
+     create mode 100644 app.py
+    ```
+
 ### `pre-push`
 
 Se ejecuta antes de enviar cambios a un repositorio remoto. Se emplea para evitar
@@ -117,7 +143,7 @@ cambios.
     pruebas con Pytest, de modo que el _push_ solo se completa si todas ellas se
     superan:
 
-    ```bash linenums="1"
+    ```bash title="pre-push" linenums="1"
     #!/bin/bash
 
     # Comprobar que uv está disponible en el sistema
@@ -154,16 +180,18 @@ El archivo `.pre-commit-config.yaml` sigue una estructura jerárquica. La clave 
 agrupa una lista de orígenes de _hooks_, cada origen declara qué _hooks_ se toman de él,
 y cada _hook_ se describe con sus propios campos.
 
-```yaml linenums="1" title=".pre-commit-config.yaml"
-repos:
-    - repo: origen_de_los_hooks
-      rev: version_del_origen
-      hooks:
-          - id: identificador_del_hook
-            name: nombre_del_hook
-            entry: comando_a_ejecutar
-            language: system
-```
+!!! note "Sintaxis"
+
+    ```yaml title=".pre-commit-config.yaml" linenums="1"
+    repos:
+        - repo: origen_de_los_hooks
+          rev: version_del_origen
+          hooks:
+              - id: identificador_del_hook
+                name: nombre_del_hook
+                entry: comando_a_ejecutar
+                language: system
+    ```
 
 En el primer nivel, cada elemento de `repos` se define con los campos siguientes:
 
@@ -199,7 +227,7 @@ las comprobaciones de estilo y de tipos del proyecto.
 
 ???+ example "_Makefile_ con las comprobaciones del proyecto"
 
-    ```makefile linenums="1"
+    ```makefile title="Makefile" linenums="1"
     .PHONY: setup lint code_check check
 
     .DEFAULT_GOAL := check
@@ -232,7 +260,7 @@ que ejecuta `make check`.
 
 ???+ example "Archivo `.pre-commit-config.yaml`"
 
-    ```yaml linenums="1"
+    ```yaml title=".pre-commit-config.yaml" linenums="1"
     repos:
         - repo: local
           hooks:
@@ -256,7 +284,7 @@ Las mismas comprobaciones pueden lanzarse sin hacer un _commit_ con
 
 ???+ example "Resultado de una ejecución correcta"
 
-    ```plaintext linenums="1" title="Expected output"
+    ```plaintext title="Salida esperada" linenums="1"
     Project checks...........................................................Passed
     - hook id: project-checks
     - duration: 0.21s

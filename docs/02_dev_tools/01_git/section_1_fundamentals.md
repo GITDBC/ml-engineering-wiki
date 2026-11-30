@@ -175,14 +175,14 @@ todos los repositorios del sistema.
 
 ???+ example "Configurar la identidad"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git config --global user.name "Nombre Apellido"
     git config --global user.email "correo@example.com"
     ```
 
     La configuración resultante puede verificarse en cualquier momento:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git config --global --list
     ```
 
@@ -202,19 +202,19 @@ la clave pública en la plataforma y comprobar la conexión.
     La generación de la clave emplea el algoritmo `ed25519`, recomendado por su
     seguridad y su tamaño reducido:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh-keygen -t ed25519 -C "correo@example.com"
     ```
 
     En sistemas que no admiten `ed25519` se recurre a RSA con una longitud de 4096 bits:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh-keygen -t rsa -b 4096 -C "correo@example.com"
     ```
 
     A continuación se muestra la clave pública generada para copiarla:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     cat ~/.ssh/id_ed25519.pub
     ```
 
@@ -222,7 +222,7 @@ la clave pública en la plataforma y comprobar la conexión.
     de GitHub, o en la sección equivalente de GitLab. Por último, la conexión se
     verifica con el comando correspondiente a cada plataforma:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ssh -T git@github.com
     ssh -T git@gitlab.com
     ```
@@ -250,7 +250,7 @@ opciones y argumentos que ajustan su comportamiento.
 
 ???+ example "Anatomía de un _commit_"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git commit -m "Esto es un commit"
     ```
 
@@ -301,7 +301,49 @@ versiones en un repositorio local:
 | `git rebase --abort`  | Cancela un _rebase_ en curso y restaura la rama a su estado original previo a la operación.                                                                                                                                                                    | `git rebase --abort` cancela el _rebase_ en curso.                                                         |
 | `git clean`           | Elimina archivos sin seguimiento del directorio de trabajo. Debe emplearse con precaución, ya que borra archivos de forma permanente.                                                                                                                          | `git clean -f` elimina los archivos sin seguimiento.                                                       |
 
-### Ramas
+???+ example "Flujo básico en un repositorio local"
+
+    La sesión siguiente crea un repositorio, confirma un primer cambio, abre una rama,
+    añade un segundo _commit_ y la integra en `main`. Los identificadores de los
+    _commits_ son distintos en cada ejecución.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ git init -b main proyecto
+    Initialized empty Git repository in /home/usuario/proyecto/.git/
+    $ cd proyecto
+    $ echo "Primera línea" > archivo.txt
+    $ git status --short
+    ?? archivo.txt
+    $ git add archivo.txt
+    $ git status --short
+    A  archivo.txt
+    $ git commit -m "Primer commit"
+    [main (root-commit) 98016c7] Primer commit
+     1 file changed, 1 insertion(+)
+     create mode 100644 archivo.txt
+    $ git switch -c nueva-rama
+    Switched to a new branch 'nueva-rama'
+    $ echo "Segunda línea" >> archivo.txt
+    $ git commit -am "Segundo commit"
+    [nueva-rama 1d632c2] Segundo commit
+     1 file changed, 1 insertion(+)
+    $ git switch main
+    Switched to branch 'main'
+    $ git merge nueva-rama
+    Updating 98016c7..1d632c2
+    Fast-forward
+     archivo.txt | 1 +
+     1 file changed, 1 insertion(+)
+    $ git log --oneline
+    1d632c2 Segundo commit
+    98016c7 Primer commit
+    ```
+
+    Tras el `git add`, el estado `A` indica que el archivo está en el área de
+    preparación. La integración se resuelve con un avance rápido (_fast-forward_),
+    porque `main` no ha recibido cambios desde que se creó la rama.
+
+## Ramas
 
 <figure markdown="span">
   ![Visualización de ramas en GitHub](../../assets/img/docs/git/git-github-branches-example.png)
@@ -403,7 +445,7 @@ gitGraph
    merge dev id: "merge commit"
 ```
 
-## Estrategias de ramificación
+### Estrategias de ramificación
 
 Las estrategias de ramificación están estrechamente vinculadas con la forma en que se
 crean, desarrollan y combinan las ramas dentro de un mismo repositorio. Definen un
@@ -414,7 +456,7 @@ Cada estrategia responde a necesidades distintas en función del tamaño del equ
 frecuencia de los despliegues y el nivel de complejidad del proyecto. A continuación se
 presentan tres de las más extendidas.
 
-### _Trunk-Based Development_
+#### _Trunk-Based Development_
 
 <figure markdown="span">
   ![Esquema de desarrollo Trunk-Based](../../assets/img/docs/git/git-trunk-based.png)
@@ -438,7 +480,7 @@ En contrapartida, presenta los siguientes inconvenientes:
 - **Rastreo de cambios individuales**: Ofrece menos trazabilidad que Git Flow, lo que
   puede dificultar la identificación de problemas específicos.
 
-### Git Flow
+#### Git Flow
 
 <figure markdown="span">
   ![Esquema de desarrollo Git Flow](../../assets/img/docs/git/git-flow.png)
@@ -462,7 +504,7 @@ En contrapartida, presenta los siguientes inconvenientes:
 - **Ralentización del desarrollo**: Si no se gestiona correctamente, la necesidad de
   mantener y fusionar múltiples ramas puede frenar el proceso de desarrollo.
 
-### _Ship / Show / Ask_
+#### _Ship / Show / Ask_
 
 Uno de los problemas recurrentes en el desarrollo de software moderno reside en el
 crecimiento progresivo del código, el aumento de su complejidad y la consiguiente

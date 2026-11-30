@@ -48,7 +48,7 @@ tareas específicas del sistema.
     Para ilustrar el proceso, se crea un _script_ básico denominado `script.sh` que
     muestra un mensaje en la terminal:
 
-    ```bash linenums="1"
+    ```bash title="script.sh" linenums="1"
     #!/bin/bash
 
     echo "Hola mundo"
@@ -62,14 +62,18 @@ necesario otorgarle dichos permisos con el comando `chmod`.
 
     La opción `+x` de `chmod` añade el permiso de ejecución al archivo:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     chmod +x script.sh
     ```
 
     Una vez concedido el permiso, el _script_ puede invocarse directamente:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ./script.sh
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola mundo
     ```
 
 !!! note "Fundamentos de Linux"
@@ -86,11 +90,18 @@ que indica su posición.
 
 ???+ example "Argumentos posicionales"
 
-    ```bash linenums="1"
+    ```bash title="argumentos.sh" linenums="1"
     #!/bin/bash
 
     echo "Hola $1"
     echo "Adiós $2"
+    ```
+
+    Al invocar el script con `./argumentos.sh Daniel Paco`, la salida es la siguiente.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Daniel
+    Adiós Paco
     ```
 
     En este caso, `$1` corresponde al primer argumento proporcionado y `$2` al segundo.
@@ -105,20 +116,29 @@ deseado, sin espacios entre ellos.
 
 ???+ example "Declarar variables"
 
-    ```bash linenums="1"
+    ```bash title="variables.sh" linenums="1"
     #!/bin/bash
 
     nombre="Daniel"
     echo "Mi nombre es $nombre"
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Mi nombre es Daniel
+    ```
+
     También es posible almacenar el resultado de la ejecución de un comando del sistema
     en una variable mediante la sintaxis `$(comando)`:
 
-    ```bash linenums="1"
+    ```bash title="sustitucion_comandos.sh" linenums="1"
     #!/bin/bash
 
-    resultado=$(comando)
+    resultado=$(echo "hola" | tr a-z A-Z)
+    echo "Resultado: $resultado"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Resultado: HOLA
     ```
 
 ### Entrada del usuario
@@ -129,12 +149,21 @@ tecla `Enter`.
 
 ???+ example "Leer la entrada del usuario"
 
-    ```bash linenums="1"
+    ```bash title="entrada.sh" linenums="1"
     #!/bin/bash
 
     echo "¿Cuál es tu nombre?"
     read nombre
     echo "Tu nombre es $nombre"
+    ```
+
+    En la ejecución siguiente, el usuario escribe `Daniel` en la línea que sigue a la
+    pregunta.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ¿Cuál es tu nombre?
+    Daniel
+    Tu nombre es Daniel
     ```
 
 ### Operaciones aritméticas
@@ -144,10 +173,14 @@ realizar cálculos con números enteros.
 
 ???+ example "Operaciones aritméticas"
 
-    ```bash linenums="1"
+    ```bash title="aritmetica.sh" linenums="1"
     #!/bin/bash
 
     echo $((5 + 5))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    10
     ```
 
 Los operadores aritméticos disponibles son los siguientes:
@@ -169,7 +202,7 @@ construcción propia de Bash.
 
 ???+ example "Condicional `if`/`else`"
 
-    ```bash linenums="1"
+    ```bash title="saludo.sh" linenums="1"
     #!/bin/bash
 
     if [[ "$1" == "Dani" || "$1" == "Paco" ]]; then
@@ -179,6 +212,17 @@ construcción propia de Bash.
     else
         echo "Intruso"
     fi
+    ```
+
+    Al invocar el script con tres nombres distintos, la salida es la siguiente.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ ./saludo.sh Dani
+    Hola Dani
+    $ ./saludo.sh Jorge
+    Bienvenido
+    $ ./saludo.sh Otro
+    Intruso
     ```
 
     El ejemplo emplea `[[ ]]`, que permite combinar condiciones con `||` dentro de la
@@ -237,12 +281,18 @@ conoce de antemano el conjunto de valores sobre los que iterar.
 
 ???+ example "Bucle `for`"
 
-    ```bash linenums="1"
+    ```bash title="bucle_for.sh" linenums="1"
     #!/bin/bash
 
     for i in 1 2 3; do
         echo "$i"
     done
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    1
+    2
+    3
     ```
 
 El bucle `while` se emplea cuando la repetición debe continuar mientras se cumpla una
@@ -251,7 +301,7 @@ iteraciones depende de una variable o del resultado de una operación.
 
 ???+ example "Bucle `while`"
 
-    ```bash linenums="1"
+    ```bash title="bucle_while.sh" linenums="1"
     #!/bin/bash
 
     i=1
@@ -261,13 +311,21 @@ iteraciones depende de una variable o del resultado de una operación.
     done
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    1
+    2
+    3
+    4
+    5
+    ```
+
 Dentro de cualquier bucle, el comando `break` finaliza la ejecución del bucle de forma
 inmediata, mientras que `continue` salta directamente a la siguiente iteración sin
 ejecutar el resto del cuerpo.
 
 ???+ example "Uso de `break` y `continue`"
 
-    ```bash linenums="1"
+    ```bash title="break_continue.sh" linenums="1"
     #!/bin/bash
 
     i=0
@@ -285,6 +343,11 @@ ejecutar el resto del cuerpo.
     done
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor par 0 encontrado, continúo.
+    Valor impar 1 encontrado, termino.
+    ```
+
 ### Funciones
 
 Las funciones permiten encapsular bloques de código reutilizables, lo que favorece la
@@ -293,7 +356,7 @@ función se invoca escribiendo su nombre, sin paréntesis.
 
 ???+ example "Definir una función"
 
-    ```bash linenums="1"
+    ```bash title="funcion.sh" linenums="1"
     #!/bin/bash
 
     function funcion() {
@@ -301,6 +364,10 @@ función se invoca escribiendo su nombre, sin paréntesis.
     }
 
     funcion
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Esta es una función de prueba
     ```
 
 Las funciones reciben argumentos con la misma notación posicional que los _scripts_, de
@@ -313,7 +380,7 @@ comandos.
 
 ???+ example "Argumentos, variables locales y valores de retorno"
 
-    ```bash linenums="1"
+    ```bash title="funciones_argumentos.sh" linenums="1"
     #!/bin/bash
 
     function saludar() {
@@ -324,6 +391,10 @@ comandos.
     # Captura del texto devuelto por la función
     mensaje=$(saludar "Daniel")
     echo "$mensaje"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Daniel
     ```
 
 ### Control de errores
@@ -338,13 +409,20 @@ instrucciones posteriores.
 
 ???+ example "Detención ante el primer error"
 
-    ```bash linenums="1"
+    ```bash title="set_e.sh" linenums="1"
     #!/bin/bash
     set -e
 
     # Este comando falla y detiene el script en este punto
     cp archivo_inexistente.txt /tmp/
     echo "Esto nunca se ejecuta"
+    ```
+
+    El comando `cp` falla, de modo que `set -e` detiene el script y la última línea no
+    llega a ejecutarse.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    cp: cannot stat 'archivo_inexistente.txt': No such file or directory
     ```
 
 Existen situaciones en las que `set -e` no detiene el _script_ aunque un comando falle.
@@ -356,12 +434,14 @@ los comandos ejecutados en una _subshell_ solo afectan al _script_ principal a t
 del código de salida de esta.
 
 En la práctica, `set -e` suele combinarse con otras opciones que refuerzan la robustez
-del _script_:
+del _script_.
 
-```bash linenums="1"
-#!/bin/bash
-set -euo pipefail
-```
+???+ example "Opciones recomendadas para un _script_ robusto"
+
+    ```bash title="opciones_robustas.sh" linenums="1"
+    #!/bin/bash
+    set -euo pipefail
+    ```
 
 Donde:
 
@@ -391,7 +471,7 @@ reproducibilidad y la eficiencia del entorno de trabajo.
     verificando e instalando las herramientas necesarias y gestionando las dependencias
     tanto del sistema como de Python:
 
-    ```bash linenums="1"
+    ```bash title="configurar_entorno.sh" linenums="1"
     #!/bin/bash
     set -e
 

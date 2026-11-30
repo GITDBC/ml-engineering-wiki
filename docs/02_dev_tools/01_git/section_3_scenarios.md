@@ -37,7 +37,7 @@ es posible recrearlos de forma que la incorporen sin alterar los cambios que con
 
 ???+ example "Firmar todos los _commits_ del historial"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git rebase --root --exec 'git commit --amend --no-edit -S'
     git push --force-with-lease
     ```
@@ -47,7 +47,7 @@ en descartarlos durante un _rebase_ interactivo sobre una rama nueva:
 
 ???+ example "Reescribir el historial eliminando _commits_ no firmados"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     # Identificar los commits no firmados, marcados con la letra N
     git log --pretty="%h %G?"
 
@@ -66,7 +66,7 @@ con lo que se descartan todos los _commits_ posteriores:
 
 ???+ example "Restablecer la rama a un _commit_ firmado"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git reset --hard commit_firmado
     git push --force-with-lease
     ```
@@ -78,7 +78,7 @@ y los archivos sin seguimiento, se combinan tres operaciones en una sola instruc
 
 ???+ example "Sincronizar mediante `reset`"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git fetch origin && git reset --hard origin/main && git clean -fd
     ```
 
@@ -92,7 +92,7 @@ rama local puede eliminarse y volver a crearse a partir de su equivalente remota
 
 ???+ example "Recrear la rama local"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git checkout main
     git branch -D nombre_rama
     git checkout -b nombre_rama origin/nombre_rama
@@ -109,7 +109,7 @@ seguimiento ha dejado de existir:
 
 ???+ example "Eliminar ramas locales obsoletas"
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     git fetch --prune && git branch -vv | grep ': gone]' | awk '$1 != "*" {print $1}' | xargs -r git branch -D
     ```
 

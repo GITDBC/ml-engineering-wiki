@@ -1,5 +1,4 @@
 ---
-icon: lucide/square-terminal
 authors: Daniel Bazo Correa
 description:
     Fundamentos de Bash como intérprete de comandos y lenguaje de scripting, con su
@@ -7,9 +6,8 @@ description:
 title: Bash
 ---
 
-Este capítulo presenta Bash como intérprete de comandos y lenguaje de _scripting_, y
-cubre su sintaxis básica, las estructuras de control disponibles y las técnicas
-habituales de automatización de tareas.
+Bash es el intérprete de comandos habitual en Linux y, al mismo tiempo, un lenguaje con
+el que se automatizan las tareas repetitivas del sistema.
 
 ## Bibliografía
 
@@ -33,7 +31,7 @@ convierte en la herramienta de referencia para automatizar tareas del sistema.
 
 ### Estructura de un _script_
 
-Todo programa en Bash comienza con la línea `#!/bin/bash`, conocida como _shebang_. Esta
+Todo _script_ de Bash comienza con la línea `#!/bin/bash`, conocida como _shebang_. Esta
 directiva indica al sistema operativo qué intérprete debe utilizar para ejecutar los
 comandos contenidos en el archivo, con independencia del entorno desde el que se
 invoque.
@@ -127,7 +125,7 @@ deseado, sin espacios entre ellos.
 
 Para capturar datos introducidos durante la ejecución de un _script_ se utiliza el
 comando `read`, que detiene la ejecución hasta que se proporciona un valor y se pulsa la
-tecla _Enter_.
+tecla `Enter`.
 
 ???+ example "Leer la entrada del usuario"
 
@@ -166,7 +164,7 @@ Los operadores aritméticos disponibles son los siguientes:
 
 Las estructuras condicionales se construyen mediante el comando `if`, que evalúa una
 expresión y ejecuta un bloque de código en función del resultado. La expresión se
-delimita con corchetes, ya sea `[ ]`, la forma heredada de POSIX, o `[[ ]]`, la
+delimita con corchetes, ya sea `[ ]`, la forma definida por POSIX, o `[[ ]]`, la
 construcción propia de Bash.
 
 ???+ example "Condicional `if`/`else`"
@@ -174,14 +172,17 @@ construcción propia de Bash.
     ```bash linenums="1"
     #!/bin/bash
 
-    if [ "$1" == "Dani" ] || [ "$1" == "Paco" ]; then
+    if [[ "$1" == "Dani" || "$1" == "Paco" ]]; then
         echo "Hola $1"
-    elif [ "$1" == "Jorge" ]; then
+    elif [[ "$1" == "Jorge" ]]; then
         echo "Bienvenido"
     else
         echo "Intruso"
     fi
     ```
+
+    El ejemplo emplea `[[ ]]`, que permite combinar condiciones con `||` dentro de la
+    propia expresión.
 
 La comparación de cadenas de texto emplea los siguientes operadores:
 
@@ -240,7 +241,7 @@ conoce de antemano el conjunto de valores sobre los que iterar.
     #!/bin/bash
 
     for i in 1 2 3; do
-        echo $i
+        echo "$i"
     done
     ```
 
@@ -254,8 +255,8 @@ iteraciones depende de una variable o del resultado de una operación.
     #!/bin/bash
 
     i=1
-    while [ $i -le 5 ]; do
-        echo $i
+    while [ "$i" -le 5 ]; do
+        echo "$i"
         (( i++ ))
     done
     ```
@@ -272,7 +273,7 @@ ejecutar el resto del cuerpo.
     i=0
     max_value=5
 
-    while [ $i -le $max_value ]; do
+    while [ "$i" -le "$max_value" ]; do
         if [ $(( i % 2 )) -eq 0 ]; then
             echo "Valor par $i encontrado, continúo."
             (( i++ ))
@@ -322,7 +323,7 @@ comandos.
 
     # Captura del texto devuelto por la función
     mensaje=$(saludar "Daniel")
-    echo $mensaje
+    echo "$mensaje"
     ```
 
 ### Control de errores
@@ -350,9 +351,9 @@ Existen situaciones en las que `set -e` no detiene el _script_ aunque un comando
 Los comandos evaluados dentro de una condición `if` o `while` no interrumpen la
 ejecución, ya que su código de salida forma parte de la propia evaluación de la
 condición. Tampoco lo hacen los comandos encadenados mediante los operadores `||` o
-`&&`, puesto que el fallo se contempla dentro de la lógica de la expresión. Del mismo
-modo, un comando ejecutado en una _subshell_ no detiene el _script_ principal cuando el
-error se gestiona de forma externa.
+`&&`, puesto que el fallo se contempla dentro de la lógica de la expresión. Asimismo,
+los comandos ejecutados en una _subshell_ solo afectan al _script_ principal a través
+del código de salida de esta.
 
 En la práctica, `set -e` suele combinarse con otras opciones que refuerzan la robustez
 del _script_:
@@ -399,6 +400,9 @@ reproducibilidad y la eficiencia del entorno de trabajo.
     if ! command -v uv &> /dev/null; then
         echo "Installing uv..."
         curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1
+
+        # Añadir uv al PATH de la sesión actual
+        export PATH="$HOME/.local/bin:$PATH"
         echo "✅ uv installed."
     else
         echo "✅ uv already installed."
@@ -418,17 +422,18 @@ reproducibilidad y la eficiencia del entorno de trabajo.
 
     El _script_ ejecuta de manera secuencial varias operaciones clave. En primer lugar,
     verifica si la herramienta uv se encuentra instalada en el sistema y, en caso
-    contrario, procede a su instalación de forma silenciosa. La redirección
-    `> /dev/null 2>&1` descarta tanto la salida estándar como los mensajes de error, lo
-    que evita que aparezcan en la terminal durante la ejecución.
+    contrario, procede a su instalación de forma silenciosa y añade su directorio al
+    `PATH` de la sesión actual, ya que el instalador solo lo modifica para las sesiones
+    nuevas. La redirección `> /dev/null 2>&1` descarta tanto la salida estándar como los
+    mensajes de error, lo que evita que aparezcan en la terminal durante la ejecución.
 
-    Posteriormente actualiza los repositorios del sistema e instala los paquetes de
+    Posteriormente actualiza el índice de paquetes del sistema e instala los paquetes de
     compilación esenciales mediante `apt-get`, también de manera silenciosa. Por último,
     invoca al gestor de dependencias uv para instalar las dependencias de Python, con
     lo que el entorno de desarrollo queda completamente operativo.
 
 Cuando el número de tareas automatizadas crece, mantenerlas como _scripts_
 independientes dificulta su descubrimiento y su encadenamiento. En ese punto resulta
-conveniente agrupar las tareas en un único punto de entrada mediante
-[Makefile](section_2_makefile.md), que aporta un catálogo de objetivos y un sistema de
+conveniente agrupar las tareas en un único punto de entrada mediante un
+[_Makefile_](section_2_makefile.md), que aporta un catálogo de objetivos y un sistema de
 dependencias entre ellos.

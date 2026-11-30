@@ -1,5 +1,4 @@
 ---
-icon: lucide/hammer
 authors: Daniel Bazo Correa
 description:
     Automatización de tareas con Make, incluyendo la sintaxis de reglas, las variables,
@@ -7,9 +6,9 @@ description:
 title: Makefile
 ---
 
-Este capítulo introduce Make como herramienta de automatización de tareas y describe la
-sintaxis de las reglas, el uso de variables, las funciones y directivas avanzadas, y las
-buenas prácticas de organización de un proyecto.
+Make es una herramienta de automatización que define tareas con nombre y las
+dependencias entre ellas. Nació para compilar programas en C, pero hoy se emplea para
+estandarizar los comandos de cualquier proyecto.
 
 ## Bibliografía
 
@@ -75,9 +74,10 @@ de tabulación, nunca con espacios.
     ```
 
     En este ejemplo, `setup` es el _target_ que representa la tarea a realizar. Al no
-    tener prerrequisitos, se ejecuta siempre que se invoque. Los comandos precedidos por
-    `@` se ejecutan sin mostrar la línea del comando en la salida, de modo que
-    únicamente aparece su resultado.
+    generar ningún archivo con ese nombre, la tarea se ejecuta siempre que se invoca,
+    tal como se detalla en la directiva `.PHONY`. Los comandos precedidos por `@` se
+    ejecutan sin mostrar la línea del comando en la salida, de modo que únicamente
+    aparece su resultado.
 
     Al ejecutar `make setup`, Make procesa los comandos de forma secuencial y, en este
     caso, sincroniza las dependencias con uv e instala los _hooks_ de `pre-commit`.
@@ -114,7 +114,6 @@ personalización de comandos y rutas sin necesidad de repetir información.
 
     ```makefile linenums="1"
     PATH_TESTS ?= tests
-    PATH_PROJECT_ROOT ?= .
 
     test:
     	@echo "Running tests..."
@@ -359,20 +358,12 @@ nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoqu
 ???+ example "Objetivos `.PHONY`"
 
     ```makefile linenums="1"
-    .PHONY: setup \
-    	clean_cache_temp_files clean_notebooks \
-    	lint code_check check_dead_code security \
-    	test \
-    	doc mlflow \
-    	train_pipeline inference_pipeline \
-    	profile_train profile_inference \
-    	pipeline all
+    .PHONY: setup clean lint test pipeline all
     ```
 
     Todos los _targets_ se declaran como objetivos ficticios, ya que representan tareas
     y no archivos reales. Esto resulta especialmente importante en proyectos donde los
-    nombres de los _targets_ podrían coincidir con directorios existentes, como `test` o
-    `doc`.
+    nombres de los _targets_ podrían coincidir con directorios existentes, como `test`.
 
 #### `.DEFAULT_GOAL`
 
@@ -485,11 +476,11 @@ recomendables.
 ### Organización
 
 Conviene estructurar el _Makefile_ de forma que resulte fácil de leer y de mantener. Las
-directivas y las variables deben situarse al inicio del archivo, seguidas de comentarios
-claros que expliquen el propósito de cada sección. En proyectos de gran tamaño resulta
-aconsejable dividir el _Makefile_ en módulos mediante la directiva `include`. Por
-último, los _targets_ relacionados deben agruparse de forma lógica y ordenarse de lo más
-general a lo más específico.
+directivas y las variables deben situarse al inicio del archivo, y cada sección debe ir
+precedida de un comentario claro que explique su propósito. En proyectos de gran tamaño
+resulta aconsejable dividir el _Makefile_ en módulos mediante la directiva `include`.
+Por último, los _targets_ relacionados deben agruparse de forma lógica y ordenarse de lo
+más general a lo más específico.
 
 ???+ example "_Makefile_ completo"
 
@@ -499,7 +490,6 @@ general a lo más específico.
     .DEFAULT_GOAL := pipeline
 
     # --- Variables ---
-    PATH_RESEARCH ?= src
     PATH_TESTS ?= tests
     PATH_PROJECT_ROOT ?= .
 
@@ -563,7 +553,6 @@ _target_ se reconstruye o se considera actualizado:
 make -d
 ```
 
-Con la automatización cubierta, el módulo de programación desarrolla los lenguajes que
-estas recetas invocan, empezando por los
-[entornos virtuales de Python](../../03_programming/01_python/section_1_environments.md)
-y las herramientas de calidad que aquí se han encadenado.
+Con la automatización cubierta, el módulo de programación desarrolla los lenguajes y las
+herramientas que estas recetas invocan, empezando por los
+[entornos virtuales de Python](../../03_programming/01_python/section_1_environments.md).

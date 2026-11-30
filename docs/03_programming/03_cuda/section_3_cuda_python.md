@@ -1,5 +1,4 @@
 ---
-icon: lucide/microchip
 authors: Daniel Bazo Correa
 description:
     Aceleración de aplicaciones Python en GPU con Numba y CuPy, desde la compilación JIT
@@ -7,14 +6,11 @@ description:
 title: CUDA en Python
 ---
 
-Este capítulo describe cómo acelerar código de Python en la GPU. La mayor parte está
-dedicada a Numba, con el que se recorren la compilación _just-in-time_, la vectorización
-de funciones, la escritura de _kernels_ personalizados, las operaciones atómicas, la
-coalescencia de los accesos a memoria y el uso de la memoria compartida. El capítulo
-cierra con CuPy, que aborda el mismo problema desde el extremo opuesto, ofreciendo la
-interfaz de NumPy ya trasladada a la GPU. Los conceptos de arquitectura y de indexación
-que se dan por conocidos se desarrollan en los capítulos de
-[fundamentos](section_1_fundamentals.md) y de [CUDA en C](section_2_cuda_c.md).
+Los _kernels_ de CUDA también pueden escribirse sin salir de Python, lo que permite
+acelerar código en la GPU manteniendo el flujo de trabajo habitual del lenguaje. Los
+conceptos de arquitectura y de indexación que se dan por conocidos se desarrollan en los
+capítulos de [fundamentos](section_1_fundamentals.md) y de
+[CUDA en C](section_2_cuda_c.md).
 
 ## Bibliografía
 

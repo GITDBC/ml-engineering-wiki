@@ -1,5 +1,4 @@
 ---
-icon: lucide/toolbox
 authors: Daniel Bazo Correa
 description:
     Módulos de la biblioteca estándar de Python, manejo de errores y excepciones,
@@ -7,12 +6,10 @@ description:
 title: Biblioteca estándar
 ---
 
-Este capítulo recorre la biblioteca estándar de Python. Presenta los módulos más
-frecuentes y continúa con el manejo de errores y excepciones, el trabajo con archivos y
-directorios, y las expresiones regulares. Presupone los capítulos de
-[fundamentos](section_2_fundamentals.md) y de
-[POO y características avanzadas](section_3_oop_and_advanced.md), ya que varios tipos y
-módulos se describen mediante clases y herencia.
+Python se distribuye con una biblioteca estándar muy amplia que cubre buena parte de las
+necesidades habituales sin recurrir a paquetes externos. Presupone los capítulos de
+[fundamentos](section_2_fundamentals.md) y de [POO](section_4_oop.md), ya que varios
+tipos y módulos se describen mediante clases y herencia.
 
 ## Bibliografía
 
@@ -1033,6 +1030,6 @@ Para más información sobre expresiones regulares, se puede consultar la
 [documentación oficial](https://docs.python.org/3/library/re.html) y utilizar
 herramientas como [regex101](https://regex101.com/) para depurar patrones.
 
-El capítulo de [librerías](section_5_libraries.md) recopila paquetes de terceros que
+El capítulo de [librerías](section_6_libraries.md) recopila paquetes de terceros que
 amplían lo visto aquí, y el de [entornos virtuales](section_1_environments.md) describe
 cómo declararlos como dependencia del proyecto.

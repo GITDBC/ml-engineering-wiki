@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Variables, tipos de datos, ownership, borrowing, slices y control de flujo en Rust,
@@ -7,9 +6,9 @@ description:
 title: Fundamentos
 ---
 
-Este capítulo introduce Rust como lenguaje de sistemas y recorre su sistema de tipos, el
-uso de Cargo como herramienta de proyecto, las estructuras de control del lenguaje y el
-modelo de _ownership_ y _borrowing_ que constituye su rasgo más distintivo.
+Rust es un lenguaje de sistemas que ofrece un rendimiento comparable al de C y C++, con
+garantías de seguridad de memoria verificadas en tiempo de compilación y sin recolector
+de basura.
 
 ## Bibliografía
 

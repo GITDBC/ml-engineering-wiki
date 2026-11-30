@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Arquitectura de la GPU y conceptos fundamentales de la plataforma CUDA de NVIDIA,
@@ -7,10 +6,9 @@ description:
 title: Fundamentos
 ---
 
-Este capítulo presenta la plataforma CUDA y la arquitectura de las GPU sobre las que se
-ejecuta, con atención a la organización de los hilos en _warps_, al reparto de trabajo
-entre CPU y GPU, a la jerarquía de memoria del dispositivo y al efecto que la precisión
-numérica tiene sobre el rendimiento.
+CUDA es la plataforma de NVIDIA para ejecutar cómputo de propósito general en GPU y la
+base sobre la que se apoya el aprendizaje profundo actual. Comprender la arquitectura de
+estos dispositivos es imprescindible para aprovecharlos.
 
 ## Bibliografía
 

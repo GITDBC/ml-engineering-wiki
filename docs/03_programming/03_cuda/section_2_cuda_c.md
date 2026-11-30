@@ -1,5 +1,4 @@
 ---
-icon: lucide/file-code
 authors: Daniel Bazo Correa
 description:
     Programación de kernels CUDA en C, identificación de hilos, gestión de la memoria
@@ -14,10 +13,8 @@ title: CUDA en C
     es posible que esté desordenado, carezca de una estructura clara o incluya notas
     copiadas directamente.
 
-Este capítulo detalla la programación de _kernels_ CUDA en C, desde la identificación de
-hilos y bloques y la gestión de la memoria del dispositivo hasta el manejo de errores,
-los patrones habituales de paralelización y el perfilado de las aplicaciones
-resultantes. Presupone los conceptos de arquitectura descritos en el capítulo de
+La programación de _kernels_ en CUDA C permite controlar directamente cómo se reparte el
+trabajo en la GPU. Presupone los conceptos de arquitectura descritos en el capítulo de
 [fundamentos](section_1_fundamentals.md).
 
 ## Bibliografía
@@ -540,7 +537,7 @@ dependencias entre las posiciones.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     c[7] = 14.0
     Errores: 0
     ```
@@ -811,7 +808,7 @@ sin que exista ninguna dependencia entre píxeles.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Entrada:  R=20 G=60 B=30
     Negativo: R=235 G=195 B=225
     ```
@@ -1074,7 +1071,7 @@ elemento neutro de la suma.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     Suma en GPU: 270000
     ```
 
@@ -1293,7 +1290,7 @@ transacción. Si leen direcciones distintas, los accesos se serializan.
     }
     ```
 
-    ```plaintext title="Expected output"
+    ```plaintext linenums="1" title="Expected output"
     y[0] = 1.0
     y[9] = 10.0
     y[1000] = 64.0

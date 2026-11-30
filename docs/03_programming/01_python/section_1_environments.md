@@ -1,18 +1,15 @@
 ---
-icon: lucide/package
 authors: Daniel Bazo Correa
 description:
     Creación y gestión de entornos virtuales y dependencias de Python con venv,
     Anaconda, Poetry y uv.
-title: Entornos virtuales
+title: Entornos
 ---
 
-Este capítulo describe las principales herramientas para la gestión de entornos
-virtuales y de dependencias en Python, compara sus ventajas y limitaciones, y desarrolla
-con detalle el uso de uv, que es la alternativa recomendada en el resto de la wiki.
-Recorre la creación del entorno, la estructura del archivo `pyproject.toml`, las
-operaciones habituales de mantenimiento y, por último, la construcción y publicación de
-un paquete propio.
+Cada proyecto de Python depende de un intérprete y de un conjunto concreto de
+bibliotecas. Aislar esas dependencias evita conflictos entre proyectos y hace
+reproducible el entorno. Este capítulo compara las herramientas disponibles y desarrolla
+uv, que es la alternativa utilizada en el resto de la wiki.
 
 ## Bibliografía
 
@@ -472,4 +469,4 @@ se encuentran recogidos en la documentación oficial referenciada en la bibliogr
 
 Con el entorno ya preparado, el capítulo de
 [fundamentos de Python](section_2_fundamentals.md) recorre el lenguaje en sí, y el de
-[librerías](section_5_libraries.md) recopila paquetes de uso frecuente.
+[librerías](section_6_libraries.md) recopila paquetes de uso frecuente.

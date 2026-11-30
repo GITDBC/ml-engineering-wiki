@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Modelo cliente-servidor, protocolo HTTP, HTML, CSS, el DOM, accesibilidad y diseño
@@ -7,15 +6,9 @@ description:
 title: Fundamentos
 ---
 
-Este capítulo presenta los fundamentos del desarrollo web, comenzando por el modelo
-cliente-servidor y el protocolo que rige la comunicación entre ambas partes. A partir de
-esa base se abordan las dos tecnologías que dan forma a las páginas web, es decir, HTML
-para la estructura del contenido y CSS para su presentación visual, junto con el papel
-que JavaScript desempeña en la interacción con el usuario. El recorrido pasa por las
-modalidades de alojamiento disponibles y por la distinción entre bibliotecas,
-_frameworks_ y APIs, continúa con la representación interna del documento en el
-navegador, conocida como DOM, y concluye con las técnicas de diseño adaptativo y su
-implementación mediante el _framework_ Bootstrap.
+El desarrollo web parte de un modelo en el que un cliente solicita recursos a un
+servidor mediante un protocolo común. Es la base de cualquier aplicación o servicio
+accesible desde un navegador o a través de una API.
 
 ## Bibliografía
 

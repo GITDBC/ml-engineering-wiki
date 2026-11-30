@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Sintaxis, tipos de datos, estructuras de control, estructuras de datos, funciones y
@@ -7,10 +6,8 @@ description:
 title: Fundamentos
 ---
 
-Este capítulo recorre el núcleo del lenguaje Python. Comienza por los tipos de datos y
-las operaciones que los combinan, la entrada y la salida por consola y el tratamiento de
-cadenas de texto. Continúa con las estructuras de control y de datos, con las funciones
-y con la ejecución de _scripts_ y módulos.
+Python es el lenguaje dominante en ciencia de datos y aprendizaje automático, y su
+núcleo es la base de todo el código que aparece en esta wiki.
 
 ## Bibliografía
 
@@ -815,8 +812,8 @@ su uso permite escribir programas más organizados, legibles y fáciles de mante
 ### Métodos
 
 Los métodos son funciones que están asociadas a un objeto específico, como una instancia
-de una [clase](section_3_oop_and_advanced.md). Actúan sobre el objeto y pueden modificar
-su estado o realizar alguna operación sobre él.
+de una [clase](section_4_oop.md). Actúan sobre el objeto y pueden modificar su estado o
+realizar alguna operación sobre él.
 
 Cada tipo de objeto dispone de un conjunto específico de métodos. Por ejemplo, los
 métodos para objetos de tipo `str` permiten realizar operaciones como convertir a
@@ -1397,6 +1394,5 @@ Cuando un archivo de Python se ejecuta directamente, el intérprete asigna a la 
     resulta adecuado para exponer funciones y clases sin provocar efectos secundarios.
 
 Con el núcleo del lenguaje cubierto, el capítulo de
-[programación orientada a objetos y características avanzadas](section_3_oop_and_advanced.md)
-continúa con los decoradores, los generadores, las reglas de alcance de las variables y
-las clases.
+[Python avanzado](section_3_advanced.md) continúa con los decoradores, los generadores y
+las reglas de alcance de las variables, y el de [POO](section_4_oop.md) con las clases.

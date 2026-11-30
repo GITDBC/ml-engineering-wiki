@@ -45,3 +45,18 @@ table {
 .md-typeset code {
     hyphens: none;
 }
+
+/* En pantallas estrechas las líneas tienen pocas palabras y justificar abre huecos
+   muy grandes entre ellas, de modo que el texto se alinea a la izquierda. */
+@media (max-width: 60em) {
+    .md-typeset p:not(.admonition-title),
+    .md-typeset li {
+        text-align: left;
+    }
+}
+
+/* Las entradas de bibliografía terminan en una dirección larga que salta a la línea
+   siguiente y deja la anterior muy espaciada, por lo que no se justifican. */
+.md-typeset li:has(> a[href^="http"]:last-child) {
+    text-align: left;
+}

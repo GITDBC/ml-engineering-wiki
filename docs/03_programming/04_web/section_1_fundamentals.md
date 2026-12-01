@@ -26,7 +26,7 @@ elementos de la página, tales como títulos, botones, formularios o párrafos. 
 _hypertext_ hace referencia a texto que contiene enlaces a otros textos, lo que
 constituye la base de la navegación web. HTML se especifica actualmente como un estándar
 en evolución continua (_living standard_) mantenido por el WHATWG (_Web Hypertext
-Application Technology Working Group_) en colaboración con el **W3C** (_World Wide Web
+Application Technology Working Group_) en colaboración con el W3C (_World Wide Web
 Consortium_), organismo que coordina buena parte de las tecnologías y recomendaciones de
 la web.
 
@@ -146,11 +146,10 @@ de mantenimiento. En las páginas dinámicas el contenido se genera en el moment
 petición y se envía al navegador adaptado al contexto, por ejemplo al usuario
 autenticado o al idioma solicitado.
 
-Para reducir el número de peticiones y mejorar el rendimiento se recurre a la **caché**,
-un mecanismo que almacena temporalmente recursos ya descargados para evitar solicitarlos
-de nuevo. Esta estrategia disminuye la latencia percibida y la carga sobre el servidor,
-a cambio de introducir la necesidad de invalidar los recursos cuando su contenido
-cambia.
+Para reducir el número de peticiones y mejorar el rendimiento se recurre a la caché, un
+mecanismo que almacena temporalmente recursos ya descargados para evitar solicitarlos de
+nuevo. Esta estrategia disminuye la latencia percibida y la carga sobre el servidor, a
+cambio de introducir la necesidad de invalidar los recursos cuando su contenido cambia.
 
 ### _Hosting_
 
@@ -218,12 +217,14 @@ los detalles de la implementación.
 En el contexto web resultan especialmente relevantes tres categorías. Las _Browser APIs_
 extienden las capacidades del navegador, como `Fetch` para realizar peticiones HTTP,
 `Canvas` para renderizado gráfico o la _History API_ para gestionar el historial de
-navegación. Las _Sensor-based APIs_ permiten interactuar con sensores físicos en
-dispositivos del internet de las cosas (_Internet of Things_, IoT). Por último, las API
-REST son aquellas que aplican **REST** (_Representational State Transfer_), un estilo
-arquitectónico basado en identificar los recursos mediante identificadores uniformes
-(_Uniform Resource Identifier_, URI), operar sobre ellos con un conjunto uniforme de
-métodos y mantener la interacción sin estado en el servidor.
+navegación. Las _Sensor-based APIs_ permiten interactuar con los sensores físicos del
+propio dispositivo del usuario, como el acelerómetro, el giroscopio o el sensor de luz
+ambiental.
+
+Por último, las API REST son aquellas que aplican **REST** (_Representational State
+Transfer_), un estilo arquitectónico basado en identificar los recursos mediante
+identificadores uniformes (_Uniform Resource Identifier_, URI), operar sobre ellos con
+un conjunto uniforme de métodos y mantener la interacción sin estado en el servidor.
 
 ## HTML
 
@@ -464,8 +465,8 @@ esencial para la accesibilidad.
     ```
 
     El método `POST` transmite los datos en el cuerpo de la petición, a diferencia de
-    `GET`, que los añadiría a la dirección del recurso (_Uniform Resource Locator_,
-    URL (_Uniform Resource Locator_)).
+    `GET`, que los añadiría al localizador uniforme de recursos
+    (_Uniform Resource Locator_, URL).
 
 !!! danger "El método no protege la información"
 
@@ -477,10 +478,8 @@ esencial para la accesibilidad.
     navegador, en los registros del servidor y en la cabecera `Referer`, y que la
     petición se almacene en caché. La confidencialidad la aporta exclusivamente HTTPS,
     de modo que cualquier formulario que recoja credenciales debe servirse y enviarse
-    sobre una
-
-conexión cifrada con TLS (_Transport Layer Security_), que es la capa sobre la que se
-apoya HTTPS.
+    sobre una conexión cifrada con TLS (_Transport Layer Security_), que es la capa
+    sobre la que se apoya HTTPS.
 
 ### El DOM
 
@@ -733,11 +732,17 @@ Los **elementos de línea**, como `<a>`, `<strong>` o `<b>`, ocupan únicamente 
 de su contenido, se colocan dentro del flujo del texto y no admiten que se les fije una
 anchura o una altura.
 
-Existe un tercer caso. Los elementos **de línea en bloque** (_inline-block_) se sitúan
-en el flujo del texto como los de línea, pero sí aceptan dimensiones y márgenes
-verticales. A esta categoría pertenecen los **elementos reemplazados**, como `<img />` o
-`<input />`, cuyo contenido lo aporta un recurso externo o el propio navegador. Por eso
-una imagen admite los atributos `width` y `height`, a diferencia de un `<strong>`.
+Existe un tercer valor habitual de `display`, **de línea en bloque** (_inline-block_),
+que combina ambos comportamientos. El elemento se coloca dentro del flujo del texto como
+uno de línea, pero sí acepta dimensiones y márgenes verticales, como ocurre con los
+botones de formulario.
+
+Al margen de estos valores de `display` existe la categoría de los **elementos
+reemplazados**, como `<img />` o `<input />`, cuyo contenido lo aporta un recurso
+externo o el propio navegador en lugar del propio documento. Un elemento reemplazado
+admite los atributos `width` y `height` con independencia de su `display`, incluso
+cuando este es `inline`, como ocurre con `<img />` por defecto. Por eso una imagen
+admite tamaño explícito, a diferencia de un `<strong>`.
 
 Esta distinción condiciona la disposición de los elementos y explica por qué ciertas
 propiedades de tamaño o de margen no surten efecto sobre algunos de ellos. La propiedad
@@ -860,4 +865,6 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
 
 Con estas piezas queda cubierto el recorrido completo, desde la petición que el
 navegador envía al servidor hasta la hoja de estilos que decide cómo se presenta la
-respuesta en cualquier tamaño de pantalla.
+respuesta en cualquier tamaño de pantalla. Esa petición viaja, a su vez, sobre la pila
+de redes que se describe en el capítulo de
+[TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).

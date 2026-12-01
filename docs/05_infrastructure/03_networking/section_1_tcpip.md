@@ -6,7 +6,7 @@ description:
 title: TCP/IP
 ---
 
-Ni un servidor ni un equipo personal trabajan casi nunca de forma aislada. Los modelos
+Los servidores y los equipos personales rara vez trabajan de forma aislada. Los modelos
 de aprendizaje automático, como cualquier software que se ofrece como servicio, se
 sirven a través de puertos, los contenedores se comunican por redes virtuales y las
 instancias en la nube se organizan en subredes, de modo que razonar sobre la red es una
@@ -21,17 +21,18 @@ los paquetes entre redes. La comunicación se divide en cuatro capas, cada una d
 cuales presta un servicio a la superior y se comunica con su capa homóloga del otro
 extremo:
 
-| Capa            | Función principal                                  | Protocolos           |
+| Capa            | Descripción                                        | Protocolos           |
 | --------------- | -------------------------------------------------- | -------------------- |
 | Aplicación      | Ofrece servicios a las aplicaciones.               | HTTP, DNS, SSH, DHCP |
 | Transporte      | Transfiere datos extremo a extremo entre procesos. | TCP, UDP             |
 | Internet        | Encamina los datos entre redes mediante _routers_. | IP, ICMP             |
 | Acceso a la red | Entrega las tramas dentro de la red local.         | Ethernet, Wi-Fi, ARP |
 
-Los protocolos de la tabla son HTTP, DNS (_Domain Name System_), SSH, DHCP (_Dynamic
-Host Configuration Protocol_), TCP, UDP (_User Datagram Protocol_), IP (_Internet
-Protocol_), ICMP (_Internet Control Message Protocol_) y ARP (_Address Resolution
-Protocol_), además de las tecnologías Ethernet y Wi-Fi.
+Los protocolos de la tabla son HTTP, el sistema de nombres de dominio (_Domain Name
+System_, DNS), SSH, DHCP (_Dynamic Host Configuration Protocol_), TCP, UDP (_User
+Datagram Protocol_), IP (_Internet Protocol_), ICMP (_Internet Control Message
+Protocol_) y ARP (_Address Resolution Protocol_), además de las tecnologías Ethernet y
+Wi-Fi.
 
 Al enviar datos, cada capa añade su información de control al inicio en forma de
 **cabecera**, un proceso denominado **encapsulamiento** que el receptor deshace en
@@ -70,8 +71,8 @@ que alcanza a todos sus equipos a la vez. Quedan así 254 direcciones utilizable
 
 | Prefijo | Máscara         | Direcciones totales | Equipos utilizables |
 | ------- | --------------- | ------------------- | ------------------- |
-| `/8`    | 255.0.0.0       | 16.777.216          | 16.777.214          |
-| `/16`   | 255.255.0.0     | 65.536              | 65.534              |
+| `/8`    | 255.0.0.0       | 16 777 216          | 16 777 214          |
+| `/16`   | 255.255.0.0     | 65 536              | 65 534              |
 | `/24`   | 255.255.255.0   | 256                 | 254                 |
 | `/26`   | 255.255.255.192 | 64                  | 62                  |
 | `/30`   | 255.255.255.252 | 4                   | 2                   |
@@ -96,16 +97,15 @@ equipo con dirección privada acceda a internet, el _router_ de salida sustituye
 dirección de origen por una pública mediante **NAT** (_Network Address Translation_) y
 conserva la correspondencia para devolver las respuestas. Entre las direcciones
 reservadas destacan `127.0.0.1`, el _loopback_ que apunta al propio equipo, y `0.0.0.0`,
-que en un servicio que escucha indica todas sus interfaces. Con la forma `0.0.0.0/0`
-designa la ruta por defecto, que el equipo usa cuando ninguna otra coincide con el
-destino.
+que en un servicio que escucha indica todas sus interfaces. La forma `0.0.0.0/0` designa
+la ruta por defecto, que el equipo usa cuando ninguna otra coincide con el destino.
 
 ## Puertos, TCP y UDP
 
 El **puerto** es un número de 16 bits, entre 0 y 65535, que distingue los procesos
 dentro de un equipo. Un servidor escucha en un puerto conocido y cada cliente recibe un
-puerto efímero por conexión. Dos procesos no pueden escuchar en el mismo puerto y
-protocolo de un equipo. Los rangos habituales son:
+puerto efímero por conexión. Dos procesos no pueden escuchar a la vez en la misma
+dirección, puerto y protocolo. Los rangos habituales son:
 
 | Rango         | Denominación        | Uso                                                                                           |
 | ------------- | ------------------- | --------------------------------------------------------------------------------------------- |
@@ -113,11 +113,12 @@ protocolo de un equipo. Los rangos habituales son:
 | 1024 a 49151  | Puertos registrados | Aplicaciones concretas que se registran ante la IANA (_Internet Assigned Numbers Authority_). |
 | 49152 a 65535 | Puertos dinámicos   | Puertos efímeros que el sistema asigna a los clientes.                                        |
 
-En Linux, los puertos efímeros salen por defecto del rango 32768 a 60999. La capa de
-transporte ofrece dos protocolos con propósitos distintos. **UDP** envía datagramas sin
-conexión y con una cabecera mínima, lo que reduce la sobrecarga cuando la fiabilidad no
-es lo más importante, como en DNS o en la transmisión multimedia, donde un paquete
-perdido apenas afecta y una retransmisión resulta más perjudicial.
+En Linux, los puertos efímeros salen por defecto del rango 32768 a 60999.
+
+La capa de transporte ofrece dos protocolos con propósitos distintos. **UDP** envía
+datagramas sin conexión y con una cabecera mínima, lo que reduce la sobrecarga cuando la
+fiabilidad no es lo más importante, como en DNS o en la transmisión multimedia, donde un
+paquete perdido apenas afecta y una retransmisión resulta más perjudicial.
 
 **TCP**, en cambio, proporciona una comunicación fiable y orientada a conexión que trata
 la información como un flujo de bytes numerados y confirma su llegada. Antes de
@@ -135,12 +136,12 @@ en el tiempo de respuesta de un servicio.
 
 ## DNS
 
-El **Sistema de Nombres de Dominio**, DNS (_Domain Name System_), traduce nombres
-legibles, como `example.com`, en direcciones IP. Las consultas usan habitualmente UDP en
-el puerto 53 y recurren a TCP cuando la respuesta no cabe en un datagrama. El equipo
-consulta primero el servidor configurado en `/etc/resolv.conf`, y este reenvía la
-consulta a otros servidores hasta llegar a los autoritativos de la zona. El comando
-`getent hosts` resuelve un nombre con la misma configuración que usan las aplicaciones.
+El **sistema de nombres de dominio** (DNS) traduce nombres legibles, como `example.com`,
+a direcciones IP. Las consultas usan habitualmente UDP en el puerto 53 y recurren a TCP
+cuando la respuesta no cabe en un datagrama. El equipo consulta primero el servidor
+configurado en `/etc/resolv.conf`, y este reenvía la consulta a otros servidores hasta
+llegar a los autoritativos de la zona. El comando `getent hosts` resuelve un nombre con
+la misma configuración que usan las aplicaciones.
 
 ???+ example "Resolver un nombre con `getent`"
 
@@ -153,15 +154,15 @@ consulta a otros servidores hasta llegar a los autoritativos de la zona. El coma
     2606:4700:10::ac42:93f3 example.com
     ```
 
-La salida muestra direcciones IPv6 porque el nombre dispone de ellas. Con
+Este comando prioriza las direcciones IPv6 cuando el nombre dispone de ellas. Con
 `getent ahostsv4` se obtienen las IPv4.
 
 ## Herramientas de diagnóstico
 
 En entornos de desarrollo y de administración de sistemas es habitual inspeccionar el
 estado de la red, identificar qué puertos están en uso o verificar la conectividad con
-servicios remotos. Estas tareas se apoyan en un conjunto reducido de herramientas que,
-en muchas distribuciones, no se encuentran instaladas por defecto.
+servicios remotos. Estas tareas se apoyan en un conjunto reducido de herramientas que
+pueden faltar en las distribuciones mínimas y en las imágenes de contenedor.
 
 ???+ example "Inspección de red y puertos"
 
@@ -192,8 +193,8 @@ en muchas distribuciones, no se encuentran instaladas por defecto.
     ```
 
     Por último, para comprobar la conectividad con un servicio concreto se indican la
-    dirección y el puerto de destino, y la opción `-z` se limita a comprobar si el
-    puerto acepta conexiones, sin enviar datos:
+    dirección y el puerto de destino. La opción `-z` se limita a comprobar si el puerto
+    acepta conexiones, sin enviar datos, y `-v` muestra el resultado:
 
     ```bash title="Terminal" linenums="1"
     nc -zv localhost 5433
@@ -201,9 +202,10 @@ en muchas distribuciones, no se encuentran instaladas por defecto.
 
 El paquete `iproute2` incluye además el comando `ip`, que permite consultar el
 encaminamiento del sistema. Junto con `ping` y `traceroute`, completa las herramientas
-básicas de diagnóstico:
+básicas de diagnóstico. El comando `traceroute` se instala con el paquete del mismo
+nombre.
 
-| Comando                | Función                                                                              |
+| Comando                | Descripción                                                                          |
 | ---------------------- | ------------------------------------------------------------------------------------ |
 | `ip route`             | Muestra la tabla de encaminamiento del sistema.                                      |
 | `ip route get 8.8.8.8` | Indica por qué interfaz y con qué dirección origen se enviaría un destino.           |

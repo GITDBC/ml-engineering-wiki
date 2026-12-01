@@ -1,14 +1,14 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Guía para la búsqueda de empleo en tecnología, cubriendo el currículum, la carta de
-    presentación, LinkedIn, la entrevista y la negociación salarial.
+    Guía para la búsqueda de empleo en tecnología, con el currículum, LinkedIn, la
+    entrevista y la negociación salarial.
 title: Empleo
 ---
 
 Más allá de las competencias técnicas, conseguir un empleo en el sector depende de cómo
-se comunican y se demuestran. Este capítulo reúne estrategias prácticas para afrontar
-esa búsqueda.
+se comunican y se demuestran dichas competencias. Este capítulo reúne estrategias
+prácticas para afrontar esa búsqueda.
 
 ## Bibliografía
 
@@ -16,17 +16,13 @@ esa búsqueda.
 
 ## Introducción
 
-El propósito de esta guía es reunir consejos para la búsqueda de empleo, especialmente
-en el sector tecnológico. Recoge información de fuentes relevantes, modelos de
-currículum contrastados y aprendizajes acumulados a lo largo del proceso.
-
 En el contexto actual, la competencia técnica, aunque necesaria, ya no resulta
-suficiente por sí sola. Los avances en inteligencia artificial están transformando la
-forma de trabajar, y lo que realmente marca la diferencia es la capacidad de **explicar
-con claridad el impacto del trabajo propio**. En tecnología, el punto de inflexión llega
-cuando se demuestra que ese trabajo genera un impacto real y medible en la organización,
-así como la habilidad para aprovechar la inteligencia artificial con el fin de reducir
-costes y acortar los tiempos de entrega, entre otros beneficios.
+suficiente por sí sola. Los avances en inteligencia artificial (IA) están transformando
+la forma de trabajar, y lo que realmente marca la diferencia es la capacidad de
+**explicar con claridad el impacto del trabajo propio**. En tecnología, el punto de
+inflexión llega cuando se demuestra que el trabajo genera un impacto real y medible en
+la organización y que se sabe aprovechar la IA para reducir costes y acortar los tiempos
+de entrega, entre otros beneficios.
 
 Con el tiempo, las relaciones profesionales adquieren un peso creciente junto a las
 competencias técnicas. Contar con una red de contactos sólida resulta clave, ya que son
@@ -35,13 +31,9 @@ oportunidades. Estas relaciones permiten conocer de primera mano la forma de tra
 del candidato, tanto de manera individual como en equipo, y el valor de una buena
 recomendación resulta difícil de igualar.
 
-A partir de esta base, las siguientes secciones recorren de forma progresiva los
-elementos que intervienen en un proceso de selección, comenzando por el documento que
-constituye la primera toma de contacto con la empresa.
+## Currículum vítae
 
-## Currículum Vitae
-
-El currículum vitae es la principal carta de presentación profesional. Determina la
+El currículum vítae es la principal carta de presentación profesional. Determina la
 primera impresión del empleador y, en la mayoría de los casos, constituye el filtro
 inicial para decidir si una candidatura prospera.
 
@@ -49,10 +41,9 @@ Un currículum eficaz no debe limitarse a enumerar habilidades o responsabilidad
 que debe demostrar cómo se aplican los conocimientos para **resolver problemas, aportar
 valor y generar resultados cuantificables**.
 
-Además, resulta fundamental considerar que muchas empresas utilizan **Sistemas de
-Seguimiento de Candidatos (_Applicant Tracking Systems_, ATS)**, los cuales filtran los
-documentos antes de que lleguen a un reclutador humano. Por ello, es esencial optimizar
-el documento para que sea compatible con estas herramientas.
+Además, muchas empresas filtran los documentos con **sistemas de seguimiento de
+candidatos** (_Applicant Tracking Systems_, ATS) antes de que lleguen a un reclutador
+humano, por lo que conviene optimizar el documento para que sea compatible con ellos.
 
 !!! note "Compatibilidad con sistemas ATS"
 
@@ -64,7 +55,7 @@ el documento para que sea compatible con estas herramientas.
 Para lograr una estructura clara, lógica y profesional, se recomienda organizar el
 currículum en las siguientes secciones:
 
-- **Encabezado (datos de contacto)**: Incluye nombre y apellidos, teléfono, correo
+- **Encabezado (datos de contacto)**: Contiene nombre y apellidos, teléfono, correo
   electrónico profesional, ubicación y enlaces a perfiles relevantes como LinkedIn o
   GitHub. Para candidaturas de ámbito nacional suele bastar con indicar la ciudad,
   mientras que en procesos internacionales conviene especificar también el país de
@@ -80,7 +71,7 @@ currículum en las siguientes secciones:
   **habilidades técnicas (_hard skills_)** como las **habilidades blandas (_soft
   skills_)**, siempre aplicadas a situaciones reales. En los primeros años de carrera,
   el peso de la parte técnica suele ser mayor.
-- **Educación y certificaciones**: Sigue el formato **\[Grado académico\] |
+- **Educación y certificaciones**: Se presenta con el formato **\[Grado académico\] |
   \[Institución\] | \[Año\]** e incluye certificaciones técnicas de peso, como las de
   AWS, Azure o similares. Los cursos en línea, por ejemplo de Coursera, generalmente
   aportan poco valor al currículum y restan espacio a proyectos más relevantes, aunque
@@ -90,12 +81,13 @@ currículum en las siguientes secciones:
 - **Proyectos y publicaciones (opcional)**: Sección valiosa para perfiles con poca
   experiencia, procesos de cambio de carrera o cuando los trabajos realizados están
   directamente vinculados al puesto solicitado. Las publicaciones y la participación en
-  congresos tienen un gran peso cuando los perfiles son de I+D.
+  congresos tienen un gran peso cuando los perfiles son de investigación y desarrollo
+  (I+D).
 
 La sección de experiencia profesional es la que concentra mayor atención por parte del
 reclutador, por lo que la forma de redactar cada logro merece una atención especial. La
-**fórmula XYZ** ofrece una plantilla sencilla para transformar responsabilidades
-genéricas en resultados medibles.
+fórmula XYZ ofrece una plantilla sencilla para transformar responsabilidades genéricas
+en resultados medibles.
 
 ???+ example "Fórmula XYZ"
 
@@ -113,23 +105,17 @@ genéricas en resultados medibles.
 Para que el currículum resulte claro, conciso y estratégico, se sugiere seguir estas
 recomendaciones:
 
-1. **Adaptación**: Incorporar palabras clave de la descripción del puesto. Una
-   estrategia útil consiste en crear una nube de palabras de la oferta de trabajo para
-   identificar los términos esenciales e incluirlos en el texto.
-2. **Formato compatible con ATS**: Evitar imágenes, gráficos o tablas que dificulten la
-   lectura automática y emplear tipografías legibles como Arial, Calibri o Times New
-   Roman.
-3. **Extensión**: Mantener una extensión máxima de una página, ampliable a dos solo en
-   casos de amplia trayectoria o perfiles académicos y de alta dirección.
-4. **Calidad**: Eliminar cualquier error ortográfico o gramatical y evitar frases
-   genéricas o clichés que no aporten información sustancial.
-
-!!! tip "Alineación con la oferta"
-
-    Antes de enviar la candidatura conviene contrastar el vocabulario del currículum con
-    el de la descripción del puesto. Cuanto mayor sea la coincidencia de términos
-    relevantes, mayor será la probabilidad de superar el filtro automático y de captar
-    la atención del reclutador en la primera lectura.
+- **Adaptación**: Incorporar palabras clave de la descripción del puesto. Una estrategia
+  útil consiste en crear una nube de palabras de la oferta de trabajo para identificar
+  los términos esenciales e incluirlos en el texto. Cuanto mayor sea la coincidencia de
+  términos relevantes, mayor será la probabilidad de superar el filtro automático y de
+  captar la atención del reclutador en la primera lectura.
+- **Formato compatible con ATS**: Emplear tipografías legibles como Arial, Calibri o
+  Times New Roman y una estructura sencilla basada en texto.
+- **Extensión**: Mantener una extensión máxima de una página, ampliable a dos solo en
+  casos de amplia trayectoria o perfiles académicos y de alta dirección.
+- **Calidad**: Eliminar cualquier error ortográfico o gramatical y evitar frases
+  genéricas o clichés que no aporten información sustancial.
 
 ## LinkedIn
 
@@ -143,12 +129,11 @@ Un perfil sólido comienza con una estética cuidada y profesional:
 
 - **Foto de perfil**: Debe ser clara y transmitir cercanía. Se recomienda emplear un
   fondo neutro, vestimenta formal o semiformal y una expresión natural.
-- **Banner personalizado**: Constituye una oportunidad para reforzar la especialidad
+- **_Banner_ personalizado**: Constituye una oportunidad para reforzar la especialidad
   técnica y proyectar una identidad visual coherente con el sector.
-- **URL personalizada** (_Uniform Resource Locator_): Resulta fundamental contar con una
-  dirección limpia y fácil de recordar, por ejemplo `linkedin.com/in/nombre-apellido` en
-  lugar de una cadena de números genérica. Esto facilita su inclusión en el currículum y
-  en otros documentos.
+- **URL personalizada**: Resulta fundamental contar con una dirección limpia y fácil de
+  recordar, por ejemplo `linkedin.com/in/nombre-apellido` en lugar de una cadena de
+  números genérica. Esto facilita su inclusión en el currículum y en otros documentos.
 
 Esta estrategia de optimización debe extenderse a otras redes o plataformas
 profesionales relevantes. El objetivo es que, cuando un reclutador realice una búsqueda,
@@ -177,19 +162,18 @@ la cultura de la empresa.
 
 Las preguntas suelen clasificarse en dos categorías principales:
 
-1. Las preguntas **conductuales (_behavioral_)** se basan en experiencias pasadas para
-   evaluar cómo se ha actuado en situaciones reales. Para responderlas se recomienda el
-   **método CARL**, que consiste en describir primero el **Contexto** de la situación
-   inicial, explicar después la **Acción** o medidas adoptadas, mostrar a continuación
-   los **Resultados** e impacto logrado con datos concretos y, finalmente, detallar la
-   **Lección** aprendida y cómo se aplicaría en el futuro.
-
-2. Las preguntas **situacionales (_situational_)** plantean escenarios hipotéticos para
-   evaluar la capacidad de reacción. En estos casos, el **método RCS** resulta ideal
-   para mantener el control. El proceso consiste en **Replantear** la pregunta para
-   confirmar que se ha entendido, **Clarificar** solicitando detalles adicionales si es
-   necesario y, por último, **Estructurar** las ideas tomándose un momento antes de
-   responder de forma lógica.
+- **Conductuales** (_behavioral_): Se basan en experiencias pasadas para evaluar cómo se
+  ha actuado en situaciones reales. Para responderlas se recomienda el **método CARL**,
+  que consiste en describir primero el **Contexto** de la situación inicial, explicar
+  después la **Acción** o medidas adoptadas, mostrar a continuación los **Resultados** e
+  impacto logrado con datos concretos y, finalmente, detallar la **Lección** aprendida y
+  cómo se aplicaría en el futuro.
+- **Situacionales** (_situational_): Plantean escenarios hipotéticos para evaluar la
+  capacidad de reacción. En estos casos, el **método RCS** resulta ideal para mantener
+  el control. El proceso consiste en **Replantear** la pregunta para confirmar que se ha
+  entendido, **Clarificar** solicitando detalles adicionales si es necesario y, por
+  último, **Estructurar** las ideas tomándose un momento antes de responder de forma
+  lógica.
 
 ???+ example "Método CARL aplicado a una pregunta conductual"
 
@@ -241,13 +225,13 @@ del candidato. A continuación se recogen preguntas útiles organizadas por tem�
 **Compensación y beneficios**:
 
 - ¿El salario indicado es bruto anual y en cuántas pagas se reparte?
-- Además del salario base, ¿qué beneficios ofrecen, como ticket restaurante, seguro
-  médico, gimnasio, descuentos o plan de pensiones?
+- Además del salario base, ¿qué beneficios ofrecen, como vales de comida, seguro médico,
+  gimnasio, descuentos o plan de pensiones?
 - ¿Existe algún tipo de retribución flexible o participación en la empresa, como
   acciones, _stock options_ o similares?
 - ¿Cada cuánto hay revisiones salariales? ¿Están ligadas a objetivos o son automáticas?
 - ¿Cuántos días de vacaciones ofrecen?
-- ¿Hay bonus variable anual? ¿Cómo se calcula?
+- ¿Hay _bonus_ variable anual? ¿Cómo se calcula?
 
 **Modalidad de trabajo**:
 
@@ -289,10 +273,14 @@ del candidato. A continuación se recogen preguntas útiles organizadas por tem�
 - ¿Cuánto tiempo lleva abierto el proceso y cuántas personas han pasado por el puesto en
   los últimos años?
 - ¿Cuáles son las principales líneas de negocio, productos y tipos de cliente de la
-  empresa? Preguntar directamente por la situación financiera puede resultar delicado,
-  por lo que suele ser preferible investigarlo de antemano (cuentas anuales, notas de
-  prensa o rondas de financiación) y, en la entrevista, abordarlo de forma indirecta a
-  través del modelo de negocio y de la procedencia de los ingresos.
+  empresa?
+
+!!! tip "Situación financiera de la empresa"
+
+    Preguntar directamente por la situación financiera puede resultar delicado, por lo
+    que suele ser preferible investigarla de antemano (cuentas anuales, notas de prensa
+    o rondas de financiación) y, en la entrevista, abordarla de forma indirecta a través
+    del modelo de negocio y de la procedencia de los ingresos.
 
 **Sobre el propio proceso de selección**:
 
@@ -323,7 +311,7 @@ no continuar con el proceso, salvo que exista una necesidad específica.
     motivación y condiciona las futuras revisiones salariales, que a menudo se calculan
     como un porcentaje sobre el salario inicial.
 
-### Estrategias de negociación
+A la hora de negociar, se recomiendan tres estrategias:
 
 - **Definir un suelo salarial**: Resulta fundamental tener clara una cifra que garantice
   condiciones de vida favorables y realistas. A partir de ese número, se recomienda
@@ -332,7 +320,7 @@ no continuar con el proceso, salvo que exista una necesidad específica.
   cuál es el rango presupuestado para la posición, lo que evita proponer una cifra a la
   baja y permite alinearse con las expectativas de la empresa. En ocasiones, los
   reclutadores no facilitan ese dato. En tales casos, lo habitual es proponer una cifra
-  más alta o un rango salarial amplio, ajustándolo a medida que se obtiene más
+  más alta o un rango salarial amplio y ajustarlo a medida que se obtiene más
   información sobre las responsabilidades reales del puesto.
 - **Justificar la petición**: Las pretensiones económicas deben estar respaldadas por
   argumentos sólidos, como los años de experiencia, los proyectos que hayan generado

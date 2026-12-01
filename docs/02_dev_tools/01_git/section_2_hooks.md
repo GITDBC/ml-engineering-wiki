@@ -184,13 +184,13 @@ y cada _hook_ se describe con sus propios campos.
 
     ```yaml title=".pre-commit-config.yaml" linenums="1"
     repos:
-        - repo: origen_de_los_hooks
-          rev: version_del_origen
-          hooks:
-              - id: identificador_del_hook
-                name: nombre_del_hook
-                entry: comando_a_ejecutar
-                language: system
+      - repo: origen_de_los_hooks
+        rev: version_del_origen
+        hooks:
+          - id: identificador_del_hook
+            name: nombre_del_hook
+            entry: comando_a_ejecutar
+            language: system
     ```
 
 En el primer nivel, cada elemento de `repos` se define con los campos siguientes:
@@ -262,15 +262,15 @@ que ejecuta `make check`.
 
     ```yaml title=".pre-commit-config.yaml" linenums="1"
     repos:
-        - repo: local
-          hooks:
-              - id: project-checks
-                name: Project checks
-                entry: make check
-                language: system
-                pass_filenames: false
-                always_run: true
-                verbose: true
+      - repo: local
+        hooks:
+          - id: project-checks
+            name: Project checks
+            entry: make check
+            language: system
+            pass_filenames: false
+            always_run: true
+            verbose: true
     ```
 
     Como el _target_ revisa todo el proyecto y no un conjunto de archivos concreto, se

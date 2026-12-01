@@ -200,9 +200,9 @@ Las **expresiones _lambda_** crean funciones anónimas, es decir, que no se vinc
 ningún nombre. Su cuerpo es una única expresión, cuyo valor se devuelve de forma
 implícita, y pueden tomar varios argumentos. Resultan adecuadas para operaciones
 simples, y para lógica más elaborada es preferible definir una función con `def`. La
-guía de estilo PEP 8 recomienda no asignar una _lambda_ a un nombre, ya que en ese caso
-conviene usar `def`. Su verdadera utilidad aparece al pasarlas como argumento a otras
-funciones.
+guía de estilo PEP 8 (_Python Enhancement Proposal_) recomienda no asignar una _lambda_
+a un nombre, ya que en ese caso conviene usar `def`. Su verdadera utilidad aparece al
+pasarlas como argumento a otras funciones.
 
 La función `map()` aplica una función a cada elemento de un iterable, y `filter()`
 selecciona los elementos que cumplen una condición. Ambas devuelven un iterador, como

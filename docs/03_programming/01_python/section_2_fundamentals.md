@@ -210,10 +210,10 @@ crearlas se deben respetar ciertas reglas:
   `: ' " < > / , ? | \ ( ) ! @ # $ % ^ & * ~ - +`.
 - No se pueden emplear palabras reservadas del lenguaje.
 
-Más allá de estas restricciones, la guía de estilo PEP 8 establece nombres en minúsculas
-con palabras separadas por guiones bajos (_snake case_) y constantes en mayúsculas.
-Conviene además elegir nombres descriptivos que expresen el propósito del valor, ya que
-así se reduce la necesidad de comentarios.
+Más allá de estas restricciones, la guía de estilo PEP 8 (_Python Enhancement Proposal_)
+establece nombres en minúsculas con palabras separadas por guiones bajos (_snake case_)
+y constantes en mayúsculas. Conviene además elegir nombres descriptivos que expresen el
+propósito del valor, ya que así se reduce la necesidad de comentarios.
 
 ???+ example "Convenciones de nombres"
 
@@ -1368,7 +1368,7 @@ función.
 Cada nombre de variable pertenece a un **ámbito** (_scope_), que determina desde qué
 partes del programa es visible. Una asignación dentro de una función crea una variable
 local, independiente de cualquier variable global con el mismo nombre. Para localizar un
-nombre, Python sigue el orden **LEGB**:
+nombre, Python sigue el orden **LEGB** (_Local, Enclosing, Global, Built-in_):
 
 - **L (_Local_)**: Nombres asignados dentro de la función actual.
 - **E (_Enclosing_)**: Nombres de las funciones envolventes, de la más interior a la más

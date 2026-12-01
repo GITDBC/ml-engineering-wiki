@@ -191,7 +191,7 @@ Para restringir la configuración a un único repositorio basta con omitir la op
 
 #### Autenticación mediante SSH
 
-El uso de claves SSH, cuyo funcionamiento se describe en el capítulo de
+El uso de claves SSH (_Secure Shell_), cuyo funcionamiento se describe en el capítulo de
 [fundamentos de Linux](../../01_operative_systems/01_linux/section_1_fundamentals.md#acceso-remoto-con-ssh),
 simplifica la autenticación con GitHub o GitLab, ya que evita introducir credenciales en
 cada operación remota. El procedimiento consiste en generar un par de claves, registrar
@@ -206,7 +206,8 @@ la clave pública en la plataforma y comprobar la conexión.
     ssh-keygen -t ed25519 -C "correo@example.com"
     ```
 
-    En sistemas que no admiten `ed25519` se recurre a RSA con una longitud de 4096 bits:
+    En sistemas que no admiten `ed25519` se recurre a RSA (_Rivest-Shamir-Adleman_) con
+    una longitud de 4096 bits:
 
     ```bash title="Terminal" linenums="1"
     ssh-keygen -t rsa -b 4096 -C "correo@example.com"
@@ -244,9 +245,9 @@ como contraseña cuando Git solicite las credenciales.
 
 ### Comandos para el control de versiones
 
-Un comando de Git se compone de tres elementos: el programa principal, `git`, el comando
-que define la acción concreta que se desea realizar y, de forma opcional, el conjunto de
-opciones y argumentos que ajustan su comportamiento.
+Un comando de Git se compone de tres elementos: 1) el programa principal, `git`, 2) el
+comando que define la acción concreta que se desea realizar, y 3) de forma opcional, el
+conjunto de opciones y argumentos que ajustan su comportamiento.
 
 ???+ example "Anatomía de un _commit_"
 

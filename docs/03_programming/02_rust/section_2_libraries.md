@@ -25,7 +25,7 @@ Todos los _crates_ de la tabla se declaran como dependencia en la sección
 | `ctrlc`     | Captura la señal de interrupción (`Ctrl + C`) para ejecutar la lógica de limpieza necesaria antes de que el programa termine.                                               | señales, interrupción, ctrl-c, limpieza      |
 | `dialoguer` | Construye interacciones en terminal, como selectores, confirmaciones, entradas de texto y menús de selección múltiple.                                                      | cli, interactivo, prompts, menús, selección  |
 
-!!! note
+!!! note "Nota"
 
     Conviene consultar la documentación oficial de cada _crate_ y su página en
     [crates.io](https://crates.io/) para obtener información detallada sobre la

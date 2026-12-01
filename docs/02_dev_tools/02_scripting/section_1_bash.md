@@ -23,9 +23,10 @@ el que se automatizan las tareas repetitivas del sistema.
 
 **Bash** (_Bourne-Again Shell_) es un intérprete de comandos y un lenguaje de
 programación ampliamente utilizado en sistemas basados en Unix. Fue desarrollado por
-Brian Fox para el proyecto GNU y publicado en 1989 como una evolución del _Bourne Shell_
-(`sh`). Su disponibilidad prácticamente universal en distribuciones de GNU/Linux lo
-convierte en la herramienta de referencia para automatizar tareas del sistema.
+Brian Fox para el proyecto GNU (_GNU's Not Unix_) y publicado en 1989 como una evolución
+del _Bourne Shell_ (`sh`). Su disponibilidad prácticamente universal en distribuciones
+de GNU/Linux lo convierte en la herramienta de referencia para automatizar tareas del
+sistema.
 
 ## Sintaxis
 
@@ -197,8 +198,8 @@ Los operadores aritméticos disponibles son los siguientes:
 
 Las estructuras condicionales se construyen mediante el comando `if`, que evalúa una
 expresión y ejecuta un bloque de código en función del resultado. La expresión se
-delimita con corchetes, ya sea `[ ]`, la forma definida por POSIX, o `[[ ]]`, la
-construcción propia de Bash.
+delimita con corchetes, ya sea `[ ]`, la forma definida por POSIX (_Portable Operating
+System Interface_), o `[[ ]]`, la construcción propia de Bash.
 
 ???+ example "Condicional `if`/`else`"
 

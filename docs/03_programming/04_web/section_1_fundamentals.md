@@ -8,7 +8,8 @@ title: Fundamentos
 
 El desarrollo web parte de un modelo en el que un cliente solicita recursos a un
 servidor mediante un protocolo común. Es la base de cualquier aplicación o servicio
-accesible desde un navegador o a través de una API.
+accesible desde un navegador o a través de una interfaz de programación de aplicaciones
+(_Application Programming Interface_, API).
 
 ## Bibliografía
 
@@ -42,22 +43,22 @@ actualización dinámica del contenido sin necesidad de recargar la página.
 A estas tres tecnologías se las denomina colectivamente **_front end_**, es decir, la
 parte de la aplicación que el usuario ve y con la que interactúa directamente. En
 contraposición, el **_back end_** se ocupa de la lógica del servidor, la gestión de
-bases de datos, la autenticación y la exposición de APIs.
+bases de datos, la autenticación y la exposición de API.
 
 ## Modelo cliente-servidor
 
 La web se sustenta en el modelo **cliente-servidor**. En este esquema, múltiples
 clientes, entre ellos ordenadores y dispositivos móviles, se comunican a través de
-Internet con un servidor centralizado, habitualmente alojado en un centro de datos. El
+internet con un servidor centralizado, habitualmente alojado en un centro de datos. El
 flujo de comunicación sigue un patrón definido. El cliente realiza una petición
 (_request_) al servidor. Este la procesa y devuelve una respuesta (_response_) que el
 cliente recibe y presenta al usuario.
 
 Este intercambio se rige por el protocolo **HTTP** (_HyperText Transfer Protocol_), que
 define cómo se estructuran y transmiten los mensajes entre ambas partes. Para
-comunicaciones seguras se utiliza **HTTPS**, que transporta los mismos mensajes de HTTP
-sobre una capa de cifrado, de modo que un tercero que intercepte el tráfico no pueda
-interpretarlo ni alterarlo.
+comunicaciones seguras se utiliza **HTTPS** (_HyperText Transfer Protocol Secure_), que
+transporta los mismos mensajes de HTTP sobre una capa de cifrado, de modo que un tercero
+que intercepte el tráfico no pueda interpretarlo ni alterarlo.
 
 Una petición HTTP se compone de una línea inicial que identifica el método y el recurso
 solicitado, de un conjunto de cabeceras (_headers_) que aportan información adicional y,
@@ -155,15 +156,15 @@ cambia.
 ### _Hosting_
 
 El **_hosting_** es el servicio que permite alojar una aplicación o sitio web en un
-servidor accesible a través de Internet. Existen varias modalidades, cuya elección
+servidor accesible a través de internet. Existen varias modalidades, cuya elección
 depende del volumen de tráfico previsto, del presupuesto y de los requisitos de control
 sobre la infraestructura.
 
 El **_hosting_ compartido** distribuye los recursos de un mismo servidor físico entre
-múltiples clientes, de modo que varias webs comparten CPU, memoria y almacenamiento. Su
-principal ventaja es el bajo coste, lo que lo hace adecuado para proyectos pequeños o en
-fase de desarrollo con poca demanda de tráfico. Su inconveniente es que el consumo de un
-vecino puede degradar el rendimiento del resto.
+múltiples clientes, de modo que varias webs comparten CPU (_Central Processing Unit_),
+memoria y almacenamiento. Su principal ventaja es el bajo coste, lo que lo hace adecuado
+para proyectos pequeños o en fase de desarrollo con poca demanda de tráfico. Su
+inconveniente es que el consumo de un vecino puede degradar el rendimiento del resto.
 
 El **servidor virtual privado** (_Virtual Private Server_, VPS) asigna a cada cliente
 una máquina virtual con recursos garantizados y acceso administrativo completo.
@@ -188,7 +189,7 @@ resultan la opción más sencilla y económica para un sitio sin lógica de serv
 | Control        | Limitado por el proveedor       | Acceso administrativo     | Configuración completa       | Definido por el proveedor   |
 | Uso típico     | Proyectos pequeños o en pruebas | Proyectos de tamaño medio | Aplicaciones de alta demanda | Cargas con tráfico variable |
 
-## Bibliotecas, _frameworks_ y APIs
+## Bibliotecas, _frameworks_ y API
 
 En el desarrollo web es importante distinguir entre bibliotecas y _frameworks_. Una
 **biblioteca** es un conjunto reducido de funcionalidades que resuelve un problema
@@ -216,7 +217,7 @@ tres categorías. Las _Browser APIs_ extienden las capacidades del navegador, co
 `Fetch` para realizar peticiones HTTP, `Canvas` para renderizado gráfico o la _History
 API_ para gestionar el historial de navegación. Las _Sensor-based APIs_ permiten
 interactuar con sensores físicos en dispositivos del internet de las cosas (_Internet of
-Things_, IoT). Por último, las APIs REST son aquellas que aplican **REST**
+Things_, IoT). Por último, las API REST son aquellas que aplican **REST**
 (_Representational State Transfer_), un estilo arquitectónico basado en identificar los
 recursos mediante identificadores uniformes (_Uniform Resource Identifier_, URI), operar
 sobre ellos con un conjunto uniforme de métodos y mantener la interacción sin estado en
@@ -462,7 +463,7 @@ esencial para la accesibilidad.
 
     El método `POST` transmite los datos en el cuerpo de la petición, a diferencia de
     `GET`, que los añadiría a la dirección del recurso (_Uniform Resource Locator_,
-    URL).
+    URL (_Uniform Resource Locator_)).
 
 !!! danger "El método no protege la información"
 

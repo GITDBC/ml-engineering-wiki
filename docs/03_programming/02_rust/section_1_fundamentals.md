@@ -23,8 +23,8 @@ de basura.
 </figure>
 
 **Rust** es un lenguaje de programación de sistemas cuyo diseño persigue tres objetivos
-simultáneos: la seguridad de memoria, la ausencia de _data races_ en código concurrente
-y un rendimiento comparable al de C y C++.
+simultáneos: 1) la seguridad de memoria, 2) la ausencia de _data races_ en código
+concurrente, y 3) un rendimiento comparable al de C y C++.
 
 Otros lenguajes delegan la gestión de la memoria en un _garbage collector_, un
 componente del entorno de ejecución que recupera de forma periódica la memoria de los
@@ -39,9 +39,10 @@ liberada o los _data races_, sin introducir penalización alguna en tiempo de ej
 
     Un _data race_ es la situación en la que dos o más hilos acceden de forma
     concurrente a una misma variable compartida, al menos uno de ellos la escribe y no
-    existe sincronización entre ellos. El subconjunto seguro del lenguaje, esto es, el
-    código que no recurre a bloques `unsafe`, previene esta situación en tiempo de
-    compilación.
+    existe sincronización entre ellos. En el código seguro, es decir, el que no utiliza
+    bloques `unsafe`, el compilador rechaza cualquier programa en el que esto pueda
+    ocurrir. Un bloque `unsafe` desactiva parte de esas comprobaciones y traslada la
+    responsabilidad al programador.
 
     Una condición de carrera (_race condition_) es un concepto más amplio, ya que abarca
     cualquier error en el que el comportamiento del programa dependa del orden o de la
@@ -52,9 +53,7 @@ liberada o los _data races_, sin introducir penalización alguna en tiempo de ej
 
 El lenguaje resulta especialmente adecuado para el desarrollo de software de sistemas,
 herramientas de línea de comandos, servicios web de alto rendimiento y cualquier
-contexto en el que el control preciso sobre los recursos sea un requisito. El capítulo
-de [librerías](section_2_libraries.md) recopila los _crates_ más útiles para estos
-casos.
+contexto en el que el control preciso sobre los recursos sea un requisito.
 
 ### Primer programa
 
@@ -81,9 +80,12 @@ de entrada obligatorio.
 
 ## Compilación y gestión del proyecto
 
-Antes de recorrer el lenguaje conviene conocer las herramientas con las que se compila y
-se organiza un proyecto de Rust, ya que todos los ejemplos posteriores se ejecutan a
-través de ellas.
+Un programa en Rust pasa de código fuente a ejecutable mediante `rustc`, el compilador,
+y se organiza con Cargo, el sistema de construcción y gestor de paquetes del lenguaje.
+Esta sección presenta primero la compilación directa de un único archivo y después
+Cargo, que automatiza la creación de proyectos, la compilación y la gestión de
+dependencias, y con el que se trabaja en la práctica. Los ejemplos posteriores se
+ejecutan con una u otra herramienta.
 
 ### Compilación directa con `rustc`
 
@@ -193,9 +195,10 @@ compilación anterior, Cargo no lo recompila, lo que acelera el ciclo de desarro
     Un _crate_ es la unidad de compilación y de distribución de Rust. El propio proyecto
     es un _crate_, ya sea ejecutable o biblioteca, y las dependencias externas son
     _crates_ publicados en [crates.io](https://crates.io/). Su papel es el mismo que el
-    de un paquete de Python instalado con pip desde PyPI, con la diferencia de que Cargo
-    los descarga y los compila al construir el proyecto. La sección `[dependencies]` del
-    `Cargo.toml` equivale a la lista de dependencias de un `pyproject.toml`.
+    de un paquete de Python instalado con pip desde PyPI (_Python Package Index_), con
+    la diferencia de que Cargo los descarga y los compila al construir el proyecto. La
+    sección `[dependencies]` del `Cargo.toml` equivale a la lista de dependencias de un
+    `pyproject.toml`.
 
 ### Perfiles de compilación
 
@@ -376,7 +379,7 @@ Rust proporciona tipos enteros con y sin signo en diversos tamaños: `i8` y `u8`
 dos últimos tienen un tamaño que depende de la arquitectura del sistema donde se ejecuta
 el programa. Ocupan 64 bits en sistemas de 64 bits y 32 bits en sistemas de 32 bits.
 
-!!! note
+!!! note "Nota"
 
     El tipo `usize` se utiliza habitualmente para indexar colecciones, ya que representa
     un valor sin signo del tamaño de un puntero.
@@ -436,12 +439,12 @@ literal ni justo después del punto decimal.
 
 ### Punto flotante
 
-Los tipos de punto flotante `f32` y `f64` siguen el estándar IEEE 754 para la
-representación de números reales en formato binario. Debido a las limitaciones
-inherentes de esta representación, determinados valores decimales no pueden expresarse
-de forma exacta, lo que introduce pequeños errores de precisión. Este comportamiento no
-es exclusivo de Rust, sino que afecta a cualquier lenguaje que utilice aritmética de
-punto flotante.
+Los tipos de punto flotante `f32` y `f64` siguen el estándar IEEE (_Institute of
+Electrical and Electronics Engineers_) 754 para la representación de números reales en
+formato binario. Debido a las limitaciones inherentes de esta representación,
+determinados valores decimales no pueden expresarse de forma exacta, lo que introduce
+pequeños errores de precisión. Este comportamiento no es exclusivo de Rust, sino que
+afecta a cualquier lenguaje que utilice aritmética de punto flotante.
 
 !!! warning "Comparación de valores de punto flotante"
 

@@ -66,10 +66,10 @@ Un entorno virtual es un directorio con una estructura fija:
 estándar que crea entornos virtuales. No es un gestor de entornos ni de paquetes, sino
 la pieza que genera el directorio descrito, con una referencia al intérprete y una
 instalación mínima de pip. La estructura que produce está definida en la
-[PEP 405](https://peps.python.org/pep-0405/), y es la que reproducen las demás
-herramientas del capítulo. Poetry crea sus entornos mediante la biblioteca virtualenv y
-uv mediante una implementación propia, pero todos obtienen el mismo diseño de
-directorios.
+[PEP 405](https://peps.python.org/pep-0405/) (_Python Enhancement Proposal_), y es la
+que reproducen las demás herramientas del capítulo. Poetry crea sus entornos mediante la
+biblioteca virtualenv y uv mediante una implementación propia, pero todos obtienen el
+mismo diseño de directorios.
 
 ???+ example "Crear, activar y desactivar un entorno con venv"
 
@@ -238,7 +238,8 @@ Python con numerosas bibliotecas preinstaladas, un gestor de paquetes propio den
 
 A diferencia de venv y de pip, conda gestiona también la versión del intérprete y los
 paquetes que no están escritos en Python, como las bibliotecas del sistema o las de
-CUDA, lo que explica su popularidad en proyectos con aceleración por GPU.
+CUDA, lo que explica su popularidad en proyectos con aceleración por GPU (_Graphics
+Processing Unit_).
 
 La gestión de paquetes se realiza principalmente a través de conda, aunque también es
 posible recurrir a [pip](https://pip.pypa.io/). Sin embargo, mezclar ambos gestores no
@@ -413,9 +414,9 @@ múltiples archivos de configuración dispersos por el repositorio.
     que permite publicar el proyecto como biblioteca y consumirlo igual que cualquier
     dependencia de terceros como Polars o NumPy.
 
-    La sección **`[project]`** contiene los metadatos del proyecto, como nombre, versión,
-    descripción, versión de Python requerida y autores. Este formato sigue el estándar
-    definido por [PEP 621](https://peps.python.org/pep-0621/), que unifica la
+    La sección **`[project]`** contiene los metadatos del proyecto, como nombre,
+    versión, descripción, versión de Python requerida y autores. Este formato sigue el
+    estándar definido por [PEP 621](https://peps.python.org/pep-0621/), que unifica la
     declaración de metadatos en el ecosistema de Python.
 
     La sección **`[tool.uv]`** alberga la configuración específica de uv. El campo
@@ -537,8 +538,8 @@ configuración, se realiza con el comando `uv sync`.
 
 En la mayoría de los casos el entorno se aloja dentro del propio directorio del
 proyecto, de modo que para eliminarlo basta con borrar el directorio correspondiente. En
-GNU/Linux, en el subsistema de Windows para Linux (WSL) y en sistemas similares se
-emplea el siguiente comando.
+GNU/Linux, en el subsistema de Windows para Linux (_Windows Subsystem for Linux_, WSL) y
+en sistemas similares se emplea el siguiente comando.
 
 ???+ example "Eliminar el entorno"
 

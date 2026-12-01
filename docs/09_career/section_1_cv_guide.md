@@ -50,7 +50,7 @@ que debe demostrar cómo se aplican los conocimientos para **resolver problemas,
 valor y generar resultados cuantificables**.
 
 Además, resulta fundamental considerar que muchas empresas utilizan **Sistemas de
-Seguimiento de Candidatos (ATS, _Applicant Tracking Systems_)**, los cuales filtran los
+Seguimiento de Candidatos (_Applicant Tracking Systems_, ATS)**, los cuales filtran los
 documentos antes de que lleguen a un reclutador humano. Por ello, es esencial optimizar
 el documento para que sea compatible con estas herramientas.
 
@@ -82,11 +82,11 @@ currículum en las siguientes secciones:
   el peso de la parte técnica suele ser mayor.
 - **Educación y certificaciones**: Sigue el formato **\[Grado académico\] |
   \[Institución\] | \[Año\]** e incluye certificaciones técnicas de peso, como las de
-  AWS, Azure o similares. Los cursos en línea, por ejemplo de Coursera, generalmente
-  aportan poco valor al currículum y restan espacio a proyectos más relevantes, aunque
-  pueden mencionarse durante la entrevista. Resultan útiles cuando la experiencia
-  laboral o el número de proyectos es limitado, en cuyo caso conviene respaldarlos con
-  evidencias del trabajo realizado.
+  Amazon Web Services (AWS), Azure o similares. Los cursos en línea, por ejemplo de
+  Coursera, generalmente aportan poco valor al currículum y restan espacio a proyectos
+  más relevantes, aunque pueden mencionarse durante la entrevista. Resultan útiles
+  cuando la experiencia laboral o el número de proyectos es limitado, en cuyo caso
+  conviene respaldarlos con evidencias del trabajo realizado.
 - **Proyectos y publicaciones (opcional)**: Sección valiosa para perfiles con poca
   experiencia, procesos de cambio de carrera o cuando los trabajos realizados están
   directamente vinculados al puesto solicitado. Las publicaciones y la participación en
@@ -145,9 +145,10 @@ Un perfil sólido comienza con una estética cuidada y profesional:
   fondo neutro, vestimenta formal o semiformal y una expresión natural.
 - **Banner personalizado**: Constituye una oportunidad para reforzar la especialidad
   técnica y proyectar una identidad visual coherente con el sector.
-- **URL personalizada**: Resulta fundamental contar con una dirección limpia y fácil de
-  recordar, por ejemplo `linkedin.com/in/nombre-apellido` en lugar de una cadena de
-  números genérica. Esto facilita su inclusión en el currículum y en otros documentos.
+- **URL personalizada** (_Uniform Resource Locator_): Resulta fundamental contar con una
+  dirección limpia y fácil de recordar, por ejemplo `linkedin.com/in/nombre-apellido` en
+  lugar de una cadena de números genérica. Esto facilita su inclusión en el currículum y
+  en otros documentos.
 
 Esta estrategia de optimización debe extenderse a otras redes o plataformas
 profesionales relevantes. El objetivo es que, cuando un reclutador realice una búsqueda,

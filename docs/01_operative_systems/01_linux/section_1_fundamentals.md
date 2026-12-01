@@ -7,8 +7,9 @@ title: Fundamentos
 ---
 
 GNU/Linux es el sistema sobre el que se ejecuta la mayor parte de la infraestructura
-donde se desarrolla y se despliega software, desde servidores hasta clústeres de GPU.
-Conocer su entorno de trabajo es, por ello, la base de la ingeniería de software.
+donde se desarrolla y se despliega software, desde servidores hasta clústeres de GPU
+(_Graphics Processing Unit_). Conocer su entorno de trabajo es, por ello, la base de la
+ingeniería de software.
 
 ## Bibliografía
 
@@ -29,10 +30,10 @@ desarrollado inicialmente por Linus Torvalds. Su código fuente es público, lo 
 permite a cualquier persona examinarlo, modificarlo, contribuir a su desarrollo o crear
 su propia distribución.
 
-El _kernel_ de Linux se combina con las utilidades del proyecto **GNU**, que aportan las
-herramientas esenciales del entorno de usuario, como compiladores, intérpretes de
-comandos y bibliotecas básicas. Por esta razón, la denominación más precisa para
-referirse al sistema es **GNU/Linux**.
+El _kernel_ de Linux se combina con las utilidades del proyecto **GNU** (_GNU's Not
+Unix_), que aportan las herramientas esenciales del entorno de usuario, como
+compiladores, intérpretes de comandos y bibliotecas básicas. Por esta razón, la
+denominación más precisa para referirse al sistema es **GNU/Linux**.
 
 GNU/Linux se caracteriza por ser una plataforma robusta, segura y flexible, capaz de
 adaptarse tanto a entornos personales como a infraestructuras críticas, incluyendo
@@ -205,8 +206,9 @@ montaje.
 Dentro de esta estructura destacan una serie de directorios esenciales:
 
 - `/boot`: Alberga los componentes necesarios para el arranque del sistema, incluidos el
-  _kernel_ y el gestor **GRUB**, el programa que se muestra al iniciar el equipo y que
-  permite seleccionar el sistema operativo cuando existen varias instalaciones.
+  _kernel_ y el gestor **GRUB** (_GRand Unified Bootloader_), el programa que se muestra
+  al iniciar el equipo y que permite seleccionar el sistema operativo cuando existen
+  varias instalaciones.
 - `/etc`: Concentra los archivos de configuración en formato de texto plano, que
   determinan el comportamiento del sistema y de sus servicios.
 - `/bin` y `/sbin`: Contienen los ejecutables imprescindibles para la operación básica y
@@ -222,7 +224,7 @@ El menú de GRUB se muestra al encender el equipo y permite elegir qué entrada 
 arranca. En la imagen siguiente, correspondiente a un equipo con Arch Linux, cada
 entrada representa un _kernel_ instalado (`linux`, `linux-lts` y `linux-zen`) junto con
 su variante de recuperación (_fallback initramfs_), y la última opción da acceso a la
-configuración del _firmware_ UEFI.
+configuración del _firmware_ UEFI (_Unified Extensible Firmware Interface_).
 
 <figure markdown="span">
   ![Menú del gestor de arranque GRUB en Arch Linux](../../assets/img/docs/linux/linux-grub-menu.jpg)
@@ -274,10 +276,10 @@ administrativas.
 ### Permisos
 
 Cada archivo o directorio define privilegios de **lectura**, **escritura** y
-**ejecución** para tres categorías claramente diferenciadas: el **propietario**, el
-**grupo** asociado y el resto de usuarios, denominados **otros**. Esta última categoría
-representa a cualquier usuario que no sea el propietario del archivo ni miembro del
-grupo asociado.
+**ejecución** para tres categorías claramente diferenciadas: 1) el **propietario**, 2)
+el **grupo** asociado, y 3) el resto de usuarios, denominados **otros**. Esta última
+categoría representa a cualquier usuario que no sea el propietario del archivo ni
+miembro del grupo asociado.
 
 Este esquema limita el acceso indebido a los recursos. Por encima de estas restricciones
 se sitúa el **superusuario**, identificado como `root`, que posee control total sobre el
@@ -658,7 +660,8 @@ servidor.
 
 SSH sigue un modelo cliente-servidor. El equipo remoto ejecuta el _daemon_ `sshd`, que
 atiende conexiones en el puerto 22 por defecto, y el equipo local utiliza el cliente
-`ssh` para conectarse a él. La conexión viaja sobre TCP, tal como se describe en
+`ssh` para conectarse a él. La conexión viaja sobre TCP (_Transmission Control
+Protocol_), tal como se describe en
 [TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).
 
 <figure markdown="span">

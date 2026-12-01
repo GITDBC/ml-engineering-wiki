@@ -7,9 +7,10 @@ title: CUDA en Python
 ---
 
 Los _kernels_ de CUDA también pueden escribirse sin salir de Python, lo que permite
-acelerar código en la GPU manteniendo el flujo de trabajo habitual del lenguaje. Los
-conceptos de arquitectura y de indexación que se dan por conocidos se desarrollan en el
-capítulo de [CUDA en C](section_1_cuda_c.md).
+acelerar código en la unidad de procesamiento gráfico (_Graphics Processing Unit_, GPU)
+manteniendo el flujo de trabajo habitual del lenguaje. Los conceptos de arquitectura y
+de indexación que se dan por conocidos se desarrollan en el capítulo de
+[CUDA en C](section_1_cuda_c.md).
 
 ## Bibliografía
 
@@ -23,9 +24,9 @@ capítulo de [CUDA en C](section_1_cuda_c.md).
 ### Fundamentos
 
 **Numba** es un compilador JIT (_Just-In-Time_) que acelera el cálculo numérico en
-Python, tanto en CPU como en GPU. A diferencia de otros enfoques, compila funciones
-individuales y no la aplicación completa, de modo que no sustituye al intérprete de
-Python.
+Python, tanto en CPU (_Central Processing Unit_) como en GPU. A diferencia de otros
+enfoques, compila funciones individuales y no la aplicación completa, de modo que no
+sustituye al intérprete de Python.
 
 La aceleración se consigue generando una implementación especializada para el tipo
 concreto de los datos recibidos, en lugar de recurrir al tipado dinámico que Python
@@ -37,8 +38,8 @@ números complejos. Su mejor rendimiento se obtiene al trabajar con _arrays_ de
 operaciones vectorizadas sobre él, y que constituye la base numérica de todo el
 ecosistema científico del lenguaje.
 
-Presenta también limitaciones, entre las que destaca que no admite Pandas ni buena parte
-de los objetos de Python que no son numéricos.
+Numba presenta también limitaciones, entre las que destaca que no admite Pandas ni buena
+parte de los objetos de Python que no son numéricos.
 
 ### Funcionamiento interno
 
@@ -82,10 +83,15 @@ permite invocarla sin compilar para comparar resultados.
         return mayor * math.sqrt(1 + razon * razon)
 
     # Ejecución de la versión compilada con Numba
-    hipotenusa(3.0, 4.0)
+    print(hipotenusa(3.0, 4.0))
 
     # Ejecución de la función original de Python
-    hipotenusa.py_func(3.0, 4.0)
+    print(hipotenusa.py_func(3.0, 4.0))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    5.0
+    5.0
     ```
 
 El cálculo se organiza dividiendo el cateto menor por el mayor, en lugar de elevar ambos
@@ -99,21 +105,32 @@ Esa división exige tratar de forma explícita el caso en el que ambos catetos s
     además introduce la sobrecarga de la compilación inicial. Numba aporta valor sobre
     todo en bucles explícitos y en lógica que no se puede expresar de forma vectorizada.
 
-El proceso interno de compilación se resume en el siguiente diagrama.
+El proceso interno de compilación se resume en el siguiente diagrama. El compilador
+analiza el _bytecode_ de la función y genera una representación intermedia propia
+(_Intermediate Representation_, IR). A continuación infiere los tipos a partir de los
+argumentos de la llamada, reescribe esa representación y la traduce a LLVM IR. Por
+último, el compilador JIT de LLVM la convierte en código máquina, que se guarda en caché
+para las llamadas posteriores con los mismos tipos.
 
-<figure markdown="span">
-  ![Proceso de compilación de Numba](../../assets/img/docs/cuda/cuda-python-numba-compilation.png)
-  <figcaption>Proceso interno de compilación de una función con Numba.</figcaption>
-</figure>
+```mermaid
+flowchart LR
+    A["Función de Python"] --> B["Análisis del bytecode"]
+    B --> C["IR de Numba"]
+    D["Argumentos de la llamada"] --> E["Inferencia de tipos"]
+    C --> E
+    E --> F["Reescritura de la IR"]
+    F --> G["Lowering"]
+    G --> H["IR de LLVM"]
+    H --> I["Compilador JIT de LLVM"]
+    I --> J["Código máquina"]
+    J --> K["Ejecución"]
+    J --> L["Caché"]
+```
 
 Para inspeccionar el resultado de la inferencia de tipos se utiliza el método
-`.inspect_types()`, que imprime el código fuente anotado con los tipos deducidos.
-
-???+ example "Inspeccionar los tipos deducidos"
-
-    ```python title="inspeccionar_tipos_deducidos.py" linenums="1"
-    hipotenusa.inspect_types()
-    ```
+`.inspect_types()`, que imprime el código fuente anotado con los tipos deducidos. Se
+invoca sobre una función ya compilada, por ejemplo `hipotenusa.inspect_types()` después
+de ejecutarla al menos una vez con datos concretos.
 
 ### Decoradores
 
@@ -130,7 +147,7 @@ Los decoradores pueden combinarse. Por ejemplo, `@njit(parallel=True, fastmath=T
 prescinde del intérprete, paraleliza el código y admite una menor precisión numérica
 para maximizar la velocidad de ejecución.
 
-!!! note "Desaparición del _object mode_"
+!!! note "El _object mode_ ya no es automático"
 
     En versiones antiguas de Numba, `@jit` recurría al _object mode_ cuando encontraba
     una construcción que no sabía compilar. En ese modo mantenía los objetos de Python
@@ -138,10 +155,11 @@ para maximizar la velocidad de ejecución.
     funcionando. Ese comportamiento resultaba difícil de diagnosticar, porque el código
     se ejecutaba sin avisar de que no se había optimizado.
 
-    A partir de la versión 0.59 el modo _nopython_ es el único disponible y `@jit` se
-    comporta igual que `@njit`, de modo que una construcción no admitida produce un
-    `TypingError` en lugar de una degradación silenciosa. En código nuevo conviene
-    emplear `@njit`, que hace explícita esa intención.
+    A partir de la versión 0.59, `@jit` compila siempre en modo _nopython_ y se comporta
+    igual que `@njit`, de modo que una construcción no admitida produce un `TypingError`
+    en lugar de una degradación silenciosa. El _object mode_ solo se obtiene de forma
+    explícita con `forceobj=True`. En código nuevo conviene emplear `@njit`, que hace
+    explícita esa intención.
 
 ???+ example "Compilación JIT con `@njit`"
 
@@ -298,9 +316,9 @@ malla (_grid_). Para escribir _kernels_ personalizados se utiliza el decorador
 `@cuda.jit`, que a diferencia de `@vectorize` no devuelve valores, sino que escribe el
 resultado en un argumento de salida.
 
-???+ example "Función generalizada con `@guvectorize`"
+???+ example "_Kernel_ de suma de vectores con `@cuda.jit`"
 
-    ```python title="funcion_generalizada_guvectorize.py" linenums="1"
+    ```python title="kernel_suma_vectores.py" linenums="1"
     import numpy as np
     from numba import cuda
 
@@ -361,9 +379,9 @@ número total de hilos lanzados, al tiempo que preserva la coalescencia de la me
 global, que se trata más adelante en este mismo capítulo, ya que en cada paso los hilos
 consecutivos de un _warp_ acceden a posiciones contiguas.
 
-???+ example "Accesos coalescentes a memoria"
+???+ example "Suma de vectores con _grid stride loop_"
 
-    ```python title="accesos_coalescentes_memoria.py" linenums="1"
+    ```python title="suma_vectores_grid_stride_loop.py" linenums="1"
     import numpy as np
     from numba import cuda
 
@@ -386,6 +404,23 @@ consecutivos de un _warp_ acceden a posiciones contiguas.
 
         for i in range(inicio, x.shape[0], salto):
             salida[i] = x[i] + y[i]
+
+    n: int = 100_000
+    x: np.ndarray = np.arange(n).astype(np.int32)
+    y: np.ndarray = np.ones_like(x)
+
+    d_x = cuda.to_device(x)
+    d_y = cuda.to_device(y)
+    d_salida = cuda.device_array_like(d_x)
+
+    # La malla lanza menos hilos que datos: cada hilo procesa varias posiciones
+    suma_vectores_con_salto[32, 128](d_x, d_y, d_salida)
+    cuda.synchronize()
+    print(d_salida.copy_to_host()[-3:])
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [ 99998  99999 100000]
     ```
 
 Igual que en su equivalente en C, la condición del bucle cumple la función de la guarda
@@ -404,6 +439,7 @@ desde el interior de un _kernel_ o de una _ufunc_.
     ```python title="funcion_dispositivo_reutilizable.py" linenums="1"
     import math
 
+    import numpy as np
     from numba import cuda, vectorize
 
     @cuda.jit(device=True)
@@ -445,7 +481,19 @@ desde el interior de un _kernel_ o de una _ufunc_.
         x1, y1 = polares_a_cartesianas(rho1, theta1)
         x2, y2 = polares_a_cartesianas(rho2, theta2)
 
-        return ((x1 - x2) ** 2 + (y1 - y2) ** 2) ** 0.5
+        return math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
+
+    # Puntos diametralmente opuestos: la distancia es el doble del radio
+    rho1 = np.array([5.0, 2.0], dtype=np.float32)
+    theta1 = np.array([0.0, 0.0], dtype=np.float32)
+    rho2 = np.array([5.0, 2.0], dtype=np.float32)
+    theta2 = np.array([np.pi, np.pi], dtype=np.float32)
+
+    print(distancia_polar(rho1, theta1, rho2, theta2))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    [10.  4.]
     ```
 
 ### Operaciones atómicas y condiciones de carrera
@@ -505,35 +553,21 @@ sirve posiciones individuales, sino segmentos completos. Cuanto más contiguas s
 posiciones que solicitan los hilos de un mismo _warp_, menos segmentos hay que traer y
 mayor es el ancho de banda aprovechado.
 
-Las tres figuras siguientes comparan dos formas de calcular el índice global sobre los
-mismos datos. En la primera, el índice se obtiene como
-`threadIdx.x + blockIdx.x * blockDim.x`, de modo que los hilos consecutivos del _warp_
-acceden a posiciones consecutivas y todo el contenido del segmento transferido se
-utiliza.
+Dos formas de calcular el índice global sobre los mismos datos ilustran la diferencia.
+Para simplificar, la tabla supone un _warp_ de 4 hilos del bloque 0, con
+`blockDim.x = 4`, y segmentos de memoria de 4 posiciones consecutivas.
 
-<figure markdown="span">
-  ![Los cuatro hilos de un warp acceden a las posiciones 0 a 3, contiguas en memoria](../../assets/img/docs/cuda/cuda-python-numba-coalescing-1.png)
-  <figcaption>Con un índice contiguo, los hilos del <em>warp</em> solicitan posiciones consecutivas y se aprovecha todo el segmento transferido.</figcaption>
-</figure>
+| Índice global                           | Hilo 0 | Hilo 1 | Hilo 2 | Hilo 3 | Segmentos transferidos |
+| --------------------------------------- | ------ | ------ | ------ | ------ | ---------------------- |
+| `threadIdx.x + blockIdx.x * blockDim.x` | 0      | 1      | 2      | 3      | 1                      |
+| `blockIdx.x + blockDim.x * threadIdx.x` | 0      | 4      | 8      | 12     | 4                      |
 
-Al quedar todas las posiciones dentro de un mismo segmento, la petición del _warp_ se
-resuelve en una única transacción. Este es el caso que se denomina acceso perfectamente
-coalescente.
-
-<figure markdown="span">
-  ![Las cuatro posiciones solicitadas quedan dentro de un único segmento de memoria](../../assets/img/docs/cuda/cuda-python-numba-coalescing-2.png)
-  <figcaption>Las cuatro posiciones caen en un único segmento, por lo que el acceso se resuelve en una sola transacción.</figcaption>
-</figure>
-
-La tercera figura muestra el resultado de intercambiar los factores del índice y
-calcularlo como `blockIdx.x + blockDim.x * threadIdx.x`. Cada hilo salta entonces a una
-posición separada de la anterior, el _warp_ necesita tantos segmentos como hilos, y la
-mayor parte de los datos que se transfieren, marcados en rojo, no llegan a utilizarse.
-
-<figure markdown="span">
-  ![Los cuatro hilos acceden a las posiciones 0, 4, 8 y 12, y obligan a transferir cuatro segmentos de los que solo se usa un valor cada uno](../../assets/img/docs/cuda/cuda-python-numba-coalescing-3.png)
-  <figcaption>Con un índice a saltos, cada hilo cae en un segmento distinto y la mayor parte de los datos transferidos se desperdicia.</figcaption>
-</figure>
+En el primer caso los hilos consecutivos del _warp_ acceden a posiciones consecutivas,
+todas dentro de un mismo segmento, de modo que la petición se resuelve en una única
+transacción y se aprovecha todo lo transferido. Es el acceso perfectamente coalescente.
+En el segundo, cada hilo salta a una posición separada de la anterior, el _warp_
+necesita tantos segmentos como hilos y de cada uno solo se usa un valor, por lo que la
+mayor parte de los datos transferidos no llega a utilizarse.
 
 La diferencia entre ambos casos no está en el resultado, que es idéntico, sino en el
 número de transacciones necesarias para obtenerlo. De ahí que el orden en que se asocian
@@ -700,7 +734,21 @@ realiza con `cuda.syncthreads()`.
 
         # Escritura coalescente leyendo el bloque transpuesto desde memoria compartida
         transpuesta[t_fila, t_col] = bloque[cuda.threadIdx.x, cuda.threadIdx.y]
+
+    n: int = 64
+    a: np.ndarray = np.arange(n * n, dtype=np.float32).reshape(n, n)
+    d_a = cuda.to_device(a)
+    d_transpuesta = cuda.to_device(np.zeros_like(a))
+
+    # Bloques de 32x32 hilos y una malla de 2x2 bloques para una matriz de 64x64
+    transpone_por_bloques[(2, 2), (32, 32)](d_a, d_transpuesta)
+    print(np.array_equal(d_transpuesta.copy_to_host(), a.T))
     ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    True
+    ```
+
 
     El _kernel_ presupone que las dimensiones de la matriz son múltiplos de 32 y que los
     bloques se lanzan con esa misma forma. Para dimensiones arbitrarias es necesario
@@ -709,8 +757,9 @@ realiza con `cuda.syncthreads()`.
 ## CuPy
 
 **CuPy** es una biblioteca de Python que acelera el cálculo numérico ejecutándolo en la
-GPU. Ofrece una API que reproduce la de NumPy, lo que permite migrar código existente
-con muy pocos cambios, en muchos casos limitados a la sentencia de importación.
+GPU. Ofrece una interfaz de programación de aplicaciones (_Application Programming
+Interface_, API) que reproduce la de NumPy, lo que permite migrar código existente con
+muy pocos cambios, en muchos casos limitados a la sentencia de importación.
 
 ???+ example "Interfaz de NumPy en la GPU con CuPy"
 
@@ -762,6 +811,17 @@ puede dominar el tiempo total.
     en_host: np.ndarray = np.ones((3, 3), dtype=np.float32)
     en_dispositivo: cp.ndarray = cp.asarray(en_host)
     print(cp.asnumpy(matriz + en_dispositivo))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    36.0
+    [3. 4. 5.]
+    [[  5.  14.  23.]
+     [ 14.  50.  86.]
+     [ 23.  86. 149.]]
+    [[1. 2. 3.]
+     [4. 5. 6.]
+     [7. 8. 9.]]
     ```
 
 ???+ example "_Kernel_ elemento a elemento con `cp.ElementwiseKernel`"

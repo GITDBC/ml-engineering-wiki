@@ -72,6 +72,9 @@ nav = [
         {"Bases de datos" = [
             "05_infrastructure/01_databases/section_1_sql.md"
         ]},
+        {"Redes" = [
+            "05_infrastructure/03_networking/section_1_tcpip.md"
+        ]},
         {"Operaciones y despliegue" = [
             "06_operations/section_1_containers.md",
             "06_operations/section_2_ci_cd.md",
@@ -83,9 +86,6 @@ nav = [
         {"Cloud" = [
             "05_infrastructure/02_cloud/section_1_fundamentals.md",
             "05_infrastructure/02_cloud/section_2_aws.md"
-        ]},
-        {"Redes" = [
-            "05_infrastructure/03_networking/section_1_tcpip.md"
         ]}
     ]},
     {"Inteligencia artificial" = [

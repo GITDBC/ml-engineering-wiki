@@ -7,7 +7,7 @@ description:
 title: Middleware y conversaciones largas
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -156,7 +156,7 @@ la ventana de contexto o encarece cada llamada. El _middleware_ ofrece dos estra
 para contenerlo, el recorte y el resumen. Ambas gestionan el historial para **reducir el
 contexto**, pero no son un mecanismo de ofuscación de la información.
 
-!!! warning
+!!! warning "Advertencia"
 
     Eliminar del historial los mensajes de herramientas o de llamadas no es una medida
     de seguridad. Los datos sensibles deben mantenerse en el _backend_ y no exponerse al

@@ -6,7 +6,7 @@ description:
 title: Estructuras de datos
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -696,7 +696,7 @@ que no existe acceso directo por posición. Su utilidad aparece en escenarios de
 cíclico de turnos, como la planificación _round-robin_, donde interesa volver al primer
 elemento tras agotar la secuencia sin comprobar explícitamente el final.
 
-!!! warning
+!!! warning "Advertencia"
 
     La ausencia de un nodo terminal hace que cualquier recorrido escrito con la
     condición habitual de parada en el enlace nulo entre en bucle infinito. El recorrido
@@ -1041,7 +1041,7 @@ mantener los valores acotados y produce el mismo resultado que aplicarlo al fina
     socram: 7
     ```
 
-!!! note
+!!! note "Nota"
 
     La función `hash` incorporada en Python no es adecuada cuando el índice debe
     conservarse entre ejecuciones. Para las cadenas se inicializa con una semilla
@@ -1407,7 +1407,7 @@ nodos dispersos.
     Casilla 4 reutilizada: (27, 'valor27')
     ```
 
-!!! warning
+!!! warning "Advertencia"
 
     Sustituir la casilla de una clave eliminada por un valor vacío en lugar de una
     señal de borrado rompe las búsquedas. En el ejemplo anterior, `buscar(19)`

@@ -4,7 +4,7 @@ description: Técnicas de reducción de dimensionalidad.
 title: Reducción de dimensionalidad
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,

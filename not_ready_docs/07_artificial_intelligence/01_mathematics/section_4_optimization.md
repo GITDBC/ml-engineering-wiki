@@ -7,7 +7,7 @@ description:
 title: Optimización
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -588,7 +588,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     h''(x) = -4
     ```
 
-!!! warning
+!!! warning "Advertencia"
 
     En problemas con restricciones no basta con mirar el signo de las derivadas segundas
     de $f$ o de $\mathcal{L}$ por separado. Lo correcto es estudiar la curvatura a lo

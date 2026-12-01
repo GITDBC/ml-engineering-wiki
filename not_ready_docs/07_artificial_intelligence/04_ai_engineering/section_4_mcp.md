@@ -7,7 +7,7 @@ description:
 title: Model Context Protocol (MCP)
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -297,7 +297,7 @@ cada petición y puede confundir al modelo, por lo que conviene exponer solo las
 necesarias o filtrarlas con `LLMToolSelectorMiddleware`, que utiliza un modelo para
 seleccionar las relevantes antes de la llamada principal.
 
-!!! warning
+!!! warning "Advertencia"
 
     Los resultados de un servidor MCP son datos de terceros que el modelo lee como si
     fueran texto de la conversación. Un resultado malicioso puede contener instrucciones

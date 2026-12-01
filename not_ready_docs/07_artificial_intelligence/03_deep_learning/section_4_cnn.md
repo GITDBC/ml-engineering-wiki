@@ -4,7 +4,7 @@ description: Redes neuronales convolucionales y procesamiento de imágenes.
 title: Redes convolucionales
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,

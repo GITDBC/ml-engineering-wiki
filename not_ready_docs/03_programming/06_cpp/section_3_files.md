@@ -7,7 +7,7 @@ description:
 title: Archivos y módulos en C++
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -155,7 +155,7 @@ después de una lectura. Tras el bucle, `f.eof()` distingue las dos causas de sa
 es verdadero se consumió todo el archivo, y si es falso la lectura se detuvo ante un
 dato con formato incorrecto.
 
-!!! note
+!!! note "Nota"
 
     Los manejadores de archivo no se pueden copiar. Una función que recibe un flujo como
     parámetro lo declara siempre como referencia, por ejemplo `std::ifstream &f`. Con
@@ -663,7 +663,7 @@ buscan en las bibliotecas del sistema. Los nombres entre comillas, como
 `"racional.hpp"`, se buscan primero en la carpeta del archivo que los incluye, y se usan
 para los módulos propios.
 
-!!! note
+!!! note "Nota"
 
     En este capítulo, «módulo» designa el par `.hpp` y `.cpp`, la compilación separada
     de siempre. No se refiere a los módulos de C++20 (`import`), que sustituyen a las

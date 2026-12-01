@@ -7,7 +7,7 @@ description:
 title: Despliegue de agentes
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -195,7 +195,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     Un servicio que expone un agente sin autenticación permite a cualquiera consumir el
     presupuesto del modelo y ejecutar sus herramientas. La clave compartida del ejemplo
@@ -242,9 +242,9 @@ agente = create_deep_agent(
 
 ```json title="langgraph.json" linenums="1"
 {
-    "dependencies": ["."],
-    "graphs": { "agente": "./grafo.py:agente" },
-    "env": ".env"
+  "dependencies": ["."],
+  "graphs": { "agente": "./grafo.py:agente" },
+  "env": ".env"
 }
 ```
 
@@ -294,7 +294,7 @@ incluye la función `define_deep_agent` para definir el agente en código y la h
 de línea de comandos `mda`, que crea la estructura de carpetas donde viven el agente,
 sus instrucciones y su configuración, y lo compila y despliega en LangSmith.
 
-!!! warning
+!!! warning "Advertencia"
 
     Managed Deep Agents se encuentra en beta pública, por lo que su API y su entorno de
     ejecución pueden cambiar. Además, el agente se aloja en LangSmith, un servicio

@@ -7,7 +7,7 @@ description:
 title: Paso de mensajes y eventos
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -146,7 +146,7 @@ cola), `mq_msgsize` (tamaño máximo de cada mensaje en bytes) y `mq_curmsgs` (m
 presentes en ese momento). El tercer argumento de `mq_open` es el modo de acceso, como
 en un archivo: `0600` concede lectura y escritura solo al propietario.
 
-!!! warning
+!!! warning "Advertencia"
 
     `mq_receive` exige que el búfer de recepción tenga al menos `mq_msgsize` bytes. Si
     es menor, falla con el error `EMSGSIZE` y el mensaje permanece en la cola. Además,
@@ -919,7 +919,7 @@ Evento con valor 1
 Evento con valor 0
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     `sigwait` devuelve 0 en caso de éxito y escribe el número de señal en su segundo
     argumento, que es un `int *`, por lo que no proporciona la información de la

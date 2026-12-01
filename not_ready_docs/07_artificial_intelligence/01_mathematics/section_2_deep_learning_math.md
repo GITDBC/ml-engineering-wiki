@@ -7,7 +7,7 @@ description:
 title: Fundamentos matemáticos
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -569,7 +569,7 @@ Como las dos propiedades se satisfacen, $T$ es una transformación lineal. El gr
 derivada de un polinomio es menor que el del polinomio original, lo que justifica que la
 imagen pertenezca a $\mathbb{R}_2\lbrack x \rbrack$.
 
-!!! note
+!!! note "Nota"
 
     La derivada de una función es la razón de cambio instantánea del valor de dicha
     función, y su interpretación geométrica corresponde con la pendiente de la recta

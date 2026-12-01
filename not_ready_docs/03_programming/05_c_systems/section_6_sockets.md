@@ -7,7 +7,7 @@ description:
 title: Sockets en C
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -718,7 +718,7 @@ Cliente y servidor comparten la lógica en la cabecera `protocolo.h`.
     #endif
     ```
 
-!!! warning
+!!! warning "Advertencia"
 
     La longitud recibida es un dato controlado por el otro extremo y nunca se usa sin
     validar. Si se pasa directamente a `readn` sobre un _array_ de tamaño fijo, un
@@ -1165,7 +1165,7 @@ Cliente 1 desconectado
 Cliente 0 desconectado
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     Un servidor `select` atiende a todos los clientes en el mismo hilo de ejecución.
     Cualquier operación lenta, como una espera con `sleep`, retrasa al resto, incluida

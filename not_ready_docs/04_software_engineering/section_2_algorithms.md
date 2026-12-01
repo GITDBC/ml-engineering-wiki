@@ -6,7 +6,7 @@ description:
 title: Algoritmos
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -749,7 +749,7 @@ El sumando 1 evita la división por cero ante un recorrido de longitud nula.
     Aptitud con longitud 264: 0.00377
     ```
 
-!!! note
+!!! note "Nota"
 
     La diferencia de aptitud entre un recorrido de longitud 270 y otro de 264, valores
     próximos al óptimo de este ejemplo, es de solo un 2 %. Cuando la población ya
@@ -801,7 +801,7 @@ Tras elegir al primero se anula su peso y se vuelve a girar la ruleta.
         return madre, padre
     ```
 
-!!! warning
+!!! warning "Advertencia"
 
     Una implementación manual de la ruleta acumula aptitudes hasta superar un número
     aleatorio del intervalo $\lbrack 0, \sum f_j)$. Con coma flotante, la suma acumulada
@@ -914,7 +914,7 @@ ocurre sin él porque la ruleta y la mutación pueden destruir la mejor solució
 encontrada. El élite ocupa un puesto de la población, por lo que solo se generan $M - 1$
 vástagos por cruce.
 
-!!! warning
+!!! warning "Advertencia"
 
     Mutar al individuo élite anula su función. Es un error fácil de cometer cuando se
     identifica al élite por una posición que el sorteo de individuos mutantes sí puede
@@ -1059,7 +1059,7 @@ puede comprobarse que se alcance el óptimo, y distintas semillas pueden termina
 recorridos algo más largos. Para 10 puntos la enumeración es más sencilla, y el interés
 del método está en los espacios de búsqueda donde esa enumeración es inviable.
 
-!!! warning
+!!! warning "Advertencia"
 
     El generador aleatorio se crea una sola vez y se pasa a todas las funciones.
     Reiniciar el generador con la misma semilla en cada individuo, cruce o mutación

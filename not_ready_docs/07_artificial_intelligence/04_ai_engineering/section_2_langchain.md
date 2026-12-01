@@ -7,7 +7,7 @@ description:
 title: LangChain
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -95,7 +95,7 @@ LLM_BASE_URL=http://servidor_del_modelo:8000/v1
 LLM_API_KEY=clave_de_la_api
 ```
 
-!!! note
+!!! note "Nota"
 
     Algunos servidores compatibles con OpenAI no implementan todos los parámetros de la
     API, como la elección forzada de herramienta (`tool_choice`) o el formato de
@@ -600,7 +600,7 @@ export LANGSMITH_TRACING=true
 export LANGSMITH_API_KEY=clave_de_langsmith
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     La traza contiene los _prompts_ y las respuestas completos. Con LangSmith en su
     versión alojada, esa información sale de la infraestructura propia, por lo que en

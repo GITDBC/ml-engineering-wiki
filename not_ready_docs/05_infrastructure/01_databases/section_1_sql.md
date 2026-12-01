@@ -4,7 +4,7 @@ description: Gestiona y manipula bases de datos de manera eficiente utilizando S
 title: SQL
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -436,7 +436,7 @@ palabras que empiezan por `b`, `s` o `p`. El guion dentro de los corchetes expre
 rango, de forma que `'[a-f]%'` localiza las palabras que empiezan por cualquier letra
 entre la `a` y la `f`.
 
-!!! note
+!!! note "Nota"
 
     Estos dos comodines no forman parte del estándar y su disponibilidad depende del
     gestor. SQL Server los implementa, mientras que PostgreSQL requiere recurrir a
@@ -987,7 +987,7 @@ Elimina una tabla y sus datos.
     DROP TABLE empleados;
     ```
 
-!!! danger
+!!! danger "Peligro"
 
     Esta operación elimina la tabla y todos los datos que contiene, por lo que hay que
     tener cuidado al utilizarla. Es una buena práctica hacer una copia de seguridad de

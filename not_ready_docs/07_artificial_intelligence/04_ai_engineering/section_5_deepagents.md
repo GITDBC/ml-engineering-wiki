@@ -7,7 +7,7 @@ description:
 title: DeepAgents
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -242,7 +242,7 @@ respuesta = agente.invoke({"messages": [HumanMessage(peticion)]})
 print(respuesta["messages"][-1].content)
 ```
 
-!!! danger
+!!! danger "Peligro"
 
     Con `LocalShellBackend` los comandos se ejecutan con los permisos del _host_ y
     pueden acceder a cualquier ruta, aunque las herramientas de archivos estén
@@ -371,7 +371,7 @@ agente = create_deep_agent(
 # agente.invoke({...}, config={...}, context=Contexto(user_id="ana"))
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     Ni `InMemorySaver` ni `InMemoryStore` son persistentes, porque guardan los datos en
     estructuras de Python dentro de la memoria RAM del proceso. Sirven para desarrollo

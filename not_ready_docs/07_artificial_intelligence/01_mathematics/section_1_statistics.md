@@ -8,7 +8,7 @@ description:
 title: Estadística
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -227,7 +227,7 @@ $$
 Hay tres cuartiles ($k = 1, 2, 3$), nueve deciles y 99 percentiles. El segundo cuartil
 es la mediana: $Q_2 = x(0.5) = M_e$.
 
-!!! note
+!!! note "Nota"
 
     Existen varias convenciones para estimar cuantiles. Bibliotecas como NumPy
     interpolan linealmente entre observaciones por defecto, por lo que sus resultados
@@ -408,7 +408,7 @@ $$
 Basta con que una sola celda no cumpla la igualdad para que las variables sean
 dependientes. Si $X$ es independiente de $Y$, entonces $Y$ es independiente de $X$.
 
-!!! warning
+!!! warning "Advertencia"
 
     La independencia implica covarianza nula, pero el recíproco es falso. Sea $X$ una
     variable que toma los valores $-1$, $0$ y $1$ con igual frecuencia e $Y = X^2$. La
@@ -1684,7 +1684,7 @@ Cuando la distribución conjunta contiene más de dos variables aleatorias, la r
 aplicarse a cualquier subconjunto de ellas, lo que da lugar a la distribución marginal
 del resto.
 
-!!! note
+!!! note "Nota"
 
     Realizar sumas o integrales de alta dimensión resulta generalmente difícil desde el
     punto de vista computacional, en el sentido de que no se conoce ningún algoritmo de

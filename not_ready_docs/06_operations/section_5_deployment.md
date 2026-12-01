@@ -6,7 +6,7 @@ description:
 title: Despliegue y distribución
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -216,7 +216,7 @@ training_), que reduce la huella de memoria y permite entrenar modelos de mayor 
 emplear lotes más grandes. El incremento de velocidad asociado depende del _hardware_
 disponible.
 
-!!! warning
+!!! warning "Advertencia"
 
     No todo el _hardware_ implementa en su núcleo de cálculo los formatos de precisión
     reducida. Una conversión a FP16 sobre un dispositivo que no lo soporta puede

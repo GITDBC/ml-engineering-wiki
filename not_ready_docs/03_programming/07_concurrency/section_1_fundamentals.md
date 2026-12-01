@@ -7,7 +7,7 @@ description:
 title: Fundamentos de concurrencia
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -287,7 +287,7 @@ del orden relativo, no controlado, de acceso de varios hilos a un dato compartid
 menos uno de los accesos es una escritura, se habla de **condición de carrera** (_race
 condition_), y de _data race_ cuando los accesos no usan ninguna sincronización.
 
-!!! warning
+!!! warning "Advertencia"
 
     Compilar con optimización puede ocultar la carrera sin eliminarla. Con `-O2`, el
     compilador sustituye el bucle por una única suma y el resultado sale correcto. Eso
@@ -611,7 +611,7 @@ Hilo 3: 218875
 Total: 500500
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     La dirección que se pasa a cada hilo debe seguir siendo válida mientras el hilo la
     lea. Pasar `&i`, la variable del bucle, haría que todos los hilos compartieran la

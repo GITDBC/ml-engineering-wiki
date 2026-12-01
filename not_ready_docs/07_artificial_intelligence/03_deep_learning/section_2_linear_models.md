@@ -4,7 +4,7 @@ description: Regresión lineal y logística en el contexto del aprendizaje profu
 title: Regresión lineal y logística
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -764,7 +764,7 @@ Adam: 3.0603
 SGD, RMSprop y Adam reproducen los valores de la implementación con NumPy. _Momentum_
 solo los reproduce con la tasa de aprendizaje indicada en la nota siguiente.
 
-!!! note
+!!! note "Nota"
 
     PyTorch implementa _Momentum_ como $v_t = \beta v_{t-1} + g_t$ y $\theta_{t+1} =
     \theta_t - \eta v_t$, sin el factor $(1-\beta)$ de la fórmula presentada antes.

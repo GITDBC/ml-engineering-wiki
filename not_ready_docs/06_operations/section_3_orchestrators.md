@@ -4,7 +4,7 @@ description: Kubernetes, componentes, pods, servicios y despliegues.
 title: Orquestación
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -548,7 +548,7 @@ balanceador de carga por servicio.
     preliminares `extensions/v1beta1` y `networking.k8s.io/v1beta1` están retiradas
     desde Kubernetes 1.22 y el servidor rechaza los manifiestos que las declaren.
 
-!!! warning
+!!! warning "Advertencia"
 
     El tipo NodePort resulta adecuado para desarrollo y pruebas, pero no para
     producción. Expone un puerto en todos los nodos del clúster dentro de un rango

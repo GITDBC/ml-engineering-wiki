@@ -7,7 +7,7 @@ description:
 title: Modelos de lenguaje locales con Ollama y OpenCode
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -186,16 +186,16 @@ El valor `ip_del_servidor` debe sustituirse por la dirección real del servidor.
 
 ```json title="instalacion_configuracion_opencode.json" linenums="1"
 {
-    "provider": {
-        "ollama": {
-            "baseUrl": "http://ip_del_servidor:11434"
-        }
-    },
-    "model": "qwen2.5-coder:7b"
+  "provider": {
+    "ollama": {
+      "baseUrl": "http://ip_del_servidor:11434"
+    }
+  },
+  "model": "qwen2.5-coder:7b"
 }
 ```
 
-!!! note
+!!! note "Nota"
 
     El formato del archivo de configuración de OpenCode puede variar entre versiones,
     por lo que conviene contrastarlo con la documentación oficial de la herramienta.

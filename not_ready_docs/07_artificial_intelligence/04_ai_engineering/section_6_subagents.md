@@ -7,7 +7,7 @@ description:
 title: Subagentes e intérprete de código
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -206,19 +206,19 @@ volver al modelo:
 
 ```javascript title="interprete_codigo.js" linenums="1"
 const [top] = await tools.consultarSql({
-    consulta:
-        "SELECT artista, SUM(importe) AS total FROM ventas GROUP BY artista ORDER BY total DESC LIMIT 1",
+  consulta:
+    "SELECT artista, SUM(importe) AS total FROM ventas GROUP BY artista ORDER BY total DESC LIMIT 1",
 });
 const [album] = await tools.consultarSql({
-    consulta: `SELECT album FROM ventas WHERE artista = '${top.artista}' GROUP BY album ORDER BY SUM(importe) DESC LIMIT 1`,
+  consulta: `SELECT album FROM ventas WHERE artista = '${top.artista}' GROUP BY album ORDER BY SUM(importe) DESC LIMIT 1`,
 });
 const [n] = await tools.consultarSql({
-    consulta: `SELECT COUNT(DISTINCT cliente) AS clientes FROM ventas WHERE album = '${album.album}'`,
+  consulta: `SELECT COUNT(DISTINCT cliente) AS clientes FROM ventas WHERE album = '${album.album}'`,
 });
 ({ artista: top.artista, album: album.album, clientes: n.clientes });
 ```
 
-!!! warning
+!!! warning "Advertencia"
 
     El código interpola valores devueltos por consultas anteriores dentro del texto SQL.
     Aquí los valores proceden de la propia base de datos, pero si pudieran contener

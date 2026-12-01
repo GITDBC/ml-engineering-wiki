@@ -25,22 +25,20 @@ general, que domina hoy la ciencia de datos y el aprendizaje automático.
   <figcaption>Logo de Python.</figcaption>
 </figure>
 
-**Python** es un lenguaje de programación de alto nivel y de propósito general, creado
-por Guido van Rossum y publicado en 1991. Su sintaxis legible y concisa reduce el
-esfuerzo de escritura y de mantenimiento del código, y una amplia comunidad ha generado
-un ecosistema de bibliotecas y _frameworks_ que abarca desde las aplicaciones web y la
-automatización de tareas hasta el análisis de datos y el aprendizaje automático. Esta
-combinación explica su rápida adopción, impulsada además por el auge de la inteligencia
-artificial.
+**Python** fue creado por Guido van Rossum y publicado en 1991. Su sintaxis legible y
+concisa reduce el esfuerzo de escritura y de mantenimiento del código, y una amplia
+comunidad ha generado un ecosistema de bibliotecas y _frameworks_ que abarca desde las
+aplicaciones web y la automatización de tareas hasta el análisis de datos y el
+aprendizaje automático. Esta combinación explica su rápida adopción, impulsada además
+por el auge de la inteligencia artificial.
 
 ### Lenguaje interpretado
 
 Python es un lenguaje **interpretado**. El código fuente no se convierte de antemano en
 un ejecutable de código máquina, como ocurre en C o en Rust, sino que lo traduce y lo
-ejecuta un programa llamado **intérprete** en el momento de correrlo. Por eso, para
-ejecutar un programa de Python hace falta tener instalado el intérprete en el equipo
-donde se va a ejecutar, y por eso el mismo código funciona en distintos sistemas
-operativos siempre que exista un intérprete para ellos.
+ejecuta el intérprete cada vez que se lanza el programa. Por eso hace falta tener
+instalado el intérprete en el equipo donde se ejecuta, y por eso el mismo código
+funciona en distintos sistemas operativos siempre que exista un intérprete para ellos.
 
 La implementación de referencia, **CPython**, compila primero el código fuente a un
 formato intermedio denominado _bytecode_, que una máquina virtual ejecuta instrucción a
@@ -94,7 +92,7 @@ estándar.
 
 El lenguaje es de **tipificación dinámica**, lo que implica que el tipo se asigna
 automáticamente según el valor, sin necesidad de declararlo. Aun así, es una buena
-práctica, cada vez más común, anotar los tipos con _typing_ para documentar el código y
+práctica, cada vez más común, anotar los tipos con `typing` para documentar el código y
 permitir que herramientas como mypy detecten errores antes de la ejecución.
 
 ???+ example "Anotaciones de tipo"
@@ -210,10 +208,10 @@ crearlas se deben respetar ciertas reglas:
   `: ' " < > / , ? | \ ( ) ! @ # $ % ^ & * ~ - +`.
 - No se pueden emplear palabras reservadas del lenguaje.
 
-Más allá de estas restricciones, la guía de estilo PEP 8 (_Python Enhancement Proposal_)
-establece nombres en minúsculas con palabras separadas por guiones bajos (_snake case_)
-y constantes en mayúsculas. Conviene además elegir nombres descriptivos que expresen el
-propósito del valor, ya que así se reduce la necesidad de comentarios.
+Más allá de estas restricciones, la guía de estilo PEP 8 establece nombres en minúsculas
+con palabras separadas por guiones bajos (_snake case_) y constantes en mayúsculas.
+Conviene además elegir nombres descriptivos que expresen el propósito del valor, ya que
+así se reduce la necesidad de comentarios.
 
 ???+ example "Convenciones de nombres"
 
@@ -234,9 +232,12 @@ propósito del valor, ya que así se reduce la necesidad de comentarios.
 
 El lenguaje no tiene constantes reales, ya que cualquier nombre puede reasignarse en
 cualquier momento. La convención consiste en escribir en mayúsculas los valores que no
-deben cambiar, pero esa convención no la hace cumplir nadie. Para que sí se compruebe,
-el módulo `typing` ofrece la anotación **`Final`**, que declara que un nombre no admite
-una segunda asignación.
+deben cambiar, pero esa convención no la hace cumplir el intérprete. Para que sí se
+compruebe, el módulo `typing` ofrece la anotación **`Final`**, que declara que un nombre
+no admite una segunda asignación. La sentencia `from typing import Final` incorpora esa
+anotación al programa, del mismo modo que `import modulo` incorpora un módulo completo.
+Los módulos de uso habitual se describen en el capítulo de la
+[biblioteca estándar](section_4_standard_library.md).
 
 La comprobación la realizan los analizadores de tipos como mypy o Pyright **antes de
 ejecutar** el programa. El intérprete ignora `Final` por completo, de modo que una
@@ -557,9 +558,9 @@ El bucle `while` se repite mientras una condición se mantenga verdadera.
 
 ### Control de flujo con `break`, `continue` y `pass`
 
-Tres instrucciones modifican la ejecución normal de un bucle. `break` lo termina de
-forma inmediata, `continue` omite el resto de la iteración actual y pasa a la siguiente,
-y `pass` no realiza ninguna acción.
+Tres sentencias modifican la ejecución normal de un bucle. `break` lo termina de forma
+inmediata, `continue` omite el resto de la iteración actual y pasa a la siguiente, y
+`pass` no realiza ninguna acción.
 
 ???+ example "Terminar un bucle con `break`"
 
@@ -679,34 +680,33 @@ original.
 #### Operaciones sobre cadenas de texto
 
 Sobre una cadena se aplican funciones integradas, que la reciben como argumento, y
-**métodos**, que se invocan sobre la propia cadena con la notación `cadena.metodo()`. La
+métodos, que se invocan sobre la propia cadena con la notación `cadena.metodo()`. La
 distinción se detalla en el apartado de funciones.
 
-| Operación                                          | Descripción                                                                                                    |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `str(variable_a_convertir_en_string)`              | Convierte una variable en una cadena de texto.                                                                 |
-| `variable *= x`                                    | Repite la cadena `variable` `x` veces y reasigna el resultado, siendo `x` un entero.                           |
-| `variable[índice:]`                                | Obtiene una subcadena desde el índice hasta el final de la cadena.                                             |
-| `variable[::X]`                                    | Obtiene caracteres de la cadena con un paso de `X`, es decir, toma un carácter cada `X` caracteres.            |
-| `variable[::-1]`                                   | Invierte la cadena.                                                                                            |
-| `variable.lower()`                                 | Convierte toda la cadena a minúsculas.                                                                         |
-| `variable.upper()`                                 | Convierte toda la cadena a mayúsculas.                                                                         |
-| `variable.isupper()`                               | Devuelve `True` si toda la cadena está en mayúsculas, `False` en caso contrario.                               |
-| `variable.upper().isupper()`                       | Convierte la cadena a mayúsculas y devuelve `True` si toda la cadena está en mayúsculas.                       |
-| `variable.split()`                                 | Divide la cadena en una lista de subcadenas basadas en espacios. Puede especificarse un delimitador diferente. |
-| `len(variable)`                                    | Devuelve el número de caracteres en la cadena.                                                                 |
-| `variable.index("a")` o `variable.index("buenas")` | Devuelve el índice de la primera aparición de la subcadena indicada y lanza `ValueError` si no aparece.        |
-| `variable.replace("buenas", "me llamo Daniel")`    | Reemplaza una subcadena dentro de la cadena por otra subcadena.                                                |
-| `variable.count("x")`                              | Cuenta el número de veces que aparece el carácter especificado.                                                |
-| `variable.find("x")`                               | Devuelve el índice de la primera aparición de la subcadena indicada, o `-1` si no aparece.                     |
-| `variable.isalnum()`                               | Devuelve `True` si todos los caracteres son alfanuméricos.                                                     |
-| `variable.isalpha()`                               | Devuelve `True` si todos los caracteres son alfabéticos.                                                       |
-| `variable.islower()`                               | Devuelve `True` si todos los caracteres están en minúsculas.                                                   |
-| `variable.isspace()`                               | Devuelve `True` si todos los caracteres son espacios en blanco.                                                |
-| `variable.istitle()`                               | Devuelve `True` si cada palabra empieza por mayúscula y el resto de sus caracteres están en minúsculas.        |
-| `variable.split("x")`                              | Divide la cadena en partes cuando encuentra el carácter `x`.                                                   |
-| `variable.partition("x")`                          | Devuelve una tupla con la parte anterior a la primera aparición de `x`, el propio `x` y la parte posterior.    |
-| `variable.strip()`                                 | Elimina los espacios al principio y al final de la cadena.                                                     |
+| Operación                                          | Descripción                                                                                                          |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `str(variable_a_convertir_en_string)`              | Convierte una variable en una cadena de texto.                                                                       |
+| `variable *= x`                                    | Repite la cadena `variable` `x` veces y reasigna el resultado, donde `x` es un entero.                               |
+| `variable[indice:]`                                | Obtiene una subcadena desde el índice hasta el final de la cadena.                                                   |
+| `variable[::X]`                                    | Obtiene caracteres de la cadena con un paso de `X`, es decir, toma un carácter cada `X` caracteres.                  |
+| `variable[::-1]`                                   | Invierte la cadena.                                                                                                  |
+| `variable.lower()`                                 | Convierte toda la cadena a minúsculas.                                                                               |
+| `variable.upper()`                                 | Convierte toda la cadena a mayúsculas.                                                                               |
+| `variable.isupper()`                               | Devuelve `True` si toda la cadena está en mayúsculas, `False` en caso contrario.                                     |
+| `variable.upper().isupper()`                       | Convierte la cadena a mayúsculas y devuelve `True` si toda la cadena está en mayúsculas.                             |
+| `variable.split()` o `variable.split("x")`         | Divide la cadena en una lista de subcadenas separadas por espacios en blanco, o por el delimitador `x` si se indica. |
+| `len(variable)`                                    | Devuelve el número de caracteres en la cadena.                                                                       |
+| `variable.index("a")` o `variable.index("buenas")` | Devuelve el índice de la primera aparición de la subcadena indicada y lanza `ValueError` si no aparece.              |
+| `variable.replace("buenas", "me llamo Daniel")`    | Reemplaza una subcadena dentro de la cadena por otra subcadena.                                                      |
+| `variable.count("x")`                              | Cuenta el número de veces que aparece el carácter especificado.                                                      |
+| `variable.find("x")`                               | Devuelve el índice de la primera aparición de la subcadena indicada, o `-1` si no aparece.                           |
+| `variable.isalnum()`                               | Devuelve `True` si todos los caracteres son alfanuméricos.                                                           |
+| `variable.isalpha()`                               | Devuelve `True` si todos los caracteres son alfabéticos.                                                             |
+| `variable.islower()`                               | Devuelve `True` si todos los caracteres están en minúsculas.                                                         |
+| `variable.isspace()`                               | Devuelve `True` si todos los caracteres son espacios en blanco.                                                      |
+| `variable.istitle()`                               | Devuelve `True` si cada palabra empieza por mayúscula y el resto de sus caracteres están en minúsculas.              |
+| `variable.partition("x")`                          | Devuelve una tupla con la parte anterior a la primera aparición de `x`, el propio `x` y la parte posterior.          |
+| `variable.strip()`                                 | Elimina los espacios al principio y al final de la cadena.                                                           |
 
 ???+ example "Operaciones habituales sobre cadenas"
 
@@ -856,11 +856,11 @@ datos y manejar información en varias dimensiones, como una imagen.
 
 ### Tuplas
 
-Una **tupla** es una secuencia ordenada e **inmutable**, por lo que sus elementos no
-pueden modificarse tras su creación. Resulta útil para agrupar datos que no deben
-cambiar, como unas coordenadas. Además, su construcción es algo más rápida y su consumo
-de memoria menor que el de una lista equivalente, aunque el acceso y la iteración tienen
-un coste prácticamente idéntico.
+Una **tupla** es una secuencia ordenada e inmutable, por lo que sus elementos no pueden
+modificarse tras su creación. Resulta útil para agrupar datos que no deben cambiar, como
+unas coordenadas. Además, su construcción es algo más rápida y su consumo de memoria
+menor que el de una lista equivalente, aunque el acceso y la iteración tienen un coste
+prácticamente idéntico.
 
 ???+ example "Crear y desempaquetar tuplas"
 
@@ -938,17 +938,17 @@ vacío solo puede construirse con `set()`.
 
 #### Métodos de _sets_
 
-| Método                     | Descripción                                                                              |
-| -------------------------- | ---------------------------------------------------------------------------------------- |
-| `s.add(x)`                 | Añade un elemento `x` al _set_.                                                          |
-| `s.clear()`                | Elimina todos los elementos del _set_.                                                   |
-| `sc = s.copy()`            | Crea una copia del _set_.                                                                |
-| `s1.difference(s2)`        | Devuelve los elementos en `s1` que no están en `s2`.                                     |
-| `s1.difference_update(s2)` | Elimina los elementos en `s1` que están en `s2`.                                         |
-| `s.discard(elem)`          | Elimina el elemento `elem` del _set_ sin causar error si `elem` no está presente.        |
-| `s1.intersection(s2)`      | Devuelve los elementos comunes a `s1` y `s2`.                                            |
-| `s1.issubset(s2)`          | Verifica si todos los elementos de `s1` están en `s2`.                                   |
-| `s1.union(s2)`             | Devuelve la unión de `s1` y `s2`, combinando todos los elementos únicos de ambos _sets_. |
+| Método                     | Descripción                                                                             |
+| -------------------------- | --------------------------------------------------------------------------------------- |
+| `s.add(x)`                 | Añade un elemento `x` al _set_.                                                         |
+| `s.clear()`                | Elimina todos los elementos del _set_.                                                  |
+| `sc = s.copy()`            | Crea una copia del _set_.                                                               |
+| `s1.difference(s2)`        | Devuelve los elementos en `s1` que no están en `s2`.                                    |
+| `s1.difference_update(s2)` | Elimina los elementos en `s1` que están en `s2`.                                        |
+| `s.discard(elem)`          | Elimina el elemento `elem` del _set_ sin causar error si `elem` no está presente.       |
+| `s1.intersection(s2)`      | Devuelve los elementos comunes a `s1` y `s2`.                                           |
+| `s1.issubset(s2)`          | Verifica si todos los elementos de `s1` están en `s2`.                                  |
+| `s1.union(s2)`             | Devuelve la unión de `s1` y `s2`, es decir, todos los elementos únicos de ambos _sets_. |
 
 ???+ example "Operaciones entre _sets_"
 
@@ -1201,7 +1201,7 @@ función.
 ???+ example "Función para comprobar una lista"
 
     Esta función toma una lista de números como entrada y separa los números pares e
-    impares en dos _sets_ distintos:
+    impares en dos _sets_ distintos.
 
     ```python title="funcion_comprobar_lista.py" linenums="1"
     def comprobar_lista(lista: list[int]) -> None:
@@ -1235,7 +1235,7 @@ función.
 ???+ example "Función con tuplas"
 
     Este ejemplo muestra una función que determina el trabajador con más horas
-    trabajadas:
+    trabajadas.
 
     ```python title="funcion_tuplas.py" linenums="1"
     def mejor_trabajador(lista: list[tuple[str, int]]) -> tuple[str, int]:
@@ -1274,7 +1274,7 @@ función.
 
     En este ejemplo se muestra un juego simple donde las funciones interactúan entre sí.
     Se utiliza la función `shuffle()` del módulo `random`, que reordena una lista de
-    manera aleatoria:
+    manera aleatoria.
 
     ```python title="funciones_llaman_otras_funciones.py" linenums="1"
     from random import shuffle
@@ -1529,17 +1529,19 @@ crearlo con `object()` y compararlo por identidad.
     La segunda llamada informa del tipo de `None`, porque `None` es un valor recibido y
     no el centinela.
 
-La comparación debe hacerse con `is` y no con `==`, ya que el operador de igualdad puede
-estar redefinido en el tipo del argumento y un objeto ajeno podría declararse igual al
-centinela. Una instancia directa de `object` no admite atributos ni es igual a ningún
-otro objeto, lo que la convierte en un centinela fiable. El guion bajo inicial de
-`_AUSENTE` indica que es un detalle interno del módulo y no forma parte de su interfaz
-pública.
+La comparación debe hacerse con `is`, que comprueba si dos nombres hacen referencia al
+mismo objeto, y no con `==`, ya que el operador de igualdad puede estar redefinido en el
+tipo del argumento y un objeto ajeno podría declararse igual al centinela. Una instancia
+directa de `object` no admite atributos ni es igual a ningún otro objeto, lo que la
+convierte en un centinela fiable. El guion bajo inicial de `_AUSENTE` indica que es un
+detalle interno del módulo y no forma parte de su interfaz pública.
 
 El patrón tiene una limitación. El centinela no aporta un tipo propio, por lo que la
-firma queda anotada como `Any`. La [PEP 661](https://peps.python.org/pep-0661/) propone
-estandarizar el mecanismo con una función `sentinel()` que los verificadores de tipos
-reconocerían, pero continúa en discusión y no forma parte de la biblioteca estándar.
+firma queda anotada como `Any`, que admite cualquier valor. La
+[PEP 661](https://peps.python.org/pep-0661/) resuelve esa limitación desde Python 3.15
+con la función integrada `sentinel()`, cuyos objetos pueden usarse en las anotaciones de
+tipo. Con `AUSENTE = sentinel("AUSENTE")`, por ejemplo, un parámetro puede anotarse como
+`int | AUSENTE`.
 
 ### Argumentos arbitrarios (`*args` y `**kwargs`)
 
@@ -1550,8 +1552,8 @@ conoce de antemano cuántos valores recibirá la función.
 
 Con parámetros fijos, la función solo admite el número de argumentos que declara, y
 añadir parámetros opcionales con valores predeterminados amplía ese límite sin
-eliminarlo. `*args` agrupa en una **tupla** todos los argumentos posicionales que
-recibe, sin límite de cantidad.
+eliminarlo. `*args` agrupa en una tupla todos los argumentos posicionales que recibe,
+sin límite de cantidad.
 
 ???+ example "Número fijo, opcional y arbitrario de argumentos"
 
@@ -1610,7 +1612,7 @@ recibe, sin límite de cantidad.
     ```
 
 `**kwargs` hace lo equivalente con los argumentos de palabra clave, pero en lugar de una
-tupla crea un **diccionario**.
+tupla crea un diccionario.
 
 ???+ example "Argumentos de palabra clave arbitrarios"
 
@@ -1688,7 +1690,7 @@ del archivo sin la extensión `.py`.
 ???+ example "Uso de `__name__`"
 
     En este ejemplo se emplean dos archivos, `modulo_a.py` y `modulo_b.py`, donde el
-    primero importa al segundo:
+    primero importa al segundo.
 
     ```python title="modulo_a.py" linenums="1"
     import modulo_b
@@ -1731,7 +1733,7 @@ del archivo sin la extensión `.py`.
 
     Constituye una buena práctica definir una función `main()` que contenga el código
     principal del programa, ya que así se separa la lógica de ejecución de las
-    definiciones reutilizables:
+    definiciones reutilizables.
 
     ```python title="modulo_a.py" linenums="1"
     import modulo_b
@@ -1745,6 +1747,15 @@ del archivo sin la extensión `.py`.
 
     if __name__ == "__main__":
         main()
+    ```
+
+    Al ejecutar `python modulo_a.py` con esta nueva versión, el resultado es el
+    siguiente:
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Módulo B, __name__ establecido a: modulo_b
+    Módulo B importado desde otro módulo
+    Código principal de modulo_a.py
     ```
 
     Con esta estructura, el código de `main()` solo se ejecuta cuando el archivo se

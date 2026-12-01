@@ -25,7 +25,7 @@ directamente, sin instalar nada. Los siguientes son de los más utilizados.
 ### Módulo `collections`
 
 El módulo `collections` proporciona tipos de datos especializados, como `Counter`,
-`defaultdict` y `namedtuple`, que son alternativas más eficientes a los contenedores
+`defaultdict` y `namedtuple`, que son alternativas especializadas a los contenedores
 generales (`dict`, `list`, `set` y `tuple`).
 
 #### `Counter`
@@ -39,7 +39,7 @@ como claves y su recuento como valores.
     from collections import Counter
 
     lista: list[int | str] = [1, 1, 1, 2, 2, 3, "a", "adios"]
-    cuenta: Counter = Counter(lista)
+    cuenta: Counter[int | str] = Counter(lista)
 
     # Los elementos se devuelven ordenados de mayor a menor número de apariciones
     print(cuenta.most_common())
@@ -120,8 +120,8 @@ fecha, se opera con ellos y se extrae información como el año, el mes o el dí
     print(mi_tiempo)
 
     # Extracción del día, el mes y el año de una fecha
-    hoy: date = date(2024, 3, 15)
-    print(f"Día: {hoy.day}, Mes: {hoy.month}, Año: {hoy.year}")
+    fecha: date = date(2024, 3, 15)
+    print(f"Día: {fecha.day}, Mes: {fecha.month}, Año: {fecha.year}")
 
     # La resta de dos fechas devuelve el intervalo entre ambas
     fecha1: date = date(2021, 11, 3)
@@ -143,12 +143,12 @@ fecha, se opera con ellos y se extrae información como el año, el mes o el dí
 
 El módulo `math` amplía las operaciones numéricas disponibles por defecto.
 
-| Operador o función | Descripción                                              |
-| ------------------ | -------------------------------------------------------- |
-| `math.floor(x)`    | Redondea $x$ hacia abajo, es decir, $\lfloor x \rfloor$. |
-| `math.ceil(x)`     | Redondea $x$ hacia arriba, es decir, $\lceil x \rceil$.  |
-| `math.sqrt(x)`     | Devuelve la raíz cuadrada de $x$, es decir, $\sqrt{x}$.  |
-| `math.pi`          | Devuelve el valor de la constante $\pi$.                 |
+| Función o constante | Descripción                                              |
+| ------------------- | -------------------------------------------------------- |
+| `math.floor(x)`     | Redondea $x$ hacia abajo, es decir, $\lfloor x \rfloor$. |
+| `math.ceil(x)`      | Redondea $x$ hacia arriba, es decir, $\lceil x \rceil$.  |
+| `math.sqrt(x)`      | Devuelve la raíz cuadrada de $x$, es decir, $\sqrt{x}$.  |
+| `math.pi`           | Constante $\pi$.                                         |
 
 El módulo proporciona además constantes y funciones matemáticas comunes, como los
 logaritmos y las funciones trigonométricas.
@@ -191,11 +191,11 @@ logaritmos y las funciones trigonométricas.
     biblioteca de C y resulta más precisa. Cuando la base es 2 o 10 conviene emplear
     `math.log2` o `math.log10`.
 
-### Precisión decimal con el módulo `decimal`
+### Módulo `decimal`
 
-Con valores monetarios o cálculos que exigen precisión decimal exacta, se recomienda el
-tipo `Decimal` del módulo `decimal` en lugar de `float`, que introduce errores de
-redondeo inherentes a la representación en punto flotante.
+Para valores monetarios o cálculos que exigen precisión decimal exacta, se recomienda el
+tipo `Decimal` del módulo `decimal` en lugar de `float`, cuya representación en punto
+flotante introduce errores de redondeo inherentes.
 
 ???+ example "`float` frente a `Decimal`"
 
@@ -263,7 +263,8 @@ elementos al azar o barajar listas.
 ### Módulos `time` y `timeit`
 
 Para evaluar la eficiencia del código se mide el tiempo que tarda una función en
-ejecutarse. El módulo `time` ofrece una forma sencilla de hacerlo, y `timeit` repite la
+ejecutarse. El módulo `time` ofrece una forma sencilla de hacerlo con
+`time.perf_counter()`, un reloj monótono de alta resolución, y `timeit` repite la
 medición muchas veces para obtener resultados más fiables.
 
 ???+ example "Medir el tiempo de ejecución"
@@ -299,9 +300,9 @@ medición muchas veces para obtener resultados más fiables.
         return list(map(str, range(n)))
 
     # Con time: registrar el inicio, ejecutar el código y calcular la diferencia
-    inicio: float = time.time()
+    inicio: float = time.perf_counter()
     func_uno(1_000_000)
-    print(f"time: {time.time() - inicio:.3f} s")
+    print(f"time: {time.perf_counter() - inicio:.3f} s")
 
     # Con timeit: repetir la ejecución para obtener una medida más estable
     print(f"func_uno: {timeit.timeit(lambda: func_uno(100), number=10_000):.3f} s")
@@ -309,9 +310,9 @@ medición muchas veces para obtener resultados más fiables.
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
-    time: 0.112 s
-    func_uno: 0.048 s
-    func_dos: 0.046 s
+    time: 0.113 s
+    func_uno: 0.061 s
+    func_dos: 0.059 s
     ```
 
     Los tiempos dependen del equipo, de modo que los valores de la salida son solo
@@ -321,25 +322,37 @@ medición muchas veces para obtener resultados más fiables.
 
 Los _notebooks_ de Jupyter ofrecen las **funciones mágicas**, órdenes propias del
 entorno que no forman parte del lenguaje ni de su biblioteca estándar. Las de línea se
-escriben con un único signo de porcentaje y afectan solo a la expresión que las sigue,
+escriben con un único signo de porcentaje y afectan solo a la línea en que aparecen,
 mientras que las de celda se escriben con dos signos y afectan a la celda completa.
 
 ???+ example "Cronometrar con `%timeit` y `%%timeit`"
 
     En una celda de un _notebook_, la función mágica de línea cronometra únicamente la
-    expresión que la sigue:
+    expresión de su línea:
 
     ```python title="cronometrar_linea.ipynb" linenums="1"
-    %timeit func_uno(100)
+    %timeit [str(num) for num in range(100)]
     ```
 
-    La de celda cronometra todo el contenido de la celda:
+    ```plaintext title="Salida esperada" linenums="1"
+    12.3 μs ± 4.64 μs per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+    ```
+
+    La de celda cronometra todo el contenido de la celda, y debe ocupar su primera
+    línea:
 
     ```python title="cronometrar_celda.ipynb" linenums="1"
     %%timeit
-    func_uno(100)
-    func_dos(100)
+    lista_uno = [str(num) for num in range(100)]
+    lista_dos = list(map(str, range(100)))
     ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    16.9 μs ± 1.82 μs per loop (mean ± std. dev. of 7 runs, 100,000 loops each)
+    ```
+
+    Los tiempos dependen del equipo, de modo que los valores de la salida son solo
+    orientativos.
 
 ## Manejo de errores y excepciones
 
@@ -386,15 +399,15 @@ realizarla es un bucle `while` que vuelve a pedir el valor hasta que es válido.
     ```
 
 La función `input()` puede resultar problemática, porque espera la interacción del
-usuario. Si se ejecuta por accidente dos veces en un _notebook_ de Jupyter, el programa
-queda esperando una respuesta que no llega y hay que reiniciar el _kernel_, con lo que
-se pierden las variables. Para limpiar la salida de una celda al mostrar mensajes de
-error repetidos, el módulo `IPython.display` ofrece la función `clear_output()`, que
-solo tiene efecto dentro de un _notebook_.
+usuario. Si se ejecuta por accidente dos veces en un _notebook_ de Jupyter, la celda
+queda esperando una respuesta que no llega y hay que interrumpir el _kernel_ para
+recuperar el control. Para limpiar la salida de una celda al mostrar mensajes de error
+repetidos, el módulo `IPython.display` ofrece la función `clear_output()`, que solo
+tiene efecto dentro de un _notebook_.
 
 ???+ example "Limpiar la salida de una celda"
 
-    ```python title="limpiar_salida_celda.py" linenums="1"
+    ```python title="limpiar_salida_celda.ipynb" linenums="1"
     from IPython.display import clear_output
 
     clear_output(wait=True)
@@ -468,7 +481,7 @@ las siguientes:
 
         while True:
             try:
-                valor: int = int(input("Introduce un número entero: "))
+                valor: int = int(input("Número entero: "))
             except ValueError:
                 print("El valor introducido no es un número")
             else:
@@ -478,9 +491,9 @@ las siguientes:
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
-    Introduce un número entero: hola
+    Número entero: hola
     El valor introducido no es un número
-    Introduce un número entero: 12
+    Número entero: 12
     El valor 12 es correcto
     ```
 
@@ -498,17 +511,23 @@ Desde Python 3.11 es posible añadir notas a una excepción capturada con el mé
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
+    Traceback (most recent call last):
+      File "/ruta/anadir_contexto_excepcion.py", line 2, in <module>
+        int("abc")
+        ~~~^^^^^^^
     ValueError: invalid literal for int() with base 10: 'abc'
     Contexto adicional sobre el error
     ```
+
+    La ruta del archivo en el mensaje depende de dónde se ejecute el programa.
 
 ### Depuración
 
 El depurador o _debugger_ permite identificar y corregir errores inspeccionando el
 estado del programa mientras se ejecuta. En lugar de recurrir a `print()`, se puede usar
-el depurador interactivo de Python, `pdb`. La función `breakpoint()`, disponible desde
-Python 3.7, detiene la ejecución en ese punto e inicia el depurador. La forma clásica
-equivalente es `pdb.set_trace()`.
+el depurador interactivo de Python, `pdb`. La función `breakpoint()` detiene la
+ejecución en ese punto e inicia el depurador. La forma clásica equivalente es
+`pdb.set_trace()`.
 
 ???+ example "Detener la ejecución con `breakpoint()`"
 
@@ -525,11 +544,15 @@ equivalente es `pdb.set_trace()`.
     En el depurador, `p` muestra el valor de una expresión y `c` continúa la ejecución:
 
     ```plaintext title="Salida esperada" linenums="1"
-    > ejemplo.py(4)<module>()
+    > /ruta/detener_ejecucion_breakpoint.py(4)<module>()
     -> breakpoint()
     (Pdb) p x
     [1, 2, 3]
     (Pdb) c
+    Traceback (most recent call last):
+      File "/ruta/detener_ejecucion_breakpoint.py", line 7, in <module>
+        resultado: int = y + x
+                         ~~^~~
     TypeError: unsupported operand type(s) for +: 'int' and 'list'
     ```
 
@@ -549,6 +572,12 @@ que determina si el archivo se abre para leer, para escribir o para ambas cosas:
 | `w+` | Escritura y lectura, reescribe los archivos existentes o crea uno nuevo.                                                     |
 | `wb` | Escritura en binario. El sufijo `b` se combina con cualquier modo y hace que se trabaje con `bytes` en lugar de con cadenas. |
 
+La sentencia `with` abre el archivo y lo asigna con `as` a un nombre, mediante un
+**gestor de contexto** que lo cierra automáticamente al terminar el bloque, incluso si
+se produce un error. Sin ella hay que llamar a `close()` de forma explícita, y por eso
+`with` es la forma recomendada de abrir archivos. Para escribir se emplea `write()`, que
+recibe la cadena que se desea guardar.
+
 Para leer un archivo se utilizan los siguientes métodos:
 
 | Método        | Descripción                                                            |
@@ -558,9 +587,9 @@ Para leer un archivo se utilizan los siguientes métodos:
 | `readline()`  | Devuelve la siguiente línea a partir de la posición actual del cursor. |
 | `readlines()` | Devuelve todas las líneas restantes del archivo en una lista.          |
 
-Todos operan a partir de la posición del cursor, que avanza con cada lectura. Así,
-`readline()` devuelve la primera línea la primera vez que se invoca, la segunda en la
-siguiente llamada y una cadena vacía al llegar al final. Para volver al principio se
+Los tres últimos operan a partir de la posición del cursor, que avanza con cada lectura.
+Así, `readline()` devuelve la primera línea la primera vez que se invoca, la segunda en
+la siguiente llamada y una cadena vacía al llegar al final. Para volver al principio se
 emplea `seek(0)`.
 
 ???+ example "Leer un archivo y mover el cursor"
@@ -589,10 +618,8 @@ emplea `seek(0)`.
     ['Ana', 'Luis', 'Marta']
     ```
 
-El gestor de contexto `with` cierra el archivo automáticamente al terminar el bloque,
-incluso si se produce un error. Sin él, hay que llamar a `close()` de forma explícita, y
-por eso `with` es la forma recomendada de abrir archivos. Para añadir información al
-final de un archivo existente se utiliza el modo `"a"`.
+El modo `"a"` añade información al final de un archivo existente, sin reescribir su
+contenido.
 
 ???+ example "Añadir información al final de un archivo"
 
@@ -665,7 +692,7 @@ instalarse en el entorno virtual, envía los archivos a la papelera del sistema 
     with open("prueba.txt", "w") as f:
         f.write("Esto es una prueba de escritura en un archivo")
 
-    # Listado de los elementos del directorio de trabajo y de un subdirectorio
+    # Listado de los elementos del directorio proyecto
     print(sorted(os.listdir("proyecto")))
 
     # Movimiento del archivo al subdirectorio
@@ -716,10 +743,11 @@ archivos.
 
 ### Manipulación de archivos CSV y JSON
 
-Los archivos CSV (_Comma Separated Values_) almacenan datos tabulares en texto plano,
-sin imágenes, macros ni formato visual, y los utilizan Excel y otros programas de bases
-de datos. El módulo `csv` de la biblioteca estándar los lee y los escribe. Para tareas
-de análisis de datos, otras bibliotecas habituales son Pandas y Openpyxl.
+Los archivos CSV (_Comma-Separated Values_) almacenan datos tabulares en texto plano,
+sin imágenes, macros ni formato visual, y los utilizan las hojas de cálculo como Excel y
+los programas de bases de datos. El módulo `csv` de la biblioteca estándar los lee y los
+escribe. Para el análisis de datos, Pandas lee y escribe archivos CSV directamente, y
+Openpyxl hace lo propio con las hojas de cálculo de Excel.
 
 ???+ example "Escribir y leer un archivo CSV"
 
@@ -727,7 +755,7 @@ de análisis de datos, otras bibliotecas habituales son Pandas y Openpyxl.
     import csv
 
     # El parámetro delimiter indica el carácter que separa una columna de otra
-    with open("personas.csv", mode="w", newline="") as archivo_salida:
+    with open("personas.csv", mode="w", newline="", encoding="utf-8") as archivo_salida:
         escritor = csv.writer(archivo_salida, delimiter=",")
         escritor.writerow(["nombre", "apellido", "correo"])
         escritor.writerows(
@@ -738,7 +766,7 @@ de análisis de datos, otras bibliotecas habituales son Pandas y Openpyxl.
         )
 
     # El modo "a" añade filas al final del archivo existente
-    with open("personas.csv", mode="a", newline="") as archivo_salida:
+    with open("personas.csv", mode="a", newline="", encoding="utf-8") as archivo_salida:
         csv.writer(archivo_salida).writerow(["Luis", "PG", "correo3@example.com"])
 
     # Lectura como lista de filas, omitiendo la primera, que contiene los encabezados
@@ -755,9 +783,10 @@ de análisis de datos, otras bibliotecas habituales son Pandas y Openpyxl.
     2 : correo3@example.com
     ```
 
-El módulo `json` trabaja con archivos JSON (_JavaScript Object Notation_). Su función
-`loads()` convierte una cadena JSON en un objeto de Python, y `dumps()` hace el camino
-inverso. Para obtener JSON desde una dirección web se utiliza el paquete externo
+El módulo `json` trabaja con datos en formato JSON (_JavaScript Object Notation_). Su
+función `loads()` convierte una cadena JSON en un objeto de Python, y `dumps()` hace el
+camino inverso. Sus equivalentes `load()` y `dump()` leen y escriben directamente
+archivos. Para obtener JSON desde una dirección web se utiliza el paquete externo
 `requests`, con `requests.get(url, timeout=10).json()`.
 
 ???+ example "Convertir entre JSON y diccionarios"
@@ -765,12 +794,12 @@ inverso. Para obtener JSON desde una dirección web se utiliza el paquete extern
     ```python title="convertir_entre_json_diccionarios.py" linenums="1"
     import json
 
-    json_string: str = '{"Nombre":"Antonio", "Apellidos":"Adrian"}'
-    obj: dict[str, str] = json.loads(json_string)
-    print(f"Nombre: {obj['Nombre']} \nApellidos: {obj['Apellidos']}")
+    cadena_json: str = '{"Nombre":"Antonio", "Apellidos":"Adrian"}'
+    persona: dict[str, str] = json.loads(cadena_json)
+    print(f"Nombre: {persona['Nombre']}\nApellidos: {persona['Apellidos']}")
 
     # De diccionario a cadena JSON, con sangría para facilitar la lectura
-    print(json.dumps(obj, indent=2))
+    print(json.dumps(persona, indent=2))
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
@@ -784,8 +813,7 @@ inverso. Para obtener JSON desde una dirección web se utiliza el paquete extern
 
 ### Compresión de archivos
 
-El módulo `zipfile` permite crear, leer y extraer archivos comprimidos en formato ZIP
-directamente desde Python.
+El módulo `zipfile` permite crear, leer y extraer archivos comprimidos en formato ZIP.
 
 ???+ example "Comprimir y extraer archivos ZIP"
 
@@ -822,7 +850,7 @@ validar texto según esos patrones.
 
 ### Búsqueda de patrones
 
-El módulo `re` ofrece tres funciones para localizar texto. `search()` encuentra la
+El módulo `re` ofrece varias funciones para localizar texto. `search()` encuentra la
 primera coincidencia de un patrón, `findall()` devuelve todas las coincidencias como
 lista y `finditer()` devuelve un iterador con objetos que contienen información
 detallada de cada coincidencia.
@@ -854,7 +882,58 @@ detallada de cada coincidencia.
     número -> (25, 31)
     ```
 
-### Sintaxis de patrones
+### Clases de caracteres y cuantificadores
+
+Las clases de caracteres definen conjuntos de caracteres que se desea buscar. Se
+delimitan con corchetes `[]` y admiten rangos, negaciones y combinaciones. Los
+cuantificadores especifican cuántas veces debe aparecer un patrón. La sintaxis básica es
+`e{m,n}`, donde `e` es la expresión, `m` el mínimo de repeticiones y `n` el máximo.
+Además, el asterisco `*` indica cero o más repeticiones y el signo `+`, una o más.
+
+???+ example "Clases de caracteres y cuantificadores"
+
+    ```python title="clases_caracteres_cuantificadores.py" linenums="1"
+    import re
+
+    notas: str = "ACAAAABCBCBAA"
+
+    # Todas las calificaciones B, y las que son A o B
+    print(re.findall("B", notas))
+    print(re.findall("[AB]", notas))
+
+    # Combinaciones AB o AC, con la clase de caracteres y con | para expresar alternativas
+    print(re.findall("[A][B-C]", notas))
+    print(re.findall("AB|AC", notas))
+
+    # Negar un conjunto para obtener todo lo que no sea A
+    print(re.findall("[^A]", notas))
+
+    # El símbolo ^ fuera de los corchetes ancla la búsqueda al inicio de la cadena, por
+    # lo que el resultado es una lista vacía al comenzar la cadena por A
+    print(re.findall("^[^A]", notas))
+
+    # Secuencias de entre 2 y 10 letras A consecutivas
+    print(re.findall("A{2,10}", notas))
+
+    # Con un único valor, el cuantificador exige exactamente ese número de repeticiones
+    print(re.findall("A{2}", notas))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ['B', 'B', 'B']
+    ['A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'A', 'A']
+    ['AC', 'AB']
+    ['AC', 'AB']
+    ['C', 'B', 'C', 'B', 'C', 'B']
+    []
+    ['AAAA', 'AA']
+    ['AA', 'AA', 'AA']
+    ```
+
+    No deben incluirse espacios dentro de las llaves del cuantificador, ya que
+    `"A{2, 2}"` devuelve un resultado vacío.
+
+### Secuencias especiales y alternancia
 
 Los patrones utilizan secuencias especiales para representar tipos de caracteres. Por
 ejemplo, `\d` representa cualquier dígito. Conviene usar el prefijo `r` (_raw string_)
@@ -907,60 +986,10 @@ alternativas.
     catfish
     ```
 
-### Clases de caracteres y cuantificadores
-
-Las clases de caracteres definen conjuntos de caracteres que se desea buscar. Se
-delimitan con corchetes `[]` y admiten rangos, negaciones y combinaciones. Los
-cuantificadores especifican cuántas veces debe aparecer un patrón. La sintaxis básica es
-`e{m,n}`, donde `e` es la expresión, `m` el mínimo de repeticiones y `n` el máximo.
-
-???+ example "Clases de caracteres y cuantificadores"
-
-    ```python title="clases_caracteres_cuantificadores.py" linenums="1"
-    import re
-
-    notas: str = "ACAAAABCBCBAA"
-
-    # Todas las calificaciones B, y las que son A o B
-    print(re.findall("B", notas))
-    print(re.findall("[AB]", notas))
-
-    # Combinaciones AB o AC, con la clase de caracteres y con el operador de alternancia
-    print(re.findall("[A][B-C]", notas))
-    print(re.findall("AB|AC", notas))
-
-    # Negar un conjunto para obtener todo lo que no sea A
-    print(re.findall("[^A]", notas))
-
-    # El símbolo ^ fuera de los corchetes ancla la búsqueda al inicio de la cadena, por
-    # lo que el resultado es una lista vacía al comenzar la cadena por A
-    print(re.findall("^[^A]", notas))
-
-    # Secuencias de entre 2 y 10 letras A consecutivas
-    print(re.findall("A{2,10}", notas))
-
-    # Con un único valor, el cuantificador exige exactamente ese número de repeticiones
-    print(re.findall("A{2}", notas))
-    ```
-
-    ```plaintext title="Salida esperada" linenums="1"
-    ['B', 'B', 'B']
-    ['A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'A', 'A']
-    ['AC', 'AB']
-    ['AC', 'AB']
-    ['C', 'B', 'C', 'B', 'C', 'B']
-    []
-    ['AAAA', 'AA']
-    ['AA', 'AA', 'AA']
-    ```
-
-    No deben incluirse espacios dentro de las llaves del cuantificador, ya que
-    `"A{2, 2}"` devuelve un resultado vacío.
-
 El metacarácter `\w` representa cualquier carácter alfanumérico o el guion bajo, es
 decir, el conjunto `[a-zA-Z0-9_]` ampliado por defecto a las letras y los dígitos de
-Unicode. El asterisco `*` indica cero o más repeticiones. El siguiente ejemplo extrae
-los encabezados de un texto en el que cada encabezado va seguido de `[edit]`.
+Unicode. El siguiente ejemplo, que emplea también el asterisco, extrae los encabezados
+de un texto en el que cada encabezado va seguido de `[edit]`.
 
 ???+ example "Extraer encabezados con `\w` y `*`"
 
@@ -1070,6 +1099,8 @@ patrón **no** aparezca en esa posición.
     por lo que `(?<=€|USD)` no es válido y produce un error de compilación del patrón.
     El _look-ahead_ no tiene esa restricción. Cuando se necesita una anchura variable
     hay que recurrir al paquete externo `regex`, que sí la admite.
+
+### Patrones comentados con `re.VERBOSE`
 
 La bandera `re.VERBOSE` permite repartir un patrón largo en varias líneas, ya que ignora
 los espacios en blanco no escapados y admite comentarios dentro del propio patrón. Por

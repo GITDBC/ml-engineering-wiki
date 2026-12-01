@@ -38,10 +38,17 @@ proyectos necesitan versiones incompatibles de la misma biblioteca, solo uno de 
 puede funcionar. Además, instalar paquetes de forma global puede interferir con las
 herramientas del propio sistema que dependen de Python.
 
-<figure markdown="span">
-  ![Formas de configurar entornos virtuales en Python](../../assets/img/docs/python/python-virtual-environment.png)
-  <figcaption>Formas de configurar entornos virtuales en Python. <a href="https://python.plainenglish.io/3-ways-to-set-up-your-python-projects-a45a3d7e8561">Referencia</a></figcaption>
-</figure>
+El siguiente diagrama ilustra el problema. Tres proyectos del mismo equipo requieren
+versiones distintas de Python y de sus paquetes, y un único `site-packages` global no
+puede satisfacer a los tres a la vez.
+
+```mermaid
+graph LR
+    P1["Proyecto 1"] --> S["site-packages global"]
+    P2["Proyecto 2"] --> S
+    P3["Proyecto 3"] --> S
+    S --> C["Conflicto de versiones"]
+```
 
 Un **entorno virtual** resuelve este problema al crear, dentro del proyecto, una
 instancia aislada del intérprete con su propio `site-packages`. Cada entorno queda
@@ -65,11 +72,11 @@ Un entorno virtual es un directorio con una estructura fija:
 [venv](https://docs.python.org/3/library/venv.html) es el módulo de la biblioteca
 estándar que crea entornos virtuales. No es un gestor de entornos ni de paquetes, sino
 la pieza que genera el directorio descrito, con una referencia al intérprete y una
-instalación mínima de pip. La estructura que produce está definida en la
-[PEP 405](https://peps.python.org/pep-0405/) (_Python Enhancement Proposal_), y es la
-que reproducen las demás herramientas del capítulo. Poetry crea sus entornos mediante la
-biblioteca virtualenv y uv mediante una implementación propia, pero todos obtienen el
-mismo diseño de directorios.
+instalación mínima de pip. La estructura que produce está definida en la propuesta de
+mejora de Python (_Python Enhancement Proposal_, PEP) número
+[405](https://peps.python.org/pep-0405/), y es la que reproducen las demás herramientas
+del capítulo. Poetry crea sus entornos mediante la biblioteca virtualenv y uv mediante
+una implementación propia, pero todos obtienen el mismo diseño de directorios.
 
 ???+ example "Crear, activar y desactivar un entorno con venv"
 
@@ -96,10 +103,10 @@ mismo diseño de directorios.
 ## Paquetes y pip
 
 Un **paquete** es código de Python distribuido para reutilizarlo en otros proyectos. Los
-paquetes de terceros se publican en [PyPI](https://pypi.org/), el índice oficial
-(_Python Package Index_), cada uno con sus versiones y, con frecuencia, con otros
-paquetes de los que depende. Esas relaciones se denominan **dependencias**, y son las
-que el entorno debe satisfacer para que el proyecto funcione.
+paquetes de terceros se publican en el índice oficial, PyPI (_Python Package Index_),
+cada uno con sus versiones y, con frecuencia, con otros paquetes de los que depende.
+Esas relaciones se denominan **dependencias**, y son las que el entorno debe satisfacer
+para que el proyecto funcione.
 
 [pip](https://pip.pypa.io/) es el gestor de paquetes por defecto del ecosistema. Se
 incluye en cada entorno creado con venv y, normalmente, con el propio intérprete. Se
@@ -166,11 +173,11 @@ del tiempo.
 </figure>
 
 [Poetry](https://python-poetry.org/) es una herramienta de gestión de dependencias y de
-empaquetado para proyectos de Python. Declara las dependencias en el archivo
-`pyproject.toml`, resuelve las versiones compatibles entre sí y las fija con exactitud
-en un archivo de bloqueo, `poetry.lock`, de modo que cualquier instalación posterior
-reproduce el mismo entorno. Crea y gestiona de forma automática el entorno virtual del
-proyecto, por lo que no hace falta activarlo a mano.
+empaquetado para proyectos. Declara las dependencias en el archivo `pyproject.toml`,
+resuelve las versiones compatibles entre sí y las fija con exactitud en un archivo de
+bloqueo, `poetry.lock`, de modo que cualquier instalación posterior reproduce el mismo
+entorno. Crea y gestiona de forma automática el entorno virtual del proyecto, por lo que
+no hace falta activarlo a mano.
 
 Poetry permite además organizar las dependencias por grupos, por ejemplo producción,
 pruebas y documentación, lo que elimina la necesidad de mantener múltiples archivos
@@ -259,10 +266,10 @@ resultando pesado.
 ### uv
 
 [uv](https://docs.astral.sh/uv/) es una de las herramientas más recientes y eficientes
-para la gestión de entornos virtuales y dependencias en Python. Su objetivo es unificar
-y acelerar tareas que tradicionalmente requieren varias herramientas distintas. Su
-velocidad es notablemente superior a la de las alternativas anteriores, en buena medida
-porque está implementada en Rust.
+para la gestión de entornos virtuales y dependencias. Su objetivo es unificar y acelerar
+tareas que tradicionalmente requieren varias herramientas distintas. Su velocidad es
+notablemente superior a la de las alternativas anteriores, en buena medida porque está
+implementada en Rust.
 
 uv adopta un modelo de configuración basado en el archivo `pyproject.toml`, al igual que
 Poetry y de forma análoga a Cargo en Rust. En ese archivo se definen los metadatos del
@@ -328,7 +335,7 @@ múltiples archivos de configuración dispersos por el repositorio.
 
     ```toml title="pyproject.toml" linenums="1"
     [build-system]
-    requires = ["uv_build>=0.10.7,<0.11.0"]
+    requires = ["uv_build>=0.12.0,<0.13.0"]
     build-backend = "uv_build"
 
     [project]

@@ -6,8 +6,9 @@ description:
 title: Avanzado
 ---
 
-Estos mecanismos permiten escribir código más expresivo, reutilizable y estructurado. Se
-apoyan en las funciones y en los tipos de datos del núcleo del lenguaje, descritos en el
+Los decoradores, los generadores, la programación funcional y la programación orientada
+a objetos permiten escribir código más expresivo, reutilizable y estructurado. Se apoyan
+en las funciones y en los tipos de datos del núcleo del lenguaje, descritos en el
 capítulo de [fundamentos](section_2_fundamentals.md).
 
 ## Decoradores
@@ -134,10 +135,35 @@ que recibe otra función y devuelve una versión modificada de ella.
 
 ## Generadores
 
-Un **generador** es una forma eficiente de crear iteradores. A diferencia de una función
-normal, utiliza la palabra clave `yield` en lugar de `return`, de modo que produce los
-valores de uno en uno y solo cuando se necesitan, en lugar de calcularlos todos a la vez
-y almacenarlos en memoria. Esta evaluación perezosa (_lazy evaluation_) resulta
+Un **iterador** es un objeto que entrega los elementos de una colección de uno en uno.
+La función `iter()` convierte un objeto iterable en un iterador, y `next()` obtiene sus
+elementos. Un iterador se agota tras recorrerlo, y al intentar leer más elementos lanza
+`StopIteration`.
+
+???+ example "Recorrer un iterador con `next()`"
+
+    ```python title="recorrer_iterador_next.py" linenums="1"
+    texto: str = "hola"
+    texto_iterador = iter(texto)
+
+    print(next(texto_iterador))
+    print(next(texto_iterador))
+    print(list(texto_iterador))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    h
+    o
+    ['l', 'a']
+    ```
+
+    La última línea recoge los elementos que quedaban por recorrer, tras lo cual el
+    iterador queda agotado.
+
+Un **generador** es una forma eficiente de crear iteradores. Se define con una función
+que utiliza la palabra clave `yield` en lugar de `return`, de modo que produce los
+valores de uno en uno y solo cuando se necesitan, sin calcularlos todos a la vez ni
+almacenarlos en memoria. Esta evaluación perezosa (_lazy evaluation_) resulta
 especialmente útil con volúmenes de datos que no caben en memoria y puede mejorar el
 rendimiento del programa.
 
@@ -170,39 +196,16 @@ rendimiento del programa.
     [0, 1, 8, 27, 64, 125, 216, 343, 512, 729]
     ```
 
-La función `iter()` convierte un objeto iterable en un iterador, y `next()` obtiene sus
-elementos de uno en uno. Un iterador se agota tras recorrerlo, y al intentar leer más
-elementos lanza `StopIteration`.
-
-???+ example "Recorrer un iterador con `next()`"
-
-    ```python title="recorrer_iterador_next.py" linenums="1"
-    texto: str = "hola"
-    texto_iterador = iter(texto)
-
-    print(next(texto_iterador))
-    print(next(texto_iterador))
-    print(list(texto_iterador))
-    ```
-
-    ```plaintext title="Salida esperada" linenums="1"
-    h
-    o
-    ['l', 'a']
-    ```
-
-    La última línea recoge los elementos que quedaban por recorrer, tras lo cual el
-    iterador queda agotado.
-
 ## Funciones _lambda_, `map` y `filter`
 
 Las **expresiones _lambda_** crean funciones anónimas, es decir, que no se vinculan a
 ningún nombre. Su cuerpo es una única expresión, cuyo valor se devuelve de forma
 implícita, y pueden tomar varios argumentos. Resultan adecuadas para operaciones
-simples, y para lógica más elaborada es preferible definir una función con `def`. La
-guía de estilo PEP 8 (_Python Enhancement Proposal_) recomienda no asignar una _lambda_
-a un nombre, ya que en ese caso conviene usar `def`. Su verdadera utilidad aparece al
-pasarlas como argumento a otras funciones.
+simples, y para lógica más elaborada es preferible definir una función con `def`.
+
+La guía de estilo PEP 8 recomienda no asignar una _lambda_ a un nombre, ya que en ese
+caso conviene usar `def`. Su verdadera utilidad aparece al pasarlas como argumento a
+otras funciones.
 
 La función `map()` aplica una función a cada elemento de un iterable, y `filter()`
 selecciona los elementos que cumplen una condición. Ambas devuelven un iterador, como
@@ -235,10 +238,10 @@ los generadores, por lo que se envuelven en `list()` para materializar los resul
 
     ```python title="transformar_lista_cadenas_map.py" linenums="1"
     personas: list[str] = [
-        "Dr. Christopher Brooks",
-        "Dr. Kevyn Collins-Thompson",
-        "Dr. VG Vinod Vydiswaran",
-        "Dr. Daniel Romero",
+        "Dr. Carlos Ruiz",
+        "Dra. Lucía Martín-Vega",
+        "Dr. José Luis Ortega",
+        "Dra. Marta Navarro",
     ]
 
     resultado: list[str] = list(
@@ -248,7 +251,7 @@ los generadores, por lo que se envuelven en `list()` para materializar los resul
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
-    ['Dr. Brooks', 'Dr. Collins-Thompson', 'Dr. Vydiswaran', 'Dr. Romero']
+    ['Dr. Ruiz', 'Dra. Martín-Vega', 'Dr. Ortega', 'Dra. Navarro']
     ```
 
 !!! note "Evaluación perezosa de `map()` y `filter()`"
@@ -258,20 +261,20 @@ los generadores, por lo que se envuelven en `list()` para materializar los resul
     imprimir el resultado sin convertirlo, que muestra algo como
     `<map object at 0x...>` en lugar de los valores.
 
-    Como consecuencia, un iterador se agota tras recorrerlo. Si el resultado debe
-    consultarse más de una vez, hay que materializarlo con `list()`.
+    Como consecuencia, el resultado solo puede recorrerse una vez. Si debe consultarse
+    más de una vez, hay que materializarlo con `list()`.
 
 ## Programación orientada a objetos
 
 La **programación orientada a objetos** es un paradigma que organiza el código en torno
-a **objetos**, en lugar de funciones y lógica. Cada objeto combina **datos** (atributos)
-y **funciones** (métodos) que actúan sobre ellos, lo que favorece la reutilización, la
+a **objetos**, en lugar de funciones y lógica. Cada objeto combina datos (atributos) y
+funciones (métodos) que actúan sobre ellos, lo que favorece la reutilización, la
 modularidad y la escalabilidad del código.
 
 ### Clases y objetos
 
 Una **clase** es una plantilla para crear objetos, que son instancias de la clase. Los
-objetos poseen **atributos**, que son sus características, y **métodos**, que son sus
+objetos poseen **atributos**, que son sus características, y métodos, que son sus
 comportamientos. El método especial `__init__` es el **constructor** y se ejecuta
 automáticamente al crear una instancia. El primer parámetro de cualquier método es
 `self`, que hace referencia a la propia instancia.
@@ -331,14 +334,14 @@ automáticamente al crear una instancia. El primer parámetro de cualquier méto
             autorizados = ", ".join(self.acceso_coche)
             return f"{self.marca} {self.modelo}, conducido por {autorizados}"
 
-    mi_coche = Coche("Toyota", "Corolla", True, ["Juan", "Maria"])
+    mi_coche = Coche("Toyota", "Corolla", True, ["Juan", "María"])
     print(f"Mi coche es un {mi_coche.marca} {mi_coche.modelo}")
     print(mi_coche.descripcion())
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
     Mi coche es un Toyota Corolla
-    Toyota Corolla, conducido por Juan, Maria
+    Toyota Corolla, conducido por Juan, María
     ```
 
 Cuando un método devuelve una instancia del mismo tipo que la clase, la anotación `Self`
@@ -578,10 +581,10 @@ de clases diferentes.
 
 ### Clases abstractas
 
-Una **clase abstracta** no se espera que se instancie directamente, sino que sirve como
-base para otras clases que implementen sus métodos. En Python se definen con el módulo
-`abc` (_Abstract Base Classes_). Si una subclase no implementa un método abstracto, el
-intérprete lanza un error al intentar instanciarla.
+Una **clase abstracta** no está pensada para instanciarse directamente, sino que sirve
+como base para otras clases que implementen sus métodos. En Python se definen con el
+módulo `abc` (_Abstract Base Classes_). Si una clase conserva algún método abstracto sin
+implementar, el intérprete lanza un `TypeError` al intentar instanciarla.
 
 ???+ example "Clase abstracta y subclase concreta"
 
@@ -636,6 +639,8 @@ intérprete lanza un error al intentar instanciarla.
     ```
 
 ???+ example "Instanciar una clase abstracta"
+
+    Instanciar directamente una clase con métodos abstractos produce un error.
 
     ```python title="instanciar_clase_abstracta.py" linenums="1"
     from abc import ABC, abstractmethod
@@ -787,7 +792,7 @@ inicialización.
 
 Un atributo con un valor predeterminado mutable, como una lista o un diccionario, no
 puede asignarse directamente, porque todas las instancias compartirían la misma
-referencia. Para estos casos se utiliza la función `field` con `default_factory`, y el
+referencia. Para estos casos se utiliza la función `field` con `default_factory`. El
 parámetro `repr=False` excluye un atributo de la representación en texto, lo que resulta
 útil para atributos internos o de gran tamaño.
 
@@ -882,9 +887,11 @@ interesa proteger atributos concretos, como un identificador asignado en la crea
 mientras el resto del estado evoluciona. Python ofrece tres mecanismos para expresar esa
 intención, cada uno con un alcance distinto:
 
-- La anotación `Final` del módulo `typing` declara que un atributo no debe reasignarse
-  tras su primera asignación. La comprobación es estática, a cargo de los verificadores
-  de tipos, ya que en tiempo de ejecución no existe ninguna restricción efectiva.
+- La anotación `Final` del módulo `typing`, descrita en las
+  [constantes](section_2_fundamentals.md#constantes), declara que un atributo no debe
+  reasignarse tras su primera asignación. La comprobación es estática, a cargo de los
+  verificadores de tipos, ya que en tiempo de ejecución no existe ninguna restricción
+  efectiva.
 - Una propiedad definida con `@property` y sin un método asociado a `@nombre.setter`
   impide la reasignación en tiempo de ejecución, a costa de un atributo interno
   adicional y del método que lo expone.
@@ -909,6 +916,7 @@ intención, cada uno con un alcance distinto:
                 lectura: Valor medido en el momento de la creación.
             """
 
+            # Final impide reasignar el atributo, pero solo lo comprueba el analizador
             self.identificador: Final[str] = identificador
             self._lectura: float = lectura
 
@@ -937,11 +945,12 @@ intención, cada uno con un alcance distinto:
 
 Ninguno de los tres mecanismos permite declarar un atributo que la propia clase pueda
 modificar y que el código externo solo pueda consultar sin recurrir a una propiedad. La
-[PEP 767](https://peps.python.org/pep-0767/) propone cubrir ese hueco con la anotación
-`ReadOnly`, aplicable a los atributos de cualquier clase y también a los declarados en
-un protocolo, donde sirve para exigir que la implementación exponga el atributo sin
-autorizar su modificación. Continúa en discusión y todavía no forma parte de la
-biblioteca estándar.
+[PEP 767](https://peps.python.org/pep-0767/) propone cubrir ese hueco ampliando la
+anotación `ReadOnly`, que desde Python 3.13 existe en `typing` para los campos de
+`TypedDict`, a los atributos de cualquier clase y a los declarados en un protocolo,
+donde sirve para exigir que la implementación exponga el atributo sin autorizar su
+modificación. Continúa en discusión y, como `Final`, solo la comprobarían los
+verificadores de tipos.
 
 Con estos mecanismos cubiertos, el capítulo de
 [biblioteca estándar](section_4_standard_library.md) recorre los módulos más frecuentes,

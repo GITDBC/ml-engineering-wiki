@@ -53,8 +53,7 @@ La integración de `pre-commit` con estas herramientas se describe en el capítu
 !!! note "Nota"
 
     Conviene consultar la documentación oficial de cada biblioteca y su página en
-    [PyPI](https://pypi.org/) (_Python Package Index_) para obtener información
-    detallada sobre la instalación, el uso y la compatibilidad de versiones. Con el
-    tiempo algunas de estas bibliotecas pueden quedar obsoletas o ser reemplazadas por
-    alternativas mejores, de modo que revisar el estado del proyecto antes de adoptarlo
-    es una precaución razonable.
+    [PyPI](https://pypi.org/) para obtener información detallada sobre la instalación,
+    el uso y la compatibilidad de versiones. Con el tiempo algunas de estas bibliotecas
+    pueden quedar obsoletas o ser reemplazadas por alternativas mejores, de modo que
+    revisar el estado del proyecto antes de adoptarlo es una precaución razonable.

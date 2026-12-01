@@ -97,7 +97,7 @@ que indica su posición.
     echo "Adiós $2"
     ```
 
-    Al invocar el script con `./argumentos.sh Daniel Paco`, la salida es la siguiente.
+    Al invocar el _script_ con `./argumentos.sh Daniel Paco`, la salida es la siguiente.
 
     ```plaintext title="Salida esperada" linenums="1"
     Hola Daniel
@@ -214,7 +214,7 @@ System Interface_), o `[[ ]]`, la construcción propia de Bash.
     fi
     ```
 
-    Al invocar el script con tres nombres distintos, la salida es la siguiente.
+    Al invocar el _script_ con tres nombres distintos, la salida es la siguiente.
 
     ```plaintext title="Salida esperada" linenums="1"
     $ ./saludo.sh Dani
@@ -372,29 +372,53 @@ función se invoca escribiendo su nombre, sin paréntesis.
 
 Las funciones reciben argumentos con la misma notación posicional que los _scripts_, de
 modo que `$1` y `$2` se refieren a los parámetros de la llamada y no a los del _script_
-principal. La palabra reservada `local` restringe el ámbito de una variable al cuerpo de
+principal. El comando interno `local` restringe el ámbito de una variable al cuerpo de
 la función, lo que evita que las asignaciones internas sobrescriban variables globales.
-La instrucción `return` devuelve un código de salida numérico, mientras que el resultado
-textual de una función se obtiene mediante `echo` combinado con la sustitución de
-comandos.
+
+La instrucción `return` devuelve un código de salida numérico, donde `0` indica éxito y
+cualquier otro valor indica fallo, de modo que la llamada a una función puede usarse
+directamente como condición de un `if`. El resultado textual de una función se obtiene
+mediante `echo` combinado con la sustitución de comandos.
 
 ???+ example "Argumentos, variables locales y valores de retorno"
 
     ```bash title="funciones_argumentos.sh" linenums="1"
     #!/bin/bash
 
+    nombre="Global"
+
     function saludar() {
         local nombre=$1
         echo "Hola $nombre"
     }
 
+    function es_par() {
+        if (( $1 % 2 == 0 )); then
+            return 0
+        else
+            return 1
+        fi
+    }
+
     # Captura del texto devuelto por la función
     mensaje=$(saludar "Daniel")
     echo "$mensaje"
+    echo "La variable global sigue siendo $nombre"
+
+    if es_par 4; then
+        echo "4 es par"
+    fi
+
+    if ! es_par 7; then
+        echo "7 es impar"
+    fi
     ```
 
     ```plaintext title="Salida esperada" linenums="1"
     Hola Daniel
+    La variable global sigue siendo Global
+    4 es par
+    7 es impar
     ```
 
 ### Control de errores
@@ -418,7 +442,7 @@ instrucciones posteriores.
     echo "Esto nunca se ejecuta"
     ```
 
-    El comando `cp` falla, de modo que `set -e` detiene el script y la última línea no
+    El comando `cp` falla, de modo que `set -e` detiene el _script_ y la última línea no
     llega a ejecutarse.
 
     ```plaintext title="Salida esperada" linenums="1"
@@ -434,22 +458,49 @@ los comandos ejecutados en una _subshell_ solo afectan al _script_ principal a t
 del código de salida de esta.
 
 En la práctica, `set -e` suele combinarse con otras opciones que refuerzan la robustez
-del _script_.
-
-???+ example "Opciones recomendadas para un _script_ robusto"
-
-    ```bash title="opciones_robustas.sh" linenums="1"
-    #!/bin/bash
-    set -euo pipefail
-    ```
-
-Donde:
+del _script_. La línea `set -euo pipefail` activa tres de ellas:
 
 - `-e`: Finaliza el _script_ ante cualquier error.
 - `-u`: Genera un error si se utiliza una variable no definida.
 - `-o pipefail`: Propaga al conjunto de un _pipeline_ el fallo de cualquiera de sus
   comandos. Sin esta opción únicamente se considera el código de salida del último
   comando.
+
+???+ example "Opciones recomendadas para un _script_ robusto"
+
+    El primer _script_ usa una variable que no se ha definido y el segundo encadena un
+    comando que falla con otro que termina bien.
+
+    ```bash title="variable_sin_definir.sh" linenums="1"
+    #!/bin/bash
+    set -euo pipefail
+
+    echo "Inicio"
+    echo "$variable_sin_definir"
+    echo "Fin"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Inicio
+    ./variable_sin_definir.sh: line 5: variable_sin_definir: unbound variable
+    ```
+
+    ```bash title="tuberia_con_error.sh" linenums="1"
+    #!/bin/bash
+    set -euo pipefail
+
+    cat archivo_inexistente.txt | wc -l
+    echo "Fin"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    cat: archivo_inexistente.txt: No such file or directory
+    0
+    ```
+
+    En ambos casos la ejecución se detiene antes de imprimir `Fin`. Sin `-o pipefail`,
+    la segunda tubería terminaría con el código de salida de `wc`, que es `0`, y el
+    _script_ llegaría a imprimir `Fin`.
 
 ## Automatización
 
@@ -467,9 +518,9 @@ reproducibilidad y la eficiencia del entorno de trabajo.
 
 ???+ example "_Script_ de configuración de entorno"
 
-    El siguiente _script_ ilustra cómo preparar un entorno de desarrollo completo,
-    verificando e instalando las herramientas necesarias y gestionando las dependencias
-    tanto del sistema como de Python:
+    El siguiente _script_ ilustra cómo preparar un entorno de desarrollo completo, con
+    la verificación e instalación de las herramientas necesarias y la gestión de las
+    dependencias tanto del sistema como de Python.
 
     ```bash title="configurar_entorno.sh" linenums="1"
     #!/bin/bash
@@ -477,7 +528,7 @@ reproducibilidad y la eficiencia del entorno de trabajo.
 
     # Verificación e instalación de la herramienta uv
     echo "Checking for uv..."
-    if ! command -v uv &> /dev/null; then
+    if ! command -v uv > /dev/null 2>&1; then
         echo "Installing uv..."
         curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1
 

@@ -7,9 +7,9 @@ title: Fundamentos
 ---
 
 GNU/Linux es el sistema sobre el que se ejecuta la mayor parte de la infraestructura
-donde se desarrolla y se despliega software, desde servidores hasta clústeres de GPU
-(_Graphics Processing Unit_). Conocer su entorno de trabajo es, por ello, la base de la
-ingeniería de software.
+donde se desarrolla y se despliega software, desde servidores hasta clústeres de
+unidades de procesamiento gráfico (_Graphics Processing Unit_, GPU). Conocer su entorno
+de trabajo es, por ello, la base de la ingeniería de software.
 
 ## Bibliografía
 
@@ -46,7 +46,7 @@ y usuarios, facilita una evolución constante y ha dado lugar a múltiples proye
 integran el _kernel_ con diferentes herramientas, entornos gráficos y gestores de
 paquetes.
 
-Cuando estos componentes se combinan con configuraciones específicas se obtiene una
+Cuando estos componentes se combinan con configuraciones específicas, se obtiene una
 **distribución**. Ejemplos representativos como Ubuntu, Debian, Fedora o Arch Linux
 ilustran cómo un mismo núcleo puede ajustarse a contextos de uso muy distintos.
 
@@ -172,7 +172,7 @@ describen con detalle en los apartados posteriores:
 | `cp`      | Copia archivos o directorios.                                                          | `cp archivo.txt /home/usuario/backup/`  |
 | `mv`      | Mueve o renombra archivos o directorios.                                               | `mv archivo.txt documento.txt`          |
 | `rm`      | Elimina archivos.                                                                      | `rm archivo.txt`                        |
-| `rmdir`   | Elimina directorios vacíos.                                                            | `rmdir carpeta_vacia`                   |
+| `rmdir`   | Elimina directorios vacíos.                                                            | `rmdir directorio_vacio`                |
 | `whoami`  | Muestra el usuario activo.                                                             | `whoami`                                |
 | `useradd` | Crea nuevas cuentas de usuario.                                                        | `sudo useradd nuevo_usuario`            |
 | `passwd`  | Cambia la contraseña de un usuario.                                                    | `sudo passwd usuario`                   |
@@ -184,7 +184,7 @@ describen con detalle en los apartados posteriores:
 | `find`    | Busca archivos y directorios según criterios específicos.                              | `find /home -name "*.txt"`              |
 | `grep`    | Busca cadenas de texto dentro de archivos.                                             | `grep "error" log.txt`                  |
 | `tar`     | Comprime o descomprime archivos y directorios.                                         | `tar -czvf backup.tar.gz /home/usuario` |
-| `zip`     | Comprime archivos y directorios en formato ZIP.                                        | `zip -r nombre.zip nombre_carpeta`      |
+| `zip`     | Comprime archivos y directorios en formato ZIP.                                        | `zip -r nombre.zip nombre_directorio`   |
 | `unzip`   | Descomprime archivos en formato ZIP.                                                   | `unzip nombre.zip`                      |
 | `df`      | Muestra el espacio disponible en los sistemas de archivos.                             | `df -h`                                 |
 | `du`      | Muestra el tamaño de archivos y directorios.                                           | `du -sh /home/usuario`                  |
@@ -222,11 +222,10 @@ Dentro de esta estructura destacan una serie de directorios esenciales:
   estado interno del _kernel_, lo que permite un acceso sistemático y controlado a los
   recursos del sistema.
 
-El menú de GRUB se muestra al encender el equipo y permite elegir qué entrada se
-arranca. En la imagen siguiente, correspondiente a un equipo con Arch Linux, cada
-entrada representa un _kernel_ instalado (`linux`, `linux-lts` y `linux-zen`) junto con
-su variante de recuperación (_fallback initramfs_), y la última opción da acceso a la
-configuración del _firmware_ UEFI (_Unified Extensible Firmware Interface_).
+En la imagen siguiente, correspondiente a un equipo con Arch Linux, cada entrada del
+menú de GRUB representa un _kernel_ instalado (`linux`, `linux-lts` y `linux-zen`) junto
+con su variante de recuperación (_fallback initramfs_), y la última opción da acceso a
+la configuración del _firmware_ UEFI (_Unified Extensible Firmware Interface_).
 
 <figure markdown="span">
   ![Menú del gestor de arranque GRUB en Arch Linux](../../assets/img/docs/linux/linux-grub-menu.jpg)
@@ -301,7 +300,9 @@ Los permisos se visualizan habitualmente mediante el comando `ls -l`, que muestr
 cadena simbólica como `rwxr-xr--`. Esta notación agrupa los permisos en tres bloques de
 tres caracteres, correspondientes al propietario, al grupo y a otros, respectivamente.
 Cada carácter indica si el permiso de lectura (`r`), escritura (`w`) o ejecución (`x`)
-está concedido. Cuando un permiso no está habilitado, se sustituye por un guion.
+está concedido. Cuando un permiso no está habilitado, se sustituye por un guion. En la
+salida completa de `ls -l`, la cadena va precedida de un carácter que indica el tipo de
+elemento, `-` para un archivo regular y `d` para un directorio.
 
 !!! warning "Los permisos significan otra cosa en un directorio"
 
@@ -355,6 +356,18 @@ En la notación octal, cada permiso tiene un valor numérico fijo, donde la lect
 equivale a 4, la escritura a 2 y la ejecución a 1. La suma de estos valores determina el
 permiso final para cada categoría. El comando recibe habitualmente tres dígitos que
 representan de izquierda a derecha los permisos del propietario, del grupo y de otros.
+La tabla siguiente recoge las ocho combinaciones posibles de cada dígito.
+
+| Valor octal | Cadena simbólica | Permisos                        |
+| ----------- | ---------------- | ------------------------------- |
+| 0           | `---`            | Ninguno.                        |
+| 1           | `--x`            | Ejecución.                      |
+| 2           | `-w-`            | Escritura.                      |
+| 3           | `-wx`            | Escritura y ejecución.          |
+| 4           | `r--`            | Lectura.                        |
+| 5           | `r-x`            | Lectura y ejecución.            |
+| 6           | `rw-`            | Lectura y escritura.            |
+| 7           | `rwx`            | Lectura, escritura y ejecución. |
 
 ???+ example "Notación octal"
 
@@ -456,11 +469,11 @@ limitados serán los permisos resultantes.
 Además de los permisos, cada archivo y directorio posee un **propietario** y un
 **grupo** que determinan quién ejerce la autoridad principal sobre él.
 
-El comando `chown` permite modificar esta propiedad, definiendo quién es el dueño y a
-qué grupo pertenece un recurso. A diferencia de `chmod`, que puede ser utilizado por el
-propietario del archivo para ajustar sus permisos, `chown` requiere privilegios
-administrativos, ya que cambiar la propiedad implica transferir el control efectivo del
-recurso.
+El comando `chown` permite modificar esta propiedad, es decir, definir quién es el dueño
+y a qué grupo pertenece un recurso. A diferencia de `chmod`, que puede ser utilizado por
+el propietario del archivo para ajustar sus permisos, `chown` requiere privilegios
+administrativos para cambiar el usuario propietario, ya que esta operación implica
+transferir el control efectivo del recurso.
 
 Este comando permite modificar solo el usuario propietario, solo el grupo o ambos de
 forma simultánea, y puede aplicarse de manera recursiva a directorios completos.
@@ -566,7 +579,7 @@ puede reanudarse en primer plano con `fg` o en segundo plano con `bg`.
 ???+ example "Finalizar procesos por PID y por nombre"
 
     La forma estándar de `kill` envía la señal `SIGTERM`, que permite al proceso
-    finalizar de manera ordenada liberando sus recursos:
+    finalizar de manera ordenada y liberar sus recursos:
 
     ```bash title="Terminal" linenums="1"
     kill 1234
@@ -596,23 +609,23 @@ puede reanudarse en primer plano con `fg` o en segundo plano con `bg`.
     Conviene intentar primero `kill -15`, que envía `SIGTERM` y permite al proceso
     terminar de forma ordenada, y reservar `SIGKILL` para cuando no responda.
 
-    `pkill python` es más peligroso de lo que parece, porque termina **todos** los
+    `pkill python` es más peligroso de lo que parece, porque termina todos los
     procesos cuyo nombre coincida, incluidos los que no se pretendía tocar. Conviene
     comprobar antes qué se va a eliminar con `pgrep -a python`, y acotar el alcance con
-    `pkill -u $USER` para limitarlo a los procesos del usuario actual.
+    `pkill -u $USER python` para limitarlo a los procesos del usuario actual.
 
 La señal `SIGHUP` tiene además una consecuencia práctica importante. Cuando una sesión
 de terminal se cierra, ya sea de forma voluntaria o por una pérdida de conexión, el
 sistema envía `SIGHUP` a todos los procesos asociados a ella y estos terminan. Para
 evitarlo en tareas de larga duración, el comando **`nohup`** (_no hang up_) hace que el
-proceso ignore esta señal y continúe ejecutándose tras el cierre de la sesión. Su salida
-estándar y su salida de error se redirigen por defecto al archivo `nohup.out` del
-directorio de trabajo.
+proceso ignore esta señal y continúe ejecutándose tras el cierre de la sesión. Cuando la
+salida estándar es una terminal, esta y la salida de error se redirigen por defecto al
+archivo `nohup.out` del directorio de trabajo.
 
 ???+ example "Mantener un proceso activo tras cerrar sesión"
 
     Para ejecutar un _script_ de Python que debe permanecer activo aunque se cierre la
-    terminal o finalice la conexión SSH:
+    terminal o finalice la conexión remota:
 
     ```bash title="Terminal" linenums="1"
     nohup python script_entrenamiento.py &
@@ -627,7 +640,7 @@ directorio de trabajo.
 
 Los **_daemons_** son procesos diseñados para ejecutarse en segundo plano de manera
 continua, sin depender de la sesión de un usuario. Proporcionan servicios permanentes
-como servidores web, acceso remoto por SSH o tareas programadas.
+como servidores web, acceso remoto por SSH (_Secure Shell_) o tareas programadas.
 
 A diferencia de los procesos interactivos, los _daemons_ se desvinculan de su terminal
 original y son adoptados por `systemd`, lo que garantiza su ejecución continua incluso
@@ -655,11 +668,11 @@ La mayor parte de los servidores no tienen pantalla ni teclado a su alcance, y b
 parte del trabajo de ingeniería consiste en operar máquinas remotas, como un servidor de
 pruebas o un equipo con GPU donde se ejecutan los entrenamientos.
 
-El protocolo **SSH** (_Secure Shell_) resuelve esta necesidad al abrir una sesión de
-terminal en otro equipo a través de la red, con toda la comunicación cifrada. Su uso no
-se limita a la administración, ya que muchos entornos de desarrollo pueden trabajar
-sobre una conexión SSH, de modo que el código se edita en el equipo local mientras se
-ejecuta en el servidor.
+El protocolo **SSH** resuelve esta necesidad al abrir una sesión de terminal en otro
+equipo a través de la red, con toda la comunicación cifrada. Su uso no se limita a la
+administración, ya que muchos entornos de desarrollo pueden trabajar sobre una conexión
+SSH, de modo que el código se edita en el equipo local mientras se ejecuta en el
+servidor.
 
 SSH sigue un modelo cliente-servidor. El equipo remoto ejecuta el _daemon_ `sshd`, que
 atiende conexiones en el puerto 22 por defecto, y el equipo local utiliza el cliente
@@ -735,8 +748,7 @@ evita teclearla en cada conexión.
 
 Cuando se trabaja con varios servidores, repetir el usuario, la dirección, el puerto y
 la clave en cada orden resulta incómodo. El archivo `~/.ssh/config` permite asignar un
-nombre corto a cada equipo y guardar sus parámetros de conexión, de forma análoga a un
-alias.
+nombre corto a cada equipo y guardar sus parámetros de conexión.
 
 ???+ example "Definir un equipo en `~/.ssh/config`"
 
@@ -781,7 +793,7 @@ _notebooks_ de Jupyter o una instancia de TensorBoard.
 
 Si la conexión se interrumpe, los procesos de la sesión reciben `SIGHUP` y terminan, por
 lo que las tareas de larga duración deben lanzarse con `nohup` o gestionarse como
-servicios, tal como se describió en la sección de [señales](#senales).
+servicios, tal como se describe en la sección de [señales](#senales).
 
 ## Alias y atajos de comandos
 
@@ -801,7 +813,7 @@ en cada nueva sesión.
     instrucción breve y fácil de recordar.
 
 La recarga inmediata de estos archivos mediante `source ~/.bashrc` aplica los cambios
-sin necesidad de cerrar la sesión, lo que mantiene la continuidad del trabajo.
+sin necesidad de cerrar la sesión.
 
 Más allá de los alias, existen mecanismos de automatización más completos que permiten
 encadenar secuencias de comandos y reutilizarlas como tareas con nombre específico.

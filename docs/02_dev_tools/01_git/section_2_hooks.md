@@ -5,7 +5,8 @@ title: Hooks
 ---
 
 Los _hooks_ de Git automatizan comprobaciones antes de un _commit_ o de un _push_, de
-modo que la calidad del código no dependa de recordar ejecutarlas.
+modo que la calidad del código no dependa de recordar ejecutarlas. Se apoyan en los
+conceptos de los [fundamentos de Git](section_1_fundamentals.md).
 
 ## Bibliografía
 
@@ -63,12 +64,12 @@ A continuación se presentan dos de los _hooks_ de desarrollo más comunes. Si b
 existen _hooks_ para acciones posteriores al envío de código, como notificaciones o
 despliegues a producción, se recomienda gestionar dichas tareas a través de herramientas
 de CI/CD como GitHub Actions o GitLab CI/CD. De este modo, los _hooks_ se reservan para
-validaciones locales, lo que optimiza el uso de los _runners_ remotos.
+validaciones locales, lo que reduce la carga de los servidores de integración continua.
 
 !!! note "Herramientas que invocan los ejemplos"
 
     Los _hooks_ que siguen llaman a uv, el gestor de entornos de Python, y a través de
-    él a `ruff` y `pytest`. El capítulo de [entornos
+    él a Ruff y Pytest. El capítulo de [entornos
     virtuales](../../03_programming/01_python/section_1_environments.md) describe su
     instalación y su configuración.
 
@@ -107,8 +108,9 @@ de los mensajes de _commit_ corresponde, en cambio, al _hook_ `commit-msg`.
     echo "Style check passed."
     ```
 
-    En un repositorio con la rama `main`, un archivo mal formateado bloquea el _commit_.
-    Tras formatearlo con `ruff format` y volver a prepararlo, el _commit_ se completa.
+    En un repositorio con la rama `main` y un primer _commit_ previo, un archivo mal
+    formateado bloquea el _commit_. Tras formatearlo con `ruff format` y volver a
+    prepararlo, el _commit_ se completa.
 
     ```plaintext title="Salida esperada" linenums="1"
     $ git commit -m "Añadir suma"
@@ -169,12 +171,34 @@ cambios.
     echo "Test suite passed."
     ```
 
+    En un proyecto con una única prueba que se supera, el _push_ se completa. Los
+    tiempos y las versiones varían en cada equipo.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ git push origin main
+    Syncing dependencies with uv...
+    Resolved 24 packages in 1ms
+    Checked 22 packages in 0.26ms
+    Running tests with Pytest...
+    ============================= test session starts ==============================
+    platform linux -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python
+    collecting ... collected 1 item
+
+    tests/test_app.py::test_suma PASSED                                      [100%]
+
+    ============================== 1 passed in 0.02s ===============================
+    Test suite passed.
+    To ../remote.git
+     * [new branch]      main -> main
+    ```
+
 ## Gestión con pre-commit
 
 **pre-commit** es un _framework_ que gestiona los _hooks_ a partir de un archivo
 versionado, `.pre-commit-config.yaml`, situado en la raíz del repositorio. Un único
-comando instala en `.git/hooks` los _hooks_ declarados en él, y desde ese momento se
-ejecutan en cada _commit_ sin necesidad de escribir ni mantener _scripts_ de Bash.
+comando, `pre-commit install`, instala en `.git/hooks` los _hooks_ declarados en él, y
+desde ese momento se ejecutan en cada _commit_ sin necesidad de escribir ni mantener
+_scripts_ de Bash.
 
 El archivo `.pre-commit-config.yaml` sigue una estructura jerárquica. La clave `repos`
 agrupa una lista de orígenes de _hooks_, cada origen declara qué _hooks_ se toman de él,
@@ -190,7 +214,7 @@ y cada _hook_ se describe con sus propios campos.
           - id: identificador_del_hook
             name: nombre_del_hook
             entry: comando_a_ejecutar
-            language: system
+            language: unsupported
     ```
 
 En el primer nivel, cada elemento de `repos` se define con los campos siguientes:
@@ -203,15 +227,15 @@ En el primer nivel, cada elemento de `repos` se define con los campos siguientes
 
 Cada _hook_ de la lista admite, a su vez, los campos siguientes:
 
-| Campo            | Función                                                                                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`             | Identificador único del _hook_. En un repositorio externo selecciona uno de los que este publica.                                         |
-| `name`           | Texto que se muestra al ejecutarlo.                                                                                                       |
-| `entry`          | Comando que se ejecuta.                                                                                                                   |
-| `language`       | Entorno con el que se ejecuta el comando. Con `system` se usan las herramientas ya instaladas en el equipo, sin crear un entorno aislado. |
-| `pass_filenames` | Por defecto, los archivos modificados se añaden al comando como argumentos. Con `false` se omiten.                                        |
-| `always_run`     | Por defecto, el _hook_ solo se ejecuta si hay archivos modificados que le correspondan. Con `true` se ejecuta siempre.                    |
-| `verbose`        | Por defecto, la salida del comando solo se muestra si falla. Con `true` se muestra siempre.                                               |
+| Campo            | Función                                                                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`             | Identificador único del _hook_. En un repositorio externo selecciona uno de los que este publica.                                              |
+| `name`           | Texto que se muestra al ejecutarlo.                                                                                                            |
+| `entry`          | Comando que se ejecuta.                                                                                                                        |
+| `language`       | Entorno con el que se ejecuta el comando. Con `unsupported` se usan las herramientas ya instaladas en el equipo, sin crear un entorno aislado. |
+| `pass_filenames` | Por defecto, los archivos modificados se añaden al comando como argumentos. Con `false` se omiten.                                             |
+| `always_run`     | Por defecto, el _hook_ solo se ejecuta si hay archivos modificados que le correspondan. Con `true` se ejecuta siempre.                         |
+| `verbose`        | Por defecto, la salida del comando solo se muestra si falla. Con `true` se muestra siempre.                                                    |
 
 Los _hooks_ de un repositorio externo solo necesitan el `id`, porque el resto de campos
 ya viene definido por quien los publica. Los _hooks_ locales (`repo: local`) requieren
@@ -267,7 +291,7 @@ que ejecuta `make check`.
           - id: project-checks
             name: Project checks
             entry: make check
-            language: system
+            language: unsupported
             pass_filenames: false
             always_run: true
             verbose: true
@@ -304,3 +328,6 @@ Las mismas comprobaciones pueden lanzarse sin hacer un _commit_ con
 Los _hooks_ descritos invocan herramientas del ecosistema de Python. Su instalación y su
 configuración en el archivo `pyproject.toml` se desarrollan en el capítulo de
 [entornos virtuales](../../03_programming/01_python/section_1_environments.md).
+
+Las situaciones que obligan a reescribir el historial o a sincronizar el repositorio con
+el remoto se tratan en el capítulo de [escenarios](section_3_scenarios.md).

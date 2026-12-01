@@ -8,7 +8,8 @@ title: Escenarios
 
 En el desarrollo con Git es habitual modificar el historial de _commits_ o sincronizar
 el repositorio local con el remoto. Este capítulo recoge los casos más frecuentes junto
-con sus soluciones.
+con sus soluciones. Presupone los comandos de los
+[fundamentos de Git](section_1_fundamentals.md).
 
 !!! danger "Operaciones irreversibles"
 
@@ -17,7 +18,9 @@ con sus soluciones.
     `git branch -D` y `git push --force-with-lease`. Antes de ejecutarlos conviene
     comprobar que todo el trabajo relevante se encuentra publicado en el repositorio
     remoto, ya que los cambios locales que no lo estén se perderán sin posibilidad de
-    recuperación.
+    recuperación. La opción `--force-with-lease` de `git push` sobrescribe el historial
+    del remoto, pero solo si nadie más ha publicado cambios desde la última descarga, lo
+    que la hace más segura que `--force`.
 
 ## Gestionar _commits_ no firmados
 
@@ -52,7 +55,7 @@ en descartarlos durante un _rebase_ interactivo sobre una rama nueva:
     git log --pretty="%h %G?"
 
     # Crear una rama limpia a partir del estado actual
-    git checkout -b rama-limpia
+    git switch -c rama-limpia
 
     # Marcar con 'drop' los commits no firmados en el editor interactivo
     git rebase -i --root
@@ -93,9 +96,9 @@ rama local puede eliminarse y volver a crearse a partir de su equivalente remota
 ???+ example "Recrear la rama local"
 
     ```bash title="Terminal" linenums="1"
-    git checkout main
+    git switch main
     git branch -D nombre_rama
-    git checkout -b nombre_rama origin/nombre_rama
+    git switch -c nombre_rama origin/nombre_rama
     ```
 
 ## Eliminar ramas locales que ya no existen en el remoto
@@ -125,3 +128,7 @@ seguimiento ha dejado de existir:
       omite la rama activa, marcada con `*`, que Git no permite eliminar.
     - **`xargs -r git branch -D`**: Elimina dichas ramas del repositorio local. La
       opción `-r` evita ejecutar el comando cuando no hay ninguna rama que eliminar.
+
+El encadenamiento de comandos mediante tuberías, como en la última solución, y su
+agrupación en _scripts_ se desarrollan en el capítulo de
+[Bash](../02_scripting/section_1_bash.md).

@@ -1,8 +1,8 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Automatización de tareas con Make, incluyendo la sintaxis de reglas, las variables,
-    las funciones avanzadas y las buenas prácticas de organización.
+    Automatización de tareas con Make, con la sintaxis de reglas, las variables, las
+    funciones avanzadas y las buenas prácticas de organización.
 title: Makefile
 ---
 
@@ -81,10 +81,10 @@ de tabulación, nunca con espacios.
 
     En este ejemplo, `setup` es el _target_ que representa la tarea a realizar. Al no
     generar ningún archivo con ese nombre, la tarea se ejecuta siempre que se invoca,
-    tal como se detalla en la directiva `.PHONY`. Make procesa los comandos de forma
-    secuencial. Los precedidos por `@` se ejecutan sin mostrar la línea del comando en
-    la salida, de modo que el primero aparece escrito antes de su resultado y el segundo
-    muestra únicamente su resultado.
+    tal como se detalla en el objetivo especial `.PHONY`. Make procesa los comandos de
+    forma secuencial. Los precedidos por `@` se ejecutan sin mostrar la línea del
+    comando en la salida, de modo que el primero aparece escrito antes de su resultado y
+    el segundo muestra únicamente su resultado.
 
 ???+ example "Regla con prerrequisitos"
 
@@ -156,7 +156,7 @@ personalización de comandos y rutas sin necesidad de repetir información.
     sobrescribirla en el momento de la invocación. En la regla `test`, el comando
     utiliza `$(PATH_TESTS)` para referenciar el directorio de pruebas, de modo que basta
     con indicar otro valor en la llamada para ejecutar la batería sobre un directorio
-    diferente:
+    diferente, como en la llamada siguiente.
 
     ```bash title="Terminal" linenums="1"
     make test PATH_TESTS=./tests/unit
@@ -165,6 +165,40 @@ personalización de comandos y rutas sin necesidad de repetir información.
     ```plaintext title="Salida esperada" linenums="1"
     Ejecutando pruebas en ./tests/unit
     ```
+
+Make dispone de cuatro operadores de asignación, que se distinguen por el momento en que
+se evalúa el valor.
+
+| Operador | Descripción                                                          |
+| -------- | -------------------------------------------------------------------- |
+| `=`      | Asigna un valor que se evalúa cada vez que se usa la variable.       |
+| `:=`     | Asigna un valor que se evalúa una sola vez, al definir la variable.  |
+| `?=`     | Asigna el valor solo si la variable no estaba definida.              |
+| `+=`     | Añade texto al valor actual de la variable, separado por un espacio. |
+
+???+ example "Operadores de asignación"
+
+    ```makefile title="Makefile" linenums="1"
+    A = $(B)
+    B = hola
+    C := $(B)
+    D ?= valor
+    D ?= otro
+    E = uno
+    E += dos
+    B = adiós
+
+    mostrar:
+    	@echo "A=$(A) C=$(C) D=$(D) E=$(E)"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    A=adiós C=hola D=valor E=uno dos
+    ```
+
+    La variable `A` se evalúa al usarse en la receta, cuando `B` ya vale `adiós`. La
+    variable `C` se evalúa al definirse, cuando `B` valía `hola`. La segunda asignación
+    con `?=` no tiene efecto porque `D` ya estaba definida.
 
 #### Variables automáticas
 
@@ -185,7 +219,7 @@ regla.
 
     ```makefile title="Makefile" linenums="1"
     resultado.txt: entrada1.txt entrada2.txt
-    	@echo "Target: $@"
+    	@echo "Objetivo: $@"
     	@echo "Primer prerrequisito: $<"
     	@echo "Todos los prerrequisitos: $^"
     ```
@@ -194,7 +228,7 @@ regla.
     salida siguiente.
 
     ```plaintext title="Salida esperada" linenums="1"
-    Target: resultado.txt
+    Objetivo: resultado.txt
     Primer prerrequisito: entrada1.txt
     Todos los prerrequisitos: entrada1.txt entrada2.txt
     ```
@@ -234,7 +268,7 @@ resto del proyecto.
 
 ## Funciones avanzadas
 
-### Manipulación de cadenas de texto
+### Funciones integradas
 
 Make ofrece un conjunto de funciones integradas que facilitan la manipulación de cadenas
 de texto y de listas, lo que resulta especialmente útil para transformar nombres de
@@ -409,10 +443,12 @@ resultado.
     Si `USE_DEBUG` tiene un valor no vacío, se asigna `-g` para habilitar la depuración.
     En caso contrario se utiliza `-O2` para optimizar el resultado.
 
-### Directivas
+### Directivas y objetivos especiales
 
-Las directivas controlan el flujo de ejecución, la inclusión de archivos externos y
-otras configuraciones avanzadas del proceso de construcción.
+Las directivas controlan la inclusión de archivos externos y otras configuraciones
+avanzadas del proceso de construcción. Junto a ellas, Make reserva ciertas variables y
+_targets_ especiales, como `VPATH`, `.PHONY` o `.DEFAULT_GOAL`, que se describen en este
+mismo apartado.
 
 #### `include`
 
@@ -442,7 +478,7 @@ principal, lo que facilita la organización modular de proyectos grandes.
 
 #### `VPATH`
 
-La directiva `VPATH` especifica directorios adicionales donde Make buscará los archivos
+La variable `VPATH` especifica directorios adicionales donde Make buscará los archivos
 necesarios cuando no los encuentre en el directorio actual.
 
 ???+ example "Búsqueda con `VPATH`"
@@ -466,9 +502,9 @@ necesarios cuando no los encuentre en el directorio actual.
 
 #### `.PHONY`
 
-La directiva `.PHONY` declara objetivos que no corresponden a archivos reales del
-sistema de archivos. Esto evita conflictos en caso de que exista un archivo con el mismo
-nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoque.
+El _target_ especial `.PHONY` declara objetivos que no corresponden a archivos reales
+del sistema de archivos. Esto evita conflictos en caso de que exista un archivo con el
+mismo nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoque.
 
 ???+ example "Objetivos `.PHONY`"
 
@@ -483,7 +519,7 @@ nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoqu
     Ejecutando pruebas
     ```
 
-    En el ejemplo existe un archivo llamado `test`. Sin la directiva, Make lo
+    En el ejemplo existe un archivo llamado `test`. Sin la declaración, Make lo
     consideraría el resultado del objetivo y respondería `make: 'test' is up to date.`
     sin ejecutar la receta. Declararlo como objetivo ficticio garantiza que la tarea se
     ejecute, lo que resulta especialmente importante cuando los nombres de los _targets_
@@ -491,8 +527,8 @@ nombre que el _target_ y garantiza que la regla se ejecute siempre que se invoqu
 
 #### `.DEFAULT_GOAL`
 
-La directiva `.DEFAULT_GOAL` define qué _target_ se ejecuta cuando se invoca `make` sin
-argumentos.
+La variable especial `.DEFAULT_GOAL` define qué _target_ se ejecuta cuando se invoca
+`make` sin argumentos.
 
 ???+ example "Objetivo por defecto"
 
@@ -516,9 +552,9 @@ argumentos.
 
 #### `.DELETE_ON_ERROR`
 
-La directiva `.DELETE_ON_ERROR` indica que Make debe eliminar el archivo del _target_ si
-alguno de sus comandos falla durante la ejecución, lo que evita la presencia de archivos
-incompletos o corruptos en el sistema.
+El _target_ especial `.DELETE_ON_ERROR` indica que Make debe eliminar el archivo del
+_target_ si alguno de sus comandos falla durante la ejecución, lo que evita la presencia
+de archivos incompletos o corruptos en el sistema.
 
 ???+ example "Eliminación de objetivos incompletos"
 
@@ -555,8 +591,8 @@ diferentes entornos o configuraciones del proyecto.
     ```
 
     La directiva `ifeq` compara dos argumentos y ejecuta la primera rama cuando
-    coinciden. La directiva `ifdef` evalúa en cambio si una variable se encuentra
-    definida, con independencia de su valor.
+    coinciden. La directiva `ifdef` evalúa en cambio si una variable tiene un valor no
+    vacío.
 
 ???+ example "Condicionales `ifeq` e `ifdef`"
 
@@ -586,7 +622,7 @@ diferentes entornos o configuraciones del proyecto.
 
     En el primer bloque, `ifeq` asigna `-g` cuando la variable `USE_DEBUG` tiene el
     valor `yes` y `-O2` en caso contrario. En el segundo bloque, `ifdef` añade la opción
-    `--verbose` únicamente cuando la variable `VERBOSE` se encuentra definida.
+    `--verbose` únicamente cuando la variable `VERBOSE` tiene un valor no vacío.
 
 ### Macros y funciones personalizadas
 
@@ -646,18 +682,18 @@ más general a lo más específico.
 
     .DEFAULT_GOAL := pipeline
 
-    # --- Variables ---
+    # Variables
     PATH_TESTS ?= tests
     PATH_PROJECT_ROOT ?= .
 
-    # --- Configuración ---
+    # Configuración
     setup:
     	@echo "Installing dependencies..."
     	@uv sync --all-groups
     	@uv run pre-commit install
     	@echo "✅ Dependencies installed."
 
-    # --- Limpieza ---
+    # Limpieza
     clean:
     	@echo "Cleaning cache and temporary files..."
     	@find . -type d -name __pycache__ -exec rm -rf {} +
@@ -666,20 +702,20 @@ más general a lo más específico.
     	@find . -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
     	@echo "✅ Clean complete."
 
-    # --- Calidad de código ---
+    # Calidad de código
     lint:
     	@echo "Running lint checks..."
     	@uv run ruff format $(PATH_PROJECT_ROOT)
     	@uv run ruff check --fix $(PATH_PROJECT_ROOT)
     	@echo "✅ Linting complete."
 
-    # --- Tests ---
+    # Pruebas
     test:
     	@echo "Running tests..."
     	@uv run pytest $(PATH_TESTS) --maxfail=1 --durations=0
     	@echo "✅ Tests complete."
 
-    # --- Pipelines ---
+    # Composición de tareas
     pipeline: setup clean lint
     	@echo "✅ Pipeline complete."
 

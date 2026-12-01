@@ -35,9 +35,9 @@ envergadura.
 Plataformas como **GitHub** o **GitLab** se construyen sobre Git para facilitar la
 gestión de proyectos y la colaboración en línea. Estas herramientas proporcionan
 interfaces gráficas que simplifican las operaciones habituales del control de versiones
-y ofrecen funcionalidades adicionales como la integración y el despliegue continuos
-(CI/CD), lo que permite automatizar los procesos de compilación, pruebas y publicación
-del software.
+y ofrecen funcionalidades adicionales como la integración y despliegue continuos
+(_Continuous Integration and Continuous Deployment_, CI/CD), lo que permite automatizar
+los procesos de compilación, pruebas y publicación del software.
 
 ## Control de versiones
 
@@ -67,7 +67,7 @@ emplea a lo largo del capítulo:
 - **Repositorio remoto**: Copia del repositorio local almacenada en internet o en una
   red externa. Plataformas como GitHub, GitLab o Bitbucket permiten que varias personas
   trabajen en el mismo proyecto desde diferentes ubicaciones.
-- **Histórico** (_log_): Registro que muestra todos los cambios realizados en el
+- **Historial** (_log_): Registro que muestra todos los cambios realizados en el
   proyecto a lo largo del tiempo. Cada _commit_ queda registrado en este historial junto
   con la fecha, el autor del cambio y una descripción de lo modificado. También se
   conoce como _commit history_.
@@ -104,12 +104,12 @@ modificar archivos en el directorio de trabajo, añadirlos al área de preparaci
 mediante `git add`, confirmarlos en el historial con `git commit` y, finalmente,
 publicarlos en el repositorio remoto con `git push`.
 
-### Estados de un archivo
-
 <figure markdown="span">
   ![Estados de los archivos en un repositorio local](../../assets/img/docs/git/git-file-states-example.png)
   <figcaption>Ejemplo de los estados de los archivos en un repositorio local.</figcaption>
 </figure>
+
+### Estados de un archivo
 
 Durante su ciclo de vida en Git, un archivo puede pasar por diferentes estados:
 
@@ -145,7 +145,7 @@ resume su situación respecto al control de versiones:
 ### Línea de comandos
 
 La forma canónica de interactuar con Git es la **interfaz de línea de comandos**
-(_Command Line Interface_, CLI). En Windows, el instalador de Git incorpora **Git
+(_Command-Line Interface_, CLI). En Windows, el instalador de Git incorpora **Git
 Bash**, un emulador de terminal que proporciona la CLI de Git junto con las utilidades
 básicas de GNU/Linux, de modo que los comandos son idénticos en cualquier sistema
 operativo.
@@ -180,10 +180,16 @@ todos los repositorios del sistema.
     git config --global user.email "correo@example.com"
     ```
 
-    La configuración resultante puede verificarse en cualquier momento:
+    La configuración resultante puede verificarse en cualquier momento. En un equipo sin
+    otros ajustes globales, el resultado es el siguiente:
 
     ```bash title="Terminal" linenums="1"
     git config --global --list
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    user.name=Nombre Apellido
+    user.email=correo@example.com
     ```
 
 Para restringir la configuración a un único repositorio basta con omitir la opción
@@ -230,7 +236,7 @@ la clave pública en la plataforma y comprobar la conexión.
 
 #### Autenticación mediante _tokens_ personales
 
-Cuando se prefiere el protocolo HTTPS (_Hypertext Transfer Protocol Secure_) en lugar de
+Cuando se prefiere el protocolo HTTPS (_HyperText Transfer Protocol Secure_) en lugar de
 SSH, la autenticación se resuelve con un **token personal de acceso** que sustituye a la
 contraseña en las operaciones de clonado y publicación. El proceso consiste en acceder
 al apartado **Settings** > **Developer Settings** > **Personal Access Tokens** de la
@@ -274,33 +280,34 @@ conjunto de opciones y argumentos que ajustan su comportamiento.
 La siguiente tabla describe los comandos más relevantes para la gestión del control de
 versiones en un repositorio local:
 
-| Comando               | Función                                                                                                                                                                                                                                                        | Ejemplo de uso                                                                                             |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `git init`            | Inicializa un repositorio en el directorio actual y crea el directorio oculto `.git`, que contiene toda la información necesaria para el control de versiones. Por defecto, la rama inicial se denomina `master`, salvo que se configure `init.defaultBranch`. | `git init` inicializa un repositorio en el directorio actual.                                              |
-| `git remote`          | Gestiona las conexiones entre el repositorio local y uno o varios repositorios remotos, permitiendo añadirlos, eliminarlos o listarlos.                                                                                                                        | `git remote add origin url_repo` asocia el repositorio remoto con el alias `origin`.                       |
-| `git clone`           | Crea una copia local completa de un repositorio existente, incluyendo su historial de _commits_ y sus ramas.                                                                                                                                                   | `git clone https://github.com/usuario/repositorio.git` clona el repositorio indicado.                      |
-| `git add`             | Añade cambios al área de preparación (_staging area_). Git no mueve los archivos, sino que registra una instantánea de su estado actual.                                                                                                                       | `git add archivo.txt` prepara el archivo para el próximo _commit_.                                         |
-| `git add -p`          | Añade cambios de forma interactiva, recorriendo cada fragmento modificado del archivo y preguntando si se desea incluir en el área de preparación.                                                                                                             | `git add -p archivo.txt` revisa cada fragmento del archivo para decidir si se prepara.                     |
-| `git commit`          | Registra de forma permanente los cambios preparados en el historial del repositorio local.                                                                                                                                                                     | `git commit -m "Mensaje del commit"` crea un _commit_ con un mensaje descriptivo.                          |
-| `git commit --amend`  | Modifica el último _commit_, permitiendo cambiar el mensaje o incorporar nuevos cambios al mismo _commit_. Resulta útil para corregir errores recientes.                                                                                                       | `git commit --amend` reabre el último _commit_ para modificarlo.                                           |
-| `git reset HEAD`      | Revierte la preparación de archivos que habían sido añadidos al área de preparación, sin perder los cambios en el directorio de trabajo. En versiones recientes se recomienda `git restore --staged`.                                                          | `git reset HEAD archivo.txt` saca el archivo del área de preparación.                                      |
-| `git status`          | Muestra el estado actual del repositorio, indicando qué archivos han sido modificados, cuáles están preparados y cuáles no reciben seguimiento.                                                                                                                | `git status` muestra un resumen del estado del repositorio.                                                |
-| `git checkout`        | Permite cambiar entre ramas o restaurar archivos a su último estado confirmado. En versiones recientes de Git se recomiendan `git switch` para cambiar de rama y `git restore` para restaurar archivos.                                                        | `git checkout rama-nueva` cambia a otra rama.<br />`git checkout -- archivo.txt` descarta cambios locales. |
-| `git branch`          | Gestiona las ramas locales, permitiendo listarlas, crearlas o eliminarlas.                                                                                                                                                                                     | `git branch` lista las ramas.<br />`git branch rama-nueva` crea una nueva rama.                            |
-| `git merge`           | Fusiona los cambios de una rama en la rama actual e integra sus _commits_ en el historial.                                                                                                                                                                     | `git merge rama-nueva` fusiona `rama-nueva` en la rama actual.                                             |
-| `git merge --abort`   | Cancela una fusión en curso y restaura el estado anterior del directorio de trabajo. Resulta útil cuando surgen conflictos que se prefiere no resolver en ese momento.                                                                                         | `git merge --abort` cancela la fusión en curso.                                                            |
-| `git merge -X theirs` | Fusiona resolviendo los conflictos a favor de la rama entrante, de modo que en los fragmentos en conflicto se conservan sus cambios.                                                                                                                           | `git merge -X theirs rama-feature` fusiona aceptando los cambios de `rama-feature`.                        |
-| `git fetch`           | Descarga información actualizada del repositorio remoto sin modificar la rama local ni el directorio de trabajo, lo que permite inspeccionar los cambios antes de integrarlos.                                                                                 | `git fetch origin` descarga los cambios del remoto `origin`.                                               |
-| `git fetch --prune`   | Descarga los cambios del repositorio remoto y elimina las referencias locales a ramas remotas que ya no existen. Resulta fundamental para evitar la acumulación de ramas obsoletas.                                                                            | `git fetch --prune` limpia las referencias a ramas remotas eliminadas.                                     |
-| `git pull`            | Combina `git fetch` y `git merge` en un solo comando, descargando y fusionando los cambios del repositorio remoto con la rama actual.                                                                                                                          | `git pull origin main` actualiza la rama local `main`.                                                     |
-| `git push`            | Envía los _commits_ locales al repositorio remoto y hace públicos los cambios confirmados.                                                                                                                                                                     | `git push origin main` sube los _commits_ a la rama `main` remota.                                         |
-| `git log`             | Muestra el historial de _commits_ del repositorio, lo que permite analizar la evolución del proyecto.                                                                                                                                                          | `git log` muestra el historial completo.<br />`git log --oneline` muestra un resumen compacto.             |
-| `git diff`            | Muestra las diferencias entre archivos en distintos estados, como entre el directorio de trabajo y el último _commit_ o entre _commits_ concretos.                                                                                                             | `git diff` muestra los cambios no confirmados.                                                             |
-| `git stash`           | Guarda temporalmente los cambios no confirmados y limpia el directorio de trabajo, lo que permite cambiar de contexto sin perder el trabajo en curso.                                                                                                          | `git stash` guarda los cambios.<br />`git stash pop` los recupera.                                         |
-| `git rm`              | Elimina archivos del directorio de trabajo y del control de versiones, registrando la eliminación para el próximo _commit_.                                                                                                                                    | `git rm archivo.txt` elimina el archivo del control de versiones.                                          |
-| `git rebase`          | Reaplica _commits_ sobre una base distinta y mantiene un historial lineal. Resulta especialmente útil para actualizar ramas respecto a la rama principal.                                                                                                      | `git rebase main` reaplica los _commits_ actuales sobre `main`.                                            |
-| `git rebase --abort`  | Cancela un _rebase_ en curso y restaura la rama a su estado original previo a la operación.                                                                                                                                                                    | `git rebase --abort` cancela el _rebase_ en curso.                                                         |
-| `git clean`           | Elimina archivos sin seguimiento del directorio de trabajo. Debe emplearse con precaución, ya que borra archivos de forma permanente.                                                                                                                          | `git clean -f` elimina los archivos sin seguimiento.                                                       |
+| Comando                | Función                                                                                                                                                                                                                                                        | Ejemplo de uso                                                                                            |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `git init`             | Inicializa un repositorio en el directorio actual y crea el directorio oculto `.git`, que contiene toda la información necesaria para el control de versiones. Por defecto, la rama inicial se denomina `master`, salvo que se configure `init.defaultBranch`. | `git init` inicializa un repositorio en el directorio actual.                                             |
+| `git remote`           | Gestiona las conexiones entre el repositorio local y uno o varios repositorios remotos, permitiendo añadirlos, eliminarlos o listarlos.                                                                                                                        | `git remote add origin url_repo` asocia el repositorio remoto con el alias `origin`.                      |
+| `git clone`            | Crea una copia local completa de un repositorio existente, incluyendo su historial de _commits_ y sus ramas.                                                                                                                                                   | `git clone https://github.com/usuario/repositorio.git` clona el repositorio indicado.                     |
+| `git add`              | Añade cambios al área de preparación (_staging area_). Git no mueve los archivos, sino que registra una instantánea de su estado actual.                                                                                                                       | `git add archivo.txt` prepara el archivo para el próximo _commit_.                                        |
+| `git add -p`           | Añade cambios de forma interactiva, recorriendo cada fragmento modificado del archivo y preguntando si se desea incluir en el área de preparación.                                                                                                             | `git add -p archivo.txt` revisa cada fragmento del archivo para decidir si se prepara.                    |
+| `git commit`           | Registra de forma permanente los cambios preparados en el historial del repositorio local.                                                                                                                                                                     | `git commit -m "Mensaje del commit"` crea un _commit_ con un mensaje descriptivo.                         |
+| `git commit --amend`   | Modifica el último _commit_, permitiendo cambiar el mensaje o incorporar nuevos cambios al mismo _commit_. Resulta útil para corregir errores recientes.                                                                                                       | `git commit --amend` reabre el último _commit_ para modificarlo.                                          |
+| `git restore --staged` | Retira archivos del área de preparación sin perder los cambios del directorio de trabajo.                                                                                                                                                                      | `git restore --staged archivo.txt` saca el archivo del área de preparación.                               |
+| `git restore`          | Descarta los cambios de un archivo en el directorio de trabajo y recupera su último estado confirmado.                                                                                                                                                         | `git restore archivo.txt` descarta los cambios locales.                                                   |
+| `git status`           | Muestra el estado actual del repositorio, indicando qué archivos han sido modificados, cuáles están preparados y cuáles no reciben seguimiento.                                                                                                                | `git status` muestra un resumen del estado del repositorio.                                               |
+| `git switch`           | Cambia de rama. Con la opción `-c` crea una rama nueva y se sitúa en ella.                                                                                                                                                                                     | `git switch rama-nueva` cambia a otra rama.<br />`git switch -c rama-nueva` crea la rama y cambia a ella. |
+| `git branch`           | Gestiona las ramas locales, permitiendo listarlas, crearlas o eliminarlas.                                                                                                                                                                                     | `git branch` lista las ramas.<br />`git branch rama-nueva` crea una nueva rama.                           |
+| `git merge`            | Fusiona los cambios de una rama en la rama actual e integra sus _commits_ en el historial.                                                                                                                                                                     | `git merge rama-nueva` fusiona `rama-nueva` en la rama actual.                                            |
+| `git merge --abort`    | Cancela una fusión en curso y restaura el estado anterior del directorio de trabajo. Resulta útil cuando surgen conflictos que se prefiere no resolver en ese momento.                                                                                         | `git merge --abort` cancela la fusión en curso.                                                           |
+| `git merge -X theirs`  | Fusiona resolviendo los conflictos a favor de la rama entrante, de modo que en los fragmentos en conflicto se conservan sus cambios.                                                                                                                           | `git merge -X theirs rama-feature` fusiona aceptando los cambios de `rama-feature`.                       |
+| `git fetch`            | Descarga información actualizada del repositorio remoto sin modificar la rama local ni el directorio de trabajo, lo que permite inspeccionar los cambios antes de integrarlos.                                                                                 | `git fetch origin` descarga los cambios del remoto `origin`.                                              |
+| `git fetch --prune`    | Descarga los cambios del repositorio remoto y elimina las referencias locales a ramas remotas que ya no existen. Resulta fundamental para evitar la acumulación de ramas obsoletas.                                                                            | `git fetch --prune` limpia las referencias a ramas remotas eliminadas.                                    |
+| `git pull`             | Combina `git fetch` y `git merge` en un solo comando, descargando y fusionando los cambios del repositorio remoto con la rama actual.                                                                                                                          | `git pull origin main` actualiza la rama local `main`.                                                    |
+| `git push`             | Envía los _commits_ locales al repositorio remoto y hace públicos los cambios confirmados.                                                                                                                                                                     | `git push origin main` sube los _commits_ a la rama `main` remota.                                        |
+| `git log`              | Muestra el historial de _commits_ del repositorio, lo que permite analizar la evolución del proyecto.                                                                                                                                                          | `git log` muestra el historial completo.<br />`git log --oneline` muestra un resumen compacto.            |
+| `git diff`             | Muestra las diferencias entre archivos en distintos estados, como entre el directorio de trabajo y el último _commit_ o entre _commits_ concretos.                                                                                                             | `git diff` muestra los cambios no confirmados.                                                            |
+| `git stash`            | Guarda temporalmente los cambios no confirmados y limpia el directorio de trabajo, lo que permite cambiar de contexto sin perder el trabajo en curso.                                                                                                          | `git stash` guarda los cambios.<br />`git stash pop` los recupera.                                        |
+| `git rm`               | Elimina archivos del directorio de trabajo y del control de versiones, registrando la eliminación para el próximo _commit_.                                                                                                                                    | `git rm archivo.txt` elimina el archivo del control de versiones.                                         |
+| `git rebase`           | Reaplica _commits_ sobre una base distinta y mantiene un historial lineal. Resulta especialmente útil para actualizar ramas respecto a la rama principal.                                                                                                      | `git rebase main` reaplica los _commits_ actuales sobre `main`.                                           |
+| `git rebase --abort`   | Cancela un _rebase_ en curso y restaura la rama a su estado original previo a la operación.                                                                                                                                                                    | `git rebase --abort` cancela el _rebase_ en curso.                                                        |
+| `git clean`            | Elimina archivos sin seguimiento del directorio de trabajo. Debe emplearse con precaución, ya que borra archivos de forma permanente.                                                                                                                          | `git clean -f` elimina los archivos sin seguimiento.                                                      |
 
 ???+ example "Flujo básico en un repositorio local"
 
@@ -369,6 +376,8 @@ funcionalidades que posteriormente se añadirán a la rama principal. A partir d
 posible crear subramas que permiten implementar cada característica por separado, aunque
 el detalle depende de la metodología de trabajo adoptada.
 
+El siguiente esquema muestra un ejemplo de esta organización.
+
 ```mermaid
 %%{init: { 'theme': 'base', 'themeVariables': {
    'git0': '#2ecc71',
@@ -424,7 +433,8 @@ como rama _target_.
 
 Una **_pull request_** (_merge request_ en GitLab) es una solicitud, alojada en la
 plataforma remota, para incorporar los cambios de una rama en otra. Permite que el
-equipo revise y comente el código antes de fusionarlo.
+equipo revise y comente el código antes de fusionarlo. El siguiente esquema muestra la
+fusión de `dev` en `main`.
 
 ```mermaid
 %%{init: { 'theme': 'base', 'themeVariables': {
@@ -478,8 +488,9 @@ En contrapartida, presenta los siguientes inconvenientes:
 
 - **Gestión en equipos grandes**: Resulta difícil de sostener en equipos numerosos sin
   una disciplina y una coordinación estrictas.
-- **Rastreo de cambios individuales**: Ofrece menos trazabilidad que Git Flow, lo que
-  puede dificultar la identificación de problemas específicos.
+- **Rastreo de cambios individuales**: Ofrece menos trazabilidad que las estrategias con
+  ramas dedicadas, como Git Flow, lo que puede dificultar la identificación de problemas
+  específicos.
 
 #### Git Flow
 

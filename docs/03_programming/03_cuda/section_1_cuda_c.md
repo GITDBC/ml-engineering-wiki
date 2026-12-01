@@ -15,7 +15,7 @@ procesadores gráficos y la base sobre la que se apoya el aprendizaje profundo a
     Para ejecutar los ejemplos y programar con CUDA es necesario disponer de una tarjeta
     gráfica de NVIDIA con los _drivers_ del sistema operativo instalados. En caso
     contrario, es posible acceder a plataformas de terceros que proporcionan este tipo
-    de recursos, aunque pueden suponer un coste económico dependiendo del hardware
+    de recursos, aunque pueden suponer un coste económico según el hardware
     seleccionado.
 
 ## Bibliografía
@@ -32,13 +32,14 @@ gráfico (_Graphics Processing Unit_, GPU), en lugar de la unidad central de
 procesamiento (_Central Processing Unit_, CPU), para realizar cálculos que, por su
 volumen o por su estructura, se benefician de ejecutarse de forma masivamente paralela.
 
-Sobre CUDA se apoya un amplio conjunto de bibliotecas que evitan escribir _kernels_ a
-mano para las operaciones más habituales. **cuBLAS** ofrece álgebra lineal densa,
-**cuSPARSE** hace lo propio con matrices dispersas, **cuFFT** calcula transformadas de
-Fourier, **cuRAND** genera números aleatorios y **Thrust** aporta algoritmos paralelos
-de propósito general similares a los de la biblioteca estándar de C++. En aprendizaje
-profundo destacan **cuDNN**, que implementa las capas y operaciones de las redes
-neuronales, y **TensorRT**, que optimiza los modelos ya entrenados para la inferencia.
+Sobre CUDA se apoya un amplio conjunto de bibliotecas que evitan escribir a mano los
+_kernels_ (funciones paralelas que se ejecutan en la GPU) de las operaciones más
+habituales. **cuBLAS** ofrece álgebra lineal densa, **cuSPARSE** hace lo propio con
+matrices dispersas, **cuFFT** calcula transformadas de Fourier, **cuRAND** genera
+números aleatorios y **Thrust** aporta algoritmos paralelos de propósito general
+similares a los de la biblioteca estándar de C++. En aprendizaje profundo destacan
+**cuDNN**, que implementa las capas y operaciones de las redes neuronales, y
+**TensorRT**, que optimiza los modelos ya entrenados para la inferencia.
 
 Estas herramientas se utilizan desde C, C++, Fortran o Python, y sus aplicaciones
 abarcan desde el entrenamiento de modelos de aprendizaje profundo hasta la simulación
@@ -75,8 +76,8 @@ ancho de banda supera en un orden de magnitud al de la memoria principal de la C
 memoria global es, sin embargo, mucho más lenta que la memoria compartida del
 multiprocesador, que está construida con SRAM (_Static Random Access Memory_).
 
-Los bloques de hilos pueden asignarse a cualquier multiprocesador para su ejecución. Los
-tipos de memoria se detallan en la sección de
+Los bloques de hilos pueden asignarse a cualquier multiprocesador para su ejecución. La
+reserva de memoria desde el código se detalla en la sección de
 [asignación de memoria](#asignacion-de-memoria).
 
 El siguiente esquema resume esa estructura.
@@ -187,7 +188,8 @@ el propio código CUDA.
 
 Durante la ejecución de un programa CUDA, la CPU y la GPU trabajan de forma simultánea,
 de modo que resulta necesario sincronizar ambos componentes en los puntos en los que uno
-depende del resultado del otro.
+depende del resultado del otro. El siguiente diagrama muestra el orden de las
+operaciones y el punto de sincronización.
 
 ```mermaid
 sequenceDiagram
@@ -270,11 +272,19 @@ invocada desde la CPU. El código ejecutado en la CPU se denomina _host_ y el ej
 en la GPU, _device_.
 
 Las funciones `__global__` deben tener el tipo de retorno `void`. La invocación de un
-_kernel_ utiliza la **configuración de ejecución**, que adopta la forma
-`nombre_funcion<<<x, y>>>`, donde `x` es el número de bloques e `y` el número de hilos
-por bloque. El número total de hilos se obtiene multiplicando ambos valores, de modo que
-con 2 bloques y 4 hilos por bloque se obtienen 8 hilos. Los valores admisibles dependen
-de las capacidades del hardware de la GPU.
+_kernel_ utiliza la **configuración de ejecución**, que se escribe entre `<<<` y `>>>` a
+continuación del nombre de la función.
+
+!!! note "Sintaxis"
+
+    ```cuda title="sintaxis_lanzamiento_kernel.cu" linenums="1"
+    nombre_del_kernel<<<numero_de_bloques, hilos_por_bloque>>>(argumentos);
+    ```
+
+El primer valor es el número de bloques y el segundo, el número de hilos por bloque. El
+número total de hilos se obtiene multiplicando ambos valores, de modo que con 2 bloques
+y 4 hilos por bloque se obtienen 8 hilos. Los valores admisibles dependen de las
+capacidades del hardware de la GPU.
 
 El código del _kernel_ se ejecuta en cada hilo de cada bloque configurado. Un _kernel_
 con un solo bloque utilizará únicamente un multiprocesador de la GPU, por lo que
@@ -488,7 +498,8 @@ liberan suficientes registros y memoria compartida para alojar sus _warps_.
 
 Cuando un _warp_ queda a la espera de un acceso a memoria, el multiprocesador conmuta a
 otro _warp_ con trabajo pendiente. Esta rotación oculta la latencia y mantiene ocupadas
-las unidades de cálculo.
+las unidades de cálculo. El siguiente diagrama muestra cómo un bloque de 128 hilos se
+divide en cuatro _warps_.
 
 ```mermaid
 flowchart LR
@@ -624,7 +635,7 @@ columna correspondiente de la segunda.
     esa configuración resulta inválida:
 
     $$
-    128 \cdot 224 \cdot 1 = 28672 > 1024.
+    128 \cdot 224 \cdot 1 = 28\,672 > 1024.
     $$
 
     El producto excede con mucho el máximo de 1024 hilos por bloque. La solución
@@ -760,6 +771,9 @@ desde la CPU como desde la GPU.
     ```plaintext title="Salida esperada" linenums="1"
     a[0] = 7
     ```
+
+El siguiente diagrama representa ese espacio de direcciones único, que abarca tanto la
+memoria principal como la de la GPU.
 
 ```mermaid
 flowchart TB
@@ -1203,7 +1217,6 @@ ejecución del _kernel_ solo afloran en la siguiente llamada de sincronización.
     Comprobaciones superadas
     ```
 
-
     La comprobación no debe apoyarse en `assert()`, ya que las compilaciones que definen
     `NDEBUG` la eliminan por completo y el programa continuaría con datos inválidos. El
     uso de `exit(EXIT_FAILURE)` garantiza que el fallo se manifieste en cualquier
@@ -1484,12 +1497,12 @@ de la matriz bidimensional, esto es, $N^2$.
 Aunque el código presenta dependencias entre iteraciones, el paralelismo puede
 desplegarse mediante una estructura en árbol binario. El número de pasos necesarios es
 $\lceil \log_2 N \rceil$, y en cada uno de ellos el grado de paralelismo se reduce a la
-mitad hasta llegar a un único hilo. Resulta fundamental emplear un patrón de acceso a
-memoria que aproveche la jerarquía del dispositivo.
+mitad hasta llegar a un único hilo. La suma secuencial de un vector es el punto de
+partida.
 
-???+ example "Reducción con acceso eficiente a memoria"
+???+ example "Reducción secuencial de un vector"
 
-    ```c title="reduccion_acceso_eficiente_memoria.c" linenums="1"
+    ```c title="reduccion_secuencial.c" linenums="1"
     #include <stdio.h>
 
     #define N (1 << 20)
@@ -1566,8 +1579,8 @@ elemento neutro de la suma.
 
     $$\lceil \log_{B} n \rceil,$$
 
-    donde $n$ es el número de elementos y $B$ el tamaño de bloque. Con $n = 60000$ y
-    $B = 1024$ bastan dos, que reducen 60000 valores a 59 y estos a 1.
+    donde $n$ es el número de elementos y $B$ el tamaño de bloque. Con $n = 60\,000$ y
+    $B = 1024$ bastan dos, que reducen 60 000 valores a 59 y estos a 1.
 
     ```c title="suma_varios_bloques.cu" linenums="1"
     #include <stdio.h>
@@ -1926,8 +1939,8 @@ iteración.
 
 Esa lectura uniforme encaja con la **memoria constante**, un espacio de solo lectura
 para los _kernels_ con una capacidad total de 64 KiB. Se declara con `__constant__`, se
-rellena desde el _host_ con `cudaMemcpyToSymbol()` y cada multiprocesador la accede a
-través de una caché dedicada. Cuando todos los hilos de un _warp_ leen la misma
+rellena desde el _host_ con `cudaMemcpyToSymbol()` y cada multiprocesador accede a ella
+a través de una caché dedicada. Cuando todos los hilos de un _warp_ leen la misma
 dirección, el valor se difunde (_broadcast_) en una sola transacción. Si leen
 direcciones distintas, los accesos se serializan.
 
@@ -2136,7 +2149,7 @@ actividad de la memoria unificada y genera un informe que puede abrirse en la in
 gráfica de Nsight Systems para su inspección detallada.
 
 El uso de `nsys` responde a un proceso iterativo, donde cada medición orienta la
-siguiente modificación del código:
+siguiente modificación del código, como muestra el diagrama.
 
 ```mermaid
 flowchart LR
@@ -2148,7 +2161,7 @@ flowchart LR
 !!! tip "Optimización de la configuración de ejecución"
 
     Para un volumen de datos de $2^{25}$ elementos y un máximo de 1024 hilos por bloque,
-    se necesitan $2^{25} / 1024 = 32768$ bloques para cubrir todos los elementos.
+    se necesitan $2^{25} / 1024 = 32\,768$ bloques para cubrir todos los elementos.
     Consultar el número de multiprocesadores disponibles con `cudaDeviceProp` y
     contrastar varias configuraciones con `nsys` permite encontrar la combinación óptima
     de forma empírica. El rendimiento mejora cuando el número de bloques es múltiplo del

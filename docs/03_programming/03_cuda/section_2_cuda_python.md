@@ -42,10 +42,10 @@ parte de los objetos de Python que no son numéricos.
 
 ### Funcionamiento interno
 
-Cuando se invoca una función decorada con `@njit`, el compilador de Numba traduce el
-código de Python a código máquina para el tipo específico de los datos recibidos. Numba
-conserva además la función original en el atributo `.py_func`, lo que permite invocarla
-sin compilar para comparar resultados.
+Cuando se invoca una función decorada con `@njit` (véase [Decoradores](#decoradores)),
+el compilador de Numba traduce el código de Python a código máquina para el tipo
+específico de los datos recibidos. Numba conserva además la función original en el
+atributo `.py_func`, lo que permite invocarla sin compilar para comparar resultados.
 
 ???+ example "Comparar con la función original mediante `.py_func`"
 
@@ -146,7 +146,7 @@ decorador básico es `@njit`, y el resto son variantes suyas.
 | Decorador              | Descripción                                                                                                                                                                             |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@njit`                | Compila prescindiendo por completo del intérprete de Python (modo _nopython_), lo que ofrece el mejor rendimiento. Falla de forma explícita si algún tipo u operación no está admitido. |
-| `@njit(parallel=True)` | Compila el código para ejecutarse en varios hilos, y aprovecha la paralelización cuando las operaciones lo permiten.                                                                    |
+| `@njit(parallel=True)` | Compila el código para ejecutarse en varios hilos y aprovecha la paralelización cuando las operaciones lo permiten.                                                                     |
 | `@njit(fastmath=True)` | Habilita optimizaciones matemáticas que relajan la conformidad con IEEE 754, con lo que se gana velocidad a costa de precisión.                                                         |
 
 Los decoradores pueden combinarse. Por ejemplo, `@njit(parallel=True, fastmath=True)`
@@ -155,9 +155,9 @@ para maximizar la velocidad de ejecución.
 
 ???+ example "Compilación JIT con `@njit`"
 
-    La función recorre dos vectores en paralelo y calcula la media de los pares en los
-    que el valor del primero es mayor o igual que uno y el del segundo menor o igual que
-    cinco.
+    La función recorre dos vectores posición a posición y calcula la media de los pares
+    en los que el valor del primero es mayor o igual que uno y el del segundo menor o
+    igual que cinco.
 
     ```python title="compilacion_jit_njit.py" linenums="1"
     import numpy as np
@@ -281,7 +281,7 @@ el que aparece fuera de ellos al valor de retorno. La firma es obligatoria en es
 porque la compilación para el dispositivo debe producirse antes de disponer de los
 datos.
 
-Internamente Numba compila un _kernel_ CUDA que aplica la operación en paralelo sobre
+Internamente, Numba compila un _kernel_ CUDA que aplica la operación en paralelo sobre
 todos los elementos de entrada, reserva memoria en la GPU para las entradas y la salida,
 copia los datos al dispositivo, ejecuta el _kernel_ con las dimensiones adecuadas al
 tamaño de las entradas, copia el resultado de vuelta y lo devuelve como un _array_ de
@@ -305,7 +305,7 @@ consideraciones:
 
 La jerarquía de ejecución en CUDA agrupa los hilos en bloques, y los bloques en una
 malla (_grid_). Para escribir _kernels_ personalizados se utiliza el decorador
-`@cuda.jit`, que a diferencia de `@vectorize` no devuelve valores, sino que escribe el
+`@cuda.jit`, que, a diferencia de `@vectorize`, no devuelve valores, sino que escribe el
 resultado en un argumento de salida.
 
 ???+ example "_Kernel_ de suma de vectores con `@cuda.jit`"
@@ -367,8 +367,8 @@ dos y cuatro veces el número de multiprocesadores del dispositivo.
 #### _Grid stride loop_
 
 El patrón _grid stride loop_ permite trabajar con conjuntos de datos mayores que el
-número total de hilos lanzados, al tiempo que preserva la coalescencia de la memoria
-global, que se trata más adelante en este mismo capítulo, ya que en cada paso los hilos
+número total de hilos lanzados. Además, preserva la coalescencia de la memoria global,
+que se trata más adelante en este mismo capítulo, porque en cada paso los hilos
 consecutivos de un _warp_ acceden a posiciones contiguas.
 
 ???+ example "Suma de vectores con _grid stride loop_"
@@ -497,9 +497,10 @@ valor, ambos calculan el incremento sobre ese valor y el segundo sobrescribe el
 resultado del primero, con lo que una de las dos actualizaciones se pierde.
 
 Para evitarlo, cada hilo debe escribir en una posición única, no debe emplearse el mismo
-_array_ como entrada y como salida, y cuando varios hilos deban actualizar una posición
-compartida hay que recurrir a operaciones atómicas, que resuelven la lectura, la
-modificación y la escritura como una unidad indivisible.
+_array_ como entrada y como salida si un hilo lee posiciones que otro escribe, y cuando
+varios hilos deban actualizar una posición compartida hay que recurrir a operaciones
+atómicas, que resuelven la lectura, la modificación y la escritura como una unidad
+indivisible.
 
 ???+ example "Contador compartido con operación atómica"
 
@@ -539,11 +540,11 @@ modificación y la escritura como una unidad indivisible.
 
 ### Coalescencia de memoria
 
-La coalescencia de los accesos a memoria es un factor determinante en el rendimiento.
-Los bloques de hilos se dividen en _warps_ de 32 hilos, y el subsistema de memoria no
-sirve posiciones individuales, sino segmentos completos. Cuanto más contiguas sean las
-posiciones que solicitan los hilos de un mismo _warp_, menos segmentos hay que traer y
-mayor es el ancho de banda aprovechado.
+La **coalescencia** de los accesos a memoria es un factor determinante en el
+rendimiento. Los hilos de un _warp_ acceden a memoria a la vez, y el subsistema de
+memoria no sirve posiciones individuales, sino segmentos completos. Cuanto más contiguas
+sean las posiciones que solicitan los hilos de un mismo _warp_, menos segmentos hay que
+traer y mayor es el ancho de banda aprovechado.
 
 Dos formas de calcular el índice global sobre los mismos datos ilustran la diferencia.
 Para simplificar, la tabla supone un _warp_ de 4 hilos del bloque 0, con
@@ -557,9 +558,9 @@ Para simplificar, la tabla supone un _warp_ de 4 hilos del bloque 0, con
 En el primer caso los hilos consecutivos del _warp_ acceden a posiciones consecutivas,
 todas dentro de un mismo segmento, de modo que la petición se resuelve en una única
 transacción y se aprovecha todo lo transferido. Es el acceso perfectamente coalescente.
-En el segundo, cada hilo salta a una posición separada de la anterior, el _warp_
-necesita tantos segmentos como hilos y de cada uno solo se usa un valor, por lo que la
-mayor parte de los datos transferidos no llega a utilizarse.
+En el segundo, cada hilo salta a una posición separada de la anterior. El _warp_
+necesita entonces tantos segmentos como hilos y de cada uno solo se usa un valor, por lo
+que la mayor parte de los datos transferidos no llega a utilizarse.
 
 La diferencia entre ambos casos no está en el resultado, que es idéntico, sino en el
 número de transacciones necesarias para obtenerlo. De ahí que el orden en que se asocian
@@ -568,8 +569,8 @@ de estilo.
 
 #### Trabajo con matrices en 2D
 
-CUDA permite organizar los hilos en mallas bidimensionales, que en Numba se consultan
-con `cuda.grid(2)`.
+CUDA permite organizar los hilos en mallas bidimensionales, y en Numba cada hilo obtiene
+sus coordenadas con `cuda.grid(2)`.
 
 ???+ example "Malla bidimensional con `cuda.grid(2)`"
 
@@ -613,7 +614,7 @@ con `cuda.grid(2)`.
     `cuda.grid(2)` devuelve las coordenadas del hilo en el orden `(x, y)`. Dado que los
     _arrays_ de NumPy se almacenan por filas, asociar la dimensión `x` a la columna es
     lo que produce accesos coalescentes, ya que los hilos consecutivos de un _warp_
-    difieren en `x` y por tanto recorren posiciones contiguas en memoria.
+    difieren en `x` y, por tanto, recorren posiciones contiguas en memoria.
 
     Invertir esa correspondencia y usar `x` como índice de fila es un error frecuente.
     El resultado sigue siendo correcto, pero cada hilo del _warp_ accede a una fila
@@ -622,7 +623,7 @@ con `cuda.grid(2)`.
 
 ### Memoria compartida
 
-La **memoria compartida** reside en un área _on-chip_ del dispositivo. Su tamaño es
+La memoria compartida reside en un área _on-chip_ del dispositivo. Su tamaño es
 limitado, pero ofrece un ancho de banda muy superior al de la memoria global. La
 comparten todos los hilos de un mismo bloque y no persiste una vez que el _kernel_
 termina.
@@ -741,7 +742,6 @@ realiza con `cuda.syncthreads()`.
     True
     ```
 
-
     El _kernel_ presupone que las dimensiones de la matriz son múltiplos de 32 y que los
     bloques se lanzan con esa misma forma. Para dimensiones arbitrarias es necesario
     añadir guardas de límites en la carga y en la escritura.
@@ -750,7 +750,7 @@ realiza con `cuda.syncthreads()`.
 
 **CuPy** es una biblioteca de Python que acelera el cálculo numérico ejecutándolo en la
 GPU. Ofrece una API que reproduce la de NumPy, lo que permite migrar código existente
-con muy pocos cambios, en muchos casos limitados a la sentencia de importación.
+con muy pocos cambios, en muchos casos limitados a la importación.
 
 ???+ example "Interfaz de NumPy en la GPU con CuPy"
 
@@ -817,8 +817,8 @@ puede dominar el tiempo total.
 
 ???+ example "_Kernel_ elemento a elemento con `cp.ElementwiseKernel`"
 
-    Cuando una operación no tiene equivalente en NumPy, CuPy permite definirla sin salir
-    de Python. El primer argumento declara los parámetros de entrada, el segundo los de
+    Cuando una operación no tiene equivalente en NumPy, CuPy permite definirla desde
+    Python. El primer argumento declara los parámetros de entrada, el segundo los de
     salida y el tercero el cuerpo, escrito en CUDA C.
 
     ```python title="kernel_elementwise_cupy.py" linenums="1"
@@ -841,8 +841,8 @@ puede dominar el tiempo total.
     ```
 
 En comparación con Numba, CuPy resulta más adecuado para operar sobre matrices y
-realizar cálculos a gran escala, precisamente por esa equivalencia con NumPy, y permite
-portar código existente con un esfuerzo mínimo. Numba, por su parte, encaja mejor cuando
-hay que acelerar funciones y bucles concretos mediante compilación JIT, tanto en CPU
-como en GPU, y cuando se necesita control explícito sobre la organización de los hilos y
-sobre el uso de la memoria compartida.
+realizar cálculos a gran escala y, por su equivalencia con NumPy, permite portar código
+existente con un esfuerzo mínimo. Numba, por su parte, encaja mejor cuando hay que
+acelerar funciones y bucles concretos mediante compilación JIT, tanto en CPU como en
+GPU, y cuando se necesita control explícito sobre la organización de los hilos y sobre
+el uso de la memoria compartida.

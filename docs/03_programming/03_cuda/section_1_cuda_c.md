@@ -32,51 +32,52 @@ gráfico (_Graphics Processing Unit_, GPU), en lugar de la unidad central de
 procesamiento (_Central Processing Unit_, CPU), para realizar cálculos que, por su
 volumen o por su estructura, se benefician de ejecutarse de forma masivamente paralela.
 
-El ecosistema de CUDA se organiza en capas, desde las aplicaciones hasta las GPU.
+Sobre CUDA se apoya un amplio conjunto de bibliotecas que evitan escribir _kernels_ a
+mano para las operaciones más habituales. **cuBLAS** ofrece álgebra lineal densa,
+**cuSPARSE** hace lo propio con matrices dispersas, **cuFFT** calcula transformadas de
+Fourier, **cuRAND** genera números aleatorios y **Thrust** aporta algoritmos paralelos
+de propósito general similares a los de la biblioteca estándar de C++. En aprendizaje
+profundo destacan **cuDNN**, que implementa las capas y operaciones de las redes
+neuronales, y **TensorRT**, que optimiza los modelos ya entrenados para la inferencia.
 
-```mermaid
-flowchart TB
-    A["Aplicaciones de cómputo en GPU"] --> B["Bibliotecas: cuDNN, TensorRT, cuBLAS, cuFFT, cuRAND, cuSPARSE, Thrust, NPP"]
-    B --> C["Lenguajes: C, C++, Fortran, Python, Java, OpenACC"]
-    C --> D["GPU de NVIDIA compatibles con CUDA, desde equipos embebidos hasta centros de datos"]
-```
+Estas herramientas se utilizan desde C, C++, Fortran o Python, y sus aplicaciones
+abarcan desde el entrenamiento de modelos de aprendizaje profundo hasta la simulación
+científica, el procesamiento de señales e imágenes o el análisis de datos.
 
 ### Computación heterogénea
 
 El rendimiento depende de repartir el trabajo entre la GPU y la CPU, un enfoque conocido
-como **computación heterogénea**. La GPU se orienta al procesamiento intensivo de datos
-y al **paralelismo fino**, que descompone el trabajo en miles de tareas muy pequeñas y
-similares, como asignar cada elemento de un vector a un hilo distinto. La CPU, con pocos
-núcleos pero muy potentes, resulta más adecuada para el código con muchas
-**bifurcaciones**, es decir, con condicionales y bucles cuyo camino de ejecución depende
-de los datos, y para el **paralelismo grueso**, que reparte entre unos pocos hilos o
-procesos tareas grandes e independientes, cada una con un trabajo distinto. Por ello
-conviene identificar qué partes del programa se benefician de la GPU y cuáles se
-procesan mejor de forma secuencial en la CPU. El paralelismo en el que CUDA destaca es
-el **paralelismo de datos** (_data parallelism_), que consiste en aplicar la misma
+como **computación heterogénea**. Las funciones intensivas en cálculo, como los bucles
+sobre grandes volúmenes de datos, se paralelizan en la GPU, mientras que el resto del
+código se procesa de forma secuencial en la CPU. Por ello conviene identificar qué
+partes del programa se benefician de cada procesador.
+
+La GPU se orienta al procesamiento intensivo de datos y al **paralelismo fino**, que
+descompone el trabajo en miles de tareas muy pequeñas y similares, como asignar cada
+elemento de un vector a un hilo distinto. El paralelismo en el que CUDA destaca es el
+**paralelismo de datos** (_data parallelism_), que consiste en aplicar la misma
 operación a muchos elementos a la vez.
 
-El código de una aplicación se reparte entre ambos procesadores según su naturaleza.
-
-```mermaid
-flowchart LR
-    A["Código de la aplicación"] --> B["Funciones intensivas en cálculo, como los bucles"]
-    A --> C["Resto del código secuencial"]
-    B --> D["GPU: se paralelizan"]
-    C --> E["CPU: se procesan de forma secuencial"]
-```
+La CPU, con pocos núcleos pero muy potentes, resulta más adecuada para el código con
+muchas **bifurcaciones**, es decir, con condicionales y bucles cuyo camino de ejecución
+depende de los datos. También lo es para el **paralelismo grueso**, que reparte entre
+unos pocos hilos o procesos tareas grandes e independientes, cada una con un trabajo
+distinto.
 
 ## Arquitectura de la GPU
 
 Una GPU se compone de $N$ multiprocesadores, cada uno con $M$ núcleos. Cada
-multiprocesador dispone de su propio banco de registros y de memoria compartida. Junto a
-ellos, la GPU cuenta con una memoria global, implementada con tecnología GDDR (_Graphics
-Double Data Rate_) o HBM (_High Bandwidth Memory_) según la generación, cuyo ancho de
-banda supera en un orden de magnitud al de la memoria principal de la CPU. Esa memoria
-global es, sin embargo, mucho más lenta que la memoria compartida del multiprocesador,
-que está construida con SRAM (_Static Random Access Memory_). Los bloques de hilos
-pueden asignarse a cualquier multiprocesador para su ejecución. Los tipos de memoria se
-detallan en la sección de [asignación de memoria](#asignacion-de-memoria).
+multiprocesador dispone de su propio banco de registros y de memoria compartida.
+
+Junto a ellos, la GPU cuenta con una memoria global, implementada con tecnología GDDR
+(_Graphics Double Data Rate_) o HBM (_High Bandwidth Memory_) según la generación, cuyo
+ancho de banda supera en un orden de magnitud al de la memoria principal de la CPU. Esa
+memoria global es, sin embargo, mucho más lenta que la memoria compartida del
+multiprocesador, que está construida con SRAM (_Static Random Access Memory_).
+
+Los bloques de hilos pueden asignarse a cualquier multiprocesador para su ejecución. Los
+tipos de memoria se detallan en la sección de
+[asignación de memoria](#asignacion-de-memoria).
 
 El siguiente esquema resume esa estructura.
 
@@ -108,45 +109,44 @@ dimensiones, representan datos como imágenes, secuencias de texto o series temp
 Las operaciones con estos tensores se descomponen habitualmente en productos de
 matrices, que son justo lo que aceleran los núcleos que se describen a continuación.
 
-Los **núcleos tensoriales** resuelven operaciones matriciales a gran velocidad y son la
-principal unidad de cómputo que emplean las bibliotecas de aprendizaje profundo, ya que
-el entrenamiento de modelos está dominado por productos de matrices. En la arquitectura
-Volta, que los introdujo, cada núcleo calcula por ciclo de reloj la operación
-$\mathbf{D} = \mathbf{A}\mathbf{B} + \mathbf{C}$, donde $\mathbf{A}$ y $\mathbf{B}$ son
-matrices de $4 \times 4$ en 16 bits y $\mathbf{C}$ y $\mathbf{D}$ pueden estar en 16 o
-en 32 bits. El producto y la acumulación se realizan en precisión simple. Las
-arquitecturas posteriores amplían los formatos admitidos.
+Los **núcleos tensoriales** (_tensor cores_) son unidades especializadas en operaciones
+matriciales y constituyen la principal unidad de cómputo que emplean las bibliotecas de
+aprendizaje profundo, ya que el entrenamiento de modelos está dominado por productos de
+matrices.
 
-La operación de un núcleo tensorial se resume en el siguiente esquema.
-
-```mermaid
-flowchart LR
-    A["A: matriz 4x4 en 16 bits"] --> P["Producto en precisión completa"]
-    B["B: matriz 4x4 en 16 bits"] --> P
-    P --> S["Suma con acumulador de 32 bits"]
-    C["C: matriz 4x4 en 16 o 32 bits"] --> S
-    S --> D["D: matriz 4x4 en 16 o 32 bits"]
-```
+Cada núcleo calcula por ciclo de reloj la operación $\mathbf{D} = \mathbf{A}\mathbf{B} +
+\mathbf{C}$ sobre bloques pequeños de matrices. Las matrices $\mathbf{A}$ y $\mathbf{B}$
+se almacenan en un formato de baja precisión, mientras que el producto se acumula en una
+precisión mayor, lo que mantiene el error bajo control. Los formatos admitidos dependen
+de la generación de la GPU.
 
 ### Precisión numérica
 
 La precisión de los datos influye en la tasa de cómputo (_throughput_), esto es, en el
 número de operaciones que el sistema completa por unidad de tiempo. Reducir la
 precisión, por ejemplo de 32 a 16 bits, permite realizar más operaciones por unidad de
-tiempo a cambio de un resultado menos exacto. Según la aplicación, esa pérdida puede ser
-aceptable, y el entrenamiento de redes neuronales en **precisión mixta** se apoya en
-esta idea.
+tiempo y ocupar menos memoria, a cambio de un resultado menos exacto. Según la
+aplicación, esa pérdida puede ser aceptable.
 
-La siguiente tabla recoge, según NVIDIA, el rendimiento relativo de los núcleos
-tensoriales de la arquitectura Turing frente a la arquitectura Pascal, que no los
-incorpora.
+En el entrenamiento de redes neuronales, la **precisión mixta** (_mixed precision_) se
+apoya en esta idea. Las operaciones costosas se realizan en 16 bits, y las sensibles,
+como la acumulación o la copia maestra de los pesos, se mantienen en 32 bits.
 
-| Arquitectura y formato                                   | Rendimiento relativo |
-| -------------------------------------------------------- | -------------------- |
-| Pascal                                                   | 1×                   |
-| Turing, núcleos tensoriales con coma flotante de 16 bits | 8×                   |
-| Turing, núcleos tensoriales con enteros de 8 bits        | 16×                  |
-| Turing, núcleos tensoriales con enteros de 4 bits        | 32×                  |
+De esta reducción de la precisión surge la **cuantización**, una técnica muy extendida
+en los grandes modelos de lenguaje. Consiste en representar los pesos de la red con
+menos bits, de modo que el modelo ocupe menos memoria y se ejecute más rápido. Los datos
+de entrada suelen procesarse con una precisión mayor, y solo se comprimen los pesos de
+las capas.
+
+Un ejemplo es QLoRA, que ajusta un modelo de lenguaje cuyos pesos están cuantizados a 4
+bits. Para la inferencia es habitual comprimir los pesos a enteros de 8 o 4 bits después
+del entrenamiento, y existen propuestas que los limitan a tres valores posibles, $-1$,
+$0$ y $1$, lo que equivale a unos 1.58 bits por peso.
+
+El concepto no es exclusivo del aprendizaje profundo. Los sistemas embebidos, con muy
+poca memoria para variables, registros y parámetros, llevan tiempo recurriendo a
+representaciones numéricas compactas, como los enteros o la coma fija, para ajustarse a
+esas limitaciones.
 
 ## Conceptos básicos
 
@@ -216,9 +216,9 @@ extensión `.cu`. La compilación del código se lleva a cabo con el siguiente c
 
 En este comando, `-arch=native` genera código para la arquitectura de la GPU instalada,
 algo que admiten las versiones recientes de `nvcc`. También puede indicarse una
-arquitectura concreta, como `-arch=sm_86` para la capacidad de cómputo 8.6. La opción
-`-o` indica el nombre del ejecutable generado y `-run` ejecuta el binario resultante una
-vez finalizada la compilación.
+arquitectura concreta, como `-arch=sm_XY`, donde `XY` es la capacidad de cómputo sin el
+punto. La opción `-o` indica el nombre del ejecutable generado y `-run` ejecuta el
+binario resultante una vez finalizada la compilación.
 
 !!! note "Prefijo `!` en Jupyter"
 
@@ -256,7 +256,7 @@ vez finalizada la compilación.
         // Espera a que todos los hilos en la GPU terminen antes de continuar
         cudaDeviceSynchronize();
 
-                return 0;
+        return 0;
     }
     ```
 
@@ -305,7 +305,7 @@ herramienta de sincronización entre ambos.
         hola_gpu<<<1, 1>>>();
         cudaDeviceSynchronize();
 
-                hola_cpu();
+        hola_cpu();
 
         return 0;
     }
@@ -382,10 +382,12 @@ Los bloques de un mismo _kernel_ no pueden comunicarse entre sí durante su ejec
 que se planifican en cualquier orden y de forma independiente. El _kernel_ debe realizar
 el trabajo de una sola iteración del bucle, de modo que la configuración de ejecución ha
 de ajustarse al número de iteraciones mediante una elección adecuada del número de
-bloques y del número de hilos por bloque. A continuación se presenta el código
-paralelizado del bucle anterior. La reserva se realiza con `cudaMallocManaged()`, que
-devuelve un puntero accesible tanto desde la CPU como desde la GPU y cuyo funcionamiento
-se detalla en la sección de [asignación de memoria](#asignacion-de-memoria).
+bloques y del número de hilos por bloque.
+
+A continuación se presenta el código paralelizado del bucle anterior. La reserva se
+realiza con `cudaMallocManaged()`, que devuelve un puntero accesible tanto desde la CPU
+como desde la GPU y cuyo funcionamiento se detalla en la sección de
+[asignación de memoria](#asignacion-de-memoria).
 
 ???+ example "Incremento de un vector en la GPU con memoria unificada"
 
@@ -440,7 +442,7 @@ se detalla en la sección de [asignación de memoria](#asignacion-de-memoria).
 Cada hilo realiza una iteración del bucle. La fórmula que asocia cada hilo a un índice
 del bucle es la siguiente:
 
-$$i_{x} = (\text{blockIdx.x} \cdot \text{blockDim.x}) + \text{threadIdx.x}$$
+$$i_{x} = (\text{blockIdx.x} \cdot \text{blockDim.x}) + \text{threadIdx.x}.$$
 
 En esta expresión, $i_{x}$ representa el índice global del hilo dentro de la malla,
 `blockIdx.x` identifica el bloque al que pertenece el hilo, `blockDim.x` indica cuántos
@@ -509,13 +511,14 @@ flowchart LR
     minimizar las bifurcaciones dentro de un _kernel_ y evitar sobre todo aquellas cuya
     condición dependa de `threadIdx.x` de forma que divida el _warp_.
 
-    A partir de la arquitectura Volta, el _independent thread scheduling_ otorga a cada
-    hilo su propio contador de programa, de modo que los hilos divergentes pueden
-    avanzar de forma independiente. Esto elimina ciertos bloqueos, pero también implica
-    que no se puede presumir que los hilos de un _warp_ estén sincronizados de forma
-    implícita. Para garantizarlo hay que emplear `__syncwarp()`, una barrera que se
-    invoca dentro del _kernel_ y que afecta solo a los hilos de un _warp_, a diferencia
-    de `__syncthreads()`, que sincroniza el bloque completo.
+    En las GPU actuales, el _independent thread scheduling_ otorga a cada hilo su propio
+    contador de programa, de modo que los hilos divergentes pueden avanzar de forma
+    independiente. Esto elimina ciertos bloqueos, pero también implica que no se puede
+    presumir que los hilos de un _warp_ estén sincronizados de forma implícita.
+
+    Para garantizarlo hay que emplear `__syncwarp()`, una barrera que se invoca dentro
+    del _kernel_ y que afecta solo a los hilos de un _warp_, a diferencia de
+    `__syncthreads()`, que sincroniza el bloque completo.
 
 ### Multiplicación de matrices 2D
 
@@ -621,7 +624,7 @@ columna correspondiente de la segunda.
     esa configuración resulta inválida:
 
     $$
-    128 \cdot 224 \cdot 1 = 28672 > 1024
+    128 \cdot 224 \cdot 1 = 28672 > 1024.
     $$
 
     El producto excede con mucho el máximo de 1024 hilos por bloque. La solución
@@ -630,7 +633,7 @@ columna correspondiente de la segunda.
     malla:
 
     $$
-    \frac{128}{32} = 4 \qquad \frac{224}{32} = 7
+    \frac{128}{32} = 4 \qquad \frac{224}{32} = 7.
     $$
 
     La configuración resultante emplea una malla de $4 \times 7 \times 1$ bloques con
@@ -793,20 +796,20 @@ del _host_ a través del bus PCIe (_Peripheral Component Interconnect Express_).
     que un _kernel_ la utilice, y esa migración tiene un coste que conviene tener
     presente.
 
-    El comportamiento depende de la arquitectura. Antes de Pascal, la GPU adquiere
-    acceso exclusivo a toda la memoria unificada mientras ejecuta un _kernel_, de modo
-    que cualquier acceso de la CPU exige un `cudaDeviceSynchronize()` previo, y la
-    memoria reservada no puede superar la del dispositivo, o la de la más pequeña en
-    sistemas con varias GPU. A partir de Pascal es posible reservar más memoria
-    unificada que la disponible en el dispositivo, ya que el _runtime_ la pagina bajo
-    demanda, y la CPU puede acceder de forma concurrente a regiones que la GPU no esté
-    utilizando siempre que la propiedad `concurrentManagedAccess` esté activa.
+    El comportamiento depende de la generación de la GPU. En las más antiguas, la GPU
+    adquiere acceso exclusivo a toda la memoria unificada mientras ejecuta un _kernel_,
+    de modo que cualquier acceso de la CPU exige un `cudaDeviceSynchronize()` previo, y
+    la memoria reservada no puede superar la del dispositivo, o la de la más pequeña en
+    sistemas con varias GPU.
 
-### Ejemplos de uso de memoria unificada
+    En las actuales es posible reservar más memoria unificada que la disponible en el
+    dispositivo, ya que el _runtime_ la pagina bajo demanda, y la CPU puede acceder de
+    forma concurrente a regiones que la GPU no esté utilizando siempre que la propiedad
+    `concurrentManagedAccess` esté activa.
 
-Los dos ejemplos siguientes ilustran el problema anterior sobre una arquitectura sin
-acceso concurrente. En ambos casos el _kernel_ se lanza de forma asíncrona, por lo que
-la CPU continúa ejecutando código mientras la GPU trabaja.
+Los dos ejemplos siguientes ilustran el problema anterior sobre una GPU sin acceso
+concurrente. En ambos casos el _kernel_ se lanza de forma asíncrona, por lo que la CPU
+continúa ejecutando código mientras la GPU trabaja.
 
 ???+ example "Uso incorrecto de la memoria unificada"
 
@@ -1264,10 +1267,11 @@ dominio es una imagen resulta natural emplear una malla bidimensional, con la co
 `x` asociada a la columna y la `y` a la fila, igual que en la
 [multiplicación de matrices 2D](#multiplicacion-de-matrices-2d), donde se describen las
 variables del eje `y` y la declaración de bloques y mallas bidimensionales con `dim3`.
+
 El negativo de una imagen RGB (_Red, Green, Blue_) de 8 bits por canal es el caso más
 sencillo, ya que cada componente $c$ se sustituye por
 
-$$c' = 255 - c$$
+$$c' = 255 - c,$$
 
 sin que exista ninguna dependencia entre píxeles.
 
@@ -1526,11 +1530,12 @@ memoria que aproveche la jerarquía del dispositivo.
 La versión paralela de la suma anterior comienza por la reducción dentro de un bloque.
 Esta reducción en árbol se apoya en la **memoria compartida**, una zona de baja latencia
 situada en cada multiprocesador. Se reserva con el calificador `__shared__`, y todos los
-hilos de un bloque la ven, pero ningún otro bloque puede acceder a ella. Para evitar
-leer valores que otro hilo todavía no ha escrito, los hilos se coordinan con la barrera
-`__syncthreads()`, que detiene a cada hilo hasta que todos los del bloque la han
-alcanzado. Como la barrera exige la participación de todo el bloque, no puede situarse
-dentro de una condición que solo cumplan algunos hilos. El capítulo de
+hilos de un bloque la ven, pero ningún otro bloque puede acceder a ella.
+
+Para evitar leer valores que otro hilo todavía no ha escrito, los hilos se coordinan con
+la barrera `__syncthreads()`, que detiene a cada hilo hasta que todos los del bloque la
+han alcanzado. Como la barrera exige la participación de todo el bloque, no puede
+situarse dentro de una condición que solo cumplan algunos hilos. El capítulo de
 [CUDA en Python](section_2_cuda_python.md) describe estos mismos conceptos con Numba.
 
 El algoritmo carga un valor por hilo en la memoria compartida y repite una operación de
@@ -1559,7 +1564,7 @@ elemento neutro de la suma.
     deja una suma parcial y el proceso se repite sobre esas sumas hasta que queda un
     único valor. El número de pasadas es
 
-    $$\lceil \log_{B} n \rceil$$
+    $$\lceil \log_{B} n \rceil,$$
 
     donde $n$ es el número de elementos y $B$ el tamaño de bloque. Con $n = 60000$ y
     $B = 1024$ bastan dos, que reducen 60000 valores a 59 y estos a 1.
@@ -1905,7 +1910,7 @@ operación en la que se basan los filtros de señal. Un filtro de respuesta fini
 impulso (_Finite Impulse Response_, FIR) calcula cada muestra de salida como una suma
 ponderada de las $M$ muestras de entrada más recientes:
 
-$$y\lbrack n\rbrack = \sum_{k=0}^{M-1} h\lbrack k\rbrack \, x\lbrack n-k\rbrack$$
+$$y\lbrack n\rbrack = \sum_{k=0}^{M-1} h\lbrack k\rbrack \, x\lbrack n-k\rbrack.$$
 
 En esta expresión, $x$ es la señal de entrada, $h$ el vector de $M$ coeficientes del
 filtro, $y$ la señal filtrada y $n$ el índice de la muestra de salida. Las muestras
@@ -1917,12 +1922,14 @@ salida, por lo que existen dos estrategias de paralelización.
 La primera asigna un hilo a cada muestra de salida y recorre los coeficientes con un
 bucle. Es la más eficiente cuando hay muchas muestras, porque los hilos consecutivos de
 un _warp_ leen posiciones contiguas de la señal y el mismo coeficiente en cada
-iteración. Esa lectura uniforme encaja con la **memoria constante**, un espacio de solo
-lectura para los _kernels_ con una capacidad total de 64 KiB. Se declara con
-`__constant__`, se rellena desde el _host_ con `cudaMemcpyToSymbol()` y cada
-multiprocesador la accede a través de una caché dedicada. Cuando todos los hilos de un
-_warp_ leen la misma dirección, el valor se difunde (_broadcast_) en una sola
-transacción. Si leen direcciones distintas, los accesos se serializan.
+iteración.
+
+Esa lectura uniforme encaja con la **memoria constante**, un espacio de solo lectura
+para los _kernels_ con una capacidad total de 64 KiB. Se declara con `__constant__`, se
+rellena desde el _host_ con `cudaMemcpyToSymbol()` y cada multiprocesador la accede a
+través de una caché dedicada. Cuando todos los hilos de un _warp_ leen la misma
+dirección, el valor se difunde (_broadcast_) en una sola transacción. Si leen
+direcciones distintas, los accesos se serializan.
 
 ???+ example "Filtro FIR con un hilo por muestra y coeficientes en memoria constante"
 

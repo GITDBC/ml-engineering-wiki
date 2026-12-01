@@ -7,10 +7,9 @@ title: CUDA en Python
 ---
 
 Los _kernels_ de CUDA también pueden escribirse sin salir de Python, lo que permite
-acelerar código en la unidad de procesamiento gráfico (_Graphics Processing Unit_, GPU)
-manteniendo el flujo de trabajo habitual del lenguaje. Los conceptos de arquitectura y
-de indexación que se dan por conocidos se desarrollan en el capítulo de
-[CUDA en C](section_1_cuda_c.md).
+acelerar código en la GPU manteniendo el flujo de trabajo habitual del lenguaje. Los
+conceptos de arquitectura y de indexación que se dan por conocidos se desarrollan en el
+capítulo de [CUDA en C](section_1_cuda_c.md).
 
 ## Bibliografía
 
@@ -21,41 +20,41 @@ de indexación que se dan por conocidos se desarrollan en el capítulo de
 
 ## Numba
 
-### Fundamentos
-
 **Numba** es un compilador JIT (_Just-In-Time_) que acelera el cálculo numérico en
-Python, tanto en CPU (_Central Processing Unit_) como en GPU. A diferencia de otros
-enfoques, compila funciones individuales y no la aplicación completa, de modo que no
-sustituye al intérprete de Python.
+Python, tanto en CPU como en GPU. A diferencia de otros enfoques, compila funciones
+individuales y no la aplicación completa, de modo que no sustituye al intérprete de
+Python.
 
 La aceleración se consigue generando una implementación especializada para el tipo
 concreto de los datos recibidos, en lugar de recurrir al tipado dinámico que Python
 emplea por defecto. Al ser _just-in-time_, la compilación se produce en la primera
 invocación de la función, momento en el que el compilador ya conoce los tipos de los
-argumentos. Numba se centra en los tipos numéricos, esto es, en enteros, flotantes y
-números complejos. Su mejor rendimiento se obtiene al trabajar con _arrays_ de
-**NumPy**, la biblioteca que aporta a Python el _array_ multidimensional homogéneo y las
-operaciones vectorizadas sobre él, y que constituye la base numérica de todo el
-ecosistema científico del lenguaje.
+argumentos.
+
+Numba se centra en los tipos numéricos, esto es, en enteros, flotantes y números
+complejos. Su mejor rendimiento se obtiene al trabajar con _arrays_ de **NumPy**, la
+biblioteca que aporta a Python el _array_ multidimensional homogéneo y las operaciones
+vectorizadas sobre él, y que constituye la base numérica de todo el ecosistema
+científico del lenguaje.
 
 Numba presenta también limitaciones, entre las que destaca que no admite Pandas ni buena
 parte de los objetos de Python que no son numéricos.
 
 ### Funcionamiento interno
 
-Cuando se invoca una función decorada con `@jit` o `@njit`, el compilador de Numba
-traduce el código de Python a código máquina para el tipo específico de los datos
-recibidos. Numba conserva además la función original en el atributo `.py_func`, lo que
-permite invocarla sin compilar para comparar resultados.
+Cuando se invoca una función decorada con `@njit`, el compilador de Numba traduce el
+código de Python a código máquina para el tipo específico de los datos recibidos. Numba
+conserva además la función original en el atributo `.py_func`, lo que permite invocarla
+sin compilar para comparar resultados.
 
 ???+ example "Comparar con la función original mediante `.py_func`"
 
     ```python title="comparar_funcion_original_pyfunc.py" linenums="1"
     import math
 
-    from numba import jit
+    from numba import njit
 
-    @jit
+    @njit
     def hipotenusa(x: float, y: float) -> float:
         """
         Calcula la hipotenusa de un triángulo rectángulo evitando
@@ -100,10 +99,17 @@ Esa división exige tratar de forma explícita el caso en el que ambos catetos s
 
 !!! note "Cuándo no compensa recurrir a Numba"
 
-    Si ya existe una implementación optimizada de la operación, habitualmente en NumPy o
-    en SciPy, esta suele resultar más rápida que una función compilada con Numba, que
-    además introduce la sobrecarga de la compilación inicial. Numba aporta valor sobre
-    todo en bucles explícitos y en lógica que no se puede expresar de forma vectorizada.
+    Antes de compilar una función con Numba conviene seguir un orden. Lo primero es
+    emplear las estructuras, funciones y clases que Python ya incorpora, que están
+    optimizadas para el propio lenguaje.
+
+    Lo siguiente es comprobar si existen bibliotecas que resuelvan la operación, como
+    NumPy, Pandas o Polars. Aunque se utilicen desde Python, por debajo están escritas
+    en lenguajes como C y C++, y en algunos casos recurren a CUDA o a Rust.
+
+    Numba aporta valor sobre todo en bucles explícitos y en lógica que no se puede
+    expresar de forma vectorizada, y su compilación inicial añade una sobrecarga que
+    solo compensa si el código se ejecuta muchas veces.
 
 El proceso interno de compilación se resume en el siguiente diagrama. El compilador
 analiza el _bytecode_ de la función y genera una representación intermedia propia
@@ -134,32 +140,18 @@ de ejecutarla al menos una vez con datos concretos.
 
 ### Decoradores
 
-Numba ofrece varios decoradores para la compilación y optimización de funciones:
+Numba ofrece varios decoradores para la compilación y optimización de funciones. El
+decorador básico es `@njit`, y el resto son variantes suyas.
 
-| Decorador                       | Descripción                                                                                                                                                           |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@jit`                          | Compila la función en modo _nopython_. Desde la versión 0.59 de Numba es equivalente a `@njit`.                                                                       |
-| `@njit` = `@jit(nopython=True)` | Compila prescindiendo por completo del intérprete de Python, lo que ofrece el mejor rendimiento. Falla de forma explícita si algún tipo u operación no está admitido. |
-| `@njit(parallel=True)`          | Compila el código para ejecutarse en varios hilos, y aprovecha la paralelización cuando las operaciones lo permiten.                                                  |
-| `@njit(fastmath=True)`          | Habilita optimizaciones matemáticas que relajan la conformidad con IEEE 754, con lo que se gana velocidad a costa de precisión.                                       |
+| Decorador              | Descripción                                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@njit`                | Compila prescindiendo por completo del intérprete de Python (modo _nopython_), lo que ofrece el mejor rendimiento. Falla de forma explícita si algún tipo u operación no está admitido. |
+| `@njit(parallel=True)` | Compila el código para ejecutarse en varios hilos, y aprovecha la paralelización cuando las operaciones lo permiten.                                                                    |
+| `@njit(fastmath=True)` | Habilita optimizaciones matemáticas que relajan la conformidad con IEEE 754, con lo que se gana velocidad a costa de precisión.                                                         |
 
 Los decoradores pueden combinarse. Por ejemplo, `@njit(parallel=True, fastmath=True)`
 prescinde del intérprete, paraleliza el código y admite una menor precisión numérica
 para maximizar la velocidad de ejecución.
-
-!!! note "El _object mode_ ya no es automático"
-
-    En versiones antiguas de Numba, `@jit` recurría al _object mode_ cuando encontraba
-    una construcción que no sabía compilar. En ese modo mantenía los objetos de Python
-    sin especializar y la aceleración era escasa o nula, pero el programa seguía
-    funcionando. Ese comportamiento resultaba difícil de diagnosticar, porque el código
-    se ejecutaba sin avisar de que no se había optimizado.
-
-    A partir de la versión 0.59, `@jit` compila siempre en modo _nopython_ y se comporta
-    igual que `@njit`, de modo que una construcción no admitida produce un `TypingError`
-    en lugar de una degradación silenciosa. El _object mode_ solo se obtiene de forma
-    explícita con `forceobj=True`. En código nuevo conviene emplear `@njit`, que hace
-    explícita esa intención.
 
 ???+ example "Compilación JIT con `@njit`"
 
@@ -757,9 +749,8 @@ realiza con `cuda.syncthreads()`.
 ## CuPy
 
 **CuPy** es una biblioteca de Python que acelera el cálculo numérico ejecutándolo en la
-GPU. Ofrece una interfaz de programación de aplicaciones (_Application Programming
-Interface_, API) que reproduce la de NumPy, lo que permite migrar código existente con
-muy pocos cambios, en muchos casos limitados a la sentencia de importación.
+GPU. Ofrece una API que reproduce la de NumPy, lo que permite migrar código existente
+con muy pocos cambios, en muchos casos limitados a la sentencia de importación.
 
 ???+ example "Interfaz de NumPy en la GPU con CuPy"
 

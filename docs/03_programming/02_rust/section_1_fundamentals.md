@@ -43,8 +43,8 @@ _data races_, sin introducir penalización alguna en tiempo de ejecución.
     concurrente a una misma variable compartida, al menos uno de ellos la escribe y no
     existe sincronización entre ellos. En el código seguro, es decir, el que no utiliza
     bloques `unsafe`, el compilador rechaza cualquier programa en el que esto pueda
-    ocurrir. Un bloque `unsafe` desactiva parte de esas comprobaciones y traslada la
-    responsabilidad al programador.
+    ocurrir. Un bloque `unsafe` permite operaciones que el compilador no puede verificar
+    y traslada la responsabilidad al programador.
 
     Una condición de carrera (_race condition_) es un concepto más amplio, ya que abarca
     cualquier error en el que el comportamiento del programa dependa del orden o de la
@@ -128,20 +128,20 @@ La siguiente tabla recoge los comandos más relevantes de Cargo. Los argumentos 
 opciones que no se reflejan aquí se consultan con `cargo help`, que admite el nombre de
 un comando concreto.
 
-| Comando                | Función                                                                                                        |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `cargo --version`      | Muestra la versión de Cargo instalada.                                                                         |
-| `cargo help <comando>` | Muestra la ayuda de un comando, con sus argumentos y opciones. También funciona como `cargo <comando> --help`. |
-| `cargo new <nombre>`   | Crea un proyecto nuevo en un directorio con ese nombre y genera `Cargo.toml` y `src/main.rs`.                  |
-| `cargo init`           | Inicializa un proyecto de Cargo en un directorio existente.                                                    |
-| `cargo check`          | Verifica que el código compila sin generar el ejecutable, por lo que es más rápido que una compilación.        |
-| `cargo build`          | Compila el proyecto en modo _debug_ y deja el binario en `target/debug/`.                                      |
-| `cargo run`            | Compila y ejecuta el proyecto en modo _debug_.                                                                 |
-| `cargo run -q`         | Compila y ejecuta en modo silencioso, sin mostrar los mensajes de compilación.                                 |
-| `cargo run --release`  | Compila y ejecuta con optimizaciones, en modo _release_.                                                       |
-| `cargo test`           | Ejecuta las pruebas del proyecto.                                                                              |
-| `cargo fmt`            | Aplica el formato estándar del lenguaje.                                                                       |
-| `cargo clippy`         | Analiza el código en busca de errores y de código poco idiomático.                                             |
+| Comando                     | Descripción                                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `cargo --version`           | Muestra la versión de Cargo instalada.                                                                              |
+| `cargo help nombre_comando` | Muestra la ayuda de un comando, con sus argumentos y opciones. También funciona como `cargo nombre_comando --help`. |
+| `cargo new nombre_proyecto` | Crea un proyecto nuevo en un directorio con ese nombre y genera `Cargo.toml` y `src/main.rs`.                       |
+| `cargo init`                | Inicializa un proyecto de Cargo en un directorio existente.                                                         |
+| `cargo check`               | Verifica que el código compila sin generar el ejecutable, por lo que es más rápido que una compilación.             |
+| `cargo build`               | Compila el proyecto en modo _debug_ y deja el binario en `target/debug/`.                                           |
+| `cargo run`                 | Compila y ejecuta el proyecto en modo _debug_.                                                                      |
+| `cargo run -q`              | Compila y ejecuta en modo silencioso, sin mostrar los mensajes de compilación.                                      |
+| `cargo run --release`       | Compila y ejecuta con optimizaciones, en modo _release_.                                                            |
+| `cargo test`                | Ejecuta las pruebas del proyecto.                                                                                   |
+| `cargo fmt`                 | Aplica el formato estándar del lenguaje.                                                                            |
+| `cargo clippy`              | Analiza el código en busca de errores y de código poco idiomático.                                                  |
 
 Los dos últimos comandos requieren los componentes `rustfmt` y `clippy`, que `rustup`
 instala por defecto con la cadena de herramientas estable.
@@ -197,12 +197,12 @@ compilación anterior, Cargo no lo recompila, lo que acelera el ciclo de desarro
     Un _crate_ es la unidad de compilación y de distribución de Rust. El propio proyecto
     es un _crate_, ya sea ejecutable o biblioteca, y las dependencias externas son
     _crates_ publicados en [crates.io](https://crates.io/). Su papel es el mismo que el
-    de un paquete de Python instalado con pip desde PyPI (_Python Package Index_), con
-    la diferencia de que Cargo los descarga y los compila al construir el proyecto. La
+    de un paquete de Python instalado con pip desde PyPI, con la
+    diferencia de que Cargo los descarga y los compila al construir el proyecto. La
     sección `[dependencies]` del `Cargo.toml` equivale a la lista de dependencias de un
     `pyproject.toml`.
 
-### Perfiles de compilación
+#### Perfiles de compilación
 
 El archivo `Cargo.toml` del ejemplo define dos perfiles de compilación, uno para el
 desarrollo y otro para las versiones finales del proyecto. Cada perfil determina cómo
@@ -325,8 +325,9 @@ ninguna circunstancia. Por convención, sus nombres se escriben en mayúsculas.
 El _shadowing_ consiste en redeclarar una variable con el mismo nombre mediante una
 nueva sentencia `let`. A diferencia de la mutabilidad, el _shadowing_ crea una variable
 completamente nueva que puede incluso tener un tipo distinto al de la original. La
-variable anterior deja de ser accesible en el _scope_ actual, aunque conserva su valor
-en los _scopes_ superiores si la redeclaración ocurre dentro de un bloque anidado.
+variable anterior deja de ser accesible en el ámbito (_scope_) actual, es decir, el
+bloque delimitado por llaves en el que se declara, aunque conserva su valor en los
+_scopes_ superiores si la redeclaración ocurre dentro de un bloque anidado.
 
 !!! note "_Shadowing_ frente a mutabilidad"
 
@@ -453,7 +454,8 @@ afecta a cualquier lenguaje que utilice aritmética de punto flotante.
     La comparación directa entre valores de punto flotante mediante el operador `==`
     resulta poco fiable. La práctica recomendada consiste en calcular la diferencia
     absoluta entre ambos valores y verificar que sea inferior a un umbral de tolerancia,
-    habitualmente representado por la constante `f64::EPSILON`.
+    habitualmente representado por la constante `f64::EPSILON`, adecuada para valores
+    próximos a 1.
 
 ???+ example "Comparación segura de flotantes"
 
@@ -512,10 +514,10 @@ caracteres de escrituras no latinas.
 ### Cadenas de texto
 
 Rust distingue dos representaciones para el texto. El tipo `String` es una cadena que el
-programa posee, que reside en el montículo y que puede crecer o modificarse. El tipo
-`&str`, en cambio, es una referencia de solo lectura a una secuencia de caracteres que
-pertenece a otro sitio, y es el tipo que tiene cualquier literal escrito entre comillas
-dobles.
+programa posee, que reside en el _heap_ (la región de memoria que se describe en el
+apartado de _ownership_) y que puede crecer o modificarse. El tipo `&str`, en cambio, es
+una referencia de solo lectura a una secuencia de caracteres que pertenece a otro sitio,
+y es el tipo que tiene cualquier literal escrito entre comillas dobles.
 
 La conversión entre ambos es habitual. `String::from("Hola")` o `"Hola".to_string()`
 construyen una `String` a partir de un literal, mientras que `&mi_cadena` obtiene un
@@ -538,7 +540,7 @@ para cuando la función deba conservar el valor.
         // Literal: referencia de solo lectura a datos del propio ejecutable
         let saludo: &str = "Hola";
 
-        // Cadena propia, alojada en el montículo y modificable
+        // Cadena propia, alojada en el heap y modificable
         let mut nombre: String = String::from("Dani");
         nombre.push_str(" Bazo");
 
@@ -568,10 +570,10 @@ de código Unicode.
     aviso. Así, `300i32 as u8` produce `44`, `-1i32 as u32` produce `4294967295` y
     `3.9e10f64 as i32` satura en `2147483647`.
 
-    Cuando la conversión debe fallar de forma detectable, la alternativa es el _trait_
-    `TryFrom` a través del método `try_into()`, que devuelve un `Result`, el tipo que
-    representa el resultado de una operación que puede fallar, y permite tratar el caso
-    en el que el valor no es representable.
+    Cuando la conversión debe fallar de forma detectable, la alternativa es `TryFrom` a
+    través del método `try_into()`, que devuelve un `Result`, el tipo que representa el
+    resultado de una operación que puede fallar, y permite tratar el caso en el que el
+    valor no es representable.
 
 Para convertir cadenas de texto a tipos numéricos se utiliza el método `.parse()`, que
 devuelve un `Result` y requiere gestión de errores, habitualmente mediante `.expect()` o
@@ -614,10 +616,11 @@ _pattern matching_.
 ### Entrada del usuario
 
 La entrada estándar se lee con `io::stdin().read_line()`, una función del módulo
-`std::io` que se importa con `use std::io;`. Recibe una referencia mutable a una
-`String` y añade a ella lo que el usuario escribe, **incluido el salto de línea final**.
-Devuelve un `Result` que indica si la lectura tuvo éxito, y `.expect()` detiene el
-programa con un mensaje si falló.
+`std::io` que se importa con `use std::io;`. Recibe una referencia mutable (`&mut`, que
+se explica en el apartado de [referencias y _borrowing_](#referencias-y-borrowing)) a
+una `String` y añade a ella lo que el usuario escribe, **incluido el salto de línea
+final**. Devuelve un `Result` que indica si la lectura tuvo éxito, y `.expect()` detiene
+el programa con un mensaje si falló.
 
 El contenido llega siempre como texto. Para obtener otro tipo se elimina antes el salto
 de línea con `.trim()` y se convierte con `.parse()`, como se vio en la conversión de
@@ -682,9 +685,9 @@ marcador `{}` muestra el valor en su forma legible para una persona, que no todo
 tipos implementan. Las tuplas, los _arrays_ y los vectores carecen de ella y se muestran
 con `{:?}`, el formato de depuración.
 
-Desde la edición 2021, una variable también puede escribirse directamente entre las
-llaves, como en `{nombre}`. Tras los dos puntos del marcador se indica cómo se presenta
-el valor.
+Desde Rust 1.58, una variable también puede escribirse directamente entre las llaves,
+como en `{nombre}`. Tras los dos puntos del marcador se indica cómo se presenta el
+valor.
 
 !!! note "Sintaxis"
 
@@ -759,7 +762,7 @@ funciones que no devuelven nada de forma explícita.
 
     ```rust title="acceso_destructuring_tuplas.rs" linenums="1"
     fn calcular_distancia(coord_1: (f32, f32), coord_2: (f32, f32)) -> f32 {
-        // Distancia euclídea: se elevan al cuadrado las diferencias, no las coordenadas
+        // Distancia euclídea entre dos puntos del plano
         ((coord_2.0 - coord_1.0).powi(2) + (coord_2.1 - coord_1.1).powi(2)).sqrt()
     }
 
@@ -880,9 +883,10 @@ facilita la depuración sin necesidad de configurar un depurador completo.
 
 !!! warning "_Ownership_ en `dbg!`"
 
-    La macro `dbg!` toma el _ownership_ del valor que recibe, por lo que la variable no
-    podrá utilizarse después de la llamada. Para evitar este comportamiento se debe
-    pasar una referencia, esto es, `dbg!(&variable)`.
+    La macro `dbg!` toma el _ownership_ (la propiedad, que se explica más adelante) del
+    valor que recibe, por lo que la variable no podrá utilizarse después de la llamada.
+    Para evitar este comportamiento se debe pasar una referencia, esto es,
+    `dbg!(&variable)`.
 
 ???+ example "Definición de funciones y depuración con `dbg!`"
 
@@ -1175,7 +1179,7 @@ varios niveles de anidamiento de forma controlada.
     ```
 
 El siguiente ejemplo integra buena parte de lo visto hasta aquí. Requiere añadir el
-_crate_ `rand` a la sección `[dependencies]` del `Cargo.toml` con la versión `0.9`, ya
+_crate_ `rand` a la sección `[dependencies]` del `Cargo.toml` con la versión `0.10`, ya
 que la generación de números aleatorios no forma parte de la biblioteca estándar de
 Rust.
 
@@ -1250,13 +1254,13 @@ compilador verifica de forma estática.
 En primer lugar, cada valor tiene una variable que actúa como su **propietario**
 (_owner_). En segundo lugar, ese propietario es único en cada momento, de modo que
 asignar el valor a otra variable transfiere la propiedad. Por último, cuando el
-propietario sale del ámbito (_scope_) en el que fue declarado, el valor se libera de
-forma automática mediante la operación _drop_.
+propietario sale del _scope_ en el que fue declarado, el valor se libera de forma
+automática mediante la operación _drop_.
 
 La diferencia esencial con un _garbage collector_ es que aquí el momento de la
 liberación queda determinado en tiempo de compilación por la estructura del código, y no
 lo decide un componente del entorno de ejecución. El resultado es una liberación de
-recursos completamente predecible y sin coste en tiempo de ejecución.
+recursos predecible y sin la sobrecarga de un recolector en tiempo de ejecución.
 
 ### _Stack_ y _heap_
 
@@ -1313,8 +1317,8 @@ metadatos como el contenido al que apuntan.
 ???+ example "_Move_ de un valor en el _heap_ y copia con `.clone()`"
 
     Los tipos que implementan `Copy` se copian de forma automática, mientras que un
-    valor en el _heap_ se mueve, invalidando la variable original, salvo que se duplique
-    con `.clone()`.
+    valor en el _heap_ se mueve y la variable original queda invalidada, salvo que se
+    duplique con `.clone()`.
 
     ```rust title="move_valor_heap_copia.rs" linenums="1"
     fn main() {
@@ -1444,13 +1448,12 @@ al igual que las variables.
     memoria liberada. En presencia de varios hilos, el mismo _aliasing_ daría lugar
     además a _data races_.
 
-#### _Dangling references_
-
-Rust impide devolver referencias a datos locales de una función, ya que al finalizar su
-ejecución se realiza un _drop_ de sus variables y la referencia apuntaría a memoria
-liberada. Esta situación se conoce como _dangling reference_. La solución consiste en
-devolver el valor directamente, transfiriendo el _ownership_, en lugar de una
-referencia.
+Otra garantía del sistema de préstamos es que una referencia no sobrevive al valor al
+que apunta. Rust impide devolver referencias a datos locales de una función, ya que al
+finalizar su ejecución se realiza un _drop_ de sus variables y la referencia apuntaría a
+memoria liberada. Esta situación se conoce como _dangling reference_. La solución
+consiste en devolver el valor directamente, transfiriendo el _ownership_, en lugar de
+una referencia.
 
 ???+ example "Evitar una _dangling reference_"
 

@@ -27,10 +27,7 @@ Delivery_). Ambas prácticas persiguen el mismo objetivo, que es detectar los er
 antes posible y reducir el coste de cada entrega.
 
 Una implementación madura combina _commits_ frecuentes, pruebas automatizadas y revisión
-de código mediante _pull requests_. A ello se añaden técnicas como las **_feature
-flags_**, que permiten activar o desactivar funcionalidades en tiempo de ejecución sin
-necesidad de un nuevo despliegue, lo que separa la publicación del código de la
-activación de la funcionalidad.
+de código mediante _pull requests_.
 
 !!! note "Ramas y _pull requests_"
 
@@ -58,8 +55,11 @@ la reutilización de configuración, se presentan una sola vez.
 ## GitHub Actions
 
 GitHub Actions automatiza flujos de trabajo mediante archivos de configuración en
-formato YAML. Cada _workflow_ se compone de una serie de pasos organizados en _jobs_,
-que se ejecutan en paralelo o en secuencia según las necesidades del proyecto.
+formato YAML. Cada _workflow_ se ejecuta cuando ocurre un evento, como un `push` al
+repositorio, y se compone de uno o más _jobs_. Un **_job_** es una unidad de trabajo que
+agrupa una serie de pasos (_steps_) y se ejecuta de forma independiente en su propio
+entorno. Por defecto, los _jobs_ de un _workflow_ se ejecutan en paralelo, y lo hacen en
+secuencia cuando uno declara que depende de otro.
 
 El _runner_ es el servidor que ejecuta esos _workflows_ en un entorno definido. Sobre él
 se compila el código para distintos sistemas operativos, se ejecutan pruebas en
@@ -114,12 +114,12 @@ _jobs_ del _workflow_.
     name: Nombre del Workflow
 
     on:
-        push:
-            branches: ["main"]
-        workflow_call:
+      push:
+        branches: ["main"]
+      workflow_call:
 
     permissions:
-        contents: write
+      contents: write
     ```
 
     El evento `workflow_call` habilita la invocación de este _workflow_ desde otro, lo
@@ -134,40 +134,39 @@ definición para limitar el alcance de los privilegios concedidos.
     name: Nombre del Workflow
 
     on:
-        push:
-            branches: ["main"]
-        workflow_call:
+      push:
+        branches: ["main"]
+      workflow_call:
 
     jobs:
-        build-mkdocs:
-            name: Build MkDocs Wiki
-            runs-on: ubuntu-latest
-            needs: setup-lint-test
+      build-mkdocs:
+        name: Build MkDocs Wiki
+        runs-on: ubuntu-latest
+        needs: setup-lint-test
 
-            permissions:
-                contents: write
+        permissions:
+          contents: write
 
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
     ```
 
     El _job_ `build-mkdocs` recibe permiso de escritura sobre el contenido del
     repositorio y, mediante `needs`, espera a que finalice el _job_ `setup-lint-test`
     antes de comenzar.
 
-Los _jobs_ representan las unidades de trabajo del _workflow_. Cada uno agrupa una serie
-de _steps_ que se ejecutan de forma secuencial. Por defecto los _jobs_ se ejecutan en
-paralelo, salvo que uno declare una dependencia explícita mediante `needs`. Cada _job_
-se ejecuta en una máquina virtual nueva, cuyo sistema operativo se indica con `runs-on`,
-con Linux, macOS y Windows entre las opciones disponibles.
+Los _steps_ de un _job_ se ejecutan de forma secuencial y la dependencia entre _jobs_ se
+declara con `needs`. Cada _job_ se ejecuta en una máquina virtual nueva, cuyo sistema
+operativo se indica con `runs-on`, con Linux, macOS y Windows entre las opciones
+disponibles.
 
 ???+ example "Definición de un _job_"
 
     ```yaml title="workflow.yml" linenums="1"
     jobs:
-        nombre-del-job:
-            runs-on: ubuntu-latest
+      nombre-del-job:
+        runs-on: ubuntu-latest
     ```
 
     La etiqueta `ubuntu-latest` designa la última versión estable de Ubuntu disponible
@@ -193,21 +192,21 @@ para las tareas posteriores.
     name: Workflow básico
 
     on:
-        push:
-            branches: ["main"]
-        pull_request:
-            branches: ["main"]
+      push:
+        branches: ["main"]
+      pull_request:
+        branches: ["main"]
 
     permissions:
-        contents: read
+      contents: read
 
     jobs:
-        build:
-            runs-on: ubuntu-latest
+      build:
+        runs-on: ubuntu-latest
 
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
     ```
 
     La ejecución se dispara ante un `push` o un `pull_request` sobre la rama `main`, y
@@ -229,35 +228,35 @@ Flake8.
     name: Verificación con Flake8
 
     on:
-        push:
-            branches: ["main"]
-        pull_request:
-            branches: ["main"]
+      push:
+        branches: ["main"]
+      pull_request:
+        branches: ["main"]
 
     permissions:
-        contents: read
+      contents: read
 
     jobs:
-        build:
-            runs-on: ubuntu-latest
+      build:
+        runs-on: ubuntu-latest
 
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
 
-                - name: Instalar Python
-                  uses: actions/setup-python@v5
-                  with:
-                      python-version: "3.13"
+          - name: Instalar Python
+            uses: actions/setup-python@v5
+            with:
+              python-version: "3.13"
 
-                - name: Instalar Poetry
-                  uses: snok/install-poetry@v1
+          - name: Instalar Poetry
+            uses: snok/install-poetry@v1
 
-                - name: Instalar dependencias con Poetry
-                  run: poetry install
+          - name: Instalar dependencias con Poetry
+            run: poetry install
 
-                - name: Verificar código con Flake8
-                  run: poetry run flake8 src/
+          - name: Verificar código con Flake8
+            run: poetry run flake8 src/
     ```
 
     Cada _step_ se apoya en el anterior. Primero se descarga el código, después se
@@ -274,42 +273,42 @@ han cambiado.
     name: Workflow con caché
 
     on:
-        push:
-            branches: ["main"]
-        pull_request:
-            branches: ["main"]
+      push:
+        branches: ["main"]
+      pull_request:
+        branches: ["main"]
 
     permissions:
-        contents: read
+      contents: read
 
     jobs:
-        build:
-            runs-on: ubuntu-latest
+      build:
+        runs-on: ubuntu-latest
 
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
+        steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
 
-                - name: Instalar Python
-                  uses: actions/setup-python@v5
-                  with:
-                      python-version: "3.13"
+          - name: Instalar Python
+            uses: actions/setup-python@v5
+            with:
+              python-version: "3.13"
 
-                - name: Instalar Poetry
-                  uses: snok/install-poetry@v1
-                  with:
-                      virtualenvs-in-project: true
+          - name: Instalar Poetry
+            uses: snok/install-poetry@v1
+            with:
+              virtualenvs-in-project: true
 
-                - name: Cargar caché de dependencias
-                  uses: actions/cache@v4
-                  id: cached-poetry-dependencies
-                  with:
-                      path: .venv
-                      key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
+          - name: Cargar caché de dependencias
+            uses: actions/cache@v4
+            id: cached-poetry-dependencies
+            with:
+              path: .venv
+              key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
 
-                - name: Instalar dependencias con Poetry
-                  if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-                  run: poetry install
+          - name: Instalar dependencias con Poetry
+            if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+            run: poetry install
     ```
 
     La opción `virtualenvs-in-project` sitúa el entorno virtual en el directorio `.venv`
@@ -357,30 +356,30 @@ un comando con `run` debe declarar además el intérprete con `shell`.
     description: Prepara Python y las dependencias del proyecto con Poetry.
 
     runs:
-        using: composite
+      using: composite
 
-        steps:
-            - name: Instalar Python
-              uses: actions/setup-python@v5
-              with:
-                  python-version: "3.13"
+      steps:
+        - name: Instalar Python
+          uses: actions/setup-python@v5
+          with:
+            python-version: "3.13"
 
-            - name: Instalar Poetry
-              uses: snok/install-poetry@v1
-              with:
-                  virtualenvs-in-project: true
+        - name: Instalar Poetry
+          uses: snok/install-poetry@v1
+          with:
+            virtualenvs-in-project: true
 
-            - name: Cargar caché de dependencias
-              uses: actions/cache@v4
-              id: cached-poetry-dependencies
-              with:
-                  path: .venv
-                  key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
+        - name: Cargar caché de dependencias
+          uses: actions/cache@v4
+          id: cached-poetry-dependencies
+          with:
+            path: .venv
+            key: venv-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
 
-            - name: Instalar dependencias con Poetry
-              if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-              shell: bash
-              run: poetry install
+        - name: Instalar dependencias con Poetry
+          if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
+          shell: bash
+          run: poetry install
     ```
 
 Los _workflows_ invocan después esta acción con
@@ -403,25 +402,25 @@ la combinación y el bloque `exclude` descarta los casos que no interesan.
     name: Workflow
 
     on:
-        push:
-            branches: ["main"]
-        pull_request:
-            branches: ["main"]
+      push:
+        branches: ["main"]
+      pull_request:
+        branches: ["main"]
 
     jobs:
-        build:
-            runs-on: ${{ matrix.os }}
-            strategy:
-                matrix:
-                    os: [macos-latest, windows-latest]
-                    version: [12, 14, 16]
-                    environment: [staging, production]
-                    exclude:
-                        - os: macos-latest
-                          version: 12
-                          environment: production
-                        - os: windows-latest
-                          version: 16
+      build:
+        runs-on: ${{ matrix.os }}
+        strategy:
+          matrix:
+            os: [macos-latest, windows-latest]
+            version: [12, 14, 16]
+            environment: [staging, production]
+            exclude:
+              - os: macos-latest
+                version: 12
+                environment: production
+              - os: windows-latest
+                version: 16
     ```
 
 GitHub genera de forma automática todas las combinaciones posibles de los valores
@@ -477,22 +476,22 @@ todos los _jobs_.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     workflow:
-        rules:
-            - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-            - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
-              when: never
-            - if: $CI_COMMIT_BRANCH == "develop"
+      rules:
+        - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+        - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+          when: never
+        - if: $CI_COMMIT_BRANCH == "develop"
 
     stages:
-        - lint
-        - test
-        - deploy
+      - lint
+      - test
+      - deploy
 
     variables:
-        PATH_SRC: src
-        PATH_TESTS: tests
-        GIT_STRATEGY: fetch
-        GIT_DEPTH: 1
+      PATH_SRC: src
+      PATH_TESTS: tests
+      GIT_STRATEGY: fetch
+      GIT_DEPTH: 1
 
     image: ghcr.io/astral-sh/uv:python3.13-bookworm
     ```
@@ -534,32 +533,32 @@ _pipeline_.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     quality_check:
-        stage: lint
-        before_script:
-            - uv sync --only-group pipeline
-        script:
-            - uv run ruff format --check ${PATH_SRC}
-            - uv run ruff check ${PATH_SRC}
-            - uv run mypy ${PATH_SRC}
+      stage: lint
+      before_script:
+        - uv sync --only-group pipeline
+      script:
+        - uv run ruff format --check ${PATH_SRC}
+        - uv run ruff check ${PATH_SRC}
+        - uv run mypy ${PATH_SRC}
 
     unit_tests:
-        stage: test
-        needs:
-            - quality_check
-        before_script:
-            - |
-                if [ ! -d "${PATH_TESTS}" ]; then
-                  echo "${PATH_TESTS} no disponible. Omitiendo job..."
-                  exit 0
-                fi
-            - uv sync --all-extras
-        script:
-            - uv run pytest ${PATH_TESTS} --maxfail=1 --durations=0 --cov=${PATH_SRC}
-              --cov-report=xml:coverage.xml
-        artifacts:
-            paths:
-                - coverage.xml
-            expire_in: 1 hour
+      stage: test
+      needs:
+        - quality_check
+      before_script:
+        - |
+          if [ ! -d "${PATH_TESTS}" ]; then
+            echo "${PATH_TESTS} no disponible. Omitiendo job..."
+            exit 0
+          fi
+        - uv sync --all-extras
+      script:
+        - uv run pytest ${PATH_TESTS} --maxfail=1 --durations=0 --cov=${PATH_SRC}
+          --cov-report=xml:coverage.xml
+      artifacts:
+        paths:
+          - coverage.xml
+        expire_in: 1 hour
     ```
 
     El _job_ `unit_tests` solo se ejecuta tras la finalización correcta de
@@ -596,14 +595,14 @@ Las propiedades declaradas en el propio _job_ sobrescriben las heredadas.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     .job_template: &anchor
-        image: alpine
-        before_script:
-            - echo "Preparando entorno"
+      image: alpine
+      before_script:
+        - echo "Preparando entorno"
 
     job_1:
-        <<: *anchor
-        script:
-            - echo "Ejecutando job_1"
+      <<: *anchor
+      script:
+        - echo "Ejecutando job_1"
     ```
 
     La plantilla oculta `.job_template` declara la imagen y el _script_ de preparación,
@@ -617,13 +616,13 @@ completos.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     .dependencies: &dependencies
-        - echo "Instalando dependencias"
+      - echo "Instalando dependencias"
 
     job_1:
-        image: alpine
-        before_script: *dependencies
-        script:
-            - echo "Ejecutando job_1"
+      image: alpine
+      before_script: *dependencies
+      script:
+        - echo "Ejecutando job_1"
     ```
 
     En este caso el _anchor_ contiene una lista de comandos que se reutiliza como bloque
@@ -642,13 +641,13 @@ redefinen en los niveles internos.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     .template:
-        image: alpine
-        script:
-            - echo "Ejecutando desde la plantilla"
+      image: alpine
+      script:
+        - echo "Ejecutando desde la plantilla"
 
     nuevo_job:
-        extends: .template
-        stage: deploy
+      extends: .template
+      stage: deploy
     ```
 
     El _job_ `nuevo_job` hereda la imagen y el _script_ de la plantilla `.template` y
@@ -659,16 +658,16 @@ redefinen en los niveles internos.
 A medida que un proyecto crece conviene dividir el archivo `.gitlab-ci.yml` en varios
 archivos para mejorar la organización y el mantenimiento. La directiva `include` importa
 configuraciones desde distintas fuentes. Los archivos locales se referencian desde la
-raíz del repositorio y los remotos, mediante una URL, deben ser accesibles públicamente.
-Para incluir archivos de otro proyecto de la misma instancia de GitLab, incluso privado,
-se emplea la clave `project`.
+raíz del repositorio y los remotos, mediante una URL (_Uniform Resource Locator_), deben
+ser accesibles públicamente. Para incluir archivos de otro proyecto de la misma
+instancia de GitLab, incluso privado, se emplea la clave `project`.
 
 ???+ example "Inclusión de archivos locales y remotos"
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     include:
-        - local: "ci/build.yml"
-        - remote: "https://gitlab.com/grupo/proyecto/-/raw/main/ci/shared.yml"
+      - local: "ci/build.yml"
+      - remote: "https://gitlab.com/grupo/proyecto/-/raw/main/ci/shared.yml"
     ```
 
     La clave `local` importa un archivo del propio repositorio y la clave `remote` toma
@@ -687,9 +686,9 @@ correspondiente.
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     include:
-        - component: gitlab.com/grupo/proyecto/nombre_componente@1.0.0
-          inputs:
-              stage: build
+      - component: gitlab.com/grupo/proyecto/nombre_componente@1.0.0
+        inputs:
+          stage: build
     ```
 
     La referencia incluye la versión del componente, lo que fija su comportamiento, y el
@@ -699,9 +698,9 @@ correspondiente.
 
 Los _runners_ de GitLab se seleccionan mediante _tags_, que dirigen la ejecución de un
 _job_ hacia un _runner_ con características determinadas, como un sistema operativo
-concreto, un tipo de CPU o la disponibilidad de GPU. Los _tags_ disponibles dependen de
-la configuración de la instancia de GitLab, ya sea _self-hosted_ o gestionada por
-GitLab.
+concreto, un tipo de CPU (_Central Processing Unit_) o la disponibilidad de GPU
+(_Graphics Processing Unit_). Los _tags_ disponibles dependen de la configuración de la
+instancia de GitLab, ya sea _self-hosted_ o gestionada por GitLab.
 
 ### Gestión de artefactos y caché
 
@@ -738,20 +737,21 @@ debe existir al menos un _job_ en un _stage_ regular, además de los declarados 
 o en `.post`.
 
 El _stage_ `.pre` es el lugar natural para comprobar o preparar el entorno antes del
-resto del _pipeline_. Algunas imágenes de contenedor, como la de AWS CLI, definen un
-_entrypoint_ personalizado que interfiere con la ejecución de los comandos del _job_ y
-debe anularse al declarar la imagen.
+resto del _pipeline_. Algunas imágenes de contenedor, como la de Amazon Web Services
+(AWS) CLI (_Command-Line Interface_), definen un _entrypoint_ personalizado que
+interfiere con la ejecución de los comandos del _job_ y debe anularse al declarar la
+imagen.
 
 ???+ example "Preparación del entorno en el _stage_ `.pre`"
 
     ```yaml title=".gitlab-ci.yml" linenums="1"
     preparar_entorno:
-        stage: .pre
-        image:
-            name: amazon/aws-cli
-            entrypoint: [""]
-        script:
-            - aws --version
+      stage: .pre
+      image:
+        name: amazon/aws-cli
+        entrypoint: [""]
+      script:
+        - aws --version
     ```
 
     La sobrescritura del _entrypoint_ con un valor vacío devuelve el control al bloque

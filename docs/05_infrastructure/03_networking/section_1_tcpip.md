@@ -14,11 +14,12 @@ parte habitual de la administración del sistema.
 
 ## Modelo de capas
 
-**TCP/IP** es el conjunto de protocolos que sostiene la comunicación en Internet. Los
-equipos finales, denominados _hosts_, ejecutan las aplicaciones, y los _routers_ de los
-nodos intermedios reenvían los paquetes entre redes. La comunicación se divide en cuatro
-capas, cada una de las cuales presta un servicio a la superior y se comunica con su capa
-homóloga del otro extremo:
+**TCP/IP** (_Transmission Control Protocol/Internet Protocol_) es el conjunto de
+protocolos que sostiene la comunicación en internet. Los equipos finales, denominados
+_hosts_, ejecutan las aplicaciones, y los _routers_ de los nodos intermedios reenvían
+los paquetes entre redes. La comunicación se divide en cuatro capas, cada una de las
+cuales presta un servicio a la superior y se comunica con su capa homóloga del otro
+extremo:
 
 | Capa            | Función principal                                  | Protocolos           |
 | --------------- | -------------------------------------------------- | -------------------- |
@@ -27,18 +28,24 @@ homóloga del otro extremo:
 | Internet        | Encamina los datos entre redes mediante _routers_. | IP, ICMP             |
 | Acceso a la red | Entrega las tramas dentro de la red local.         | Ethernet, Wi-Fi, ARP |
 
+Los protocolos de la tabla son HTTP (_HyperText Transfer Protocol_), DNS (_Domain Name
+System_), SSH (_Secure Shell_), DHCP (_Dynamic Host Configuration Protocol_), TCP
+(_Transmission Control Protocol_), UDP (_User Datagram Protocol_), IP (_Internet
+Protocol_), ICMP (_Internet Control Message Protocol_) y ARP (_Address Resolution
+Protocol_), además de las tecnologías Ethernet y Wi-Fi.
+
 Al enviar datos, cada capa añade su información de control al inicio en forma de
 **cabecera**, un proceso denominado **encapsulamiento** que el receptor deshace en
-sentido inverso. Los _routers_ solo procesan hasta la capa de Internet, por lo que la
+sentido inverso. Los _routers_ solo procesan hasta la capa de internet, por lo que la
 fiabilidad de la comunicación se decide en la capa de transporte, en los equipos
 finales.
 
 ## Direccionamiento IPv4
 
 Una comunicación necesita identificar la interfaz de destino y el proceso que recibe los
-datos. La **dirección MAC**, de 6 bytes, identifica una tarjeta de red y solo es válida
-dentro de la red local. La **dirección IP** identifica una interfaz en una red de
-alcance global y puede cambiar al conectar el equipo a otra red.
+datos. La **dirección MAC** (_Media Access Control_), de 6 bytes, identifica una tarjeta
+de red y solo es válida dentro de la red local. La **dirección IP** identifica una
+interfaz en una red de alcance global y puede cambiar al conectar el equipo a otra red.
 
 Una dirección **IPv4** tiene 32 bits y se escribe como cuatro números decimales
 separados por puntos, por ejemplo `192.168.1.130`. Una parte de esos bits identifica la
@@ -83,8 +90,8 @@ _broadcast_. Las cuatro subredes ocupan bloques consecutivos de 64 direcciones:
 | `192.168.1.192/26` | `.192` a `.255` | `.193` a `.254`     |
 
 Algunos rangos (`10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`) se reservan para redes
-privadas, y los _routers_ de Internet descartan los paquetes que los usan. Para que un
-equipo con dirección privada acceda a Internet, el _router_ de salida sustituye la
+privadas, y los _routers_ de internet descartan los paquetes que los usan. Para que un
+equipo con dirección privada acceda a internet, el _router_ de salida sustituye la
 dirección de origen por una pública mediante **NAT** (_Network Address Translation_) y
 conserva la correspondencia para devolver las respuestas. Entre las direcciones
 reservadas destacan `127.0.0.1`, el _loopback_ que apunta al propio equipo, y `0.0.0.0`,
@@ -99,11 +106,11 @@ dentro de un equipo. Un servidor escucha en un puerto conocido y cada cliente re
 puerto efímero por conexión. Dos procesos no pueden escuchar en el mismo puerto y
 protocolo de un equipo. Los rangos habituales son:
 
-| Rango         | Denominación        | Uso                                                      |
-| ------------- | ------------------- | -------------------------------------------------------- |
-| 0 a 1023      | Puertos conocidos   | Servicios estándar, como SSH (22), DNS (53) o HTTP (80). |
-| 1024 a 49151  | Puertos registrados | Aplicaciones concretas que se registran ante la IANA.    |
-| 49152 a 65535 | Puertos dinámicos   | Puertos efímeros que el sistema asigna a los clientes.   |
+| Rango         | Denominación        | Uso                                                                                           |
+| ------------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| 0 a 1023      | Puertos conocidos   | Servicios estándar, como SSH (22), DNS (53) o HTTP (80).                                      |
+| 1024 a 49151  | Puertos registrados | Aplicaciones concretas que se registran ante la IANA (_Internet Assigned Numbers Authority_). |
+| 49152 a 65535 | Puertos dinámicos   | Puertos efímeros que el sistema asigna a los clientes.                                        |
 
 En Linux, los puertos efímeros salen por defecto del rango 32768 a 60999. La capa de
 transporte ofrece dos protocolos con propósitos distintos. **UDP** envía datagramas sin
@@ -115,13 +122,14 @@ perdido apenas afecta y una retransmisión resulta más perjudicial.
 la información como un flujo de bytes numerados y confirma su llegada. Antes de
 transferir datos, ambos extremos establecen la conexión con el _three-way handshake_, un
 intercambio de tres segmentos. El cliente envía un segmento con el indicador SYN
-(sincronizar) para solicitar la conexión, el servidor responde con SYN y con ACK
-(confirmar) y el cliente cierra el intercambio con un último ACK. A partir de ese
-momento comienza la transferencia de datos. Además de retransmitir los segmentos
-perdidos, TCP regula el ritmo de envío. El **control de flujo** evita que un emisor
-rápido sature a un receptor lento mediante la ventana de recepción que este anuncia, y
-el **control de congestión** reduce el ritmo cuando se detectan pérdidas en la red. Cada
-retransmisión añade latencia, que repercute en el tiempo de respuesta de un servicio.
+(_synchronize_, sincronizar) para solicitar la conexión, el servidor responde con SYN y
+con ACK (_acknowledgment_, confirmar) y el cliente cierra el intercambio con un último
+ACK. A partir de ese momento comienza la transferencia de datos. Además de retransmitir
+los segmentos perdidos, TCP regula el ritmo de envío. El **control de flujo** evita que
+un emisor rápido sature a un receptor lento mediante la ventana de recepción que este
+anuncia, y el **control de congestión** reduce el ritmo cuando se detectan pérdidas en
+la red. Cada retransmisión añade latencia, que repercute en el tiempo de respuesta de un
+servicio.
 
 ## DNS
 
@@ -193,12 +201,12 @@ El paquete `iproute2` incluye además el comando `ip`, que permite consultar el
 encaminamiento del sistema. Junto con `ping` y `traceroute`, completa las herramientas
 básicas de diagnóstico:
 
-| Comando                | Función                                                                    |
-| ---------------------- | -------------------------------------------------------------------------- |
-| `ip route`             | Muestra la tabla de encaminamiento del sistema.                            |
-| `ip route get 8.8.8.8` | Indica por qué interfaz y con qué dirección origen se enviaría un destino. |
-| `ping -c 4 host`       | Envía mensajes ICMP de eco y mide el tiempo de ida y vuelta.               |
-| `traceroute host`      | Revela los saltos de la ruta mediante datagramas con TTL creciente.        |
+| Comando                | Función                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| `ip route`             | Muestra la tabla de encaminamiento del sistema.                                      |
+| `ip route get 8.8.8.8` | Indica por qué interfaz y con qué dirección origen se enviaría un destino.           |
+| `ping -c 4 host`       | Envía mensajes ICMP de eco y mide el tiempo de ida y vuelta.                         |
+| `traceroute host`      | Revela los saltos de la ruta mediante datagramas con TTL (_Time To Live_) creciente. |
 
 `ip route get` indica la puerta de enlace (_gateway_), es decir, el _router_ al que se
 entrega el tráfico destinado a otras redes, junto con la interfaz y la dirección origen
@@ -219,3 +227,7 @@ La trama Ethernet se dirige a la MAC del _router_ `192.168.48.1`, mientras que e
 datagrama IP conserva como destino final `8.8.8.8`. Como la pasarela y la dirección
 origen difieren en el tercer octeto, ambas solo pertenecen a la misma red con una
 máscara más corta que `/24`, por ejemplo `/23`.
+
+Estos conceptos son la base sobre la que los contenedores se comunican entre sí y con el
+exterior. El capítulo de [contenedores](../../06_operations/section_1_containers.md)
+describe sus redes virtuales y el mapeo de puertos.

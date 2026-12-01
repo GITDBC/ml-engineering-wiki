@@ -43,12 +43,12 @@ nav = [
         ]}
     ]},
     {"Ingeniería y operaciones" = [
+        {"Redes" = [
+            "05_infrastructure/03_networking/section_1_tcpip.md"
+        ]},
         {"Operaciones y despliegue" = [
             "06_operations/section_1_containers.md",
             "06_operations/section_2_ci_cd.md"
-        ]},
-        {"Redes" = [
-            "05_infrastructure/03_networking/section_1_tcpip.md"
         ]}
     ]},
     {"Carrera profesional" = [

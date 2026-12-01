@@ -8,7 +8,9 @@ title: Contenedores
 
 Un contenedor empaqueta una aplicación junto con todo lo que necesita para ejecutarse,
 de modo que se comporta igual en cualquier equipo. Docker popularizó este modelo y es
-hoy la forma habitual de distribuir y desplegar software.
+hoy la forma habitual de distribuir y desplegar software. Los contenedores se comunican
+mediante redes virtuales y puertos, por lo que se recomienda haber leído antes el
+capítulo de [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip.md).
 
 ## Bibliografía
 
@@ -27,10 +29,10 @@ hoy la forma habitual de distribuir y desplegar software.
 </figure>
 
 **Docker** es una plataforma de código abierto que facilita la creación, la distribución
-y la ejecución de aplicaciones mediante contenedores. Un **contenedor** empaqueta una
-aplicación junto con todas sus dependencias y configuraciones en una unidad
-estandarizada, lo que simplifica el desarrollo de software y favorece la consistencia
-entre distintos entornos.
+y la ejecución de aplicaciones mediante contenedores. Un **contenedor** es un proceso
+aislado del resto del sistema que se ejecuta a partir de una imagen, una unidad
+estandarizada con la aplicación, sus dependencias y su configuración. Este formato
+simplifica el desarrollo y favorece la consistencia entre entornos.
 
 Docker no es la única implementación disponible. Alternativas de código abierto como
 Podman han ganado relevancia a raíz de los cambios de licencia y de las condiciones de
@@ -52,7 +54,7 @@ facilita la creación y la eliminación rápida de instancias.
 
 <figure markdown="span">
   ![Aplicación descompuesta en servicios independientes ejecutados en contenedores](../assets/img/docs/docker/docker-microservices.png)
-  <figcaption>Sistema basado en microservicios. <a href="https://www.geeksforgeeks.org/system-design/how-to-design-a-microservices-architecture-with-docker-containers/">Referencia</a></figcaption>
+  <figcaption>Ejemplo de sistema basado en microservicios. <a href="https://www.geeksforgeeks.org/system-design/how-to-design-a-microservices-architecture-with-docker-containers/">Referencia</a></figcaption>
 </figure>
 
 La posibilidad de empaquetar cada aplicación de forma independiente conduce al concepto
@@ -62,7 +64,7 @@ de manera individual y simplifica el desarrollo, ya que cada equipo puede evoluc
 servicio sin coordinar el despliegue con el resto.
 
 La comunicación entre contenedores, es decir, entre cada microservicio, se realiza
-habitualmente mediante APIs (_Application Programming Interface_), que actúan como
+habitualmente mediante API (_Application Programming Interface_), que actúan como
 interfaz común entre las aplicaciones y los servicios que componen el sistema. Este
 modelo contrasta con las aplicaciones monolíticas, en las que todos los componentes
 comparten un único proceso y un único ciclo de despliegue.
@@ -95,10 +97,10 @@ aísla los puntos de montaje del sistema de archivos, `ipc` aísla los recursos 
 comunicación entre procesos, `uts` aísla los nombres de _host_ y de dominio, y `user`
 aísla los identificadores de usuarios y grupos.
 
-Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU, memoria y
-disco, y limitan lo que cada contenedor puede consumir. Por su parte, el _Union
-Filesystem_ (UFS) permite construir las imágenes en capas, como se detalla más adelante
-en la sección sobre imágenes.
+Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU (_Central
+Processing Unit_), memoria y disco, y limitan lo que cada contenedor puede consumir. Por
+su parte, el _Union Filesystem_ (UFS) permite construir las imágenes en capas, como se
+detalla más adelante en la sección sobre imágenes.
 
 Los dos primeros mecanismos son complementarios y ninguno basta por sí solo. Los
 _namespaces_ determinan **qué ve** el proceso y los _cgroups_ **cuánto consume**. Un
@@ -135,11 +137,12 @@ no emplean hipervisor ni sistema operativo invitado.
 La virtualización completa moderna se apoya en extensiones del procesador como Intel
 VT-x y AMD-V, que hacen que las instrucciones privilegiadas del invitado provoquen una
 transición controlada por _hardware_ hacia el hipervisor, en lugar de interceptarlas y
-traducirlas por _software_. Una unidad de gestión de memoria de entrada y salida (IOMMU)
-permite además la **asignación directa** (_passthrough_) de un dispositivo físico a una
-máquina virtual. Es el mecanismo con el que una máquina virtual accede a una GPU con un
-rendimiento próximo al del _hardware_ dedicado, a costa de que el dispositivo deje de
-estar disponible para otras máquinas virtuales.
+traducirlas por _software_. Una unidad de gestión de memoria de entrada y salida
+(_Input-Output Memory Management Unit_, IOMMU) permite además la **asignación directa**
+(_passthrough_) de un dispositivo físico a una máquina virtual. Es el mecanismo con el
+que una máquina virtual accede a una unidad de procesamiento gráfico (_Graphics
+Processing Unit_, GPU) con un rendimiento próximo al del _hardware_ dedicado, a costa de
+que el dispositivo deje de estar disponible para otras máquinas virtuales.
 
 ### Criterios de elección
 
@@ -157,20 +160,22 @@ aislamiento fuerte entre entornos y el motor de contenedores, la densidad y la v
 de despliegue.
 
 En la nube, los principales proveedores ofrecen servicios de ambos tipos. En Amazon Web
-Services (AWS), por ejemplo, las máquinas virtuales corresponden a EC2 y los
-contenedores a ECS, Fargate y EKS, con equivalentes en Google Cloud Platform y Microsoft
-Azure. Para la gestión local, Docker Desktop y la interfaz de línea de comandos de
-Docker cubren el ciclo completo de desarrollo y despliegue.
+Services (AWS), por ejemplo, las máquinas virtuales corresponden a Amazon Elastic
+Compute Cloud (EC2) y los contenedores a Amazon Elastic Container Service (ECS), Fargate
+y Amazon Elastic Kubernetes Service (EKS), con equivalentes en Google Cloud Platform y
+Microsoft Azure. Para la gestión local, Docker Desktop y la interfaz de línea de
+comandos de Docker cubren el ciclo completo de desarrollo y despliegue.
 
 ## Arquitectura de Docker Engine
 
-Docker Engine se compone de tres elementos fundamentales. El primero es **Docker CLI**,
-la interfaz de línea de comandos con la que se emiten las órdenes. El segundo es la
-**REST API**, que actúa como canal de comunicación entre el CLI y el _daemon_. El
-tercero es el **Docker Daemon**, responsable de gestionar imágenes, contenedores, redes
-y volúmenes. Dado que la comunicación se realiza a través de la REST API, el CLI puede
-dirigirse a un _daemon_ remoto y gestionar contenedores alojados en otros servidores de
-forma transparente.
+Docker Engine se compone de tres elementos fundamentales. El primero es **Docker CLI**
+(_Command-Line Interface_), la interfaz de línea de comandos con la que se emiten las
+órdenes. El segundo es la **REST API** (_REpresentational State Transfer Application
+Programming Interface_), que actúa como canal de comunicación entre el CLI y el
+_daemon_. El tercero es el **Docker Daemon**, responsable de gestionar imágenes,
+contenedores, redes y volúmenes. Dado que la comunicación se realiza a través de la REST
+API, el CLI puede dirigirse a un _daemon_ remoto y gestionar contenedores alojados en
+otros servidores de forma transparente.
 
 !!! note "_Daemons_ en Linux"
 
@@ -181,29 +186,34 @@ forma transparente.
     en el capítulo de [fundamentos de
     Linux](../01_operative_systems/01_linux/section_1_fundamentals.md).
 
-Conviene recordar que los contenedores **comparten el _kernel_ del _host_**. Si el
-_host_ ejecuta un _kernel_ Linux, no es posible ejecutar contenedores Windows de forma
-nativa, y a la inversa. Al instalar Docker en Windows se crea una instancia de Linux
-mediante WSL sobre la que Docker ejecuta los contenedores, lo que explica que la
-experiencia de uso sea equivalente en ambos sistemas.
+Como los contenedores comparten el _kernel_ del _host_, un _host_ con _kernel_ Linux no
+puede ejecutar contenedores Windows de forma nativa, y a la inversa. Al instalar Docker
+en Windows se crea una instancia de Linux mediante WSL (_Windows Subsystem for Linux_)
+sobre la que Docker ejecuta los contenedores, lo que explica que la experiencia de uso
+sea equivalente en ambos sistemas.
 
-## Imágenes y _tags_
+## Imágenes y registros
 
-Una imagen es una plantilla de solo lectura a partir de la cual se crean los
-contenedores. Las imágenes utilizan **_tags_** para identificar variantes según el
-sistema operativo base, como Alpine, Debian o Ubuntu, la versión del paquete que
-contienen y otros criterios propios de cada proyecto.
+Una **imagen** es una plantilla de solo lectura a partir de la cual se crean los
+contenedores. Las imágenes no residen en la máquina que las usa, sino que se publican en
+un **_registry_**, o registro de imágenes, un servicio que las almacena y las distribuye
+organizadas en repositorios. Docker descarga la imagen del _registry_ la primera vez que
+la necesita y, salvo que se indique otro, recurre a
+[Docker Hub](https://hub.docker.com/), el registro público de la propia plataforma. Al
+final de esta sección se comparan los registros más habituales.
+
+### _Tags_ y _digest_
+
+Las imágenes utilizan **_tags_** para identificar variantes según el sistema operativo
+base, como Alpine, Debian o Ubuntu, la versión del paquete que contienen y otros
+criterios propios de cada proyecto. Los _tags_ disponibles se consultan en la
+documentación de cada imagen en el _registry_.
 
 Cuando no se especifica un _tag_, Docker recurre a `latest` por defecto. Esta práctica
 **no se considera recomendable**, ya que no ofrece control sobre la versión utilizada y
 puede introducir cambios inesperados entre construcciones. La alternativa consiste en
 fijar siempre la versión y actualizarla de forma controlada, por ejemplo ante la
 aparición de un problema de seguridad.
-
-Las imágenes públicas de Docker Hub suelen disponer de un sistema de alertas que
-notifica cuando una imagen se ve comprometida o cuando se detecta un fallo o una mejora
-relevante en el servicio que empaquetan. Los _tags_ disponibles se consultan en la
-documentación de cada imagen en el propio _registry_.
 
 ???+ example "Fijar la versión de una imagen"
 
@@ -253,6 +263,21 @@ se apoyan sobre ella. De ahí que convenga ordenar las instrucciones del `Docker
 menos a más volátiles. Copiar primero el archivo de dependencias, instalarlas y copiar
 el código después permite reutilizar la capa de dependencias en la mayoría de las
 reconstrucciones.
+
+### Registros de imágenes
+
+Además de Docker Hub existen otros _registries_, públicos y privados, así como servicios
+gestionados por los principales proveedores de nube:
+
+| _Registry_                | Tipo               | Características clave                                                               |
+| ------------------------- | ------------------ | ----------------------------------------------------------------------------------- |
+| Docker Hub                | Público o privado  | El _registry_ más extendido, con imágenes oficiales y construcciones automatizadas. |
+| Amazon ECR                | Gestionado (AWS)   | Integración con ECS, EKS y Fargate, con pago por uso.                               |
+| Azure Container Registry  | Gestionado (Azure) | Georreplicación y soporte de _Helm charts_.                                         |
+| Google Artifact Registry  | Gestionado (GCP)   | Sucesor de GCR, con escaneo de vulnerabilidades y gestión mediante IAM.             |
+| GitHub Container Registry | Gestionado         | Integrado con GitHub Actions para los flujos de CI/CD.                              |
+| Harbor                    | _Open source_      | Control de acceso basado en roles y firmado de imágenes.                            |
+| JFrog Artifactory         | Universal          | Soporta Docker, Helm y otros formatos de artefactos.                                |
 
 ## Comandos principales
 
@@ -347,21 +372,19 @@ correspondiente. A continuación crea el contenedor a partir de la imagen y lo i
 
 ### Modo interactivo
 
-Un contenedor **no es un sistema operativo completo**, sino un entorno pensado para
-alojar servicios y aplicaciones. Si se ejecuta una imagen como Ubuntu sin ningún proceso
-activo, el contenedor se detiene de inmediato al no existir ninguna tarea que mantener
-en marcha.
-
-Además, los contenedores no leen la entrada estándar (_stdin_) de forma predeterminada.
-Para interactuar con ellos se emplean las opciones `-i`, que mapea _stdin_ y activa el
-modo interactivo, y `-t`, que crea un pseudoterminal.
+Un contenedor vive mientras lo hace su proceso principal. Si se ejecuta una imagen como
+Ubuntu sin ningún proceso activo, el contenedor se detiene de inmediato al no existir
+ninguna tarea que mantener en marcha. Además, los contenedores no leen la entrada
+estándar (_stdin_) de forma predeterminada. Para interactuar con ellos se emplean las
+opciones `-i`, que mapea _stdin_ y activa el modo interactivo, y `-t`, que crea un
+pseudoterminal.
 
 ???+ example "Acceso interactivo a un contenedor"
 
     ```bash title="Terminal" linenums="1"
     docker run -it nombre_imagen bash
 
-    docker run -it ghcr.io/astral-sh/uv:debian bash
+    docker run -it astral/uv:debian bash
     ```
 
     La primera orden muestra la forma general del acceso interactivo y la segunda abre
@@ -445,7 +468,8 @@ el contenedor a medio núcleo y a 256 MB de memoria, sin recurrir al intercambio
 Los límites de un contenedor ya creado se modifican con `docker update`, cuyos
 parámetros se detallan en la
 [documentación de `docker update`](https://docs.docker.com/engine/reference/commandline/update/).
-En Docker Compose se declaran con la sección `deploy.resources`.
+En Docker Compose se declaran con la sección `deploy.resources`, como se muestra en
+[recursos y reinicio de los servicios](#recursos-y-reinicio-de-los-servicios).
 
 ### Rotación de registros
 
@@ -457,11 +481,11 @@ configuración se aplica de forma global en el archivo `/etc/docker/daemon.json`
 
     ```json title="/etc/docker/daemon.json" linenums="1"
     {
-        "log-driver": "json-file",
-        "log-opts": {
-            "max-size": "10m",
-            "max-file": "3"
-        }
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "10m",
+        "max-file": "3"
+      }
     }
     ```
 
@@ -557,17 +581,19 @@ construcción de una imagen. Su valor se indica al ejecutar `docker build` con l
 `--build-arg`, y un `ARG` situado antes de `FROM` puede emplearse en la propia
 instrucción `FROM`, por ejemplo para elegir la versión de la imagen base.
 
-Así, con `ARG VERSION_PYTHON=3.13` y `FROM python:${VERSION_PYTHON}-slim-bookworm`, la
-orden `docker build --build-arg VERSION_PYTHON=3.12 -t nombre_imagen:etiqueta .`
-sustituye el valor por defecto. Sin `--build-arg`, se usa el declarado en `ARG`.
+Así, con `ARG VERSION_PYTHON=3.13` y
+`FROM astral/uv:python${VERSION_PYTHON}-bookworm-slim`, la orden
+`docker build --build-arg VERSION_PYTHON=3.12 -t nombre_imagen:etiqueta .` sustituye el
+valor por defecto. Sin `--build-arg`, se usa el declarado en `ARG`.
 
 ## Redes
 
 Para que varios contenedores se comuniquen entre sí es necesario que compartan una red
 interna. Docker permite crear redes personalizadas con `docker network create`, y los
 contenedores que pertenecen a la misma red se localizan utilizando su nombre como
-dominio, sin necesidad de conocer su dirección IP. Los fundamentos del direccionamiento
-IP, las subredes y el DNS se recogen en el capítulo de
+dominio, sin necesidad de conocer su dirección IP (_Internet Protocol_). Los fundamentos
+del direccionamiento IP, las subredes y el sistema de nombres de dominio (_Domain Name
+System_, DNS) se recogen en el capítulo de
 [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip.md). La red a la que
 se conecta un contenedor se indica en el momento de su creación.
 
@@ -589,220 +615,22 @@ Docker ofrece varios modos de red que determinan el grado de aislamiento del con
 El modo `overlay` permite que un servicio distribuido en varios _hosts_ mantenga sus
 instancias comunicadas con independencia de dónde se ejecuten. Su coste es el _overhead_
 del encapsulado, que añade cabeceras a cada trama y reduce la unidad máxima de
-transferencia (MTU) efectiva respecto a la red física.
+transmisión (_Maximum Transmission Unit_, MTU) efectiva respecto a la red física.
 
 Además de los modos anteriores, es posible crear **redes personalizadas** que
 especifican el rango de direcciones IP y otros parámetros. Estas redes definidas por el
 usuario sustituyen a la opción `--link`, considerada _legacy_, y aportan **resolución de
 nombres interna**, de modo que los contenedores se referencian por nombre en lugar de
 por dirección IP, junto con la conectividad automática entre todos los miembros de la
-red.
+red. La declaración de redes con rangos de direcciones concretos en un archivo de
+Compose se describe en la sección de [Docker Compose](#redes-y-volumenes).
 
-La definición de redes con rangos de direcciones concretos resulta útil para separar
-entornos dentro de un mismo archivo de Docker Compose. El bloque `ipam` (_IP Address
-Manager_) permite fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6.
-
-???+ example "Definición de redes segmentadas"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    networks:
-        env_prod:
-            driver: bridge
-            driver_opts:
-                com.docker.network.enable_ipv6: "true"
-            ipam:
-                driver: default
-                config:
-                    - subnet: 172.16.232.0/24
-                      gateway: 172.16.232.1
-                    - subnet: "2001:3974:3979::/64"
-                      gateway: "2001:3974:3979::1"
-
-        env_prep:
-            driver: bridge
-            driver_opts:
-                com.docker.network.enable_ipv6: "true"
-            ipam:
-                driver: default
-                config:
-                    - subnet: 172.16.235.0/24
-                      gateway: 172.16.235.1
-                    - subnet: "2001:3984:3989::/64"
-                      gateway: "2001:3984:3989::1"
-    ```
-
-Un servicio se asocia a una de estas redes mediante la clave `networks`.
-
-???+ example "Asignar una red a un servicio"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    services:
-        data-pipeline:
-            build: .
-            networks:
-                - env_prod
-            ports:
-                - "8000:8000"
-    ```
-
-!!! warning
+!!! warning "Las redes no sustituyen a la autenticación"
 
     Las redes personalizadas no sustituyen a los controles de acceso. Un contenedor
     accesible desde el exterior mediante el mapeo de puertos queda expuesto con
     independencia de la subred en la que resida, de modo que la autenticación del
     servicio sigue siendo necesaria.
-
-## Docker Compose
-
-Docker Compose permite definir y gestionar varios contenedores como un conjunto de
-servicios interconectados. La configuración se declara en un archivo
-`docker-compose.yml` en formato YAML, que recoge los servicios, las redes, los volúmenes
-y el resto de aspectos relacionados con los contenedores. De este modo, una aplicación
-compuesta por varios servicios se levanta con una única orden.
-
-???+ example "Aplicación con dos servicios"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    services:
-        mi-app:
-            build: .
-            ports:
-                - "3000:3000"
-            depends_on:
-                - mongodb
-
-        mongodb:
-            image: mongo
-            ports:
-                - "27017:27017"
-            environment:
-                - MONGO_INITDB_ROOT_USERNAME=usuario
-                - MONGO_INITDB_ROOT_PASSWORD=contrasena
-    ```
-
-    El archivo define dos servicios. El primero, `mi-app`, se construye a partir del
-    contexto del directorio actual y publica el puerto 3000. El segundo, `mongodb`,
-    parte de una imagen existente, publica el puerto 27017 y recibe las credenciales de
-    acceso mediante variables de entorno. La clave `depends_on` establece el orden de
-    arranque, de forma que la base de datos se inicia antes que la aplicación.
-
-Para iniciar los servicios definidos en el archivo se ejecuta `docker compose up`, que
-descarga las imágenes necesarias, crea los contenedores y los pone en funcionamiento. La
-orden `docker compose down` detiene y elimina los contenedores y las redes creados por
-`up`, pero conserva los volúmenes, que solo se borran al añadir la opción `--volumes`.
-Otros comandos habituales son `docker compose up --scale servicio=numero_instancias`
-para escalar un servicio concreto y `docker compose logs servicio` para consultar sus
-registros.
-
-La sintaxis del archivo ha evolucionado a lo largo del tiempo, por lo que resulta útil
-consultar el
-[historial de versiones de Docker Compose](https://docs.docker.com/compose/intro/history/)
-antes de reutilizar configuraciones antiguas.
-
-!!! note "El campo `version` está en desuso"
-
-    El campo `version` que encabezaba los archivos de Compose antiguos está en desuso y
-    el motor lo ignora emitiendo una advertencia. El formato actual comienza
-    directamente por `services`, y el nombre de archivo preferente es `compose.yaml`.
-
-### Orden de arranque y comprobaciones de salud
-
-La clave `depends_on` solo ordena el arranque: Compose inicia la base de datos antes que
-la aplicación, pero no espera a que la base de datos esté en condiciones de atender
-conexiones, de modo que la aplicación puede fallar en los primeros segundos. Para
-esperar a que el servicio esté realmente disponible se combina `healthcheck`, que define
-una comprobación periódica de salud, con la condición `service_healthy`.
-
-???+ example "Esperar a que un servicio esté sano"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    services:
-        mi-app:
-            build: .
-            depends_on:
-                mongodb:
-                    condition: service_healthy
-
-        mongodb:
-            image: mongo
-            healthcheck:
-                test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-                interval: 5s
-                timeout: 3s
-                retries: 5
-    ```
-
-Con esta configuración, Compose no arranca `mi-app` hasta que la comprobación de
-`mongodb` tiene éxito.
-
-### Política de reinicio
-
-La política `restart: always` indica que el contenedor debe reiniciarse de forma
-automática siempre que se detenga, ya sea por un error de la aplicación o porque el
-propio servicio de Docker se reinicie.
-
-### Límites de recursos de Compose
-
-Los límites descritos en la sección sobre la ejecución de contenedores se declaran en
-Compose con `deploy.resources`, que establece tanto los límites máximos como los
-recursos reservados, que han de ser inferiores a los límites.
-
-???+ example "Límites de recursos de un servicio"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    services:
-        data-pipeline:
-            build: .
-            deploy:
-                resources:
-                    limits:
-                        # 15 % de un núcleo de CPU
-                        cpus: "0.15"
-                        # Memoria RAM máxima
-                        memory: 250M
-                    reservations:
-                        cpus: "0.1"
-                        memory: 128M
-    ```
-
-### Entornos de desarrollo y recarga automática
-
-Separar el entorno de desarrollo del de producción permite trabajar con recarga
-automática del código sin alterar la configuración destinada a producción. El patrón
-habitual consiste en mantener un archivo `Dockerfile.dev` y un `docker-compose-dev.yml`
-junto a sus equivalentes de producción. Las diferencias respecto al archivo de
-producción son el `Dockerfile` empleado y el montaje del directorio de trabajo como
-volumen.
-
-???+ example "Configuración de desarrollo con Compose"
-
-    ```yaml title="docker-compose-dev.yml" linenums="1"
-    services:
-        mi-app:
-            build:
-                # Contexto de trabajo
-                context: .
-                # Archivo de construcción específico de desarrollo
-                dockerfile: Dockerfile.dev
-            ports:
-                - "3000:3000"
-            volumes:
-                # El código del host se monta en el contenedor
-                - .:/home/app
-    ```
-
-El montaje del directorio actual sobre la ruta de trabajo del contenedor hace que los
-cambios en el código fuente se reflejen de inmediato, sin necesidad de reconstruir la
-imagen. Para levantar esta configuración se indica el archivo de forma explícita.
-
-???+ example "Levantar la configuración de desarrollo"
-
-    ```bash title="Terminal" linenums="1"
-    docker compose -f docker-compose-dev.yml up
-    ```
-
-Docker Compose crea de forma automática una red entre los servicios definidos, por lo
-que no es necesario declararla cuando basta con la comunicación entre ellos.
 
 ## Persistencia de datos con volúmenes
 
@@ -823,51 +651,21 @@ el origen en el _host_ y el punto de montaje en el contenedor.
 ???+ example "Montaje de un directorio del _host_"
 
     ```bash title="Terminal" linenums="1"
-    docker run -v ./disco:/home/disco -it ghcr.io/astral-sh/uv:debian bash
+    docker run -v ./disco:/home/disco -it astral/uv:debian bash
     ```
 
     El directorio `./disco` del _host_ queda disponible en `/home/disco` dentro del
     contenedor, de modo que los cambios realizados desde cualquiera de los dos lados se
     reflejan de forma inmediata en el otro.
 
+Los volúmenes nombrados también se declaran en un archivo de Compose, como se muestra en
+la sección de [Docker Compose](#redes-y-volumenes).
+
 !!! warning "Volúmenes en contenedores existentes"
 
     Un contenedor en marcha no admite la incorporación de nuevos volúmenes. Para añadir
     uno es necesario **recrear el contenedor** incluyendo la definición del volumen en
     la orden de creación.
-
-Los volúmenes también pueden declararse en un archivo `docker-compose.yml`, lo que evita
-depender de rutas concretas de la máquina anfitriona.
-
-???+ example "Volumen nombrado en Docker Compose"
-
-    ```yaml title="docker-compose.yml" linenums="1"
-    services:
-        mi-app:
-            build: .
-            ports:
-                - "3000:3000"
-            depends_on:
-                - mongodb
-
-        mongodb:
-            image: mongo
-            ports:
-                - "27017:27017"
-            environment:
-                - MONGO_INITDB_ROOT_USERNAME=usuario
-                - MONGO_INITDB_ROOT_PASSWORD=contrasena
-            volumes:
-                - mongo-data:/data/db
-
-    volumes:
-        mongo-data:
-    ```
-
-    El servicio `mongodb` emplea un volumen nombrado, `mongo-data`, montado en el
-    directorio `/data/db` del contenedor. Los datos de la base de datos se conservan
-    aunque el contenedor se detenga o se elimine, y Docker gestiona de forma automática
-    la creación y la ubicación del volumen.
 
 !!! warning "Volúmenes compartidos entre contenedores"
 
@@ -887,21 +685,241 @@ es la que conviene montar como volumen para garantizar la persistencia. MongoDB 
 `/data/db`, MySQL utiliza `/var/lib/mysql` y PostgreSQL almacena su información en
 `/var/lib/postgresql/data`.
 
-## Registros de imágenes
+## Docker Compose
 
-Un _registry_ es el servicio donde se almacenan y distribuyen las imágenes. Existen
-opciones públicas y privadas, así como servicios gestionados por los principales
-proveedores de nube:
+Docker Compose permite definir y gestionar varios contenedores como un conjunto de
+servicios interconectados. La configuración se declara en un archivo YAML, cuyo nombre
+preferente es `compose.yaml`, y que sigue la
+[_Compose Specification_](https://docs.docker.com/reference/compose-file/). De este
+modo, una aplicación compuesta por varios servicios se levanta con una única orden.
 
-| _Registry_                | Tipo               | Características clave                                                               |
-| ------------------------- | ------------------ | ----------------------------------------------------------------------------------- |
-| Docker Hub                | Público o privado  | El _registry_ más extendido, con imágenes oficiales y construcciones automatizadas. |
-| Amazon ECR                | Gestionado (AWS)   | Integración con ECS, EKS y Fargate, con pago por uso.                               |
-| Azure Container Registry  | Gestionado (Azure) | Georreplicación y soporte de _Helm charts_.                                         |
-| Google Artifact Registry  | Gestionado (GCP)   | Sucesor de GCR, con escaneo de vulnerabilidades y gestión mediante IAM.             |
-| GitHub Container Registry | Gestionado         | Integrado con GitHub Actions para los flujos de CI/CD.                              |
-| Harbor                    | _Open source_      | Control de acceso basado en roles y firmado de imágenes.                            |
-| JFrog Artifactory         | Universal          | Soporta Docker, Helm y otros formatos de artefactos.                                |
+El modelo de aplicación de Compose se articula en torno a cinco conceptos. Un
+**servicio** es un componente de la aplicación que se ejecuta una o más veces a partir
+de la misma imagen y la misma configuración. Las **redes** establecen la comunicación
+entre los servicios y los **volúmenes** conservan sus datos. Las **configs** y los
+**secrets** aportan datos de configuración que dependen de la plataforma, y los segundos
+se reservan para información sensible. Ambos se montan como archivos dentro de los
+contenedores. Cada despliegue de la aplicación es un **proyecto**, cuyo nombre prefija
+los recursos que crea y permite desplegar dos veces el mismo archivo sin que choquen
+entre sí.
+
+???+ example "Aplicación con dos servicios"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      mi-app:
+        build: .
+        ports:
+          - "3000:3000"
+        depends_on:
+          - mongodb
+
+      mongodb:
+        image: mongo
+        ports:
+          - "27017:27017"
+        environment:
+          - MONGO_INITDB_ROOT_USERNAME=usuario
+          - MONGO_INITDB_ROOT_PASSWORD=contrasena
+    ```
+
+    El archivo define dos servicios. El primero, `mi-app`, se construye a partir del
+    contexto del directorio actual y publica el puerto 3000. El segundo, `mongodb`,
+    parte de una imagen existente, publica el puerto 27017 y recibe las credenciales de
+    acceso mediante variables de entorno. La clave `depends_on` establece el orden de
+    arranque, de forma que la base de datos se inicia antes que la aplicación.
+
+Para iniciar los servicios definidos en el archivo se ejecuta `docker compose up`, que
+descarga las imágenes necesarias, crea los contenedores y los pone en funcionamiento. La
+orden `docker compose down` detiene y elimina los contenedores y las redes creados por
+`up`, pero conserva los volúmenes, que solo se borran al añadir la opción `--volumes`.
+Otros comandos habituales son `docker compose ps`, que lista los servicios y su estado,
+`docker compose up --scale servicio=numero_instancias` para escalar un servicio concreto
+y `docker compose logs servicio` para consultar sus registros.
+
+### Orden de arranque y comprobaciones de salud
+
+La clave `depends_on` solo ordena el arranque. Compose inicia la base de datos antes que
+la aplicación, pero no espera a que la base de datos esté en condiciones de atender
+conexiones, de modo que la aplicación puede fallar en los primeros segundos. Para
+esperar a que el servicio esté realmente disponible se combina `healthcheck`, que define
+una comprobación periódica de salud, con la condición `service_healthy`.
+
+???+ example "Esperar a que un servicio esté sano"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      mi-app:
+        build: .
+        depends_on:
+          mongodb:
+            condition: service_healthy
+
+      mongodb:
+        image: mongo
+        healthcheck:
+          test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+          interval: 5s
+          timeout: 3s
+          retries: 5
+    ```
+
+Con esta configuración, Compose no arranca `mi-app` hasta que la comprobación de
+`mongodb` tiene éxito. La condición `service_completed_successfully` espera, en cambio,
+a que el servicio del que se depende termine con éxito, y `service_started`, que es el
+comportamiento por defecto, solo a que el contenedor esté en marcha.
+
+### Redes y volúmenes
+
+Compose crea de forma automática una red entre los servicios definidos, de modo que no
+es necesario declararla cuando basta con la comunicación entre ellos y cada servicio se
+localiza por su nombre. Las redes y los volúmenes se declaran de forma explícita cuando
+hace falta controlar su configuración.
+
+La definición de redes con rangos de direcciones concretos resulta útil para separar
+entornos dentro de un mismo archivo. El bloque `ipam` (_IP Address Management_) permite
+fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6.
+
+???+ example "Definición de redes segmentadas"
+
+    ```yaml title="compose.yaml" linenums="1"
+    networks:
+      env_prod:
+        driver: bridge
+        enable_ipv6: true
+        ipam:
+          config:
+            - subnet: 172.16.232.0/24
+              gateway: 172.16.232.1
+            - subnet: 2001:3974:3979::/64
+              gateway: 2001:3974:3979::1
+
+      env_prep:
+        driver: bridge
+        enable_ipv6: true
+        ipam:
+          config:
+            - subnet: 172.16.235.0/24
+              gateway: 172.16.235.1
+            - subnet: 2001:3984:3989::/64
+              gateway: 2001:3984:3989::1
+    ```
+
+Un servicio se asocia a una de estas redes mediante la clave `networks`.
+
+???+ example "Asignar una red a un servicio"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      data-pipeline:
+        build: .
+        networks:
+          - env_prod
+        ports:
+          - "8000:8000"
+    ```
+
+Los volúmenes también se declaran en el archivo de Compose, lo que evita depender de
+rutas concretas de la máquina anfitriona.
+
+???+ example "Volumen nombrado en Docker Compose"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      mi-app:
+        build: .
+        ports:
+          - "3000:3000"
+        depends_on:
+          - mongodb
+
+      mongodb:
+        image: mongo
+        ports:
+          - "27017:27017"
+        environment:
+          - MONGO_INITDB_ROOT_USERNAME=usuario
+          - MONGO_INITDB_ROOT_PASSWORD=contrasena
+        volumes:
+          - mongo-data:/data/db
+
+    volumes:
+      mongo-data:
+    ```
+
+    El servicio `mongodb` emplea un volumen nombrado, `mongo-data`, montado en el
+    directorio `/data/db` del contenedor. Los datos de la base de datos se conservan
+    aunque el contenedor se detenga o se elimine, y Docker gestiona de forma automática
+    la creación y la ubicación del volumen.
+
+### Recursos y reinicio de los servicios
+
+Los límites descritos en la sección sobre la ejecución de contenedores se declaran en
+Compose con `deploy.resources`, que establece tanto los límites máximos como los
+recursos reservados, que han de ser inferiores a los límites. La clave `restart` indica
+cuándo reinicia el motor un contenedor que se detiene. Con `always` lo hace siempre,
+incluso cuando el propio servicio de Docker se reinicia, con `unless-stopped` salvo que
+el contenedor se haya detenido de forma manual, con `on-failure` solo si termina con
+error y con `no`, el valor por defecto, nunca.
+
+???+ example "Límites de recursos y política de reinicio de un servicio"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      data-pipeline:
+        build: .
+        restart: always
+        deploy:
+          resources:
+            limits:
+              # 15 % de un núcleo de CPU
+              cpus: "0.15"
+              # Memoria RAM máxima
+              memory: 250M
+            reservations:
+              cpus: "0.1"
+              memory: 128M
+    ```
+
+### Desarrollo con recarga automática
+
+Durante el desarrollo interesa que los cambios en el código se reflejen en el contenedor
+sin reconstruir la imagen a mano. Compose lo resuelve con el atributo `develop.watch`,
+que define reglas formadas por una ruta y una acción. La acción `sync` copia al
+contenedor los archivos modificados, algo adecuado para las aplicaciones que recargan su
+código en caliente (_hot reload_), y `rebuild` reconstruye la imagen y recrea el
+contenedor, que es lo necesario cuando cambian las dependencias. Las rutas son relativas
+al directorio del proyecto, no admiten patrones _glob_ y la opción `ignore` excluye las
+que no deben sincronizarse, como `node_modules/`.
+
+???+ example "Recarga automática con `develop.watch`"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      mi-app:
+        build: .
+        ports:
+          - "3000:3000"
+        develop:
+          watch:
+            - action: sync
+              path: .
+              target: /home/app
+              ignore:
+                - node_modules/
+            - action: rebuild
+              path: package.json
+    ```
+
+    Los cambios en cualquier archivo del proyecto se copian a `/home/app` dentro del
+    contenedor, salvo los de `node_modules/`, y un cambio en `package.json` reconstruye
+    la imagen para instalar las dependencias nuevas.
+
+El modo de vigilancia se activa con `docker compose up --watch`, o con
+`docker compose watch`, y solo se aplica a los servicios que se construyen con `build`.
+Como alternativa, el montaje del directorio de trabajo como volumen (`.:/home/app`)
+refleja los cambios de inmediato, pero sin la granularidad por ruta ni la reconstrucción
+que ofrece `watch`.
 
 ## Optimización del tamaño de las imágenes
 
@@ -940,7 +958,7 @@ resultante. La instalación y la limpieza deben encadenarse en una única instru
 ???+ example "Instalación de dependencias con limpieza de caché"
 
     ```dockerfile title="Dockerfile" linenums="1"
-    FROM python:3.13-slim-bookworm
+    FROM astral/uv:python3.13-bookworm-slim
 
     RUN apt-get update && apt-get install --no-install-recommends -y \
             build-essential \
@@ -965,23 +983,14 @@ del resultado final.
 ???+ example "_Multi-stage build_ con uv"
 
     ```dockerfile title="Dockerfile" linenums="1"
-    ## Builder Stage
-    FROM python:3.13-bookworm AS builder
-
-    RUN apt-get update && apt-get install --no-install-recommends -y \
-            build-essential && \
-        apt-get clean && rm -rf /var/lib/apt/lists/*
-
-    ADD https://astral.sh/uv/install.sh /install.sh
-    RUN chmod 755 /install.sh && /install.sh && rm /install.sh
-
-    ENV PATH="/root/.local/bin:$PATH"
+    # Etapa de construcción
+    FROM astral/uv:python3.13-bookworm-slim AS builder
 
     WORKDIR /app
     COPY ./pyproject.toml .
-    RUN uv sync
+    RUN uv sync --no-dev
 
-    ## Production Stage
+    # Etapa de producción
     FROM python:3.13-slim-bookworm AS production
 
     WORKDIR /app
@@ -996,10 +1005,13 @@ del resultado final.
          "--host", "0.0.0.0", "--port", "8080"]
     ```
 
-    La etapa `builder` parte de una imagen completa de Python para instalar las
-    dependencias del proyecto con uv. La etapa `production` parte de una imagen Slim y
-    copia el código fuente y el entorno virtual generado en la etapa anterior, con lo
-    que la imagen final resulta considerablemente más ligera.
+    La etapa `builder` parte de la imagen oficial de uv, que ya incluye Python y uv,
+    para instalar las dependencias de producción del proyecto. La etapa `production`
+    parte de la imagen `slim` de Python, sin uv, y copia el código fuente y el entorno
+    virtual generado en la etapa anterior, con lo que la imagen final resulta
+    considerablemente más ligera. Ambas imágenes se basan en la misma versión de Python
+    y en la misma distribución, de modo que el intérprete del entorno virtual existe en
+    las dos.
 
 ## Seguridad en contenedores
 
@@ -1014,8 +1026,40 @@ La instrucción `RUN useradd` crea un usuario dentro de la imagen y la directiva
 establece que las instrucciones posteriores, así como el proceso principal del
 contenedor, se ejecuten con ese usuario en lugar de `root`. Esta configuración se aplica
 habitualmente en la etapa de producción de un _multi-stage build_, una vez instaladas
-las dependencias que sí requieren privilegios. El ejemplo que sigue a la gestión de
-secretos muestra esta configuración en una imagen completa.
+las dependencias que sí requieren privilegios. La opción `--chown` de `COPY` asigna los
+archivos copiados al nuevo usuario.
+
+???+ example "Imagen con usuario sin privilegios"
+
+    ```dockerfile title="Dockerfile" linenums="1"
+    # Etapa de construcción
+    FROM astral/uv:python3.13-bookworm-slim AS builder
+
+    WORKDIR /app
+    COPY ./pyproject.toml .
+    RUN uv sync --no-dev
+
+    # Etapa de producción
+    FROM python:3.13-slim-bookworm AS production
+
+    # Crear el usuario y utilizarlo a partir de aquí
+    RUN useradd --create-home appuser
+    USER appuser
+
+    WORKDIR /app
+    COPY --chown=appuser:appuser ./src src
+    COPY --from=builder --chown=appuser:appuser /app/.venv .venv
+
+    ENV PATH="/app/.venv/bin:$PATH"
+
+    EXPOSE 8080
+
+    CMD ["uvicorn", "src.main:app", "--log-level", "info", \
+         "--host", "0.0.0.0", "--port", "8080"]
+    ```
+
+    El proceso `uvicorn` se ejecuta como `appuser`, de modo que una vulnerabilidad en la
+    aplicación no concede privilegios de superusuario dentro del contenedor.
 
 ### Gestión de secretos en tiempo de construcción
 
@@ -1028,52 +1072,19 @@ credenciales en una capa posterior no lo elimina del historial de la imagen, por
 capa anterior que lo contiene sigue existiendo y cualquiera que disponga de la imagen
 puede recuperarlo inspeccionando las capas.
 
-???+ example "Imagen con usuario sin privilegios y _build secrets_"
+???+ example "Uso de un _build secret_"
 
     ```dockerfile title="Dockerfile" linenums="1"
-    ## Builder Stage
-    FROM python:3.13-bookworm AS builder
-
-    RUN apt-get update && apt-get install --no-install-recommends -y \
-            build-essential && \
-        apt-get clean && rm -rf /var/lib/apt/lists/*
-
-    ADD https://astral.sh/uv/install.sh /install.sh
-    RUN chmod 755 /install.sh && /install.sh && rm /install.sh
-
-    ENV PATH="/root/.local/bin:$PATH"
-
-    WORKDIR /app
-    COPY ./pyproject.toml .
-    RUN uv sync
-
-    ## Production Stage
-    FROM python:3.13-slim-bookworm AS production
+    FROM astral/uv:python3.13-bookworm-slim
 
     # El secreto se monta en /run/secrets solo durante esta instrucción
     RUN --mount=type=secret,id=token_privado \
-        test -s /run/secrets/token_privado && echo "Secret available during build"
-
-    RUN useradd --create-home appuser
-    USER appuser
-
-    WORKDIR /app
-    COPY ./src src
-    COPY --from=builder /app/.venv .venv
-
-    ENV PATH="/app/.venv/bin:$PATH"
-
-    EXPOSE 8080
-
-    CMD ["uvicorn", "src.main:app", "--log-level", "info", \
-         "--host", "0.0.0.0", "--port", "8080"]
+        test -s /run/secrets/token_privado && echo "Secreto disponible durante la construcción"
     ```
 
-    La etapa de producción monta el secreto `token_privado` de forma temporal durante la
-    construcción, crea el usuario `appuser` sin privilegios y copia solo el código
-    fuente y el entorno virtual necesarios para ejecutar el servicio. El valor del
-    secreto se proporciona al construir la imagen con la opción `--secret`, que lee un
-    archivo del _host_:
+    La instrucción `RUN` monta el secreto `token_privado` de forma temporal y comprueba
+    que no esté vacío. El valor se proporciona al construir la imagen con la opción
+    `--secret`, que lee un archivo del _host_:
 
     ```bash title="Terminal" linenums="1"
     docker build --secret id=token_privado,src=token.txt -t nombre_imagen:etiqueta .

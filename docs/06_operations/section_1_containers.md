@@ -35,13 +35,13 @@ estandarizada con la aplicación, sus dependencias y su configuración. Este for
 simplifica el desarrollo y favorece la consistencia entre entornos.
 
 Docker no es la única implementación disponible. Alternativas de código abierto como
-Podman han ganado relevancia a raíz de los cambios de licencia y de las condiciones de
-uso de Docker en entornos empresariales. Ambas herramientas ofrecen prestaciones
+Podman han ganado relevancia a raíz de los cambios en las condiciones de licencia de
+Docker Desktop en entornos empresariales. Ambas herramientas ofrecen prestaciones
 equivalentes y comparten en gran medida la misma interfaz de línea de comandos, por lo
 que los conceptos descritos en este capítulo resultan aplicables a las dos.
 
 Entre las características principales de los contenedores destaca la **portabilidad**,
-puesto que se ejecutan en cualquier sistema que soporte Docker con independencia del
+puesto que se ejecutan en cualquier sistema que admita Docker con independencia del
 sistema operativo del _host_, es decir, de la máquina donde se instala el sistema de
 contenedores. La **ligereza** proviene de que comparten el _kernel_ del sistema
 operativo del _host_, lo que los hace más rápidos de iniciar que las máquinas virtuales.
@@ -91,7 +91,7 @@ bibliotecas, archivos de configuración y variables de entorno. Esta reducción 
 contenido lo hace portátil y sencillo de desplegar en entornos muy distintos, desde la
 máquina local de una persona que desarrolla hasta un clúster en la nube.
 
-El aislamiento se consigue combinando tres mecanismos del _kernel_ de Linux. Los
+El aislamiento se consigue combinando dos mecanismos del _kernel_ de Linux. Los
 _namespaces_, o espacios de nombres, aíslan recursos del sistema operativo. Así, `pid`
 aísla los identificadores de procesos, `net` proporciona pilas de red separadas, `mnt`
 aísla los puntos de montaje del sistema de archivos, `ipc` aísla los recursos de
@@ -99,15 +99,14 @@ comunicación entre procesos, `uts` aísla los nombres de _host_ y de dominio, y
 aísla los identificadores de usuarios y grupos.
 
 Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU, memoria y
-disco, y limitan lo que cada contenedor puede consumir. Por su parte, el _Union
-Filesystem_ (UFS) permite construir las imágenes en capas, como se detalla más adelante
-en la sección sobre imágenes.
+disco, y limitan lo que cada contenedor puede consumir.
 
-Los dos primeros mecanismos son complementarios y ninguno basta por sí solo. Los
-_namespaces_ determinan **qué ve** el proceso y los _cgroups_ **cuánto consume**. Un
-contenedor con su propia pila de red pero sin límite de memoria puede agotar la del
-_host_, y uno con la memoria limitada pero sin aislamiento del sistema de archivos puede
-leer los datos de sus vecinos.
+Ambos mecanismos son complementarios y ninguno basta por sí solo. Los _namespaces_
+determinan qué ve el proceso y los _cgroups_ cuánto consume. Un contenedor con su propia
+pila de red pero sin límite de memoria puede agotar la del _host_, y uno con la memoria
+limitada pero sin aislamiento del sistema de archivos puede leer los datos de sus
+vecinos. El _Union Filesystem_ no aísla, sino que permite construir las imágenes en
+capas, como se detalla más adelante en la sección sobre imágenes.
 
 ### Máquinas virtuales e hipervisores
 
@@ -137,13 +136,13 @@ no emplean hipervisor ni sistema operativo invitado.
 
 La virtualización completa moderna se apoya en extensiones del procesador como Intel
 VT-x y AMD-V, que hacen que las instrucciones privilegiadas del invitado provoquen una
-transición controlada por _hardware_ hacia el hipervisor, en lugar de interceptarlas y
-traducirlas por _software_.
+transición controlada por hardware hacia el hipervisor, en lugar de interceptarlas y
+traducirlas por software.
 
 Una unidad de gestión de memoria de entrada y salida (_Input-Output Memory Management
 Unit_, IOMMU) permite además la **asignación directa** (_passthrough_) de un dispositivo
 físico a una máquina virtual. Es el mecanismo con el que una máquina virtual accede a
-una GPU con un rendimiento próximo al del _hardware_ dedicado, a costa de que el
+una GPU con un rendimiento próximo al del hardware dedicado, a costa de que el
 dispositivo deje de estar disponible para otras máquinas virtuales.
 
 ### Criterios de elección
@@ -178,14 +177,8 @@ y volúmenes. Dado que la comunicación se realiza a través de la REST API, el 
 dirigirse a un _daemon_ remoto y gestionar contenedores alojados en otros servidores de
 forma transparente.
 
-!!! note "_Daemons_ en Linux"
-
-    Un _daemon_ es un programa que se ejecuta en segundo plano, en lugar de hacerlo bajo
-    el control directo de un usuario. Se trata de procesos autónomos que se inician
-    durante el arranque del sistema y atienden tareas recurrentes como los servicios de
-    red, la impresión o la sincronización. Su gestión mediante `systemctl` se describe
-    en el capítulo de [fundamentos de
-    Linux](../01_operative_systems/01_linux/section_1_fundamentals.md).
+Qué es un _daemon_ y cómo se gestiona con `systemctl` se describe en el capítulo de
+[fundamentos de Linux](../01_operative_systems/01_linux/section_1_fundamentals.md#daemons).
 
 Como los contenedores comparten el _kernel_ del _host_, un _host_ con _kernel_ Linux no
 puede ejecutar contenedores Windows de forma nativa, y a la inversa. Al instalar Docker
@@ -211,7 +204,7 @@ criterios propios de cada proyecto. Los _tags_ disponibles se consultan en la
 documentación de cada imagen en el _registry_.
 
 Cuando no se especifica un _tag_, Docker recurre a `latest` por defecto. Esta práctica
-**no se considera recomendable**, ya que no ofrece control sobre la versión utilizada y
+no se considera recomendable, ya que no ofrece control sobre la versión utilizada y
 puede introducir cambios inesperados entre construcciones. La alternativa consiste en
 fijar siempre la versión y actualizarla de forma controlada, por ejemplo ante la
 aparición de un problema de seguridad.
@@ -243,9 +236,12 @@ oculta sin eliminarlo de la capa donde reside.
 Al crear un contenedor, Docker añade sobre la pila una **capa de escritura** propia de
 esa instancia. Toda modificación se aplica en ella mediante copia en escritura (_copy on
 write_), de modo que el archivo original se copia desde la capa de solo lectura y solo
-entonces se modifica. Las capas de la imagen permanecen intactas, de modo que varios
+entonces se modifica. Las capas de la imagen permanecen intactas, por lo que varios
 contenedores creados desde la misma imagen comparten físicamente su contenido y cada uno
 acumula únicamente sus propios cambios.
+
+El siguiente diagrama muestra cómo dos contenedores comparten las capas de la misma
+imagen y añaden cada uno su propia capa de escritura.
 
 ```mermaid
 flowchart TB
@@ -260,25 +256,28 @@ Este modelo tiene dos consecuencias prácticas. La primera es que la capa de esc
 desaparece con el contenedor, por lo que cualquier dato que deba sobrevivir necesita un
 volumen, como se describe más adelante. La segunda es que la **caché de construcción**
 reutiliza una capa que no ha cambiado, pero una capa modificada invalida todas las que
-se apoyan sobre ella. De ahí que convenga ordenar las instrucciones del `Dockerfile` de
-menos a más volátiles. Copiar primero el archivo de dependencias, instalarlas y copiar
-el código después permite reutilizar la capa de dependencias en la mayoría de las
-reconstrucciones.
+se apoyan sobre ella. De ahí que convenga ordenar las instrucciones del `Dockerfile`,
+descrito en la sección sobre
+[construcción de imágenes](#construccion-de-imagenes-con-dockerfile), de menos a más
+volátiles.
+
+Copiar primero el archivo de dependencias, instalarlas y copiar el código después
+permite reutilizar la capa de dependencias en la mayoría de las reconstrucciones.
 
 ### Registros de imágenes
 
 Además de Docker Hub existen otros _registries_, públicos y privados, así como servicios
 gestionados por los principales proveedores de nube:
 
-| _Registry_                | Tipo               | Características clave                                                               |
+| _Registry_                | Tipo               | Descripción                                                                         |
 | ------------------------- | ------------------ | ----------------------------------------------------------------------------------- |
 | Docker Hub                | Público o privado  | El _registry_ más extendido, con imágenes oficiales y construcciones automatizadas. |
 | Amazon ECR                | Gestionado (AWS)   | Integración con ECS, EKS y Fargate, con pago por uso.                               |
-| Azure Container Registry  | Gestionado (Azure) | Georreplicación y soporte de _Helm charts_.                                         |
+| Azure Container Registry  | Gestionado (Azure) | Georreplicación y compatibilidad con los _charts_ de Helm.                          |
 | Google Artifact Registry  | Gestionado (GCP)   | Sucesor de GCR, con escaneo de vulnerabilidades y gestión mediante IAM.             |
 | GitHub Container Registry | Gestionado         | Integrado con GitHub Actions para los flujos de CI/CD.                              |
-| Harbor                    | _Open source_      | Control de acceso basado en roles y firmado de imágenes.                            |
-| JFrog Artifactory         | Universal          | Soporta Docker, Helm y otros formatos de artefactos.                                |
+| Harbor                    | Código abierto     | Control de acceso basado en roles y firmado de imágenes.                            |
+| JFrog Artifactory         | Universal          | Admite Docker, Helm y otros formatos de artefactos.                                 |
 
 ## Comandos principales
 
@@ -300,7 +299,7 @@ contenedor como su identificador:
 
 | Comando         | Descripción                                                                    | Ejemplo de uso                                                                                                          |
 | --------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `docker create` | Crea un contenedor a partir de una imagen y devuelve su identificador.         | `docker create --name mongodb mongo` crea el contenedor con un nombre concreto.                                         |
+| `docker create` | Crea un contenedor a partir de una imagen y devuelve su identificador.         | `docker create --name mongodb mongo:8.0` crea el contenedor con un nombre concreto.                                     |
 | `docker start`  | Inicia un contenedor ya creado.                                                | `docker start mongodb` inicia el contenedor.<br />`docker start $(docker ps -a -q)` inicia todos los contenedores.      |
 | `docker run`    | Combina la creación y el inicio de un contenedor en una sola orden.            | `docker run -d -p 8080:80 --name web debian:12` crea y ejecuta el contenedor en segundo plano.                          |
 | `docker ps`     | Lista los contenedores activos con su identificador, imagen, estado y nombre.  | `docker ps` muestra los contenedores en ejecución.<br />`docker ps -a` incluye también los detenidos.                   |
@@ -337,17 +336,17 @@ utilizan completan el catálogo de comandos habituales:
 | `docker login`              | Inicia sesión en un _registry_.                                                      | `docker login` autentica la sesión contra Docker Hub.                         |
 | `docker push`               | Publica una imagen en un _registry_.                                                 | `docker push usuario/nombre_imagen:1.0` sube la imagen etiquetada.            |
 | `docker system prune --all` | Elimina los contenedores detenidos, las redes sin uso y las imágenes sin contenedor. | `docker system prune --all` libera el espacio ocupado por recursos inactivos. |
-| `docker volume prune`       | Elimina los volúmenes que no están en uso.                                           | `docker volume prune` libera el espacio de los volúmenes huérfanos.           |
+| `docker volume prune`       | Elimina los volúmenes anónimos que no están en uso, o todos con `--all`.             | `docker volume prune` libera el espacio de los volúmenes anónimos huérfanos.  |
 | `docker network prune`      | Elimina las redes sin uso, salvo `bridge`, `none` y `host`.                          | `docker network prune` elimina las redes personalizadas sin contenedores.     |
 
 !!! danger "Las operaciones `prune` no son reversibles"
 
     Los comandos `prune` eliminan recursos de forma inmediata y definitiva. En el caso
-    de `docker volume prune`, la eliminación afecta a los datos persistentes de los
-    volúmenes que ningún contenedor tiene montados, lo que puede suponer la pérdida de
-    bases de datos completas. Conviene revisar antes qué recursos se verán afectados con
-    `docker volume ls` o `docker system df` y evitar la opción `--all` en máquinas
-    compartidas.
+    de `docker volume prune --all`, la eliminación afecta a los datos persistentes de
+    los volúmenes nombrados que ningún contenedor tiene montados, lo que puede suponer
+    la pérdida de bases de datos completas. Conviene revisar antes qué recursos se verán
+    afectados con `docker volume ls` o `docker system df` y evitar la opción `--all` en
+    máquinas compartidas.
 
 ## Ejecución de contenedores
 
@@ -364,7 +363,7 @@ correspondiente. A continuación crea el contenedor a partir de la imagen y lo i
 ???+ example "Contenedor en segundo plano"
 
     ```bash title="Terminal" linenums="1"
-    docker run -d -p 27017:27017 --name mongodb mongo
+    docker run -d -p 27017:27017 --name mongodb mongo:8.0
     ```
 
     La orden ejecuta un contenedor de MongoDB en segundo plano y publica el puerto
@@ -377,15 +376,15 @@ Un contenedor vive mientras lo hace su proceso principal. Si se ejecuta una imag
 Ubuntu sin ningún proceso activo, el contenedor se detiene de inmediato al no existir
 ninguna tarea que mantener en marcha. Además, los contenedores no leen la entrada
 estándar (_stdin_) de forma predeterminada. Para interactuar con ellos se emplean las
-opciones `-i`, que mapea _stdin_ y activa el modo interactivo, y `-t`, que crea un
-pseudoterminal.
+opciones `-i`, que mantiene abierta _stdin_ y activa el modo interactivo, y `-t`, que
+crea un pseudoterminal.
 
 ???+ example "Acceso interactivo a un contenedor"
 
     ```bash title="Terminal" linenums="1"
     docker run -it nombre_imagen bash
 
-    docker run -it astral/uv:debian bash
+    docker run -it astral/uv:python3.13-bookworm-slim bash
     ```
 
     La primera orden muestra la forma general del acceso interactivo y la segunda abre
@@ -427,11 +426,13 @@ capítulo de [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip
 ???+ example "Mapeo del puerto de una base de datos"
 
     ```bash title="Terminal" linenums="1"
-    docker container create -p 27017:27017 --name mongodb mongo
+    docker container create -p 27017:27017 --name mongodb mongo:8.0
     ```
 
-    La opción `-p` asocia el puerto 27017 del _host_ con el puerto 27017 del contenedor,
-    `mongodb` es el nombre asignado al contenedor y `mongo` es la imagen empleada.
+    La opción `-p`, con el formato `puerto_host:puerto_contenedor`, asocia el puerto
+    27017 del _host_ con el puerto 27017 del contenedor, `mongodb` es el nombre asignado
+    al contenedor y `mongo:8.0` es la imagen empleada, con la versión fijada mediante su
+    etiqueta.
 
 ### Variables de entorno
 
@@ -443,7 +444,7 @@ las credenciales que se crean durante la inicialización del contenedor.
 
     ```bash title="Terminal" linenums="1"
     docker create -e MONGO_INITDB_ROOT_USERNAME=usuario \
-        -e MONGO_INITDB_ROOT_PASSWORD=contrasena mongo
+        -e MONGO_INITDB_ROOT_PASSWORD=contrasena mongo:8.0
     ```
 
     Las variables `MONGO_INITDB_ROOT_USERNAME` y `MONGO_INITDB_ROOT_PASSWORD` establecen
@@ -465,13 +466,50 @@ intercambio a disco, de modo que un consumo excesivo termina el proceso en lugar
 degradar su latencia de forma silenciosa.
 
 Por ejemplo, `docker run -d --cpus 0.5 -m 256m --memory-swap 256m nombre_imagen` limita
-el contenedor a medio núcleo y a 256 MB de memoria, sin recurrir al intercambio a disco.
+el contenedor a medio núcleo y a 256 MiB de memoria, sin recurrir al intercambio a
+disco.
 
 Los límites de un contenedor ya creado se modifican con `docker update`, cuyos
 parámetros se detallan en la
-[documentación de `docker update`](https://docs.docker.com/engine/reference/commandline/update/).
+[documentación de `docker update`](https://docs.docker.com/reference/cli/docker/container/update/).
 En Docker Compose se declaran con la sección `deploy.resources`, como se muestra en
 [recursos y reinicio de los servicios](#recursos-y-reinicio-de-los-servicios).
+
+### Acceso a la GPU
+
+Un contenedor comparte el _kernel_ del _host_, pero por defecto no ve sus GPU. El
+**NVIDIA Container Toolkit** es el conjunto de herramientas que permite a Docker exponer
+las GPU de NVIDIA a un contenedor, algo imprescindible para entrenar o servir modelos
+con aceleración. El _host_ solo necesita el controlador (_driver_) de NVIDIA. Las
+bibliotecas de [CUDA](../03_programming/03_cuda/section_1_cuda_c.md) viajan dentro de la
+imagen, de modo que cada contenedor puede emplear una versión distinta.
+
+Tras instalar el kit de herramientas siguiendo la
+[guía de instalación de NVIDIA](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html),
+se registra su entorno de ejecución en Docker y se reinicia el _daemon_.
+
+???+ example "Configurar Docker para usar GPU de NVIDIA"
+
+    ```bash title="Terminal" linenums="1"
+    sudo nvidia-ctk runtime configure --runtime=docker
+    sudo systemctl restart docker
+    ```
+
+    La primera orden modifica el archivo `/etc/docker/daemon.json` del _host_ y la
+    segunda reinicia el servicio para que aplique el cambio.
+
+La opción `--gpus` de `docker run` concede el acceso. Con `all` se exponen todas las GPU
+del _host_ y con un número, como `2`, solo esa cantidad. La versión de CUDA de la imagen
+debe ser compatible con el controlador instalado en el _host_.
+
+???+ example "Comprobar el acceso a la GPU desde un contenedor"
+
+    ```bash title="Terminal" linenums="1"
+    docker run --rm --gpus all nvidia/cuda:13.5.0-base-ubuntu24.04 nvidia-smi
+    ```
+
+    La opción `--rm` elimina el contenedor al terminar, y `nvidia-smi` lista las GPU
+    visibles desde su interior.
 
 ### Rotación de registros
 
@@ -538,12 +576,13 @@ capa nueva dentro del sistema de archivos resultante.
     _host_ ni desde el exterior mientras no se publique con `-p` al crear el contenedor.
 
 La construcción de la imagen a partir del archivo anterior se realiza con
-`docker build`, indicando la etiqueta deseada y la ruta del contexto de construcción.
+`docker build`, indicando la etiqueta deseada y la ruta del contexto de construcción, el
+directorio cuyos archivos quedan disponibles para instrucciones como `COPY`.
 
 ???+ example "Construir una imagen"
 
     ```bash title="Terminal" linenums="1"
-    docker build -t nombre_imagen:etiqueta ruta_dockerfile
+    docker build -t nombre_imagen:etiqueta ruta_contexto
     ```
 
 ### `ENTRYPOINT` y `CMD`
@@ -556,7 +595,7 @@ ejecutable con parámetros configurables.
 ???+ example "Combinación de `ENTRYPOINT` y `CMD`"
 
     ```dockerfile title="Dockerfile" linenums="1"
-    FROM ubuntu
+    FROM ubuntu:24.04
     ENTRYPOINT ["sleep"]
     CMD ["5"]
     ```
@@ -583,10 +622,22 @@ construcción de una imagen. Su valor se indica al ejecutar `docker build` con l
 `--build-arg`, y un `ARG` situado antes de `FROM` puede emplearse en la propia
 instrucción `FROM`, por ejemplo para elegir la versión de la imagen base.
 
-Así, con `ARG VERSION_PYTHON=3.13` y
-`FROM astral/uv:python${VERSION_PYTHON}-bookworm-slim`, la orden
-`docker build --build-arg VERSION_PYTHON=3.12 -t nombre_imagen:etiqueta .` sustituye el
-valor por defecto. Sin `--build-arg`, se usa el declarado en `ARG`.
+???+ example "Elegir la versión de Python al construir"
+
+    ```dockerfile title="Dockerfile" linenums="1"
+    ARG VERSION_PYTHON=3.13
+    FROM astral/uv:python${VERSION_PYTHON}-bookworm-slim
+
+    RUN python --version
+    ```
+
+    Sin `--build-arg`, se usa el valor por defecto declarado en `ARG`. La siguiente
+    orden lo sustituye por `3.12` y la instrucción `RUN` muestra durante la construcción
+    `Python 3.12.12`, o la versión de parche vigente en ese momento.
+
+    ```bash title="Terminal" linenums="1"
+    docker build --build-arg VERSION_PYTHON=3.12 -t nombre_imagen:etiqueta .
+    ```
 
 ## Redes
 
@@ -601,7 +652,7 @@ se conecta un contenedor se indica en el momento de su creación.
 ???+ example "Conectar un contenedor a una red"
 
     ```bash title="Terminal" linenums="1"
-    docker create -p 27017:27017 --name mongodb --network nombre_red mongo
+    docker create -p 27017:27017 --name mongodb --network nombre_red mongo:8.0
     ```
 
 Docker ofrece varios modos de red que determinan el grado de aislamiento del contenedor:
@@ -614,17 +665,17 @@ Docker ofrece varios modos de red que determinan el grado de aislamiento del con
 | `overlay` | Extiende una misma red virtual sobre varios _hosts_, encapsulando el tráfico entre ellos. Es el modo que emplea Docker Swarm en clúster.                              |
 
 El modo `overlay` permite que un servicio distribuido en varios _hosts_ mantenga sus
-instancias comunicadas con independencia de dónde se ejecuten. Su coste es el _overhead_
+instancias comunicadas con independencia de dónde se ejecuten. Su coste es la sobrecarga
 del encapsulado, que añade cabeceras a cada trama y reduce la unidad máxima de
 transmisión (_Maximum Transmission Unit_, MTU) efectiva respecto a la red física.
 
 Además de los modos anteriores, es posible crear **redes personalizadas** que
 especifican el rango de direcciones IP y otros parámetros. Estas redes definidas por el
-usuario sustituyen a la opción `--link`, considerada _legacy_, y aportan **resolución de
-nombres interna**, de modo que los contenedores se referencian por nombre en lugar de
-por dirección IP, junto con la conectividad automática entre todos los miembros de la
-red. La declaración de redes con rangos de direcciones concretos en un archivo de
-Compose se describe en la sección de [Docker Compose](#redes-y-volumenes).
+usuario aportan **resolución de nombres interna**, de modo que los contenedores se
+referencian por nombre en lugar de por dirección IP, junto con la conectividad
+automática entre todos los miembros de la red. La declaración de redes con rangos de
+direcciones concretos en un archivo de Compose se describe en la sección de
+[Docker Compose](#redes-y-volumenes).
 
 !!! warning "Las redes no sustituyen a la autenticación"
 
@@ -652,7 +703,7 @@ el origen en el _host_ y el punto de montaje en el contenedor.
 ???+ example "Montaje de un directorio del _host_"
 
     ```bash title="Terminal" linenums="1"
-    docker run -v ./disco:/home/disco -it astral/uv:debian bash
+    docker run -v ./disco:/home/disco -it astral/uv:python3.13-bookworm-slim bash
     ```
 
     El directorio `./disco` del _host_ queda disponible en `/home/disco` dentro del
@@ -665,7 +716,7 @@ la sección de [Docker Compose](#redes-y-volumenes).
 !!! warning "Volúmenes en contenedores existentes"
 
     Un contenedor en marcha no admite la incorporación de nuevos volúmenes. Para añadir
-    uno es necesario **recrear el contenedor** incluyendo la definición del volumen en
+    uno es necesario recrear el contenedor incluyendo la definición del volumen en
     la orden de creación.
 
 !!! warning "Volúmenes compartidos entre contenedores"
@@ -677,14 +728,14 @@ la sección de [Docker Compose](#redes-y-volumenes).
     datos corrompe el almacén en esa situación.
 
 Los archivos que Docker administra se almacenan en `/var/lib/docker`, incluidos los
-volúmenes disponibles en la máquina. En ese mismo directorio se conserva la **caché de
-las capas intermedias** de las imágenes, que Docker reutiliza incluso entre archivos
+volúmenes disponibles en la máquina. En ese mismo directorio se conserva la caché de las
+capas intermedias de las imágenes, que Docker reutiliza incluso entre archivos
 `Dockerfile` distintos, lo que reduce el espacio ocupado y el tiempo de construcción.
 
 Cada imagen de base de datos define su propia ruta de datos dentro del contenedor, que
 es la que conviene montar como volumen para garantizar la persistencia. MongoDB emplea
-`/data/db`, MySQL utiliza `/var/lib/mysql` y PostgreSQL almacena su información en
-`/var/lib/postgresql/data`.
+`/data/db`, MySQL utiliza `/var/lib/mysql` y PostgreSQL almacena su información bajo
+`/var/lib/postgresql`.
 
 ## Docker Compose
 
@@ -694,12 +745,12 @@ preferente es `compose.yaml`, y que sigue la
 [_Compose Specification_](https://docs.docker.com/reference/compose-file/). De este
 modo, una aplicación compuesta por varios servicios se levanta con una única orden.
 
-El modelo de aplicación de Compose se articula en torno a cinco conceptos. Un
+El modelo de aplicación de Compose se articula en torno a seis conceptos. Un
 **servicio** es un componente de la aplicación que se ejecuta una o más veces a partir
 de la misma imagen y la misma configuración. Las **redes** establecen la comunicación
 entre los servicios y los **volúmenes** conservan sus datos.
 
-Las **configs** y los **secrets** aportan datos de configuración que dependen de la
+Las **_configs_** y los **_secrets_** aportan datos de configuración que dependen de la
 plataforma, y los segundos se reservan para información sensible. Ambos se montan como
 archivos dentro de los contenedores. Cada despliegue de la aplicación es un
 **proyecto**, cuyo nombre prefija los recursos que crea y permite desplegar dos veces el
@@ -717,7 +768,7 @@ mismo archivo sin que choquen entre sí.
           - mongodb
 
       mongodb:
-        image: mongo
+        image: mongo:8.0
         ports:
           - "27017:27017"
         environment:
@@ -758,7 +809,7 @@ una comprobación periódica de salud, con la condición `service_healthy`.
             condition: service_healthy
 
       mongodb:
-        image: mongo
+        image: mongo:8.0
         healthcheck:
           test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
           interval: 5s
@@ -780,36 +831,10 @@ hace falta controlar su configuración.
 
 La definición de redes con rangos de direcciones concretos resulta útil para separar
 entornos dentro de un mismo archivo. El bloque `ipam` (_IP Address Management_) permite
-fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6.
+fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6, y un servicio se
+asocia a una de estas redes mediante la clave `networks`.
 
-???+ example "Definición de redes segmentadas"
-
-    ```yaml title="compose.yaml" linenums="1"
-    networks:
-      env_prod:
-        driver: bridge
-        enable_ipv6: true
-        ipam:
-          config:
-            - subnet: 172.16.232.0/24
-              gateway: 172.16.232.1
-            - subnet: 2001:3974:3979::/64
-              gateway: 2001:3974:3979::1
-
-      env_prep:
-        driver: bridge
-        enable_ipv6: true
-        ipam:
-          config:
-            - subnet: 172.16.235.0/24
-              gateway: 172.16.235.1
-            - subnet: 2001:3984:3989::/64
-              gateway: 2001:3984:3989::1
-    ```
-
-Un servicio se asocia a una de estas redes mediante la clave `networks`.
-
-???+ example "Asignar una red a un servicio"
+???+ example "Redes segmentadas y asignación a un servicio"
 
     ```yaml title="compose.yaml" linenums="1"
     services:
@@ -819,7 +844,32 @@ Un servicio se asocia a una de estas redes mediante la clave `networks`.
           - env_prod
         ports:
           - "8000:8000"
+
+    networks:
+      env_prod:
+        driver: bridge
+        enable_ipv6: true
+        ipam:
+          config:
+            - subnet: 172.16.232.0/24
+              gateway: 172.16.232.1
+            - subnet: 2001:db8:1::/64
+              gateway: 2001:db8:1::1
+
+      env_prep:
+        driver: bridge
+        enable_ipv6: true
+        ipam:
+          config:
+            - subnet: 172.16.235.0/24
+              gateway: 172.16.235.1
+            - subnet: 2001:db8:2::/64
+              gateway: 2001:db8:2::1
     ```
+
+    El servicio `data-pipeline` se conecta a la red `env_prod`, mientras que `env_prep`
+    queda disponible para otro servicio del mismo archivo. Los prefijos IPv6 pertenecen
+    al rango reservado para documentación, `2001:db8::/32`.
 
 Los volúmenes también se declaran en el archivo de Compose, lo que evita depender de
 rutas concretas de la máquina anfitriona.
@@ -836,7 +886,7 @@ rutas concretas de la máquina anfitriona.
           - mongodb
 
       mongodb:
-        image: mongo
+        image: mongo:8.0
         ports:
           - "27017:27017"
         environment:
@@ -881,6 +931,28 @@ error y con `no`, el valor por defecto, nunca.
             reservations:
               cpus: "0.1"
               memory: 128M
+    ```
+
+Para dar acceso a la GPU a un servicio, Compose emplea
+`deploy.resources.reservations.devices`. El campo `capabilities` es obligatorio, `count`
+indica cuántas GPU se reservan (o `all` para todas) y `device_ids` permite elegir
+dispositivos concretos. Los dos últimos son excluyentes. Requiere el NVIDIA Container
+Toolkit, descrito en la sección sobre [acceso a la GPU](#acceso-a-la-gpu).
+
+???+ example "Reservar una GPU para un servicio"
+
+    ```yaml title="compose.yaml" linenums="1"
+    services:
+      entrenamiento:
+        image: nvidia/cuda:13.5.0-base-ubuntu24.04
+        command: nvidia-smi
+        deploy:
+          resources:
+            reservations:
+              devices:
+                - driver: nvidia
+                  count: 1
+                  capabilities: [gpu]
     ```
 
 ### Desarrollo con recarga automática
@@ -1024,7 +1096,7 @@ riesgo, especialmente si aparece una vulnerabilidad que permita escapar del cont
 
 ### Ejecución con un usuario sin privilegios
 
-La instrucción `RUN useradd` crea un usuario dentro de la imagen y la directiva `USER`
+La instrucción `RUN useradd` crea un usuario dentro de la imagen y la instrucción `USER`
 establece que las instrucciones posteriores, así como el proceso principal del
 contenedor, se ejecuten con ese usuario en lugar de `root`. Esta configuración se aplica
 habitualmente en la etapa de producción de un _multi-stage build_, una vez instaladas
@@ -1102,6 +1174,4 @@ de administrador sobre el _host_.
 Los mecanismos descritos cubren la construcción y la gestión de contenedores desde la
 línea de comandos. Las imágenes obtenidas de esta forma constituyen el artefacto que
 consumen los procesos automáticos de construcción, prueba y publicación, cuya definición
-se aborda en el capítulo de [CI/CD](section_2_ci_cd.md). La ejecución de estos
-contenedores a escala, repartidos entre varias máquinas, corresponde al capítulo de
-orquestación.
+se aborda en el capítulo de [CI/CD](section_2_ci_cd.md).

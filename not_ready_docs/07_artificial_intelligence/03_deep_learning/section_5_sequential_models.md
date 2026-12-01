@@ -153,14 +153,14 @@ El esquema general de estos modelos produce en cada instante $t$ una salida $\ha
 que depende tanto de la entrada actual como del estado acumulado:
 
 $$
-\hat{y}_t = f(\mathbf{x}_t, \mathbf{h}_{t-1})
+\hat{y}_t = f(\mathbf{x}_t, \mathbf{h}_{t-1}),
 $$
 
 donde $\mathbf{h}_{t-1}$ representa la memoria del instante anterior. El estado de la
 celda se actualiza mediante una función parametrizada por los pesos del modelo:
 
 $$
-\mathbf{h}_t = f_{\mathbf{W}}(\mathbf{x}_t, \mathbf{h}_{t-1})
+\mathbf{h}_t = f_{\mathbf{W}}(\mathbf{x}_t, \mathbf{h}_{t-1}),
 $$
 
 donde $f_{\mathbf{W}}$ es la función con pesos $\mathbf{W}$, $\mathbf{x}_t$ la entrada
@@ -360,7 +360,7 @@ La operación completa se expresa de forma compacta como:
 
 $$
 \mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) =
-\mathrm{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_K}}\right)\mathbf{V}
+\mathrm{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_K}}\right)\mathbf{V},
 $$
 
 donde $d_K$ es la dimensión de los vectores clave. La división por $\sqrt{d_K}$ escala

@@ -41,7 +41,7 @@ entre la variación de la función y la variación de la variable, la definició
 toma el límite cuando ese incremento tiende a cero:
 
 $$
-\frac{\partial y}{\partial x} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+\frac{\partial y}{\partial x} = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}.
 $$
 
 Geométricamente, la derivada representa la pendiente de la recta tangente a la gráfica
@@ -53,7 +53,7 @@ la función $v = 2z^{3} - 3x^{2}z - 3y^{2}z$ las tres derivadas parciales result
 
 $$
 \frac{\partial v}{\partial x} = -6xz \qquad \frac{\partial v}{\partial y} = -6yz
-\qquad \frac{\partial v}{\partial z} = 6z^{2} - 3x^{2} - 3y^{2}
+\qquad \frac{\partial v}{\partial z} = 6z^{2} - 3x^{2} - 3y^{2}.
 $$
 
 ### Aproximación local de una función
@@ -63,7 +63,7 @@ una función complicada puede aproximarse, en el entorno de un punto, por algo m
 simple. La aproximación de primer orden alrededor de $x_0$ es:
 
 $$
-f(x) \approx f(x_0) + f'(x_0)(x - x_0)
+f(x) \approx f(x_0) + f'(x_0)(x - x_0).
 $$
 
 Esto es exactamente lo que hace el descenso del gradiente en cada paso: sustituir la
@@ -79,7 +79,7 @@ de la cadena**, que permite derivar funciones compuestas y, por tanto, entrenar 
 varias capas. Derivando $h(x) = (2x+1)^{4}$ mediante esta regla:
 
 $$
-h'(x) = 4 (2x+1)^{3} \cdot 2 = 8(2x+1)^{3}
+h'(x) = 4 (2x+1)^{3} \cdot 2 = 8(2x+1)^{3}.
 $$
 
 ## Derivadas parciales y gradientes
@@ -92,7 +92,7 @@ $$
 \nabla_{\mathbf{x}} f = \mathrm{grad}\, f = \frac{\partial f}{\partial \mathbf{x}} =
 \left\lbrack \frac{\partial f}{\partial x_1} \quad \frac{\partial f}{\partial x_2}
 \quad \ldots \quad \frac{\partial f}{\partial x_n} \right\rbrack \in \mathbb{R}^{1
-\times n}
+\times n},
 $$
 
 donde $n$ es el número de variables y el 1 corresponde a la dimensión del codominio de
@@ -104,14 +104,14 @@ variable:
 
 $$
 \frac{\partial f}{\partial x} = 2(x + 2y^{3}) \qquad \frac{\partial f}{\partial y} =
-12y^{2}(x + 2y^{3})
+12y^{2}(x + 2y^{3}).
 $$
 
 Y para $f(x_1, x_2) = x_1^{2}x_2 + x_1 x_2^{3}$ el gradiente completo resulta:
 
 $$
 \nabla_{\mathbf{x}} f = \left\lbrack 2x_1 x_2 + x_2^{3} \quad x_1^{2} + 3x_1 x_2^{2}
-\right\rbrack \in \mathbb{R}^{1 \times 2}
+\right\rbrack \in \mathbb{R}^{1 \times 2}.
 $$
 
 Esta formulación presenta dos ventajas. La primera es que el gradiente se generaliza de
@@ -126,14 +126,14 @@ gradiente respecto a ese parámetro suma las contribuciones de cada camino:
 
 $$
 \frac{\partial f}{\partial t} = \frac{\partial f}{\partial x_1} \frac{\partial
-x_1}{\partial t} + \frac{\partial f}{\partial x_2} \frac{\partial x_2}{\partial t}
+x_1}{\partial t} + \frac{\partial f}{\partial x_2} \frac{\partial x_2}{\partial t}.
 $$
 
 Tomando $f(x_1, x_2) = x_1^{2} + 2x_2$ con $x_1 = \sin t$ y $x_2 = \cos t$, la derivada
 respecto a $t$ resulta:
 
 $$
-\frac{\partial f}{\partial t} = 2\sin t \cos t - 2\sin t = 2\sin t (\cos t - 1)
+\frac{\partial f}{\partial t} = 2\sin t \cos t - 2\sin t = 2\sin t (\cos t - 1).
 $$
 
 ### Gradientes de funciones con valor vectorial
@@ -144,7 +144,7 @@ función se escribe como:
 
 $$
 f(\mathbf{x}) = \begin{bmatrix} f_1(\mathbf{x}) \\ \vdots \\ f_m(\mathbf{x})
-\end{bmatrix} \in \mathbb{R}^{m}
+\end{bmatrix} \in \mathbb{R}^{m}.
 $$
 
 La derivada parcial respecto a una componente $x_i$ es a su vez un vector que recoge la
@@ -152,7 +152,7 @@ derivada de cada función componente:
 
 $$
 \frac{\partial f}{\partial x_i} = \begin{bmatrix} \frac{\partial f_1}{\partial
-x_i} \\ \vdots \\ \frac{\partial f_m}{\partial x_i} \end{bmatrix}
+x_i} \\ \vdots \\ \frac{\partial f_m}{\partial x_i} \end{bmatrix}.
 $$
 
 La colección de todas las derivadas parciales de primer orden de una función con valor
@@ -162,7 +162,7 @@ definida por:
 $$
 \mathbf{J} = \nabla_{\mathbf{x}} f = \frac{\partial f(\mathbf{x})}{\partial \mathbf{x}}
 = \left\lbrack \frac{\partial f(\mathbf{x})}{\partial x_1} \quad \ldots \quad
-\frac{\partial f(\mathbf{x})}{\partial x_n} \right\rbrack
+\frac{\partial f(\mathbf{x})}{\partial x_n} \right\rbrack.
 $$
 
 Para el sistema $y_1 = -2x_1 + x_2$ e $y_2 = x_1 + x_2$, las cuatro derivadas parciales
@@ -170,7 +170,7 @@ son $\partial y_1/\partial x_1 = -2$, $\partial y_1/\partial x_2 = 1$, $\partial
 y_2/\partial x_1 = 1$ y $\partial y_2/\partial x_2 = 1$, lo que da el Jacobiano:
 
 $$
-\mathbf{J} = \begin{bmatrix} -2 & 1 \\ 1 & 1 \end{bmatrix}
+\mathbf{J} = \begin{bmatrix} -2 & 1 \\ 1 & 1 \end{bmatrix}.
 $$
 
 El Jacobiano representa la transformación de coordenadas asociada a la función. Si esa
@@ -206,7 +206,7 @@ calcula como una composición de funciones organizadas en niveles:
 
 $$
 y = (f_K \circ f_{K-1} \circ \ldots \circ f_1)(\mathbf{x}) =
-f_K(f_{K-1}(\ldots(f_1(\mathbf{x}))\ldots))
+f_K(f_{K-1}(\ldots(f_1(\mathbf{x}))\ldots)),
 $$
 
 donde $\mathbf{x}$ son las entradas, por ejemplo imágenes, $y$ las observaciones, por
@@ -240,11 +240,11 @@ Dada una estructura de red definida por $f_0 := \mathbf{x}_0$ y $f_i :=
 objetivo consiste en encontrar los parámetros que minimizan la pérdida cuadrática:
 
 $$
-L(\theta) = \Vert y - f_K(\theta, \mathbf{x}) \Vert^{2}
+L(\theta) = \Vert y - f_K(\theta, \mathbf{x}) \Vert^{2},
 $$
 
 $$
-\theta = \{\mathbf{A}_0, \mathbf{b}_0, \ldots, \mathbf{A}_{K-1}, \mathbf{b}_{K-1}\}
+\theta = \{\mathbf{A}_0, \mathbf{b}_0, \ldots, \mathbf{A}_{K-1}, \mathbf{b}_{K-1}\}.
 $$
 
 Para obtener el gradiente respecto al conjunto $\theta$ se necesitan las derivadas
@@ -254,7 +254,7 @@ escribirlas de forma recursiva. Para la última capa:
 
 $$
 \frac{\partial L}{\partial \theta_{K-1}} = \frac{\partial L}{\partial f_K}
-\frac{\partial f_K}{\partial \theta_{K-1}}
+\frac{\partial f_K}{\partial \theta_{K-1}}.
 $$
 
 Para la penúltima aparece un factor adicional que propaga el gradiente una capa hacia
@@ -262,7 +262,7 @@ atrás:
 
 $$
 \frac{\partial L}{\partial \theta_{K-2}} = \frac{\partial L}{\partial f_K}
-\frac{\partial f_K}{\partial f_{K-1}} \frac{\partial f_{K-1}}{\partial \theta_{K-2}}
+\frac{\partial f_K}{\partial f_{K-1}} \frac{\partial f_{K-1}}{\partial \theta_{K-2}}.
 $$
 
 El patrón se generaliza a una capa arbitraria $i$ como un producto de factores
@@ -271,7 +271,7 @@ intermedios:
 $$
 \frac{\partial L}{\partial \theta_i} = \frac{\partial L}{\partial f_K}
 \frac{\partial f_K}{\partial f_{K-1}} \ldots \frac{\partial f_{i+2}}{\partial f_{i+1}}
-\frac{\partial f_{i+1}}{\partial \theta_i}
+\frac{\partial f_{i+1}}{\partial \theta_i}.
 $$
 
 En estas expresiones conviene distinguir dos tipos de factores. Los términos de la forma
@@ -302,20 +302,20 @@ flowchart LR
 La derivada se expresa como el producto de los factores intermedios:
 
 $$
-\frac{dy}{dx} = \frac{dy}{db} \frac{db}{da} \frac{da}{dx}
+\frac{dy}{dx} = \frac{dy}{db} \frac{db}{da} \frac{da}{dx}.
 $$
 
 Gracias a la propiedad asociativa del producto de matrices, este cálculo admite dos
 agrupaciones distintas. La primera agrupa los factores comenzando por la salida:
 
 $$
-\frac{dy}{dx} = \left( \frac{dy}{db} \frac{db}{da} \right) \frac{da}{dx}
+\frac{dy}{dx} = \left( \frac{dy}{db} \frac{db}{da} \right) \frac{da}{dx}.
 $$
 
 Y la segunda comienza por la entrada:
 
 $$
-\frac{dy}{dx} = \frac{dy}{db} \left( \frac{db}{da} \frac{da}{dx} \right)
+\frac{dy}{dx} = \frac{dy}{db} \left( \frac{db}{da} \frac{da}{dx} \right).
 $$
 
 La primera corresponde al **modo inverso**, denominado así porque los gradientes se
@@ -328,7 +328,7 @@ que implementan las bibliotecas de aprendizaje profundo.
 El uso de variables intermedias permite además reutilizar cálculos. Para la función:
 
 $$
-f(x) = \sqrt{x^2 + \exp(x^2)} + \cos\left(x^2 + \exp(x^2)\right)
+f(x) = \sqrt{x^2 + \exp(x^2)} + \cos\left(x^2 + \exp(x^2)\right),
 $$
 
 se definen las variables intermedias $a = x^2$, $b = \exp(a)$, $c = a + b$, $d =
@@ -360,7 +360,7 @@ $$
 \mathbf{H} = \begin{bmatrix}
 \dfrac{\partial^2 f}{\partial x^2} & \dfrac{\partial^2 f}{\partial x \partial y} \\
 \dfrac{\partial^2 f}{\partial x \partial y} & \dfrac{\partial^2 f}{\partial y^2}
-\end{bmatrix}
+\end{bmatrix}.
 $$
 
 La Hessiana mide la curvatura de la función localmente alrededor del punto considerado.

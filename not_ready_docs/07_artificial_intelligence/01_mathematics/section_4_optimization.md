@@ -34,7 +34,7 @@ datos de entrenamiento. El objetivo del entrenamiento es encontrar un minimizado
 
 $$
 \boldsymbol{\theta}^{\ast} = \arg\min_{\boldsymbol{\theta} \in \mathbb{R}^{n}}
-L(\boldsymbol{\theta})
+L(\boldsymbol{\theta}),
 $$
 
 donde $\boldsymbol{\theta}^{\ast}$ es el vector de parámetros con menor pérdida. Salvo
@@ -72,7 +72,7 @@ La recta tangente a $f$ en un punto $a$ proporciona su **aproximación lineal**.
 desplazarse a $a + h$, el valor de la función se estima como:
 
 $$
-f(a + h) \approx f(a) + f'(a)\, h
+f(a + h) \approx f(a) + f'(a)\, h,
 $$
 
 donde $f'(a)$ es la pendiente en $a$ y $h$ el desplazamiento. El error cometido, $E(h) =
@@ -91,7 +91,7 @@ los parámetros $\boldsymbol{\theta}$ y un desplazamiento $\Delta\boldsymbol{\th
 
 $$
 L(\boldsymbol{\theta} + \Delta\boldsymbol{\theta}) \approx L(\boldsymbol{\theta}) +
-\nabla L(\boldsymbol{\theta})^{\top} \Delta\boldsymbol{\theta}
+\nabla L(\boldsymbol{\theta})^{\top} \Delta\boldsymbol{\theta},
 $$
 
 donde $\nabla L(\boldsymbol{\theta})$ se escribe aquí como vector columna, de modo que
@@ -105,7 +105,7 @@ La aproximación lineal ignora la curvatura. El **polinomio de Taylor** de segun
 de $f$ centrado en $a$ la incorpora a través de la derivada segunda:
 
 $$
-f(a + h) \approx f(a) + f'(a)\, h + \frac{f''(a)}{2}\, h^{2}
+f(a + h) \approx f(a) + f'(a)\, h + \frac{f''(a)}{2}\, h^{2}.
 $$
 
 El polinomio coincide con $f$ en $a$ en valor, pendiente y curvatura. El **resto de
@@ -113,7 +113,7 @@ Lagrange** cuantifica el error que se comete:
 
 $$
 f(a + h) - \left( f(a) + f'(a)\, h + \frac{f''(a)}{2}\, h^{2} \right) =
-\frac{f'''(c)}{3!}\, h^{3}
+\frac{f'''(c)}{3!}\, h^{3},
 $$
 
 donde $c$ es un punto desconocido entre $a$ y $a + h$. Aunque $c$ no se conoce, acotando
@@ -128,7 +128,7 @@ $h^{3}$ frente al $h^{2}$ de la aproximación lineal.
     cuadrático resta $1/8000$:
 
     $$
-    \sqrt{101} \approx 10 + \frac{1}{20} - \frac{1}{8000} = 10.049875
+    \sqrt{101} \approx 10 + \frac{1}{20} - \frac{1}{8000} = 10.049875.
     $$
 
     El código compara ambas aproximaciones con el valor exacto:
@@ -178,7 +178,7 @@ $$
 L(\boldsymbol{\theta} + \Delta\boldsymbol{\theta}) \approx L(\boldsymbol{\theta}) +
 \nabla L(\boldsymbol{\theta})^{\top} \Delta\boldsymbol{\theta} +
 \frac{1}{2}\, \Delta\boldsymbol{\theta}^{\top}
-\mathbf{H}(\boldsymbol{\theta})\, \Delta\boldsymbol{\theta}
+\mathbf{H}(\boldsymbol{\theta})\, \Delta\boldsymbol{\theta}.
 $$
 
 El término cuadrático $\Delta\boldsymbol{\theta}^{\top} \mathbf{H}\,
@@ -199,7 +199,7 @@ L(\boldsymbol{\theta}_t)$, en la aproximación lineal:
 $$
 L(\boldsymbol{\theta}_t - \eta\, \mathbf{g}) \approx
 L(\boldsymbol{\theta}_t) - \eta\, \Vert \mathbf{g}
-\Vert^{2}
+\Vert^{2}.
 $$
 
 El término $-\eta \Vert \mathbf{g} \Vert^{2}$ es negativo siempre que el gradiente no se
@@ -209,7 +209,7 @@ lineal no dice nada sobre el tamaño del paso. El desarrollo de segundo orden s�
 $$
 L(\boldsymbol{\theta}_t - \eta\, \mathbf{g}) \approx
 L(\boldsymbol{\theta}_t) - \eta\, \Vert \mathbf{g}
-\Vert^{2} + \frac{\eta^{2}}{2}\, \mathbf{g}^{\top} \mathbf{H}\, \mathbf{g}
+\Vert^{2} + \frac{\eta^{2}}{2}\, \mathbf{g}^{\top} \mathbf{H}\, \mathbf{g}.
 $$
 
 El último término crece con $\eta^{2}$ y, si la curvatura en la dirección del gradiente
@@ -232,7 +232,7 @@ $$
 \nabla L(\boldsymbol{\theta}) + \mathbf{H}(\boldsymbol{\theta})\, \Delta\boldsymbol{\theta} = \mathbf{0}
 \quad\Rightarrow\quad
 \Delta\boldsymbol{\theta} = -\mathbf{H}(\boldsymbol{\theta})^{-1}
-\nabla L(\boldsymbol{\theta})
+\nabla L(\boldsymbol{\theta}).
 $$
 
 El paso de Newton corrige el gradiente con la inversa de la Hessiana: avanza mucho en
@@ -340,7 +340,7 @@ $\mathbf{u}$:
 
 $$
 D_{\mathbf{u}} f = \nabla f^{\top} \mathbf{u}, \qquad \mathbf{u} =
-\frac{\mathbf{v}}{\Vert \mathbf{v} \Vert}
+\frac{\mathbf{v}}{\Vert \mathbf{v} \Vert},
 $$
 
 donde $\mathbf{v}$ es cualquier vector no nulo en la dirección de interés. El resultado
@@ -350,7 +350,7 @@ f$ y $\mathbf{u}$:
 
 $$
 D_{\mathbf{u}} f = \Vert \nabla f \Vert \, \Vert \mathbf{u} \Vert \cos\alpha = \Vert
-\nabla f \Vert \cos\alpha
+\nabla f \Vert \cos\alpha.
 $$
 
 Esta expresión contiene tres resultados que el entrenamiento aprovecha directamente:
@@ -374,7 +374,7 @@ Esta expresión contiene tres resultados que el entrenamiento aprovecha directam
 
     $$
     \frac{\partial f}{\partial x} = \frac{4xy^{2}}{(x^{2} + y^{2})^{2}} \qquad
-    \frac{\partial f}{\partial y} = \frac{-4x^{2}y}{(x^{2} + y^{2})^{2}}
+    \frac{\partial f}{\partial y} = \frac{-4x^{2}y}{(x^{2} + y^{2})^{2}}.
     $$
 
     En el punto, $\nabla f(1,1) = (1, -1)$. La dirección de máximo crecimiento es
@@ -384,7 +384,7 @@ Esta expresión contiene tres resultados que el entrenamiento aprovecha directam
 
     $$
     \mathbf{u}_1 = \left(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right) \qquad
-    \mathbf{u}_2 = \left(-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}\right)
+    \mathbf{u}_2 = \left(-\frac{1}{\sqrt{2}}, -\frac{1}{\sqrt{2}}\right).
     $$
 
     Ambas coinciden con la recta $y = x$, sobre la que $f$ vale $0$ en todos sus puntos,
@@ -403,7 +403,7 @@ comportamiento local queda determinado por el término cuadrático:
 
 $$
 f(\mathbf{x}^{\ast} + \Delta\mathbf{x}) \approx f(\mathbf{x}^{\ast}) + \frac{1}{2}\,
-\Delta\mathbf{x}^{\top} \mathbf{H}(\mathbf{x}^{\ast})\, \Delta\mathbf{x}
+\Delta\mathbf{x}^{\top} \mathbf{H}(\mathbf{x}^{\ast})\, \Delta\mathbf{x}.
 $$
 
 El signo de esa forma cuadrática en todas las direcciones decide el tipo de punto. Como
@@ -429,7 +429,7 @@ que da un criterio que evita calcularlos:
 
 $$
 \det \mathbf{H} = \frac{\partial^{2} f}{\partial x^{2}} \frac{\partial^{2}
-f}{\partial y^{2}} - \left( \frac{\partial^{2} f}{\partial x \partial y} \right)^{2}
+f}{\partial y^{2}} - \left( \frac{\partial^{2} f}{\partial x \partial y} \right)^{2}.
 $$
 
 Si $\det \mathbf{H} < 0$, los autovalores tienen signos opuestos y el punto es de silla.
@@ -520,7 +520,7 @@ $g(\mathbf{x}) = 0$, el **método de los multiplicadores de Lagrange** construye
 función auxiliar, o **lagrangiana**:
 
 $$
-\mathcal{L}(\mathbf{x}, \lambda) = f(\mathbf{x}) + \lambda\, g(\mathbf{x})
+\mathcal{L}(\mathbf{x}, \lambda) = f(\mathbf{x}) + \lambda\, g(\mathbf{x}),
 $$
 
 donde $\lambda \in \mathbb{R}$ es el **multiplicador de Lagrange**. Los candidatos a
@@ -529,7 +529,7 @@ derivadas parciales respecto a $\mathbf{x}$ y respecto a $\lambda$:
 
 $$
 \nabla f(\mathbf{x}) + \lambda\, \nabla g(\mathbf{x}) = \mathbf{0} \qquad
-g(\mathbf{x}) = 0
+g(\mathbf{x}) = 0.
 $$
 
 La segunda ecuación recupera la restricción. La primera tiene una lectura geométrica
@@ -545,7 +545,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     es decir, $g(x,y) = x + y - 4$. La lagrangiana es:
 
     $$
-    \mathcal{L} = 36 - x^{2} - y^{2} + \lambda(x + y - 4)
+    \mathcal{L} = 36 - x^{2} - y^{2} + \lambda(x + y - 4).
     $$
 
     Igualando a cero las derivadas parciales:
@@ -553,7 +553,7 @@ resultan entonces paralelos, y $\lambda$ es la constante de proporcionalidad.
     $$
     \frac{\partial \mathcal{L}}{\partial x} = -2x + \lambda = 0 \qquad
     \frac{\partial \mathcal{L}}{\partial y} = -2y + \lambda = 0 \qquad
-    \frac{\partial \mathcal{L}}{\partial \lambda} = x + y - 4 = 0
+    \frac{\partial \mathcal{L}}{\partial \lambda} = x + y - 4 = 0.
     $$
 
     Las dos primeras dan $x = y = \lambda/2$. Sustituyendo en la tercera, $\lambda = 4$,

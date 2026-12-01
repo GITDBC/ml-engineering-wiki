@@ -320,7 +320,7 @@ tabla de configuración o un índice en memoria que se lee mucho y se actualiza 
 invariante, con $n_e$ escritores y $n_l$ lectores dentro, es
 
 $$
-n_e \leq 1 \quad \land \quad (n_e > 0 \Rightarrow n_l = 0)
+n_e \leq 1 \quad \land \quad (n_e > 0 \Rightarrow n_l = 0).
 $$
 
 La seguridad es sencilla de obtener. La dificultad está en la vivacidad, porque la
@@ -560,7 +560,7 @@ entrada es
 
 $$
 \text{puede}(i) = \lnot\,\text{comiendo}(i-1) \land \lnot\,\text{comiendo}(i+1) \land
-\lnot\,\text{ya\_comio}(i)
+\lnot\,\text{ya\_comio}(i).
 $$
 
 ???+ example "Filósofos con monitor, adyacencia y rondas"

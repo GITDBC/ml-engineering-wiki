@@ -580,7 +580,7 @@ del coseno** con la consulta, siendo $\mathbf{a}$ el vector de la consulta y
 $\mathbf{b}$ el de un fragmento:
 
 $$
-\cos(\theta) = \frac{\mathbf{a} \cdot \mathbf{b}}{\Vert \mathbf{a} \Vert \, \Vert \mathbf{b} \Vert}
+\cos(\theta) = \frac{\mathbf{a} \cdot \mathbf{b}}{\Vert \mathbf{a} \Vert \, \Vert \mathbf{b} \Vert}.
 $$
 
 El ejemplo siguiente usa `fastembed`, una biblioteca de _embeddings_ que ejecuta un

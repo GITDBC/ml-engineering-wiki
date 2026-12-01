@@ -71,13 +71,13 @@ Ambas métricas se pueden expresar en porcentaje multiplicando por cien.
     El recall se calcula como:
 
     $$
-    Recall = \frac{145}{145 + 25} = \frac{145}{170} = 0.8529 \; (85.29\%)
+    Recall = \frac{145}{145 + 25} = \frac{145}{170} = 0.8529 \; (85.29\%).
     $$
 
     La especificidad se calcula como:
 
     $$
-    Specificity = \frac{100}{100 + 30} = \frac{100}{130} = 0.7692 \; (76.92\%)
+    Specificity = \frac{100}{100 + 30} = \frac{100}{130} = 0.7692 \; (76.92\%).
     $$
 
     Esto indica que el 85.29% de los pacientes con enfermedad han sido clasificados
@@ -105,25 +105,25 @@ Ambas métricas se pueden expresar en porcentaje multiplicando por cien.
 
     **Recall por clase**:
 
-    $$Recall_A = \frac{50}{50 + 5 + 10} = \frac{50}{65} = 0.7692 \; (76.92\%)$$
+    $$Recall_A = \frac{50}{50 + 5 + 10} = \frac{50}{65} = 0.7692 \; (76.92\%),$$
 
-    $$Recall_B = \frac{45}{8 + 45 + 7} = \frac{45}{60} = 0.7500 \; (75.00\%)$$
+    $$Recall_B = \frac{45}{8 + 45 + 7} = \frac{45}{60} = 0.7500 \; (75.00\%),$$
 
-    $$Recall_C = \frac{40}{6 + 9 + 40} = \frac{40}{55} = 0.7273 \; (72.73\%)$$
+    $$Recall_C = \frac{40}{6 + 9 + 40} = \frac{40}{55} = 0.7273 \; (72.73\%).$$
 
     **Especificidad por clase**:
 
     Para la clase A: $FP_A = 8 + 6 = 14$, $TN_A = 45 + 7 + 9 + 40 = 101$
 
-    $$Specificity_A = \frac{101}{101 + 14} = 0.8783 \; (87.83\%)$$
+    $$Specificity_A = \frac{101}{101 + 14} = 0.8783 \; (87.83\%).$$
 
     Para la clase B: $FP_B = 5 + 9 = 14$, $TN_B = 50 + 10 + 6 + 40 = 106$
 
-    $$Specificity_B = \frac{106}{106 + 14} = 0.8833 \; (88.33\%)$$
+    $$Specificity_B = \frac{106}{106 + 14} = 0.8833 \; (88.33\%).$$
 
     Para la clase C: $FP_C = 10 + 7 = 17$, $TN_C = 50 + 5 + 8 + 45 = 108$
 
-    $$Specificity_C = \frac{108}{108 + 17} = 0.8640 \; (86.40\%)$$
+    $$Specificity_C = \frac{108}{108 + 17} = 0.8640 \; (86.40\%).$$
 
     En resumen, para matrices de confusión multiclase, el recall se calcula a partir de
     la fila de la clase de interés (proporción de la diagonal respecto al total de la

@@ -141,7 +141,7 @@ _token_ $i$ del vocabulario, que se convierte en probabilidad mediante la funci�
 _softmax_ con **temperatura** $T$:
 
 $$
-p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
+p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}.
 $$
 
 Una temperatura baja concentra la probabilidad en los _tokens_ más probables y produce
@@ -158,7 +158,7 @@ probabilidades restantes se **renormalizan** para que la distribución vuelva a 
 
 $$
 \tilde{p}_i = \frac{p_i}{\sum_{j \in S} p_j} \quad \text{si } i \in S, \qquad
-\tilde{p}_i = 0 \quad \text{en otro caso}
+\tilde{p}_i = 0 \quad \text{en otro caso}.
 $$
 
 La siguiente función implementa los tres mecanismos sobre un vocabulario de cuatro
@@ -286,7 +286,7 @@ valor, como una petición, un usuario o una tarea resuelta, en lugar de mirar so
 factura total. Con una tarifa por millón de _tokens_, el coste de una petición es
 
 $$
-C = \frac{n_{\text{ent}} \, p_{\text{ent}} + n_{\text{cache}} \, p_{\text{cache}} + n_{\text{sal}} \, p_{\text{sal}}}{10^{6}}
+C = \frac{n_{\text{ent}} \, p_{\text{ent}} + n_{\text{cache}} \, p_{\text{cache}} + n_{\text{sal}} \, p_{\text{sal}}}{10^{6}},
 $$
 
 donde $n$ son los _tokens_ de entrada no cacheados, de entrada cacheados y de salida, y

@@ -205,7 +205,7 @@ la media armónica de la precisión y la exhaustividad:
 
 $$
 F_1 = 2 \frac{\mathrm{precisión} \cdot \mathrm{exhaustividad}}{\mathrm{precisión} +
-\mathrm{exhaustividad}}
+\mathrm{exhaustividad}}.
 $$
 
 Resulta especialmente útil cuando las clases están desequilibradas, ya que un valor

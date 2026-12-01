@@ -87,7 +87,7 @@ clase positiva presentes en el nodo. Dado que $p_0 = 1 - p_1$, la expresión se 
 una única variable:
 
 $$
-H(p_1) = -p_1 \log_2(p_1) - (1 - p_1) \log_2(1 - p_1)
+H(p_1) = -p_1 \log_2(p_1) - (1 - p_1) \log_2(1 - p_1).
 $$
 
 La función parte de cero cuando $p_1 = 0$, alcanza su valor máximo de 1 cuando $p_1 =
@@ -109,7 +109,7 @@ caen en cada rama:
 
 $$
 H\left(p_1^{\text{raíz}}\right) - \left(w^{\text{izq}}
-H\left(p_1^{\text{izq}}\right) + w^{\text{der}} H\left(p_1^{\text{der}}\right)\right)
+H\left(p_1^{\text{izq}}\right) + w^{\text{der}} H\left(p_1^{\text{der}}\right)\right).
 $$
 
 Esta magnitud permite comparar divisiones candidatas y seleccionar la que más mejora la
@@ -218,7 +218,7 @@ La formulación parte de tres hiperplanos paralelos. El hiperplano central $H_0$
 constituye la frontera de decisión y satisface:
 
 $$
-\mathbf{w} \cdot \mathbf{x} + b = 0
+\mathbf{w} \cdot \mathbf{x} + b = 0,
 $$
 
 donde $\mathbf{w}$ es el vector de pesos, perpendicular a los tres hiperplanos,
@@ -231,14 +231,14 @@ Los dos hiperplanos restantes delimitan el margen y se sitúan a ambos lados del
 definidos por un valor de corte $K$:
 
 $$
-\mathbf{w} \cdot \mathbf{x} + b = K \qquad \mathbf{w} \cdot \mathbf{x} + b = -K
+\mathbf{w} \cdot \mathbf{x} + b = K \qquad \mathbf{w} \cdot \mathbf{x} + b = -K.
 $$
 
 La distancia de la proyección de un punto sobre la dirección del vector de pesos se
 obtiene normalizando el producto interno por la norma del vector:
 
 $$
-\frac{\mathbf{w} \cdot \mathbf{x}}{\Vert\mathbf{w}\Vert}
+\frac{\mathbf{w} \cdot \mathbf{x}}{\Vert\mathbf{w}\Vert}.
 $$
 
 El problema de optimización consiste precisamente en maximizar la anchura de ese margen,

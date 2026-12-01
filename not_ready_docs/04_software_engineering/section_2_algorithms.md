@@ -182,7 +182,7 @@ El número de comparaciones en el peor caso se obtiene sumando las de cada pasad
 da la suma de una serie aritmética:
 
 $$
-\frac{N(N-1)}{2}
+\frac{N(N-1)}{2}.
 $$
 
 Ese término cuadrático es el que domina el comportamiento asintótico. Cuando la lista se
@@ -406,14 +406,14 @@ La derivación formal de esta complejidad es inmediata. Partiendo de una longitu
 $N$, tras $k$ iteraciones el tramo explorado tiene longitud:
 
 $$
-\frac{N}{2^k}
+\frac{N}{2^k}.
 $$
 
 El proceso termina cuando ese tramo se reduce a un único elemento, de modo que igualando
 a 1 y despejando se obtiene el número de iteraciones:
 
 $$
-\frac{N}{2^k} = 1 \;\Rightarrow\; N = 2^k \;\Rightarrow\; k = \log_2 N
+\frac{N}{2^k} = 1 \;\Rightarrow\; N = 2^k \;\Rightarrow\; k = \log_2 N.
 $$
 
 ???+ example "El problema de localizar una carta"
@@ -521,7 +521,7 @@ una vez y regresa al de partida. Una solución es una permutación $\pi$ de los 
 su longitud es la suma de las distancias entre puntos consecutivos, incluido el regreso:
 
 $$
-L(\pi) = \sum_{i=0}^{N-1} d\left(\pi_i, \pi_{(i+1) \bmod N}\right)
+L(\pi) = \sum_{i=0}^{N-1} d\left(\pi_i, \pi_{(i+1) \bmod N}\right),
 $$
 
 donde $d(a, b)$ es la distancia euclídea entre dos puntos. Fijar el punto de partida
@@ -717,7 +717,7 @@ mejora, porque la selección favorece los valores altos. Como el objetivo es min
 longitud $L$ del recorrido, se invierte:
 
 $$
-f = \frac{1}{L + 1}
+f = \frac{1}{L + 1}.
 $$
 
 El sumando 1 evita la división por cero ante un recorrido de longitud nula.
@@ -764,7 +764,7 @@ En la **selección por ruleta**, la probabilidad de elegir al individuo $i$ es
 proporcional a su aptitud:
 
 $$
-p_i = \frac{f_i}{\sum_{j=1}^{M} f_j}
+p_i = \frac{f_i}{\sum_{j=1}^{M} f_j},
 $$
 
 donde $M$ es el tamaño de la población. La imagen asociada es una ruleta cuyos sectores
@@ -829,7 +829,7 @@ mutado y la amplitud máxima $\delta$ de la perturbación. A cada gen elegido se
 un valor aleatorio uniforme:
 
 $$
-g_i' = g_i + u, \qquad u \sim \mathcal{U}(-\delta, \delta)
+g_i' = g_i + u, \qquad u \sim \mathcal{U}(-\delta, \delta).
 $$
 
 Como la decodificación depende solo del orden relativo de los genes, una perturbación

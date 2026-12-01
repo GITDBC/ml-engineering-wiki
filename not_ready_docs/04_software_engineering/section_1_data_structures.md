@@ -944,7 +944,7 @@ El mecanismo se apoya en una **función _hash_** que transforma la clave en un �
 válido dentro de un _array_ de tamaño $N$:
 
 $$
-\mathrm{indice} = \mathrm{hash}(\mathrm{clave}) \bmod N
+\mathrm{indice} = \mathrm{hash}(\mathrm{clave}) \bmod N.
 $$
 
 De este modo, la clave `marcos` asociada al valor `7489` se convierte en un índice
@@ -975,7 +975,7 @@ caracteres. Si $c_i$ es el código del carácter $i$-ésimo de una cadena de lon
 $B$ es una base fija, el índice es:
 
 $$
-h(s) = \left( \sum_{i=0}^{L-1} c_i \cdot B^{L-1-i} \right) \bmod N
+h(s) = \left( \sum_{i=0}^{L-1} c_i \cdot B^{L-1-i} \right) \bmod N.
 $$
 
 La suma ponderada por posición del ejemplo de la sección siguiente es una versión
@@ -1239,7 +1239,7 @@ determinista de casillas hasta encontrar una libre. El sondeo lineal avanza de u
 una a partir del índice calculado:
 
 $$
-h_i(k) = (\mathrm{hash}(k) + i) \bmod N, \qquad i = 0, 1, 2, \dots
+h_i(k) = (\mathrm{hash}(k) + i) \bmod N, \qquad i = 0, 1, 2, \dots.
 $$
 
 Una búsqueda termina al encontrar la clave o una casilla vacía, que indica que la clave
@@ -1420,7 +1420,7 @@ El **factor de carga** (_load factor_) es la proporción entre los elementos alm
 y las casillas disponibles:
 
 $$
-\alpha = \frac{n}{N}
+\alpha = \frac{n}{N}.
 $$
 
 En el encadenamiento puede superar 1, ya que cada cubeta admite varios elementos. En el
@@ -1429,16 +1429,16 @@ rapidez al acercarse a ese límite. Bajo la hipótesis de una función de disper
 uniforme, el número medio de comparaciones es aproximadamente:
 
 $$
-C_{\text{encadenamiento, éxito}} \approx 1 + \frac{\alpha}{2}
+C_{\text{encadenamiento, éxito}} \approx 1 + \frac{\alpha}{2},
 $$
 
 $$
-C_{\text{lineal, éxito}} \approx \frac{1}{2} \left( 1 + \frac{1}{1 - \alpha} \right)
+C_{\text{lineal, éxito}} \approx \frac{1}{2} \left( 1 + \frac{1}{1 - \alpha} \right),
 $$
 
 $$
 C_{\text{lineal, fracaso}} \approx
-\frac{1}{2} \left( 1 + \frac{1}{(1 - \alpha)^2} \right)
+\frac{1}{2} \left( 1 + \frac{1}{(1 - \alpha)^2} \right).
 $$
 
 Las dos últimas fórmulas corresponden al sondeo lineal. El éxito o el fracaso indican si

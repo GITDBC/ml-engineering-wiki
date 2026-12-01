@@ -45,7 +45,7 @@ Un **número normalizado en punto flotante** en base $\beta$ se escribe como:
 
 $$
 \pm . d_1 d_2 \ldots d_t \times \beta^{e} \qquad 0 < d_1 < \beta, \quad 0 \leq d_i <
-\beta \ (i = 2, \ldots, t), \quad m \leq e \leq M
+\beta \ (i = 2, \ldots, t), \quad m \leq e \leq M.
 $$
 
 La secuencia $d_1 d_2 \ldots d_t$ recibe el nombre de **mantisa** y $e$ es el
@@ -55,7 +55,7 @@ $\mathbb{F}(\beta, t, m, M)$, y dos constantes caracterizan su precisión. La **
 redondeo** es:
 
 $$
-\mu = \frac{1}{2} \beta^{1-t}
+\mu = \frac{1}{2} \beta^{1-t},
 $$
 
 y el **épsilon de la máquina** es su doble, $\varepsilon = 2\mu = \beta^{1-t}$, que
@@ -163,7 +163,7 @@ Una operación computacional $\circledast$ representa los operandos, opera con e
 vuelve a representar el resultado:
 
 $$
-x \circledast y = fl\left(fl(x) \ast fl(y)\right) \qquad \ast \in \{+, -, \times, /\}
+x \circledast y = fl\left(fl(x) \ast fl(y)\right) \qquad \ast \in \{+, -, \times, /\}.
 $$
 
 Si los operandos son exactamente representables, el estándar IEEE 754 garantiza que el
@@ -225,7 +225,7 @@ _logits_. Restando su máximo $m = \max_j z_j$:
 
 $$
 \text{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j} e^{z_j}} = \frac{e^{z_i -
-m}}{\sum_{j} e^{z_j - m}}
+m}}{\sum_{j} e^{z_j - m}},
 $$
 
 todos los exponentes quedan en $(-\infty, 0\rbrack$, el mayor término del denominador
@@ -234,7 +234,7 @@ proporciona el **truco de _log-sum-exp_**, que calcula el logaritmo de una suma 
 exponenciales sin evaluarla directamente:
 
 $$
-\log \sum_{j} e^{z_j} = m + \log \sum_{j} e^{z_j - m}
+\log \sum_{j} e^{z_j} = m + \log \sum_{j} e^{z_j - m}.
 $$
 
 Con él, la log-probabilidad que necesita la entropía cruzada se obtiene como $\log p_i =
@@ -309,7 +309,7 @@ matriz aplica a un vector:
 
 $$
 \Vert \mathbf{A} \Vert = \max_{\mathbf{x} \neq \mathbf{0}} \frac{\Vert \mathbf{A}
-\mathbf{x} \Vert}{\Vert \mathbf{x} \Vert}
+\mathbf{x} \Vert}{\Vert \mathbf{x} \Vert}.
 $$
 
 Por construcción cumple $\Vert \mathbf{A}\mathbf{x} \Vert \leq \Vert \mathbf{A} \Vert
@@ -346,7 +346,7 @@ $\delta\mathbf{b}$, la solución calculada contiene un error $\delta\mathbf{x}$.
 $\mathbf{A}$ regular se define el **número de condición**:
 
 $$
-\kappa(\mathbf{A}) = \Vert\mathbf{A}\Vert \Vert\mathbf{A}^{-1}\Vert
+\kappa(\mathbf{A}) = \Vert\mathbf{A}\Vert \Vert\mathbf{A}^{-1}\Vert,
 $$
 
 que acota la amplificación del error relativo:
@@ -354,7 +354,7 @@ que acota la amplificación del error relativo:
 $$
 \frac{1}{\kappa(\mathbf{A})}\frac{\Vert \delta\mathbf{b}\Vert}{\Vert\mathbf{b}\Vert}
 \leq \frac{\Vert \delta\mathbf{x}\Vert}{\Vert\mathbf{x}\Vert} \leq \kappa(\mathbf{A})
-\frac{\Vert \delta\mathbf{b}\Vert}{\Vert\mathbf{b}\Vert}
+\frac{\Vert \delta\mathbf{b}\Vert}{\Vert\mathbf{b}\Vert}.
 $$
 
 El número de condición es, por tanto, el factor máximo por el que se puede amplificar el
@@ -389,7 +389,7 @@ sobre la pérdida cuadrática $\frac{1}{2N}\Vert \mathbf{y} - \mathbf{X}\mathbf{
 $$
 \mathbf{w}^{(k+1)} = \left(\mathbf{I} - \eta \mathbf{A}\right)\mathbf{w}^{(k)} + \eta
 \mathbf{c} \qquad \mathbf{A} = \frac{1}{N}\mathbf{X}^{\top}\mathbf{X}, \quad \mathbf{c}
-= \frac{1}{N}\mathbf{X}^{\top}\mathbf{y}
+= \frac{1}{N}\mathbf{X}^{\top}\mathbf{y}.
 $$
 
 Una iteración de esta forma converge si y solo si el radio espectral de la matriz de
@@ -614,14 +614,14 @@ cuadrados de los residuos:
 
 $$
 \mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \Vert \mathbf{y} - \mathbf{X}\mathbf{w}
-\Vert_2^2
+\Vert_2^2.
 $$
 
 Se prefiere la norma 2 a otras porque conduce a un sistema lineal. Anulando el gradiente
 respecto a $\mathbf{w}$ se obtienen las **ecuaciones normales**:
 
 $$
-\mathbf{X}^{\top}\mathbf{X}\mathbf{w}^{\ast} = \mathbf{X}^{\top}\mathbf{y}
+\mathbf{X}^{\top}\mathbf{X}\mathbf{w}^{\ast} = \mathbf{X}^{\top}\mathbf{y}.
 $$
 
 La matriz $\mathbf{X}^{\top}\mathbf{X}$ es la **matriz de Gram** de las columnas de
@@ -715,7 +715,7 @@ $$
 \mathbf{w}^{\ast} = \arg\min_{\mathbf{w}} \Vert \mathbf{y} - \mathbf{X}\mathbf{w}
 \Vert_2^2 + \lambda \Vert \mathbf{w} \Vert_2^2 \quad \Longrightarrow \quad
 \left(\mathbf{X}^{\top}\mathbf{X} + \lambda\mathbf{I}\right)\mathbf{w}^{\ast} =
-\mathbf{X}^{\top}\mathbf{y}
+\mathbf{X}^{\top}\mathbf{y},
 $$
 
 donde $\lambda > 0$ controla la intensidad de la penalización. Su interpretación
@@ -727,7 +727,7 @@ positiva y su número de condición pasa a ser:
 
 $$
 \kappa_2\left(\mathbf{X}^{\top}\mathbf{X} + \lambda\mathbf{I}\right) =
-\frac{\sigma_{\max}^2 + \lambda}{\sigma_{\min}^2 + \lambda}
+\frac{\sigma_{\max}^2 + \lambda}{\sigma_{\min}^2 + \lambda},
 $$
 
 donde $\sigma_{\max}$ y $\sigma_{\min}$ son los valores singulares extremos de
@@ -749,7 +749,7 @@ tangente en la aproximación actual $x_k$ y toma como nueva aproximación el cor
 recta con el eje horizontal:
 
 $$
-x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}
+x_{k+1} = x_k - \frac{f(x_k)}{f'(x_k)}.
 $$
 
 Si $f'(x^{\ast}) \neq 0$ y $x_0$ está suficientemente cerca de la raíz, la convergencia
@@ -772,7 +772,7 @@ resulta:
 
 $$
 \mathbf{x}_{k+1} = \mathbf{x}_k - \left(\nabla^2 f(\mathbf{x}_k)\right)^{-1} \nabla
-f(\mathbf{x}_k)
+f(\mathbf{x}_k).
 $$
 
 Desde el punto de vista numérico, la inversa nunca se calcula. En cada paso se resuelve

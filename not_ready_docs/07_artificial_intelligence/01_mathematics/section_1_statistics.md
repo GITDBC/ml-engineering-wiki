@@ -906,14 +906,14 @@ variables que toman un conjunto finito de valores no ordenados, como las letras 
 alfabeto en el reconocimiento de escritura. Su función de probabilidad se escribe como:
 
 $$
-p(x_i) = P(\omega \in \Omega \mid X(\omega) = x_i) = P(X = x_i)
+p(x_i) = P(\omega \in \Omega \mid X(\omega) = x_i) = P(X = x_i).
 $$
 
 Cuando el espacio es discreto y se consideran varias variables a la vez, la probabilidad
 conjunta se obtiene como la frecuencia relativa de cada combinación de estados:
 
 $$
-P(X=x_i, Y=y_j) = \frac{n_{ij}}{N}
+P(X=x_i, Y=y_j) = \frac{n_{ij}}{N},
 $$
 
 donde $n_{ij}$ es el número de eventos con estado $x_i$ e $y_j$, y $N$ el número total
@@ -925,7 +925,7 @@ la duración de un componente. En este caso la probabilidad se asigna a interval
 valores individuales:
 
 $$
-P(a < \xi \le b) = P(\omega \in \Omega \mid a < \xi(\omega) \le b)
+P(a < \xi \le b) = P(\omega \in \Omega \mid a < \xi(\omega) \le b).
 $$
 
 La distinción entre ambos casos es la que separa, en la práctica, una capa de salida con
@@ -982,19 +982,19 @@ número específico de éxitos.
     Aplicando la fórmula de la distribución binomial:
 
     $$
-    P(X = 3 | n=5, p=0.5) = \binom{5}{3} \cdot (0.5)^3 \cdot (1 - 0.5)^{5 - 3}
+    P(X = 3 | n=5, p=0.5) = \binom{5}{3} \cdot (0.5)^3 \cdot (1 - 0.5)^{5 - 3}.
     $$
 
     Calculamos el coeficiente binomial:
 
     $$
-    \binom{5}{3} = \frac{5!}{3! \cdot (5-3)!} = \frac{5!}{3! \cdot 2!} = 10
+    \binom{5}{3} = \frac{5!}{3! \cdot (5-3)!} = \frac{5!}{3! \cdot 2!} = 10.
     $$
 
     Sustituyendo en la ecuación:
 
     $$
-    P(X = 3) = 10 \cdot (0.5)^3 \cdot (0.5)^2 = 0.3125
+    P(X = 3) = 10 \cdot (0.5)^3 \cdot (0.5)^2 = 0.3125.
     $$
 
     Por lo tanto, la probabilidad de obtener exactamente 3 caras en 5 lanzamientos de
@@ -1038,7 +1038,7 @@ frecuentes en un período de tiempo determinado.
     Aplicamos la fórmula de la distribución de Poisson:
 
     $$
-    P(X = 7) = \frac{10^7 e^{-10}}{7!} \approx 0.0902
+    P(X = 7) = \frac{10^7 e^{-10}}{7!} \approx 0.0902.
     $$
 
     Por lo tanto, la probabilidad de recibir exactamente 7 llamadas en una hora es del
@@ -1162,9 +1162,9 @@ distribuciones de probabilidad continuas.
 
     La probabilidad se obtiene a partir de la función de distribución acumulada (CDF):
 
-    $$P(a < X \leq b) = P(142.5 < X \leq 155.7) = F(155.7) - F(142.5)$$
+    $$P(a < X \leq b) = P(142.5 < X \leq 155.7) = F(155.7) - F(142.5),$$
 
-    $$P(X \leq 155.7) - P(X \leq 142.5) \approx 0.5 - 0.02275 \approx 0.4772$$
+    $$P(X \leq 155.7) - P(X \leq 142.5) \approx 0.5 - 0.02275 \approx 0.4772.$$
 
     Implementación en Python:
 
@@ -1247,7 +1247,7 @@ X \rbrack$.
     $P(X = x_i)$, la esperanza matemática se calcula mediante la siguiente fórmula:
 
     $$
-    E\lbrack X \rbrack = \sum_{i} x_i \cdot P(X = x_i)
+    E\lbrack X \rbrack = \sum_{i} x_i \cdot P(X = x_i).
     $$
 
     En este caso, el valor esperado se obtiene sumando el producto de cada valor posible
@@ -1257,7 +1257,7 @@ X \rbrack$.
     es $f(x)$, la esperanza matemática se calcula utilizando la integral:
 
     $$
-    E\lbrack X \rbrack = \int_{-\infty}^{\infty} x \cdot f(x) \,dx
+    E\lbrack X \rbrack = \int_{-\infty}^{\infty} x \cdot f(x) \,dx.
     $$
 
     Aquí, el valor esperado se obtiene integrando el producto de cada valor de $X$ y su
@@ -1294,13 +1294,13 @@ preferencia por ningún valor específico dentro de un rango determinado.
 La función de densidad de probabilidad (PDF) para una distribución uniforme continua es:
 
 $$
-f(x) = \begin{cases} \frac{1}{b-a}, & a \leq x \leq b \\ 0, & \text{en otro caso} \end{cases}
+f(x) = \begin{cases} \frac{1}{b-a}, & a \leq x \leq b \\ 0, & \text{en otro caso} \end{cases}.
 $$
 
 La función de distribución acumulada (CDF) está dada por:
 
 $$
-F(x) = \begin{cases} 0, & x < a \\ \frac{x-a}{b-a}, & a \leq x \leq b \\ 1, & x > b \end{cases}
+F(x) = \begin{cases} 0, & x < a \\ \frac{x-a}{b-a}, & a \leq x \leq b \\ 1, & x > b \end{cases}.
 $$
 
 La media de la distribución uniforme es:
@@ -1365,7 +1365,7 @@ $$
     $$
 
     $$
-    b^3 - a^3 = (b-a)(b^2 + ab + a^2),
+    b^3 - a^3 = (b-a)(b^2 + ab + a^2).
     $$
 
     Finalmente, después de desarrollar la expresión y simplificar, se obtiene:
@@ -1517,7 +1517,7 @@ normales estándar independientes de $Z$, que sigue una distribución **chi-cuad
 $n$ **grados de libertad**. La variable:
 
 $$
-t = \frac{Z}{\sqrt{\chi_n^2 / n}}
+t = \frac{Z}{\sqrt{\chi_n^2 / n}},
 $$
 
 sigue una **distribución t de Student** con $n$ grados de libertad. Es simétrica y
@@ -1639,7 +1639,7 @@ si es no negativa para todo $\mathbf{x} \in \mathbb{R}^D$ y su integral sobre el
 completo vale 1:
 
 $$
-\int_{\mathbb{R}^D} f(\mathbf{x})\,d\mathbf{x} = 1
+\int_{\mathbb{R}^D} f(\mathbf{x})\,d\mathbf{x} = 1.
 $$
 
 Para las **funciones de masa de probabilidad** (_probability mass function_, PMF), que
@@ -1648,7 +1648,7 @@ suma. La función de distribución acumulada se extiende de forma análoga a var
 dimensiones:
 
 $$
-F(\mathbf{x}) = P(X_1 \le x_1, \ldots, X_D \le x_D)
+F(\mathbf{x}) = P(X_1 \le x_1, \ldots, X_D \le x_D),
 $$
 
 donde $\mathbf{X}=\lbrack X_1,\ldots,X_D \rbrack$ y $\mathbf{x}=\lbrack x_1,\ldots,x_D
@@ -1676,7 +1676,7 @@ p(x) =
 \begin{cases}
 \displaystyle\sum_{y \in \mathcal{Y}} p(x,y) & \text{si } y \text{ es discreta} \\[2mm]
 \displaystyle\int_{\mathcal{Y}} p(x,y)\,dy & \text{si } y \text{ es continua}
-\end{cases}
+\end{cases},
 $$
 
 donde $\mathcal{Y}$ son los estados del espacio muestral de la variable aleatoria $y$.
@@ -1695,7 +1695,7 @@ La **regla del producto** descompone la distribución conjunta en el producto de
 condicional por una marginal:
 
 $$
-p(x,y) = p(y|x)\,p(x)
+p(x,y) = p(y|x)\,p(x).
 $$
 
 Estas dos reglas son todo lo necesario para derivar el **teorema de Bayes**, fundamento

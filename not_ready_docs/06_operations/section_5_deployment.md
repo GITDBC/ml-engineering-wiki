@@ -243,7 +243,7 @@ redondea al entero más próximo, le añade un desplazamiento y recorta el resul
 rango admisible:
 
 $$
-x_q = \mathrm{clip}\left(\mathrm{round}\left(\frac{x_f}{s}\right) + z\right)
+x_q = \mathrm{clip}\left(\mathrm{round}\left(\frac{x_f}{s}\right) + z\right),
 $$
 
 donde $x_f$ es el valor a cuantizar, $s$ el factor de **escala**, $z$ el desplazamiento
@@ -254,7 +254,7 @@ La operación inversa, la **decuantización**, recupera un valor aproximado en e
 original:
 
 $$
-\tilde{x}_f = s (x_q - z)
+\tilde{x}_f = s (x_q - z).
 $$
 
 El valor recuperado no coincide exactamente con el original, puesto que el redondeo
@@ -265,7 +265,7 @@ toman los extremos reales de los datos, con $\alpha = r_{min}$ y $\beta = r_{max
 escala resulta:
 
 $$
-s = \frac{\beta - \alpha}{2^b - 1}
+s = \frac{\beta - \alpha}{2^b - 1},
 $$
 
 donde $b$ es el número de bits del tipo de destino. En la **configuración simétrica** se

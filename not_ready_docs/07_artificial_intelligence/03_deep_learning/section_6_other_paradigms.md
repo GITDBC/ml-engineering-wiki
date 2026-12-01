@@ -160,7 +160,7 @@ Kullback-Leibler** entre la distribución posterior aproximada y una distribuci�
 estándar. Para una representación latente de $k$ dimensiones toma la forma:
 
 $$
--\frac{1}{2} \sum_{j=0}^{k-1} \left(\sigma_j + \mu_j^2 - 1 - \log \sigma_j\right)
+-\frac{1}{2} \sum_{j=0}^{k-1} \left(\sigma_j + \mu_j^2 - 1 - \log \sigma_j\right).
 $$
 
 Este término actúa como regularizador y se suma al error de reconstrucción habitual.
@@ -172,11 +172,11 @@ que extrae la aleatoriedad del camino del gradiente:
 
 $$
 \mathbf{z} \sim N(\mu, \sigma^2) \quad \longrightarrow \quad \mathbf{z} = \mu + \sigma
-\odot \varepsilon
+\odot \varepsilon,
 $$
 
 $$
-\varepsilon \sim N(0, 1)
+\varepsilon \sim N(0, 1).
 $$
 
 En esta reformulación $\mu$ y $\sigma$ son salidas deterministas de la red y

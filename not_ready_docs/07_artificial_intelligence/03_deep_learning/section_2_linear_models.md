@@ -275,7 +275,7 @@ $$
 \begin{cases}
 \frac{1}{2}(y_i - \hat{y}_i)^2, & \text{si } |y_i - \hat{y}_i| \leq \delta \\
 \delta \cdot (|y_i - \hat{y}_i| - \frac{1}{2}\delta), & \text{en otro caso.}
-\end{cases}
+\end{cases}.
 $$
 
 La pérdida de Huber es diferenciable en casi todos los puntos, salvo en el límite

@@ -59,7 +59,7 @@ cada asignación podría ir a uno distinto. Para expresarlo se introduce el oper
 $\parallel$:
 
 $$
-x = 0 \parallel y = 0 \parallel z = 0
+x = 0 \parallel y = 0 \parallel z = 0.
 $$
 
 De forma general, $P \parallel Q$ indica que existe una ejecución válida de $P$ y $Q$ en
@@ -92,7 +92,7 @@ trazas es el de formas de elegir en qué $n$ de las $n + m$ posiciones aparecen 
 instrucciones de $P$:
 
 $$
-\frac{(n + m)!}{n!\,m!}
+\frac{(n + m)!}{n!\,m!}.
 $$
 
 Para $n = 2$ y $m = 3$ resultan $5! / (2!\,3!) = 10$ trazas, desde `ppqqq` hasta
@@ -194,7 +194,7 @@ se dice que se ejecutan en **exclusión mutua**. Si $SC_i$ y $SC_j$ son seccione
 críticas de dos procesos, la exclusión mutua exige que toda traza cumpla:
 
 $$
-SC_i \circ SC_j \quad \text{o} \quad SC_j \circ SC_i
+SC_i \circ SC_j \quad \text{o} \quad SC_j \circ SC_i.
 $$
 
 Es decir, uno termina antes de que empiece el otro. Fuera de las secciones críticas los

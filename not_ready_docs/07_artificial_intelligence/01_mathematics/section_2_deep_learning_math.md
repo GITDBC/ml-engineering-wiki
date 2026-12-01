@@ -169,15 +169,15 @@ Numerosos problemas se formulan como un **sistema de ecuaciones lineales**. Su f
 general relaciona $n$ incógnitas mediante $m$ ecuaciones:
 
 $$
-a_{11}x_1 + a_{12}x_2 + \ldots + a_{1n}x_n = b_1
+a_{11}x_1 + a_{12}x_2 + \ldots + a_{1n}x_n = b_1,
 $$
 
 $$
-a_{21}x_1 + a_{22}x_2 + \ldots + a_{2n}x_n = b_2
+a_{21}x_1 + a_{22}x_2 + \ldots + a_{2n}x_n = b_2,
 $$
 
 $$
-a_{m1}x_1 + a_{m2}x_2 + \ldots + a_{mn}x_n = b_m
+a_{m1}x_1 + a_{m2}x_2 + \ldots + a_{mn}x_n = b_m.
 $$
 
 En estas expresiones $x_1, \ldots, x_n$ son las incógnitas del sistema, los $a_{ij}$ son
@@ -202,7 +202,7 @@ x_1 \\ \vdots \\ x_n
 =
 \begin{bmatrix}
 b_1 \\ \vdots \\ b_m
-\end{bmatrix}
+\end{bmatrix}.
 $$
 
 La primera matriz recoge los coeficientes, el vector $\mathbf{x}$ las incógnitas y el
@@ -229,7 +229,7 @@ $$
 a_{11} + b_{11} & \cdots & a_{1n} + b_{1n} \\
 \vdots & & \vdots \\
 a_{m1} + b_{m1} & \cdots & a_{mn} + b_{mn}
-\end{bmatrix} \in \mathbb{R}^{m \times n}
+\end{bmatrix} \in \mathbb{R}^{m \times n}.
 $$
 
 El producto, en cambio, se calcula fila por columna y exige que el número de columnas de
@@ -241,7 +241,7 @@ $$
 \begin{bmatrix} 1 & 2 & 3 \\ 3 & 2 & 1 \end{bmatrix}
 \begin{bmatrix} 0 & 2 \\ 1 & -1 \\ 0 & 1 \end{bmatrix}
 =
-\begin{bmatrix} 2 & 3 \\ 2 & 5 \end{bmatrix}
+\begin{bmatrix} 2 & 3 \\ 2 & 5 \end{bmatrix}.
 $$
 
 Cada elemento del resultado se obtiene sumando los productos de la fila correspondiente
@@ -268,7 +268,7 @@ $$
 \vdots & \vdots & & \vdots \\
 0 & 0 & \ldots & 1
 \end{bmatrix}
-\in \mathbb{R}^{n \times n}
+\in \mathbb{R}^{n \times n}.
 $$
 
 Actúa como elemento neutro del producto, de modo que $\mathbf{I}_m \mathbf{A} =
@@ -303,7 +303,7 @@ $$
 1 & 4 & 7 \\
 2 & 5 & 8 \\
 3 & 6 & 9
-\end{bmatrix}
+\end{bmatrix}.
 $$
 
 Ambas operaciones cumplen un conjunto de propiedades de uso frecuente:
@@ -368,7 +368,7 @@ x_1 \\ x_2 \\ x_3
 =
 \begin{bmatrix}
 1 \\ -8 \\ 2
-\end{bmatrix}
+\end{bmatrix}.
 $$
 
 En la forma $\mathbf{A}\mathbf{x} = \mathbf{b}$, el producto $\mathbf{A}\mathbf{x}$ es
@@ -394,7 +394,7 @@ que el bloque izquierdo se convierta en la identidad:
 
 $$
 \lbrack \mathbf{A} \mid \mathbf{I}_n \rbrack \rightsquigarrow \ldots \rightsquigarrow
-\lbrack \mathbf{I}_n \mid \mathbf{A}^{-1} \rbrack
+\lbrack \mathbf{I}_n \mid \mathbf{A}^{-1} \rbrack.
 $$
 
 ### Métodos para resolver sistemas de ecuaciones lineales
@@ -411,7 +411,7 @@ transformación:
 $$
 \mathbf{A}\mathbf{x} = \mathbf{b} \iff \mathbf{A}^{\top}\mathbf{A}\mathbf{x} =
 \mathbf{A}^{\top}\mathbf{b} \iff \mathbf{x} =
-(\mathbf{A}^{\top}\mathbf{A})^{-1}\mathbf{A}^{\top}\mathbf{b}
+(\mathbf{A}^{\top}\mathbf{A})^{-1}\mathbf{A}^{\top}\mathbf{b}.
 $$
 
 La expresión $(\mathbf{A}^{\top}\mathbf{A})^{-1}\mathbf{A}^{\top}$ es la **pseudoinversa
@@ -459,7 +459,7 @@ Considerando un espacio vectorial $V$ y un número finito de vectores $\mathbf{x
 
 $$
 \mathbf{v} = \lambda_1 \mathbf{x}_1 + \ldots + \lambda_k \mathbf{x}_k = \sum_{i=1}^{k}
-\lambda_i \mathbf{x}_i \in V
+\lambda_i \mathbf{x}_i \in V,
 $$
 
 con $\lambda_1, \ldots, \lambda_k \in \mathbb{R}$ es una **combinación lineal** de los
@@ -491,7 +491,7 @@ Una **base** es un sistema generador cuyos vectores son linealmente independient
 de las bases más empleadas es la base canónica, que en $\mathbb{R}^n$ toma la forma:
 
 $$
-B = \{(1, 0, \ldots, 0), (0, 1, \ldots, 0), \ldots, (0, \ldots, 1)\}
+B = \{(1, 0, \ldots, 0), (0, 1, \ldots, 0), \ldots, (0, \ldots, 1)\}.
 $$
 
 La **dimensión** de un espacio vectorial $V$ es el número de vectores de cualquiera de
@@ -524,7 +524,7 @@ los vectores $(1, 2, 4, 3)$, $(-2, -1, 1, 0)$ y $(3, 3, 3, 3)$ de $\mathbb{R}^4$
 $$
 \begin{pmatrix} 1 & 2 & 4 & 3 \\ -2 & -1 & 1 & 0 \\ 3 & 3 & 3 & 3 \end{pmatrix}
 \rightsquigarrow
-\begin{pmatrix} 1 & 0 & -2 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+\begin{pmatrix} 1 & 0 & -2 & -1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
 $$
 
 La matriz tiene rango 2, de forma que solo dos de los tres vectores son independientes.
@@ -539,7 +539,7 @@ también llamada mapeo lineal, si respeta la suma y el producto por escalar. La 
 sobre la suma se expresa como:
 
 $$
-T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})
+T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}).
 $$
 
 Conviene observar que la suma del miembro izquierdo tiene lugar en $V_1$ mientras que la
@@ -547,7 +547,7 @@ del miembro derecho ocurre en $V_2$, de modo que son operaciones distintas defin
 espacios distintos. La condición sobre el producto por escalar es análoga:
 
 $$
-T(\alpha \mathbf{v}) = \alpha T(\mathbf{v})
+T(\alpha \mathbf{v}) = \alpha T(\mathbf{v}).
 $$
 
 En este caso el escalar $\alpha$ es el mismo en ambos miembros.
@@ -558,11 +558,11 @@ polinomios de grado menor o igual que tres sobre $\mathbb{R}$, y $V_2 =
 la derivada, cumple ambas condiciones:
 
 $$
-T(p(x) + q(x)) = (p(x) + q(x))' = p'(x) + q'(x) = T(p(x)) + T(q(x))
+T(p(x) + q(x)) = (p(x) + q(x))' = p'(x) + q'(x) = T(p(x)) + T(q(x)),
 $$
 
 $$
-T(\alpha p(x)) = (\alpha p(x))' = \alpha p'(x) = \alpha T(p(x))
+T(\alpha p(x)) = (\alpha p(x))' = \alpha p'(x) = \alpha T(p(x)).
 $$
 
 Como las dos propiedades se satisfacen, $T$ es una transformación lineal. El grado de la
@@ -596,7 +596,7 @@ implica que el vector transformado es la misma combinación lineal de los vector
 transformados:
 
 $$
-T(\mathbf{v}) = -1 \cdot T(\mathbf{i}) + 2 \cdot T(\mathbf{j})
+T(\mathbf{v}) = -1 \cdot T(\mathbf{i}) + 2 \cdot T(\mathbf{j}).
 $$
 
 Si la transformación lleva $\mathbf{i}$ a $\begin{bmatrix}1\\-2\end{bmatrix}$ y
@@ -605,7 +605,7 @@ $\mathbf{j}$ a $\begin{bmatrix}3\\0\end{bmatrix}$, el resultado es:
 $$
 T(\mathbf{v}) = -1 \begin{bmatrix}1\\-2\end{bmatrix} + 2
 \begin{bmatrix}3\\0\end{bmatrix} = \begin{bmatrix}-1\\2\end{bmatrix} +
-\begin{bmatrix}6\\0\end{bmatrix} = \begin{bmatrix}5\\2\end{bmatrix}
+\begin{bmatrix}6\\0\end{bmatrix} = \begin{bmatrix}5\\2\end{bmatrix}.
 $$
 
 La conclusión es que una transformación lineal bidimensional queda completamente
@@ -614,7 +614,7 @@ se agrupan en una matriz cuya primera columna es el destino de $\mathbf{i}$ y cu
 segunda columna es el destino de $\mathbf{j}$:
 
 $$
-\begin{bmatrix}1 & 3\\-2 & 0\end{bmatrix}
+\begin{bmatrix}1 & 3\\-2 & 0\end{bmatrix}.
 $$
 
 Generalizando a un vector arbitrario, la transformación se expresa como:
@@ -622,7 +622,7 @@ Generalizando a un vector arbitrario, la transformación se expresa como:
 $$
 \begin{bmatrix}a & b\\c & d\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix} =
 x\begin{bmatrix}a\\c\end{bmatrix} + y\begin{bmatrix}b\\d\end{bmatrix} =
-\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}
+\begin{bmatrix}ax+by\\cx+dy\end{bmatrix}.
 $$
 
 El razonamiento se extiende a dimensiones superiores sin cambios conceptuales. Con
@@ -633,7 +633,7 @@ direcciones $x$, $y$ y $z$:
 $$
 \begin{bmatrix}a & b & c\\d & e & f\\g & h & i\end{bmatrix}
 \begin{bmatrix}x\\y\\z\end{bmatrix} = x\begin{bmatrix}a\\d\\g\end{bmatrix} +
-y\begin{bmatrix}b\\e\\h\end{bmatrix} + z\begin{bmatrix}c\\f\\i\end{bmatrix}
+y\begin{bmatrix}b\\e\\h\end{bmatrix} + z\begin{bmatrix}c\\f\\i\end{bmatrix}.
 $$
 
 Los vectores base forman un conjunto linealmente independiente. En el espacio
@@ -657,7 +657,7 @@ $B$ son $(4, 3)$ se expresa en la base canónica mediante el siguiente producto:
 
 $$
 \begin{pmatrix}0{,}64 & -0{,}5\\0{,}77 & 0{,}87\end{pmatrix}
-\begin{pmatrix}4\\3\end{pmatrix} = \begin{pmatrix}1{,}06\\5{,}69\end{pmatrix}
+\begin{pmatrix}4\\3\end{pmatrix} = \begin{pmatrix}1{,}06\\5{,}69\end{pmatrix}.
 $$
 
 La primera matriz es la matriz de cambio de base $\mathbf{P}_{BC}$, el vector $(4, 3)$
@@ -681,14 +681,14 @@ El **núcleo** de $f$ se define como el conjunto de vectores de $V$ cuya imagen 
 vector cero:
 
 $$
-\mathrm{Ker}(f) = \{\mathbf{x} \in V \mid f(\mathbf{x}) = \mathbf{0}\} = f^{-1}(\mathbf{0})
+\mathrm{Ker}(f) = \{\mathbf{x} \in V \mid f(\mathbf{x}) = \mathbf{0}\} = f^{-1}(\mathbf{0}).
 $$
 
 La **imagen** de $f$ es el conjunto de vectores de $W$ que son imagen de algún vector de
 $V$:
 
 $$
-\mathrm{Im}(f) = \{f(\mathbf{v}) \in W \mid \mathbf{v} \in V\}
+\mathrm{Im}(f) = \{f(\mathbf{v}) \in W \mid \mathbf{v} \in V\}.
 $$
 
 El núcleo es un subespacio vectorial de $V$ y la imagen un subespacio vectorial de $W$,
@@ -713,7 +713,7 @@ La relación entre las dimensiones de la imagen y del núcleo queda recogida en 
 siguiente igualdad:
 
 $$
-\dim(V) = \dim(\mathrm{Ker}) + \dim(\mathrm{Im})
+\dim(V) = \dim(\mathrm{Ker}) + \dim(\mathrm{Im}).
 $$
 
 La lectura práctica de esta relación es directa. Un núcleo no trivial significa que
@@ -773,7 +773,7 @@ como la magnitud o longitud de un vector. Toda norma satisface tres propiedades:
 Existen diferentes tipos de normas, agrupadas bajo la familia de las normas de Hölder:
 
 $$
-\Vert\mathbf{x}\Vert_p = \sqrt[p]{\sum_{i=1}^{n} |x_i|^p}
+\Vert\mathbf{x}\Vert_p = \sqrt[p]{\sum_{i=1}^{n} |x_i|^p}.
 $$
 
 De esta familia derivan los casos de uso más frecuente. La **norma $L_1$**, también
@@ -783,14 +783,14 @@ norma $L_2$ corresponde a $p = 2$ y representa la distancia del vector al origen
 sistema de coordenadas:
 
 $$
-\Vert\mathbf{x}\Vert_2 = \sqrt{\sum_{i=1}^{n} |x_i|^2}
+\Vert\mathbf{x}\Vert_2 = \sqrt{\sum_{i=1}^{n} |x_i|^2}.
 $$
 
 La **norma del máximo**, caso límite cuando $p$ tiende a infinito, selecciona la
 componente de mayor magnitud:
 
 $$
-\Vert\mathbf{x}\Vert_\infty = \max_{i=1,\dots,n} |x_i|
+\Vert\mathbf{x}\Vert_\infty = \max_{i=1,\dots,n} |x_i|.
 $$
 
 Las dos primeras normas son las que aparecen en la regularización de modelos. Penalizar
@@ -810,7 +810,7 @@ El **producto interno**, escrito $\langle \mathbf{x},\mathbf{y} \rangle$, genera
 y longitudes. El caso habitual en inteligencia artificial es el producto punto estándar:
 
 $$
-\langle \mathbf{x},\mathbf{y} \rangle = \mathbf{x}^\top \mathbf{y} = \sum_{i=1}^{n} x_i y_i
+\langle \mathbf{x},\mathbf{y} \rangle = \mathbf{x}^\top \mathbf{y} = \sum_{i=1}^{n} x_i y_i.
 $$
 
 De forma más general, dada una matriz $\mathbf{A} \in \mathbb{R}^{n \times n}$ simétrica
@@ -835,14 +835,14 @@ primero conduce a la relación:
 $$
 \cos\theta = \frac{\langle \mathbf{x},\mathbf{y} \rangle}{\Vert\mathbf{x}\Vert \Vert\mathbf{y}\Vert}
 = \frac{\sum_{i=1}^{n} x_i y_i}{\sqrt{\sum_{i=1}^{n}|x_i|^2}
-\sqrt{\sum_{i=1}^{n}|y_i|^2}}
+\sqrt{\sum_{i=1}^{n}|y_i|^2}}.
 $$
 
 Despejando el ángulo mediante el arco coseno se obtiene su valor explícito:
 
 $$
 \theta = \arccos \frac{\langle \mathbf{x},\mathbf{y} \rangle}{\Vert\mathbf{x}\Vert
-\Vert\mathbf{y}\Vert}
+\Vert\mathbf{y}\Vert}.
 $$
 
 Dado que el coseno está acotado entre $-1$ y $1$, el ángulo resultante nunca excede ese
@@ -1227,7 +1227,7 @@ Una matriz $\mathbf{A} \in \mathbb{R}^{n \times n}$ es **ortogonal** si sus colu
 ortonormales, condición que se expresa como:
 
 $$
-\mathbf{A}\mathbf{A}^\top = \mathbf{I} = \mathbf{A}^\top \mathbf{A}
+\mathbf{A}\mathbf{A}^\top = \mathbf{I} = \mathbf{A}^\top \mathbf{A}.
 $$
 
 De esta igualdad se deduce una propiedad de gran utilidad computacional:
@@ -1255,7 +1255,7 @@ mediante:
 
 $$
 \widehat{\mathbf{y}} = \mathrm{proy}_L \mathbf{y} = \frac{\mathbf{y} \cdot
-\mathbf{v}}{\mathbf{v} \cdot \mathbf{v}} \mathbf{v}
+\mathbf{v}}{\mathbf{v} \cdot \mathbf{v}} \mathbf{v}.
 $$
 
 Tomando $\mathbf{y} = \begin{pmatrix} 7 \\ 6 \end{pmatrix}$ y $\mathbf{v} =
@@ -1264,14 +1264,14 @@ Tomando $\mathbf{y} = \begin{pmatrix} 7 \\ 6 \end{pmatrix}$ y $\mathbf{v} =
 $$
 \widehat{\mathbf{y}} = \frac{7 \cdot 2 + 6 \cdot 1}{2 \cdot 2 + 1 \cdot 1}
 \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \frac{20}{5} \begin{pmatrix} 2 \\ 1
-\end{pmatrix} = \begin{pmatrix} 8 \\ 4 \end{pmatrix}
+\end{pmatrix} = \begin{pmatrix} 8 \\ 4 \end{pmatrix}.
 $$
 
 La componente de $\mathbf{y}$ ortogonal a $\mathbf{v}$ se obtiene por diferencia:
 
 $$
 \mathbf{y} - \widehat{\mathbf{y}} = \begin{pmatrix} 7 \\ 6 \end{pmatrix} -
-\begin{pmatrix} 8 \\ 4 \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}
+\begin{pmatrix} 8 \\ 4 \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}.
 $$
 
 ### Ortogonalización por Gram-Schmidt
@@ -1289,7 +1289,7 @@ original sus proyecciones sobre los vectores ya calculados:
 
 $$
 \mathbf{w}_n = \mathbf{v}_n - \sum_{i=1}^{n-1} \frac{\mathbf{v}_n \cdot
-\mathbf{w}_i}{\Vert \mathbf{w}_i \Vert^2} \mathbf{w}_i
+\mathbf{w}_i}{\Vert \mathbf{w}_i \Vert^2} \mathbf{w}_i.
 $$
 
 El resultado es una base ortogonal. Para obtener además una base ortonormal se divide
@@ -1297,7 +1297,7 @@ cada vector entre su norma:
 
 $$
 \left\{ \frac{\mathbf{w}_1}{\Vert \mathbf{w}_1 \Vert}, \frac{\mathbf{w}_2}{\Vert
-\mathbf{w}_2 \Vert}, \ldots, \frac{\mathbf{w}_n}{\Vert \mathbf{w}_n \Vert} \right\}
+\mathbf{w}_2 \Vert}, \ldots, \frac{\mathbf{w}_n}{\Vert \mathbf{w}_n \Vert} \right\}.
 $$
 
 ???+ example "Ortogonalización de una base por Gram-Schmidt"
@@ -1318,7 +1318,7 @@ $$
     $$
     \mathbf{w}_2 = \mathbf{v}_2 - \frac{\mathbf{v}_2 \cdot \mathbf{w}_1}{\Vert
     \mathbf{w}_1 \Vert^2} \mathbf{w}_1 = (1,0,1,0) + \frac{1}{2}(-1,1,0,0) =
-    \left( \frac{1}{2}, \frac{1}{2}, 1, 0 \right)
+    \left( \frac{1}{2}, \frac{1}{2}, 1, 0 \right).
     $$
 
     Para el tercero, con $\mathbf{v}_3 \cdot \mathbf{w}_1 = -1$,
@@ -1328,7 +1328,7 @@ $$
     $$
     \mathbf{w}_3 = (1,0,0,1) + \frac{1}{2}(-1,1,0,0) - \frac{1/2}{3/2}
     \left(\frac{1}{2}, \frac{1}{2}, 1, 0\right) = \left(\frac{1}{3}, \frac{1}{3},
-    -\frac{1}{3}, 1\right)
+    -\frac{1}{3}, 1\right).
     $$
 
     La base ortogonal resultante es
@@ -1343,7 +1343,7 @@ $$
     \left\{ \left(-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0, 0\right),
     \left(\frac{\sqrt{6}}{6}, \frac{\sqrt{6}}{6}, \frac{\sqrt{6}}{3}, 0\right),
     \left(\frac{\sqrt{3}}{6}, \frac{\sqrt{3}}{6}, -\frac{\sqrt{3}}{6},
-    \frac{\sqrt{3}}{2}\right) \right\}
+    \frac{\sqrt{3}}{2}\right) \right\}.
     $$
 
 Este procedimiento es el que subyace a la descomposición QR y, en el contexto de la
@@ -1368,7 +1368,7 @@ umbral $a$. Desarrollando el producto interno en términos del ángulo:
 $$
 \mathbf{w} \cdot \mathbf{v} > a \Rightarrow \Vert \mathbf{w} \Vert \Vert \mathbf{v}
 \Vert \cos\theta > a \Rightarrow \Vert \mathbf{v} \Vert \cos\theta >
-\frac{a}{\Vert \mathbf{w} \Vert}
+\frac{a}{\Vert \mathbf{w} \Vert}.
 $$
 
 La interpretación geométrica es directa. El término $\Vert \mathbf{v} \Vert \cos\theta$
@@ -1400,7 +1400,7 @@ Para una matriz de orden dos el cálculo es inmediato:
 
 $$
 \det(\mathbf{A}) = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix}
-= a_{11} a_{22} - a_{12} a_{21}
+= a_{11} a_{22} - a_{12} a_{21}.
 $$
 
 Para dimensiones mayores el cálculo se realiza mediante el desarrollo de Laplace o, en
@@ -1433,7 +1433,7 @@ La **traza** de una matriz cuadrada $\mathbf{A} \in \mathbb{R}^{n \times n}$ se 
 como la suma de los elementos de su diagonal principal:
 
 $$
-\mathrm{tr}(\mathbf{A}) = \sum_{i=1}^{n} a_{ii}
+\mathrm{tr}(\mathbf{A}) = \sum_{i=1}^{n} a_{ii}.
 $$
 
 La traza es lineal, de forma que $\mathrm{tr}(\mathbf{A}+\mathbf{B}) =
@@ -1447,7 +1447,7 @@ Para $\lambda \in \mathbb{R}$ y una matriz cuadrada $\mathbf{A} \in \mathbb{R}^{
 n}$, la expresión:
 
 $$
-p_{\mathbf{A}}(\lambda) = \det(\mathbf{A} - \lambda \mathbf{I})
+p_{\mathbf{A}}(\lambda) = \det(\mathbf{A} - \lambda \mathbf{I}),
 $$
 
 es el **polinomio característico**, cuyas raíces son los autovalores de la matriz.
@@ -1463,7 +1463,7 @@ Siendo $\mathbf{A} \in \mathbb{R}^{n \times n}$ una matriz cuadrada, el escalar 
 \mathbb{R}^n \setminus \{\mathbf{0}\}$ su **autovector** asociado si se cumple:
 
 $$
-\mathbf{A}\mathbf{x} = \lambda \mathbf{x}
+\mathbf{A}\mathbf{x} = \lambda \mathbf{x}.
 $$
 
 Por convención los autovalores se ordenan de forma descendente. La condición anterior
@@ -1479,7 +1479,7 @@ mismo autovalor, ya que:
 
 $$
 \mathbf{A}(c\mathbf{x}) = c\mathbf{A}\mathbf{x} = c\lambda \mathbf{x} = \lambda
-(c\mathbf{x})
+(c\mathbf{x}).
 $$
 
 Todos los vectores colineales a $\mathbf{x}$ son por tanto autovectores de $\mathbf{A}$.
@@ -1501,7 +1501,7 @@ los mismos autovectores. El espacio propio $E_\lambda$ es el núcleo de $\mathbf
 $$
 \mathbf{A}\mathbf{x} = \lambda \mathbf{x} \iff (\mathbf{A} - \lambda
 \mathbf{I})\mathbf{x} = \mathbf{0} \iff \mathbf{x} \in \mathrm{Ker}(\mathbf{A} - \lambda
-\mathbf{I})
+\mathbf{I}).
 $$
 
 Finalmente, una matriz simétrica y definida positiva siempre tiene autovalores reales.
@@ -1518,7 +1518,7 @@ Finalmente, una matriz simétrica y definida positiva siempre tiene autovalores 
 
     $$
     \begin{vmatrix} 3-\lambda & 1 & 1 \\ 1 & 3-\lambda & 1 \\ 1 & 1 & 3-\lambda
-    \end{vmatrix} = -\lambda^3 + 9\lambda^2 - 24\lambda + 20
+    \end{vmatrix} = -\lambda^3 + 9\lambda^2 - 24\lambda + 20.
     $$
 
     Las raíces del polinomio son $\lambda_1 = 5$, con multiplicidad algebraica 1, y
@@ -1542,7 +1542,7 @@ Finalmente, una matriz simétrica y definida positiva siempre tiene autovalores 
 
     $$
     \mathbf{D} = \begin{pmatrix}2&0&0\\0&2&0\\0&0&5\end{pmatrix} \qquad
-    \mathbf{P} = \begin{pmatrix}-1&-1&1\\1&0&1\\0&1&1\end{pmatrix}
+    \mathbf{P} = \begin{pmatrix}-1&-1&1\\1&0&1\\0&1&1\end{pmatrix}.
     $$
 
     La comprobación verifica que
@@ -1552,7 +1552,7 @@ Finalmente, una matriz simétrica y definida positiva siempre tiene autovalores 
     \begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix}=
     \begin{pmatrix}-1&-1&1\\1&0&1\\0&1&1\end{pmatrix}
     \begin{pmatrix}2&0&0\\0&2&0\\0&0&5\end{pmatrix}
-    \begin{pmatrix}-1/3&2/3&-1/3\\-1/3&-1/3&2/3\\1/3&1/3&1/3\end{pmatrix}
+    \begin{pmatrix}-1/3&2/3&-1/3\\-1/3&-1/3&2/3\\1/3&1/3&1/3\end{pmatrix}.
     $$
 
     Puesto que la igualdad se cumple, la matriz $\mathbf{A}$ es diagonalizable.
@@ -1568,13 +1568,13 @@ magnitudes definidas previamente. El determinante de una matriz es el producto d
 autovalores:
 
 $$
-\det(\mathbf{A}) = \prod_{i=1}^{n} \lambda_i
+\det(\mathbf{A}) = \prod_{i=1}^{n} \lambda_i.
 $$
 
 Y la traza es la suma de sus autovalores:
 
 $$
-\mathrm{tr}(\mathbf{A}) = \sum_{i=1}^{n} \lambda_i
+\mathrm{tr}(\mathbf{A}) = \sum_{i=1}^{n} \lambda_i.
 $$
 
 Un ejemplo destacado de aplicación de estos conceptos es el algoritmo **PageRank**,
@@ -1606,7 +1606,7 @@ Junto a la multiplicidad algebraica interviene la **multiplicidad geométrica** 
 autovalor $\lambda$, que es la dimensión de su espacio propio:
 
 $$
-\dim(E_\lambda) = n - \mathrm{rk}(\mathbf{A} - \lambda \mathbf{I})
+\dim(E_\lambda) = n - \mathrm{rk}(\mathbf{A} - \lambda \mathbf{I}).
 $$
 
 Una matriz real es diagonalizable si, y solo si, su polinomio característico tiene todas
@@ -1621,7 +1621,7 @@ Del mismo modo, si ningún autovalor es nulo, la inversa es:
 $$
 \mathbf{A}^{-1} = \mathbf{P}
 \begin{pmatrix} 1/\lambda_1 & 0 & \cdots & 0 \\ 0 & 1/\lambda_2 & \cdots & 0 \\ \vdots &
-& \ddots & \vdots \\ 0 & 0 & \cdots & 1/\lambda_n \end{pmatrix} \mathbf{P}^{-1}
+& \ddots & \vdots \\ 0 & 0 & \cdots & 1/\lambda_n \end{pmatrix} \mathbf{P}^{-1}.
 $$
 
 Este mismo principio explica la estabilidad de las redes recurrentes: aplicar
@@ -1672,7 +1672,7 @@ la matriz como el producto de una matriz triangular inferior por su transpuesta:
 $$
 \mathbf{A} = \mathbf{M}\mathbf{M}^\top =
 \begin{pmatrix}m_{11}&0&0\\m_{21}&m_{22}&0\\m_{31}&m_{32}&m_{33}\end{pmatrix}
-\begin{pmatrix}m_{11}&m_{21}&m_{31}\\0&m_{22}&m_{32}\\0&0&m_{33}\end{pmatrix}
+\begin{pmatrix}m_{11}&m_{21}&m_{31}\\0&m_{22}&m_{32}\\0&0&m_{33}\end{pmatrix}.
 $$
 
 Como las matrices de covarianza cumplen ambas condiciones, esta descomposición es la
@@ -1709,7 +1709,7 @@ mínimos cuadrados apoyada en la SVD.
 La descomposición de una matriz $\mathbf{A} \in \mathbb{R}^{m \times n}$ toma la forma:
 
 $$
-\mathbf{A} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^\top
+\mathbf{A} = \mathbf{U} \mathbf{\Sigma} \mathbf{V}^\top,
 $$
 
 donde $\mathbf{U} \in \mathbb{R}^{m \times m}$ y $\mathbf{V} \in \mathbb{R}^{n \times
@@ -1718,11 +1718,11 @@ matriz diagonal cuyas entradas, los valores singulares, no son negativas. Para o
 estas matrices se parte de las dos relaciones siguientes:
 
 $$
-\mathbf{A}^\top \mathbf{A} = \mathbf{V} \mathbf{\Sigma}^\top \mathbf{\Sigma} \mathbf{V}^\top
+\mathbf{A}^\top \mathbf{A} = \mathbf{V} \mathbf{\Sigma}^\top \mathbf{\Sigma} \mathbf{V}^\top,
 $$
 
 $$
-\mathbf{A}\mathbf{V} = \mathbf{U}\mathbf{\Sigma}
+\mathbf{A}\mathbf{V} = \mathbf{U}\mathbf{\Sigma}.
 $$
 
 ???+ example "Cálculo de la SVD de una matriz de orden dos"
@@ -1733,7 +1733,7 @@ $$
 
     $$
     \mathbf{C}^\top \mathbf{C} = \begin{pmatrix}5&-1\\5&7\end{pmatrix}
-    \begin{pmatrix}5&5\\-1&7\end{pmatrix} = \begin{pmatrix}26&18\\18&74\end{pmatrix}
+    \begin{pmatrix}5&5\\-1&7\end{pmatrix} = \begin{pmatrix}26&18\\18&74\end{pmatrix}.
     $$
 
     El polinomio característico
@@ -1756,7 +1756,7 @@ $$
     $$
     \mathbf{V} = \begin{pmatrix}-3/\sqrt{10}&1/\sqrt{10}\\1/\sqrt{10}&3/\sqrt{10}
     \end{pmatrix} \qquad \mathbf{\Sigma} = \begin{pmatrix}2\sqrt{5}&0\\0&4\sqrt{5}
-    \end{pmatrix}
+    \end{pmatrix}.
     $$
 
     La matriz $\mathbf{U}$ se despeja de
@@ -1767,7 +1767,7 @@ $$
     \begin{pmatrix}-\sqrt{10}&2\sqrt{10}\\\sqrt{10}&2\sqrt{10}\end{pmatrix}
     \begin{pmatrix}1/(2\sqrt{5})&0\\0&1/(4\sqrt{5})\end{pmatrix} =
     \begin{pmatrix}-1/\sqrt{2}&1/\sqrt{2}\\1/\sqrt{2}&1/\sqrt{2}\end{pmatrix} =
-    \mathbf{U}
+    \mathbf{U}.
     $$
 
     El producto $\mathbf{U}\mathbf{\Sigma}\mathbf{V}^\top$ reproduce la matriz original,
@@ -1780,7 +1780,7 @@ de matrices de rango uno, lo que reduce el coste computacional. La matriz de ran
 $\mathbf{A}_i \in \mathbb{R}^{m \times n}$ se construye como:
 
 $$
-\mathbf{A}_i = \mathbf{u}_i \mathbf{v}_i^\top
+\mathbf{A}_i = \mathbf{u}_i \mathbf{v}_i^\top,
 $$
 
 donde $\mathbf{u}_i$ y $\mathbf{v}_i$ son las columnas $i$-ésimas de $\mathbf{U}$ y
@@ -1789,7 +1789,7 @@ rango $r$ se escribe entonces como la suma ponderada de estas matrices:
 
 $$
 \mathbf{A} = \sum_{i=1}^{r}\sigma_i \mathbf{u}_i \mathbf{v}_i^\top = \sum_{i=1}^{r}\sigma_i
-\mathbf{A}_i
+\mathbf{A}_i.
 $$
 
 La aproximación que conserva únicamente los $k$ primeros términos se denota
@@ -1798,7 +1798,7 @@ $\widehat{\mathbf{A}}(k)$. Para medir la calidad de estas aproximaciones se empl
 \{\mathbf{0}\}$ como:
 
 $$
-\Vert\mathbf{A}\Vert_2 = \max \frac{\Vert\mathbf{A}\mathbf{x}\Vert_2}{\Vert\mathbf{x}\Vert_2}
+\Vert\mathbf{A}\Vert_2 = \max \frac{\Vert\mathbf{A}\mathbf{x}\Vert_2}{\Vert\mathbf{x}\Vert_2}.
 $$
 
 La norma espectral de $\mathbf{A}$ coincide con su mayor valor singular $\sigma_1$.
@@ -1810,13 +1810,13 @@ r$, la aproximación truncada $\widehat{\mathbf{A}}(k)$ es la mejor posible:
 
 $$
 \widehat{\mathbf{A}}(k) = \operatorname{arg\,min}_{\mathrm{rk}(\mathbf{B})=k}
-\Vert\mathbf{A}-\mathbf{B}\Vert_2
+\Vert\mathbf{A}-\mathbf{B}\Vert_2.
 $$
 
 Y el error cometido es exactamente el siguiente valor singular descartado:
 
 $$
-\Vert\mathbf{A}-\widehat{\mathbf{A}}(k)\Vert_2 = \sigma_{k+1}
+\Vert\mathbf{A}-\widehat{\mathbf{A}}(k)\Vert_2 = \sigma_{k+1}.
 $$
 
 El operador $\operatorname{arg\,min}$ devuelve los puntos del dominio de una función
@@ -1849,7 +1849,7 @@ mediante una matriz cuadrada $\mathbf{A}$ de orden $n$, cuyo elemento $a_{ij}$ e
 $f(\mathbf{e}_i, \mathbf{e}_j)$ para los vectores de la base canónica:
 
 $$
-f(\mathbf{x}, \mathbf{y}) = \mathbf{x}^\top \mathbf{A} \mathbf{y}
+f(\mathbf{x}, \mathbf{y}) = \mathbf{x}^\top \mathbf{A} \mathbf{y}.
 $$
 
 La forma es **simétrica** si $f(\mathbf{x}, \mathbf{y}) = f(\mathbf{y}, \mathbf{x})$, lo
@@ -1864,7 +1864,7 @@ se reparte a partes iguales entre las posiciones $(i, j)$ y $(j, i)$. La forma $
 2x_1x_2 + 6x_1x_3 + 2x_2^2 + 2x_2x_3 + x_3^2$ tiene por matriz:
 
 $$
-\mathbf{A} = \begin{pmatrix} 0 & 1 & 3 \\ 1 & 2 & 1 \\ 3 & 1 & 1 \end{pmatrix}
+\mathbf{A} = \begin{pmatrix} 0 & 1 & 3 \\ 1 & 2 & 1 \\ 3 & 1 & 1 \end{pmatrix}.
 $$
 
 Como la matriz es simétrica, puede diagonalizarse con una matriz de paso ortogonal
@@ -1873,7 +1873,7 @@ forma se convierte en una suma de cuadrados ponderada por los autovalores:
 
 $$
 \Phi(\mathbf{x}) = \mathbf{y}^\top \mathbf{D} \mathbf{y} = \sum_{i=1}^{n} \lambda_i
-y_i^2
+y_i^2.
 $$
 
 Los autovectores son los ejes principales de la forma y los autovalores indican cuánto
@@ -1910,7 +1910,7 @@ autovalores.
     término $4xz$ repartido entre las posiciones $(1, 3)$ y $(3, 1)$:
 
     $$
-    \mathbf{A} = \begin{pmatrix} -4 & 0 & 2 \\ 0 & -5 & 0 \\ 2 & 0 & -2 \end{pmatrix}
+    \mathbf{A} = \begin{pmatrix} -4 & 0 & 2 \\ 0 & -5 & 0 \\ 2 & 0 & -2 \end{pmatrix}.
     $$
 
     Sus menores principales son:
@@ -1918,7 +1918,7 @@ autovalores.
     $$
     \Delta_1 = -4 \qquad
     \Delta_2 = \begin{vmatrix} -4 & 0 \\ 0 & -5 \end{vmatrix} = 20 \qquad
-    \Delta_3 = |\mathbf{A}| = -40 + 20 = -20
+    \Delta_3 = |\mathbf{A}| = -40 + 20 = -20.
     $$
 
     El patrón $-, +, -$ indica que $Q$ es definida negativa.

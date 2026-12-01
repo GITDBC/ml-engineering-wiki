@@ -234,7 +234,7 @@ W = \begin{pmatrix}
 W_{1,1} & \cdots & W_{1,n} \\
 \vdots & \ddots & \vdots \\
 W_{n,1} & \cdots & W_{n,n}
-\end{pmatrix}
+\end{pmatrix}.
 $$
 
 Una vez obtenido el grafo de similitud, el objetivo es dividir los nodos en $k$ grupos

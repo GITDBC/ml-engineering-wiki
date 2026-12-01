@@ -8,8 +8,7 @@ title: Fundamentos
 
 El desarrollo web parte de un modelo en el que un cliente solicita recursos a un
 servidor mediante un protocolo común. Es la base de cualquier aplicación o servicio
-accesible desde un navegador o a través de una interfaz de programación de aplicaciones
-(_Application Programming Interface_, API).
+accesible desde un navegador o a través de una API.
 
 ## Bibliografía
 
@@ -56,9 +55,9 @@ cliente recibe y presenta al usuario.
 
 Este intercambio se rige por el protocolo **HTTP** (_HyperText Transfer Protocol_), que
 define cómo se estructuran y transmiten los mensajes entre ambas partes. Para
-comunicaciones seguras se utiliza **HTTPS** (_HyperText Transfer Protocol Secure_), que
-transporta los mismos mensajes de HTTP sobre una capa de cifrado, de modo que un tercero
-que intercepte el tráfico no pueda interpretarlo ni alterarlo.
+comunicaciones seguras se utiliza **HTTPS**, que transporta los mismos mensajes de HTTP
+sobre una capa de cifrado, de modo que un tercero que intercepte el tráfico no pueda
+interpretarlo ni alterarlo.
 
 Una petición HTTP se compone de una línea inicial que identifica el método y el recurso
 solicitado, de un conjunto de cabeceras (_headers_) que aportan información adicional y,
@@ -161,10 +160,10 @@ depende del volumen de tráfico previsto, del presupuesto y de los requisitos de
 sobre la infraestructura.
 
 El **_hosting_ compartido** distribuye los recursos de un mismo servidor físico entre
-múltiples clientes, de modo que varias webs comparten CPU (_Central Processing Unit_),
-memoria y almacenamiento. Su principal ventaja es el bajo coste, lo que lo hace adecuado
-para proyectos pequeños o en fase de desarrollo con poca demanda de tráfico. Su
-inconveniente es que el consumo de un vecino puede degradar el rendimiento del resto.
+múltiples clientes, de modo que varias webs comparten CPU, memoria y almacenamiento. Su
+principal ventaja es el bajo coste, lo que lo hace adecuado para proyectos pequeños o en
+fase de desarrollo con poca demanda de tráfico. Su inconveniente es que el consumo de un
+vecino puede degradar el rendimiento del resto.
 
 El **servidor virtual privado** (_Virtual Private Server_, VPS) asigna a cada cliente
 una máquina virtual con recursos garantizados y acceso administrativo completo.
@@ -197,11 +196,13 @@ específico, como la validación de datos, y es el código propio el que decide 
 cómo invocarla. Un **_framework_** establece una estructura de trabajo más amplia e
 invierte esa relación, ya que es el _framework_ el que llama al código propio en los
 puntos que él define, e impone convenciones que condicionan la organización del
-proyecto. Ejemplos de _frameworks_ orientados a la construcción de sitios y aplicaciones
-web son Astro o Docusaurus. En este mismo ecosistema se sitúa **TypeScript**, que, sin
-ser un _framework_, extiende JavaScript añadiendo un sistema de tipos estáticos que se
-verifica antes de la ejecución. Las bibliotecas de Node.js se gestionan mediante
-**npm**, su gestor de paquetes oficial.
+proyecto.
+
+Ejemplos de _frameworks_ orientados a la construcción de sitios y aplicaciones web son
+Astro o Docusaurus. En este mismo ecosistema se sitúa **TypeScript**, que, sin ser un
+_framework_, extiende JavaScript añadiendo un sistema de tipos estáticos que se verifica
+antes de la ejecución. Las bibliotecas de Node.js se gestionan mediante **npm**, su
+gestor de paquetes oficial.
 
 !!! note "El nombre de npm"
 
@@ -212,16 +213,17 @@ verifica antes de la ejecución. Las bibliotecas de Node.js se gestionan mediant
 Una **API**, o interfaz de programación de aplicaciones (_Application Programming
 Interface_), es el contrato que un componente de software expone para que otros lo
 utilicen y describe las operaciones disponibles y el formato de los datos sin revelar
-los detalles de la implementación. En el contexto web resultan especialmente relevantes
-tres categorías. Las _Browser APIs_ extienden las capacidades del navegador, como
-`Fetch` para realizar peticiones HTTP, `Canvas` para renderizado gráfico o la _History
-API_ para gestionar el historial de navegación. Las _Sensor-based APIs_ permiten
-interactuar con sensores físicos en dispositivos del internet de las cosas (_Internet of
-Things_, IoT). Por último, las API REST son aquellas que aplican **REST**
-(_Representational State Transfer_), un estilo arquitectónico basado en identificar los
-recursos mediante identificadores uniformes (_Uniform Resource Identifier_, URI), operar
-sobre ellos con un conjunto uniforme de métodos y mantener la interacción sin estado en
-el servidor.
+los detalles de la implementación.
+
+En el contexto web resultan especialmente relevantes tres categorías. Las _Browser APIs_
+extienden las capacidades del navegador, como `Fetch` para realizar peticiones HTTP,
+`Canvas` para renderizado gráfico o la _History API_ para gestionar el historial de
+navegación. Las _Sensor-based APIs_ permiten interactuar con sensores físicos en
+dispositivos del internet de las cosas (_Internet of Things_, IoT). Por último, las API
+REST son aquellas que aplican **REST** (_Representational State Transfer_), un estilo
+arquitectónico basado en identificar los recursos mediante identificadores uniformes
+(_Uniform Resource Identifier_, URI), operar sobre ellos con un conjunto uniforme de
+métodos y mantener la interacción sin estado en el servidor.
 
 ## HTML
 
@@ -704,9 +706,9 @@ Con el comportamiento por defecto, `box-sizing: content-box`, las propiedades `w
 `height` dimensionan únicamente el área de contenido, de modo que el _padding_ y el
 _border_ se suman al espacio que el elemento ocupa en pantalla:
 
-$$\text{border-box width} = \text{content width} + \text{padding-left} + \text{padding-right} + \text{border-left} + \text{border-right}$$
+$$\text{border-box width} = \text{content width} + \text{padding-left} + \text{padding-right} + \text{border-left} + \text{border-right},$$
 
-$$\text{border-box height} = \text{content height} + \text{padding-top} + \text{padding-bottom} + \text{border-top} + \text{border-bottom}$$
+$$\text{border-box height} = \text{content height} + \text{padding-top} + \text{padding-bottom} + \text{border-top} + \text{border-bottom}.$$
 
 En estas expresiones, $\text{content width}$ y $\text{content height}$ representan las
 dimensiones del área de contenido, mientras que los términos restantes corresponden al

@@ -191,7 +191,7 @@ Para restringir la configuración a un único repositorio basta con omitir la op
 
 #### Autenticación mediante SSH
 
-El uso de claves SSH (_Secure Shell_), cuyo funcionamiento se describe en el capítulo de
+El uso de claves SSH, cuyo funcionamiento se describe en el capítulo de
 [fundamentos de Linux](../../01_operative_systems/01_linux/section_1_fundamentals.md#acceso-remoto-con-ssh),
 simplifica la autenticación con GitHub o GitLab, ya que evita introducir credenciales en
 cada operación remota. El procedimiento consiste en generar un par de claves, registrar
@@ -542,13 +542,15 @@ revisión formal. En este caso se crea una _pull request_ desde una rama distint
 principal, pero dicha solicitud no requiere aprobación obligatoria para ser integrada.
 El cambio pasa por los mecanismos habituales de CI/CD y se incorpora con rapidez a la
 base de código, al tiempo que se genera un espacio explícito para la revisión, el
-aprendizaje y la conversación. El equipo recibe la notificación de la _pull request_, lo
-que permite que otros desarrolladores revisen el enfoque adoptado, planteen preguntas o
-sugieran mejoras. Esta modalidad resulta especialmente útil cuando se busca
-retroalimentación sobre cómo mejorar una solución, cuando se introduce un nuevo patrón,
-cuando se realiza una refactorización relevante o cuando se corrige un error interesante
-desde el punto de vista técnico. De este modo se favorece el aprendizaje colectivo sin
-frenar el flujo de entrega.
+aprendizaje y la conversación.
+
+El equipo recibe la notificación de la _pull request_, lo que permite que otros
+desarrolladores revisen el enfoque adoptado, planteen preguntas o sugieran mejoras. Esta
+modalidad resulta especialmente útil cuando se busca retroalimentación sobre cómo
+mejorar una solución, cuando se introduce un nuevo patrón, cuando se realiza una
+refactorización relevante o cuando se corrige un error interesante desde el punto de
+vista técnico. De este modo se favorece el aprendizaje colectivo sin frenar el flujo de
+entrega.
 
 <figure markdown="span">
   ![Esquema del enfoque Ask](../../assets/img/docs/git/git-ask.png)
@@ -559,12 +561,13 @@ Por último, el enfoque **_Ask_** representa el modelo más tradicional y delibe
 consiste en abrir una _pull request_ que sí requiere la aprobación explícita de uno o
 varios miembros del equipo antes de ser integrada. Este modelo se reserva para
 situaciones de mayor incertidumbre o riesgo, como propuestas experimentales, nuevos
-enfoques arquitectónicos o soluciones que aún no están completamente maduras. En estos
-casos, el objetivo principal es fomentar la discusión abierta, validar decisiones
-técnicas y construir consenso. Resulta adecuado cuando existen dudas sobre la viabilidad
-de una solución, cuando se exploran alternativas, cuando se solicita ayuda para mejorar
-una implementación o cuando el trabajo se deja pendiente de revisión para una
-integración posterior.
+enfoques arquitectónicos o soluciones que aún no están completamente maduras.
+
+En estos casos, el objetivo principal es fomentar la discusión abierta, validar
+decisiones técnicas y construir consenso. Resulta adecuado cuando existen dudas sobre la
+viabilidad de una solución, cuando se exploran alternativas, cuando se solicita ayuda
+para mejorar una implementación o cuando el trabajo se deja pendiente de revisión para
+una integración posterior.
 
 Una vez establecidos el vocabulario, los comandos y la estrategia de ramificación, el
 siguiente paso consiste en automatizar las comprobaciones del flujo de trabajo y

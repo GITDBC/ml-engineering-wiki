@@ -7,10 +7,10 @@ title: Librerías
 ---
 
 Este capítulo recopila un conjunto de bibliotecas del ecosistema de Python que resultan
-especialmente útiles al construir utilidades, herramientas de línea de comandos
-(_Command Line Interface_, CLI) y servicios pequeños, y al mantener la calidad del
-código. No pretende ser un catálogo exhaustivo, sino un punto de partida con las
-alternativas más habituales para cada necesidad.
+especialmente útiles al construir utilidades, herramientas de línea de comandos y
+servicios pequeños, y al mantener la calidad del código. No pretende ser un catálogo
+exhaustivo, sino un punto de partida con las alternativas más habituales para cada
+necesidad.
 
 ## Utilidades y servicios
 

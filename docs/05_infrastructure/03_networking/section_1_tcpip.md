@@ -28,9 +28,8 @@ extremo:
 | Internet        | Encamina los datos entre redes mediante _routers_. | IP, ICMP             |
 | Acceso a la red | Entrega las tramas dentro de la red local.         | Ethernet, Wi-Fi, ARP |
 
-Los protocolos de la tabla son HTTP (_HyperText Transfer Protocol_), DNS (_Domain Name
-System_), SSH (_Secure Shell_), DHCP (_Dynamic Host Configuration Protocol_), TCP
-(_Transmission Control Protocol_), UDP (_User Datagram Protocol_), IP (_Internet
+Los protocolos de la tabla son HTTP, DNS (_Domain Name System_), SSH, DHCP (_Dynamic
+Host Configuration Protocol_), TCP, UDP (_User Datagram Protocol_), IP (_Internet
 Protocol_), ICMP (_Internet Control Message Protocol_) y ARP (_Address Resolution
 Protocol_), además de las tecnologías Ethernet y Wi-Fi.
 
@@ -49,23 +48,25 @@ interfaz en una red de alcance global y puede cambiar al conectar el equipo a ot
 
 Una dirección **IPv4** tiene 32 bits y se escribe como cuatro números decimales
 separados por puntos, por ejemplo `192.168.1.130`. Una parte de esos bits identifica la
-red a la que pertenece el equipo y el resto identifica al equipo dentro de ella. La
-**máscara de red** indica qué parte es cuál. Se trata de otro número de 32 bits que se
-escribe igual que una dirección, donde los bits a uno señalan la parte de la red y los
-bits a cero la parte del equipo. Con la máscara `255.255.255.0`, los tres primeros
+red a la que pertenece el equipo y el resto identifica al equipo dentro de ella.
+
+La **máscara de red** indica qué parte es cuál. Se trata de otro número de 32 bits que
+se escribe igual que una dirección, donde los bits a uno señalan la parte de la red y
+los bits a cero la parte del equipo. Con la máscara `255.255.255.0`, los tres primeros
 números (24 bits) identifican la red y el último (8 bits) al equipo, de modo que
 `192.168.1.130` es el equipo `130` de la red `192.168.1.0`.
 
 Escribir la máscara completa resulta farragoso, por lo que la notación **CIDR**
 (_Classless Inter-Domain Routing_) indica únicamente cuántos bits forman la red, el
 **prefijo**, tras una barra. Así, `192.168.1.0/24` equivale a la red `192.168.1.0` con
-máscara `255.255.255.0`, porque esa máscara tiene 24 bits a uno. El prefijo determina el
-tamaño de la red. En general, una red con prefijo $p$ deja $32 - p$ bits para los
-equipos y contiene $2^{32 - p}$ direcciones. En el ejemplo anterior, $p = 24$, de modo
-que quedan 8 bits para los equipos y la red contiene $2^8 = 256$ direcciones. Dos de
-ellas no se asignan a equipos. Son la dirección de red (`192.168.1.0`), que identifica
-la propia red, y la de _broadcast_ (`192.168.1.255`), que alcanza a todos sus equipos a
-la vez. Quedan así 254 direcciones utilizables.
+máscara `255.255.255.0`, porque esa máscara tiene 24 bits a uno.
+
+El prefijo determina el tamaño de la red. En general, una red con prefijo $p$ deja $32 -
+p$ bits para los equipos y contiene $2^{32 - p}$ direcciones. En el ejemplo anterior, $p
+= 24$, de modo que quedan 8 bits para los equipos y la red contiene $2^8 = 256$
+direcciones. Dos de ellas no se asignan a equipos. Son la dirección de red
+(`192.168.1.0`), que identifica la propia red, y la de _broadcast_ (`192.168.1.255`),
+que alcanza a todos sus equipos a la vez. Quedan así 254 direcciones utilizables.
 
 | Prefijo | Máscara         | Direcciones totales | Equipos utilizables |
 | ------- | --------------- | ------------------- | ------------------- |
@@ -124,12 +125,13 @@ transferir datos, ambos extremos establecen la conexión con el _three-way hands
 intercambio de tres segmentos. El cliente envía un segmento con el indicador SYN
 (_synchronize_, sincronizar) para solicitar la conexión, el servidor responde con SYN y
 con ACK (_acknowledgment_, confirmar) y el cliente cierra el intercambio con un último
-ACK. A partir de ese momento comienza la transferencia de datos. Además de retransmitir
-los segmentos perdidos, TCP regula el ritmo de envío. El **control de flujo** evita que
-un emisor rápido sature a un receptor lento mediante la ventana de recepción que este
-anuncia, y el **control de congestión** reduce el ritmo cuando se detectan pérdidas en
-la red. Cada retransmisión añade latencia, que repercute en el tiempo de respuesta de un
-servicio.
+ACK. A partir de ese momento comienza la transferencia de datos.
+
+Además de retransmitir los segmentos perdidos, TCP regula el ritmo de envío. El
+**control de flujo** evita que un emisor rápido sature a un receptor lento mediante la
+ventana de recepción que este anuncia, y el **control de congestión** reduce el ritmo
+cuando se detectan pérdidas en la red. Cada retransmisión añade latencia, que repercute
+en el tiempo de respuesta de un servicio.
 
 ## DNS
 

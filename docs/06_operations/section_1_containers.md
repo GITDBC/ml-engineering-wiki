@@ -45,6 +45,7 @@ puesto que se ejecutan en cualquier sistema que soporte Docker con independencia
 sistema operativo del _host_, es decir, de la máquina donde se instala el sistema de
 contenedores. La **ligereza** proviene de que comparten el _kernel_ del sistema
 operativo del _host_, lo que los hace más rápidos de iniciar que las máquinas virtuales.
+
 La **consistencia** asegura que una aplicación se ejecute de la misma manera en
 cualquier entorno. El **aislamiento** separa cada contenedor de los demás, lo que mejora
 la seguridad y evita conflictos entre aplicaciones. Por último, la **escalabilidad**
@@ -64,10 +65,10 @@ de manera individual y simplifica el desarrollo, ya que cada equipo puede evoluc
 servicio sin coordinar el despliegue con el resto.
 
 La comunicación entre contenedores, es decir, entre cada microservicio, se realiza
-habitualmente mediante API (_Application Programming Interface_), que actúan como
-interfaz común entre las aplicaciones y los servicios que componen el sistema. Este
-modelo contrasta con las aplicaciones monolíticas, en las que todos los componentes
-comparten un único proceso y un único ciclo de despliegue.
+habitualmente mediante API, que actúan como interfaz común entre las aplicaciones y los
+servicios que componen el sistema. Este modelo contrasta con las aplicaciones
+monolíticas, en las que todos los componentes comparten un único proceso y un único
+ciclo de despliegue.
 
 ## Contenedores frente a máquinas virtuales
 
@@ -97,10 +98,10 @@ aísla los puntos de montaje del sistema de archivos, `ipc` aísla los recursos 
 comunicación entre procesos, `uts` aísla los nombres de _host_ y de dominio, y `user`
 aísla los identificadores de usuarios y grupos.
 
-Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU (_Central
-Processing Unit_), memoria y disco, y limitan lo que cada contenedor puede consumir. Por
-su parte, el _Union Filesystem_ (UFS) permite construir las imágenes en capas, como se
-detalla más adelante en la sección sobre imágenes.
+Los _cgroups_, o grupos de control, gestionan el uso de recursos como CPU, memoria y
+disco, y limitan lo que cada contenedor puede consumir. Por su parte, el _Union
+Filesystem_ (UFS) permite construir las imágenes en capas, como se detalla más adelante
+en la sección sobre imágenes.
 
 Los dos primeros mecanismos son complementarios y ninguno basta por sí solo. Los
 _namespaces_ determinan **qué ve** el proceso y los _cgroups_ **cuánto consume**. Un
@@ -137,12 +138,13 @@ no emplean hipervisor ni sistema operativo invitado.
 La virtualización completa moderna se apoya en extensiones del procesador como Intel
 VT-x y AMD-V, que hacen que las instrucciones privilegiadas del invitado provoquen una
 transición controlada por _hardware_ hacia el hipervisor, en lugar de interceptarlas y
-traducirlas por _software_. Una unidad de gestión de memoria de entrada y salida
-(_Input-Output Memory Management Unit_, IOMMU) permite además la **asignación directa**
-(_passthrough_) de un dispositivo físico a una máquina virtual. Es el mecanismo con el
-que una máquina virtual accede a una unidad de procesamiento gráfico (_Graphics
-Processing Unit_, GPU) con un rendimiento próximo al del _hardware_ dedicado, a costa de
-que el dispositivo deje de estar disponible para otras máquinas virtuales.
+traducirlas por _software_.
+
+Una unidad de gestión de memoria de entrada y salida (_Input-Output Memory Management
+Unit_, IOMMU) permite además la **asignación directa** (_passthrough_) de un dispositivo
+físico a una máquina virtual. Es el mecanismo con el que una máquina virtual accede a
+una GPU con un rendimiento próximo al del _hardware_ dedicado, a costa de que el
+dispositivo deje de estar disponible para otras máquinas virtuales.
 
 ### Criterios de elección
 
@@ -168,14 +170,13 @@ comandos de Docker cubren el ciclo completo de desarrollo y despliegue.
 
 ## Arquitectura de Docker Engine
 
-Docker Engine se compone de tres elementos fundamentales. El primero es **Docker CLI**
-(_Command-Line Interface_), la interfaz de línea de comandos con la que se emiten las
-órdenes. El segundo es la **REST API** (_REpresentational State Transfer Application
-Programming Interface_), que actúa como canal de comunicación entre el CLI y el
-_daemon_. El tercero es el **Docker Daemon**, responsable de gestionar imágenes,
-contenedores, redes y volúmenes. Dado que la comunicación se realiza a través de la REST
-API, el CLI puede dirigirse a un _daemon_ remoto y gestionar contenedores alojados en
-otros servidores de forma transparente.
+Docker Engine se compone de tres elementos fundamentales. El primero es **Docker CLI**,
+la interfaz de línea de comandos con la que se emiten las órdenes. El segundo es la
+**REST API**, que actúa como canal de comunicación entre el CLI y el _daemon_. El
+tercero es el **Docker Daemon**, responsable de gestionar imágenes, contenedores, redes
+y volúmenes. Dado que la comunicación se realiza a través de la REST API, el CLI puede
+dirigirse a un _daemon_ remoto y gestionar contenedores alojados en otros servidores de
+forma transparente.
 
 !!! note "_Daemons_ en Linux"
 
@@ -188,9 +189,9 @@ otros servidores de forma transparente.
 
 Como los contenedores comparten el _kernel_ del _host_, un _host_ con _kernel_ Linux no
 puede ejecutar contenedores Windows de forma nativa, y a la inversa. Al instalar Docker
-en Windows se crea una instancia de Linux mediante WSL (_Windows Subsystem for Linux_)
-sobre la que Docker ejecuta los contenedores, lo que explica que la experiencia de uso
-sea equivalente en ambos sistemas.
+en Windows se crea una instancia de Linux mediante WSL sobre la que Docker ejecuta los
+contenedores, lo que explica que la experiencia de uso sea equivalente en ambos
+sistemas.
 
 ## Imágenes y registros
 
@@ -455,6 +456,7 @@ las credenciales que se crean durante la inicialización del contenedor.
 Declarar los límites de recursos no es opcional. Sin ellos, el rendimiento de cada
 servicio depende del comportamiento de los demás contenedores del _host_ y el
 orquestador carece de la información necesaria para decidir dónde cabe cada instancia.
+
 Docker traduce estas opciones en _cgroups_. La opción `--cpus` acota el tiempo de CPU
 que el contenedor consume en cada periodo de planificación, sin reservar un núcleo en
 exclusiva, y `--cpu-shares` fija su peso relativo en el reparto cuando hay competencia.
@@ -591,9 +593,8 @@ valor por defecto. Sin `--build-arg`, se usa el declarado en `ARG`.
 Para que varios contenedores se comuniquen entre sí es necesario que compartan una red
 interna. Docker permite crear redes personalizadas con `docker network create`, y los
 contenedores que pertenecen a la misma red se localizan utilizando su nombre como
-dominio, sin necesidad de conocer su dirección IP (_Internet Protocol_). Los fundamentos
-del direccionamiento IP, las subredes y el sistema de nombres de dominio (_Domain Name
-System_, DNS) se recogen en el capítulo de
+dominio, sin necesidad de conocer su dirección IP. Los fundamentos del direccionamiento
+IP, las subredes y el DNS se recogen en el capítulo de
 [redes y TCP/IP](../05_infrastructure/03_networking/section_1_tcpip.md). La red a la que
 se conecta un contenedor se indica en el momento de su creación.
 
@@ -696,12 +697,13 @@ modo, una aplicación compuesta por varios servicios se levanta con una única o
 El modelo de aplicación de Compose se articula en torno a cinco conceptos. Un
 **servicio** es un componente de la aplicación que se ejecuta una o más veces a partir
 de la misma imagen y la misma configuración. Las **redes** establecen la comunicación
-entre los servicios y los **volúmenes** conservan sus datos. Las **configs** y los
-**secrets** aportan datos de configuración que dependen de la plataforma, y los segundos
-se reservan para información sensible. Ambos se montan como archivos dentro de los
-contenedores. Cada despliegue de la aplicación es un **proyecto**, cuyo nombre prefija
-los recursos que crea y permite desplegar dos veces el mismo archivo sin que choquen
-entre sí.
+entre los servicios y los **volúmenes** conservan sus datos.
+
+Las **configs** y los **secrets** aportan datos de configuración que dependen de la
+plataforma, y los segundos se reservan para información sensible. Ambos se montan como
+archivos dentro de los contenedores. Cada despliegue de la aplicación es un
+**proyecto**, cuyo nombre prefija los recursos que crea y permite desplegar dos veces el
+mismo archivo sin que choquen entre sí.
 
 ???+ example "Aplicación con dos servicios"
 

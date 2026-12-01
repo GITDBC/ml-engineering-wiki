@@ -658,9 +658,9 @@ redefinen en los niveles internos.
 A medida que un proyecto crece conviene dividir el archivo `.gitlab-ci.yml` en varios
 archivos para mejorar la organización y el mantenimiento. La directiva `include` importa
 configuraciones desde distintas fuentes. Los archivos locales se referencian desde la
-raíz del repositorio y los remotos, mediante una URL (_Uniform Resource Locator_), deben
-ser accesibles públicamente. Para incluir archivos de otro proyecto de la misma
-instancia de GitLab, incluso privado, se emplea la clave `project`.
+raíz del repositorio y los remotos, mediante una URL, deben ser accesibles públicamente.
+Para incluir archivos de otro proyecto de la misma instancia de GitLab, incluso privado,
+se emplea la clave `project`.
 
 ???+ example "Inclusión de archivos locales y remotos"
 
@@ -698,9 +698,9 @@ correspondiente.
 
 Los _runners_ de GitLab se seleccionan mediante _tags_, que dirigen la ejecución de un
 _job_ hacia un _runner_ con características determinadas, como un sistema operativo
-concreto, un tipo de CPU (_Central Processing Unit_) o la disponibilidad de GPU
-(_Graphics Processing Unit_). Los _tags_ disponibles dependen de la configuración de la
-instancia de GitLab, ya sea _self-hosted_ o gestionada por GitLab.
+concreto, un tipo de CPU o la disponibilidad de GPU. Los _tags_ disponibles dependen de
+la configuración de la instancia de GitLab, ya sea _self-hosted_ o gestionada por
+GitLab.
 
 ### Gestión de artefactos y caché
 
@@ -737,10 +737,9 @@ debe existir al menos un _job_ en un _stage_ regular, además de los declarados 
 o en `.post`.
 
 El _stage_ `.pre` es el lugar natural para comprobar o preparar el entorno antes del
-resto del _pipeline_. Algunas imágenes de contenedor, como la de Amazon Web Services
-(AWS) CLI (_Command-Line Interface_), definen un _entrypoint_ personalizado que
-interfiere con la ejecución de los comandos del _job_ y debe anularse al declarar la
-imagen.
+resto del _pipeline_. Algunas imágenes de contenedor, como la de AWS CLI, definen un
+_entrypoint_ personalizado que interfiere con la ejecución de los comandos del _job_ y
+debe anularse al declarar la imagen.
 
 ???+ example "Preparación del entorno en el _stage_ `.pre`"
 

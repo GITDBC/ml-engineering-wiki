@@ -21,9 +21,11 @@ La wiki parte de la premisa de que quien la lee tiene ya un cierto bagaje técni
 hace falta ser ingeniero, y lo más importante es la curiosidad. Con esa base, los
 contenidos se explican de menos a más, empezando por lo más esencial, el sistema
 operativo, y en concreto Linux, uno de los más utilizados en los servidores y las
-aplicaciones de este ámbito. A partir de ahí el recorrido avanza paso a paso por las
-herramientas de desarrollo, la programación y la infraestructura, hasta llegar a crear
-redes neuronales y a incorporar la inteligencia artificial en los propios desarrollos.
+aplicaciones de este ámbito.
+
+A partir de ahí el recorrido avanza paso a paso por las herramientas de desarrollo, la
+programación y la infraestructura, hasta llegar a crear redes neuronales y a incorporar
+la inteligencia artificial en los propios desarrollos.
 
 ## Cómo leer la documentación
 

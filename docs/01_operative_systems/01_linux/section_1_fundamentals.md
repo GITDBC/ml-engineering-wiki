@@ -155,8 +155,10 @@ su lugar, la opción `--help` está disponible en prácticamente cualquier coman
 su uso, las opciones admitidas y una breve descripción de su funcionalidad. También son
 útiles la documentación oficial y los motores de búsqueda, aunque explorar el propio
 sistema resulta igualmente enriquecedor, preferiblemente en un entorno controlado como
-una máquina virtual. La siguiente tabla recopila los comandos de uso más frecuente,
-algunos de los cuales se describen con detalle en los apartados posteriores:
+una máquina virtual.
+
+La siguiente tabla recopila los comandos de uso más frecuente, algunos de los cuales se
+describen con detalle en los apartados posteriores:
 
 | Comando   | Función                                                                                | Ejemplo de uso                          |
 | --------- | -------------------------------------------------------------------------------------- | --------------------------------------- |
@@ -651,12 +653,13 @@ detener, reiniciar y habilitar servicios de manera uniforme:
 
 La mayor parte de los servidores no tienen pantalla ni teclado a su alcance, y buena
 parte del trabajo de ingeniería consiste en operar máquinas remotas, como un servidor de
-pruebas o un equipo con GPU donde se ejecutan los entrenamientos. El protocolo **SSH**
-(_Secure Shell_) resuelve esta necesidad al abrir una sesión de terminal en otro equipo
-a través de la red, con toda la comunicación cifrada. Su uso no se limita a la
-administración, ya que muchos entornos de desarrollo pueden trabajar sobre una conexión
-SSH, de modo que el código se edita en el equipo local mientras se ejecuta en el
-servidor.
+pruebas o un equipo con GPU donde se ejecutan los entrenamientos.
+
+El protocolo **SSH** (_Secure Shell_) resuelve esta necesidad al abrir una sesión de
+terminal en otro equipo a través de la red, con toda la comunicación cifrada. Su uso no
+se limita a la administración, ya que muchos entornos de desarrollo pueden trabajar
+sobre una conexión SSH, de modo que el código se edita en el equipo local mientras se
+ejecuta en el servidor.
 
 SSH sigue un modelo cliente-servidor. El equipo remoto ejecuta el _daemon_ `sshd`, que
 atiende conexiones en el puerto 22 por defecto, y el equipo local utiliza el cliente

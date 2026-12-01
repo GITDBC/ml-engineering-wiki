@@ -149,12 +149,14 @@ intérprete. Los gestores siguientes resuelven estas carencias.
 
 Los gestores de más alto nivel integran el entorno y los paquetes en un único flujo de
 trabajo. Declaran las dependencias en un archivo del proyecto, fijan las versiones
-exactas en un archivo de bloqueo y las organizan por grupos. La elección de uno u otro
-depende del contexto de trabajo, de las necesidades del equipo y de la infraestructura
-disponible. Como principio general resulta conveniente optar por la alternativa más
-simple y minimalista posible. Un entorno con pocas dependencias es más fácil de llevar a
-producción, por ejemplo dentro de una imagen de un contenedor. También resulta más
-sencillo de compartir con otras personas y de mantener a lo largo del tiempo.
+exactas en un archivo de bloqueo y las organizan por grupos.
+
+La elección de uno u otro depende del contexto de trabajo, de las necesidades del equipo
+y de la infraestructura disponible. Como principio general resulta conveniente optar por
+la alternativa más simple y minimalista posible. Un entorno con pocas dependencias es
+más fácil de llevar a producción, por ejemplo dentro de una imagen de un contenedor.
+También resulta más sencillo de compartir con otras personas y de mantener a lo largo
+del tiempo.
 
 ### Poetry
 
@@ -238,8 +240,7 @@ Python con numerosas bibliotecas preinstaladas, un gestor de paquetes propio den
 
 A diferencia de venv y de pip, conda gestiona también la versión del intérprete y los
 paquetes que no están escritos en Python, como las bibliotecas del sistema o las de
-CUDA, lo que explica su popularidad en proyectos con aceleración por GPU (_Graphics
-Processing Unit_).
+CUDA, lo que explica su popularidad en proyectos con aceleración por GPU.
 
 La gestión de paquetes se realiza principalmente a través de conda, aunque también es
 posible recurrir a [pip](https://pip.pypa.io/). Sin embargo, mezclar ambos gestores no
@@ -478,12 +479,14 @@ correcto funcionamiento y la seguridad del proyecto.
 Lo recomendable no es actualizar todos los paquetes de forma simultánea. Una estrategia
 más adecuada consiste en definir una batería de pruebas en el repositorio y apoyarse en
 herramientas como Dependabot en GitHub, o sus equivalentes en otras plataformas, que
-avisan cuando existe una versión nueva de una dependencia. En dicho caso, Dependabot
-crea una rama con la versión nueva y abre una _pull request_, sobre la que el sistema de
-integración continua ejecuta las pruebas definidas en el repositorio. Si estas se
-superan, el cambio puede aprobarse. Este proceso es el que mejor se ajusta a las buenas
-prácticas, ya que una biblioteca puede arrastrar dependencias de otras que también se
-estén utilizando y provocar divergencias de versiones difíciles de anticipar.
+avisan cuando existe una versión nueva de una dependencia.
+
+En dicho caso, Dependabot crea una rama con la versión nueva y abre una _pull request_,
+sobre la que el sistema de integración continua ejecuta las pruebas definidas en el
+repositorio. Si estas se superan, el cambio puede aprobarse. Este proceso es el que
+mejor se ajusta a las buenas prácticas, ya que una biblioteca puede arrastrar
+dependencias de otras que también se estén utilizando y provocar divergencias de
+versiones difíciles de anticipar.
 
 Cuando se prefiere un proceso manual, siempre es posible consultar la página de PyPI o
 el repositorio de la dependencia para comprobar si existe una versión nueva. Una vez

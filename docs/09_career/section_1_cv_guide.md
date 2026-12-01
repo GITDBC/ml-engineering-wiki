@@ -82,11 +82,11 @@ currículum en las siguientes secciones:
   el peso de la parte técnica suele ser mayor.
 - **Educación y certificaciones**: Sigue el formato **\[Grado académico\] |
   \[Institución\] | \[Año\]** e incluye certificaciones técnicas de peso, como las de
-  Amazon Web Services (AWS), Azure o similares. Los cursos en línea, por ejemplo de
-  Coursera, generalmente aportan poco valor al currículum y restan espacio a proyectos
-  más relevantes, aunque pueden mencionarse durante la entrevista. Resultan útiles
-  cuando la experiencia laboral o el número de proyectos es limitado, en cuyo caso
-  conviene respaldarlos con evidencias del trabajo realizado.
+  AWS, Azure o similares. Los cursos en línea, por ejemplo de Coursera, generalmente
+  aportan poco valor al currículum y restan espacio a proyectos más relevantes, aunque
+  pueden mencionarse durante la entrevista. Resultan útiles cuando la experiencia
+  laboral o el número de proyectos es limitado, en cuyo caso conviene respaldarlos con
+  evidencias del trabajo realizado.
 - **Proyectos y publicaciones (opcional)**: Sección valiosa para perfiles con poca
   experiencia, procesos de cambio de carrera o cuando los trabajos realizados están
   directamente vinculados al puesto solicitado. Las publicaciones y la participación en

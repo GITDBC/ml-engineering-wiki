@@ -8,9 +8,8 @@ title: Librerías
 
 Este capítulo recopila un conjunto de _crates_ de Rust, la unidad con la que el lenguaje
 compila y distribuye código, que resultan especialmente útiles al construir herramientas
-de línea de comandos (_Command Line Interface_, CLI). No pretende ser un catálogo
-exhaustivo, sino un punto de partida con las alternativas más habituales para cada
-necesidad.
+de línea de comandos. No pretende ser un catálogo exhaustivo, sino un punto de partida
+con las alternativas más habituales para cada necesidad.
 
 ## _Crates_ destacados
 

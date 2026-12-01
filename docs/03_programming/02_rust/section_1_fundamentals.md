@@ -30,10 +30,12 @@ Otros lenguajes delegan la gestión de la memoria en un _garbage collector_, un
 componente del entorno de ejecución que recupera de forma periódica la memoria de los
 objetos que ya no son alcanzables desde el programa. Ese mecanismo libera al programador
 de la gestión manual, pero actúa en tiempo de ejecución y en momentos que no resultan
-predecibles. Rust adopta una vía distinta, basada en un sistema de **_ownership_**
-(propiedad) que verifica la corrección del uso de la memoria durante la compilación. El
-enfoque elimina categorías enteras de errores frecuentes, como los accesos a memoria ya
-liberada o los _data races_, sin introducir penalización alguna en tiempo de ejecución.
+predecibles.
+
+Rust adopta una vía distinta, basada en un sistema de **_ownership_** (propiedad) que
+verifica la corrección del uso de la memoria durante la compilación. El enfoque elimina
+categorías enteras de errores frecuentes, como los accesos a memoria ya liberada o los
+_data races_, sin introducir penalización alguna en tiempo de ejecución.
 
 !!! note "_Data race_ frente a condición de carrera"
 
@@ -1301,10 +1303,11 @@ Un _trait_ es un conjunto de capacidades que un tipo declara implementar, y el
 compilador lo utiliza para decidir qué operaciones admite ese tipo. El comportamiento
 alternativo, copiar los bits en lugar de mover el valor, se aplica únicamente a los
 tipos que implementan el _trait_ `Copy`. Lo implementan los enteros, los flotantes,
-`bool`, `char` y las tuplas y _arrays_ cuyos elementos también lo implementan. No basta
-con que un tipo resida en el _stack_. Una estructura propia se mueve igualmente salvo
-que se declare con `#[derive(Copy, Clone)]`. Cuando se necesita una copia profunda de un
-valor alojado en el _heap_ se utiliza el método `.clone()`, que duplica tanto los
+`bool`, `char` y las tuplas y _arrays_ cuyos elementos también lo implementan.
+
+No basta con que un tipo resida en el _stack_. Una estructura propia se mueve igualmente
+salvo que se declare con `#[derive(Copy, Clone)]`. Cuando se necesita una copia profunda
+de un valor alojado en el _heap_ se utiliza el método `.clone()`, que duplica tanto los
 metadatos como el contenido al que apuntan.
 
 ???+ example "_Move_ de un valor en el _heap_ y copia con `.clone()`"

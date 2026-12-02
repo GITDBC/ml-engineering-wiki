@@ -14,7 +14,8 @@ nav = [
         ]},
         {"Git" = [
             "02_dev_tools/01_git/section_1_fundamentals.md",
-            "02_dev_tools/01_git/section_2_practical_cases.md"
+            "02_dev_tools/01_git/section_2_hooks.md",
+            "02_dev_tools/01_git/section_3_scenarios.md"
         ]},
         {"Scripting" = [
             "02_dev_tools/02_scripting/section_1_bash.md",
@@ -25,19 +26,41 @@ nav = [
         {"Python" = [
             "03_programming/01_python/section_1_environments.md",
             "03_programming/01_python/section_2_fundamentals.md",
-            "03_programming/01_python/section_3_libraries.md",
+            "03_programming/01_python/section_3_advanced.md",
+            "03_programming/01_python/section_4_standard_library.md",
+            "03_programming/01_python/section_5_libraries.md",
         ]},
         {"Rust" = [
             "03_programming/02_rust/section_1_fundamentals.md",
             "03_programming/02_rust/section_2_libraries.md"
         ]},
         {"CUDA" = [
-            "03_programming/03_cuda/section_1_fundamentals.md",
-            "03_programming/03_cuda/section_2_cuda_c.md",
-            "03_programming/03_cuda/section_3_cuda_python.md"
+            "03_programming/03_cuda/section_1_cuda_c.md",
+            "03_programming/03_cuda/section_2_cuda_python.md"
         ]},
         {"Desarrollo web" = [
             "03_programming/04_web/section_1_fundamentals.md"
+        ]},
+        {"C para sistemas" = [
+            "03_programming/05_c_systems/section_1_fundamentals.md",
+            "03_programming/05_c_systems/section_2_files.md",
+            "03_programming/05_c_systems/section_3_processes.md",
+            "03_programming/05_c_systems/section_4_ipc.md",
+            "03_programming/05_c_systems/section_5_signals.md",
+            "03_programming/05_c_systems/section_6_sockets.md"
+        ]},
+        {"C++" = [
+            "03_programming/06_cpp/section_1_fundamentals.md",
+            "03_programming/06_cpp/section_2_functions_and_data.md",
+            "03_programming/06_cpp/section_3_files.md",
+            "03_programming/06_cpp/section_4_oop.md",
+            "03_programming/06_cpp/section_5_memory.md"
+        ]},
+        {"Programación concurrente" = [
+            "03_programming/07_concurrency/section_1_fundamentals.md",
+            "03_programming/07_concurrency/section_2_shared_memory.md",
+            "03_programming/07_concurrency/section_3_message_passing_events.md",
+            "03_programming/07_concurrency/section_4_classic_problems.md"
         ]}
     ]},
     {"Ingeniería y operaciones" = [
@@ -48,6 +71,9 @@ nav = [
         ]},
         {"Bases de datos" = [
             "05_infrastructure/01_databases/section_1_sql.md"
+        ]},
+        {"Redes" = [
+            "05_infrastructure/03_networking/section_1_tcpip.md"
         ]},
         {"Operaciones y despliegue" = [
             "06_operations/section_1_containers.md",
@@ -66,7 +92,10 @@ nav = [
         {"Matemáticas" = [
             "07_artificial_intelligence/01_mathematics/section_1_statistics.md",
             "07_artificial_intelligence/01_mathematics/section_2_deep_learning_math.md",
-            "07_artificial_intelligence/01_mathematics/section_3_vector_calculus.md"
+            "07_artificial_intelligence/01_mathematics/section_3_vector_calculus.md",
+            "07_artificial_intelligence/01_mathematics/section_4_optimization.md",
+            "07_artificial_intelligence/01_mathematics/section_5_numerical_computing.md",
+            "07_artificial_intelligence/01_mathematics/section_6_pytorch_tensors.md"
         ]},
         {"Machine Learning" = [
             "07_artificial_intelligence/02_machine_learning/section_1_fundamentals.md",
@@ -86,22 +115,29 @@ nav = [
             "07_artificial_intelligence/03_deep_learning/section_7_generative_ai.md",
             "07_artificial_intelligence/03_deep_learning/section_8_graph_neural_networks.md",
             "07_artificial_intelligence/03_deep_learning/section_9_reinforcement_learning.md",
-            "07_artificial_intelligence/03_deep_learning/section_10_agents.md",
-            "07_artificial_intelligence/03_deep_learning/libraries/jax.md",
-            "07_artificial_intelligence/03_deep_learning/libraries/pytorch.md",
-            "07_artificial_intelligence/03_deep_learning/libraries/tensorflow.md"
+            "07_artificial_intelligence/03_deep_learning/section_10_agents.md"
         ]},
-        {"Desarrollo con IA" = [
-            "07_artificial_intelligence/04_ai_development/section_1_fundamentals.md"
+        {"AI Engineering" = [
+            "07_artificial_intelligence/04_ai_engineering/section_1_fundamentals.md",
+            "07_artificial_intelligence/04_ai_engineering/section_2_langchain.md",
+            "07_artificial_intelligence/04_ai_engineering/section_3_middleware.md",
+            "07_artificial_intelligence/04_ai_engineering/section_4_mcp.md",
+            "07_artificial_intelligence/04_ai_engineering/section_5_deepagents.md",
+            "07_artificial_intelligence/04_ai_engineering/section_6_subagents.md",
+            "07_artificial_intelligence/04_ai_engineering/section_7_agent_deployment.md"
         ]}
     ]},
+    {"Asistentes de código con IA" = [
+        "08_ai_assistants/section_1_local_llms.md"
+    ]},
     {"Carrera profesional" = [
-        "08_career/cv_guide.md"
+        "09_career/section_1_cv_guide.md"
     ]},
 ]
 extra_css = ["assets/stylesheets/extra.css"]
 extra_javascript = [
     "assets/javascripts/mathjax.js",
+    "assets/javascripts/code_wrap.js",
     "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"
 ]
 

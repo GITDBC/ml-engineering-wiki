@@ -14,7 +14,8 @@ nav = [
         ]},
         {"Git" = [
             "02_dev_tools/01_git/section_1_fundamentals.md",
-            "02_dev_tools/01_git/section_2_practical_cases.md"
+            "02_dev_tools/01_git/section_2_hooks.md",
+            "02_dev_tools/01_git/section_3_scenarios.md"
         ]},
         {"Scripting" = [
             "02_dev_tools/02_scripting/section_1_bash.md",
@@ -25,28 +26,39 @@ nav = [
         {"Python" = [
             "03_programming/01_python/section_1_environments.md",
             "03_programming/01_python/section_2_fundamentals.md",
-            "03_programming/01_python/section_3_libraries.md"
+            "03_programming/01_python/section_3_advanced.md",
+            "03_programming/01_python/section_4_standard_library.md",
+            "03_programming/01_python/section_5_libraries.md"
         ]},
         {"Rust" = [
             "03_programming/02_rust/section_1_fundamentals.md",
             "03_programming/02_rust/section_2_libraries.md"
         ]},
         {"CUDA" = [
-            "03_programming/03_cuda/section_1_fundamentals.md",
-            "03_programming/03_cuda/section_2_cuda_c.md",
-            "03_programming/03_cuda/section_3_cuda_python.md"
+            "03_programming/03_cuda/section_1_cuda_c.md",
+            "03_programming/03_cuda/section_2_cuda_python.md"
         ]},
         {"Desarrollo web" = [
             "03_programming/04_web/section_1_fundamentals.md"
         ]}
     ]},
+    {"Ingeniería y operaciones" = [
+        {"Redes" = [
+            "05_infrastructure/03_networking/section_1_tcpip.md"
+        ]},
+        {"Operaciones y despliegue" = [
+            "06_operations/section_1_containers.md",
+            "06_operations/section_2_ci_cd.md"
+        ]}
+    ]},
     {"Carrera profesional" = [
-        "08_career/cv_guide.md"
+        "09_career/section_1_cv_guide.md"
     ]},
 ]
 extra_css = ["assets/stylesheets/extra.css"]
 extra_javascript = [
     "assets/javascripts/mathjax.js",
+    "assets/javascripts/code_wrap.js",
     "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"
 ]
 

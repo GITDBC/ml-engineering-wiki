@@ -1,5 +1,4 @@
 ---
-icon: lucide/square-terminal
 authors: Daniel Bazo Correa
 description:
     Fundamentos de Bash como intérprete de comandos y lenguaje de scripting, con su
@@ -7,9 +6,8 @@ description:
 title: Bash
 ---
 
-Este capítulo presenta Bash como intérprete de comandos y lenguaje de _scripting_, y
-cubre su sintaxis básica, las estructuras de control disponibles y las técnicas
-habituales de automatización de tareas.
+Bash es el intérprete de comandos habitual en Linux y, al mismo tiempo, un lenguaje con
+el que se automatizan las tareas repetitivas del sistema.
 
 ## Bibliografía
 
@@ -33,7 +31,7 @@ convierte en la herramienta de referencia para automatizar tareas del sistema.
 
 ### Estructura de un _script_
 
-Todo programa en Bash comienza con la línea `#!/bin/bash`, conocida como _shebang_. Esta
+Todo _script_ de Bash comienza con la línea `#!/bin/bash`, conocida como _shebang_. Esta
 directiva indica al sistema operativo qué intérprete debe utilizar para ejecutar los
 comandos contenidos en el archivo, con independencia del entorno desde el que se
 invoque.
@@ -50,7 +48,7 @@ tareas específicas del sistema.
     Para ilustrar el proceso, se crea un _script_ básico denominado `script.sh` que
     muestra un mensaje en la terminal:
 
-    ```bash linenums="1"
+    ```bash title="script.sh" linenums="1"
     #!/bin/bash
 
     echo "Hola mundo"
@@ -64,14 +62,18 @@ necesario otorgarle dichos permisos con el comando `chmod`.
 
     La opción `+x` de `chmod` añade el permiso de ejecución al archivo:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     chmod +x script.sh
     ```
 
     Una vez concedido el permiso, el _script_ puede invocarse directamente:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     ./script.sh
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola mundo
     ```
 
 !!! note "Fundamentos de Linux"
@@ -88,11 +90,18 @@ que indica su posición.
 
 ???+ example "Argumentos posicionales"
 
-    ```bash linenums="1"
+    ```bash title="argumentos.sh" linenums="1"
     #!/bin/bash
 
     echo "Hola $1"
     echo "Adiós $2"
+    ```
+
+    Al invocar el _script_ con `./argumentos.sh Daniel Paco`, la salida es la siguiente.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Daniel
+    Adiós Paco
     ```
 
     En este caso, `$1` corresponde al primer argumento proporcionado y `$2` al segundo.
@@ -107,36 +116,54 @@ deseado, sin espacios entre ellos.
 
 ???+ example "Declarar variables"
 
-    ```bash linenums="1"
+    ```bash title="variables.sh" linenums="1"
     #!/bin/bash
 
     nombre="Daniel"
     echo "Mi nombre es $nombre"
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Mi nombre es Daniel
+    ```
+
     También es posible almacenar el resultado de la ejecución de un comando del sistema
     en una variable mediante la sintaxis `$(comando)`:
 
-    ```bash linenums="1"
+    ```bash title="sustitucion_comandos.sh" linenums="1"
     #!/bin/bash
 
-    resultado=$(comando)
+    resultado=$(echo "hola" | tr a-z A-Z)
+    echo "Resultado: $resultado"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Resultado: HOLA
     ```
 
 ### Entrada del usuario
 
 Para capturar datos introducidos durante la ejecución de un _script_ se utiliza el
 comando `read`, que detiene la ejecución hasta que se proporciona un valor y se pulsa la
-tecla _Enter_.
+tecla `Enter`.
 
 ???+ example "Leer la entrada del usuario"
 
-    ```bash linenums="1"
+    ```bash title="entrada.sh" linenums="1"
     #!/bin/bash
 
     echo "¿Cuál es tu nombre?"
     read nombre
     echo "Tu nombre es $nombre"
+    ```
+
+    En la ejecución siguiente, el usuario escribe `Daniel` en la línea que sigue a la
+    pregunta.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ¿Cuál es tu nombre?
+    Daniel
+    Tu nombre es Daniel
     ```
 
 ### Operaciones aritméticas
@@ -146,10 +173,14 @@ realizar cálculos con números enteros.
 
 ???+ example "Operaciones aritméticas"
 
-    ```bash linenums="1"
+    ```bash title="aritmetica.sh" linenums="1"
     #!/bin/bash
 
     echo $((5 + 5))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    10
     ```
 
 Los operadores aritméticos disponibles son los siguientes:
@@ -166,22 +197,36 @@ Los operadores aritméticos disponibles son los siguientes:
 
 Las estructuras condicionales se construyen mediante el comando `if`, que evalúa una
 expresión y ejecuta un bloque de código en función del resultado. La expresión se
-delimita con corchetes, ya sea `[ ]`, la forma heredada de POSIX, o `[[ ]]`, la
-construcción propia de Bash.
+delimita con corchetes, ya sea `[ ]`, la forma definida por POSIX (_Portable Operating
+System Interface_), o `[[ ]]`, la construcción propia de Bash.
 
 ???+ example "Condicional `if`/`else`"
 
-    ```bash linenums="1"
+    ```bash title="saludo.sh" linenums="1"
     #!/bin/bash
 
-    if [ "$1" == "Dani" ] || [ "$1" == "Paco" ]; then
+    if [[ "$1" == "Dani" || "$1" == "Paco" ]]; then
         echo "Hola $1"
-    elif [ "$1" == "Jorge" ]; then
+    elif [[ "$1" == "Jorge" ]]; then
         echo "Bienvenido"
     else
         echo "Intruso"
     fi
     ```
+
+    Al invocar el _script_ con tres nombres distintos, la salida es la siguiente.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    $ ./saludo.sh Dani
+    Hola Dani
+    $ ./saludo.sh Jorge
+    Bienvenido
+    $ ./saludo.sh Otro
+    Intruso
+    ```
+
+    El ejemplo emplea `[[ ]]`, que permite combinar condiciones con `||` dentro de la
+    propia expresión.
 
 La comparación de cadenas de texto emplea los siguientes operadores:
 
@@ -236,12 +281,18 @@ conoce de antemano el conjunto de valores sobre los que iterar.
 
 ???+ example "Bucle `for`"
 
-    ```bash linenums="1"
+    ```bash title="bucle_for.sh" linenums="1"
     #!/bin/bash
 
     for i in 1 2 3; do
-        echo $i
+        echo "$i"
     done
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    1
+    2
+    3
     ```
 
 El bucle `while` se emplea cuando la repetición debe continuar mientras se cumpla una
@@ -250,14 +301,22 @@ iteraciones depende de una variable o del resultado de una operación.
 
 ???+ example "Bucle `while`"
 
-    ```bash linenums="1"
+    ```bash title="bucle_while.sh" linenums="1"
     #!/bin/bash
 
     i=1
-    while [ $i -le 5 ]; do
-        echo $i
+    while [ "$i" -le 5 ]; do
+        echo "$i"
         (( i++ ))
     done
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    1
+    2
+    3
+    4
+    5
     ```
 
 Dentro de cualquier bucle, el comando `break` finaliza la ejecución del bucle de forma
@@ -266,13 +325,13 @@ ejecutar el resto del cuerpo.
 
 ???+ example "Uso de `break` y `continue`"
 
-    ```bash linenums="1"
+    ```bash title="break_continue.sh" linenums="1"
     #!/bin/bash
 
     i=0
     max_value=5
 
-    while [ $i -le $max_value ]; do
+    while [ "$i" -le "$max_value" ]; do
         if [ $(( i % 2 )) -eq 0 ]; then
             echo "Valor par $i encontrado, continúo."
             (( i++ ))
@@ -284,6 +343,11 @@ ejecutar el resto del cuerpo.
     done
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Valor par 0 encontrado, continúo.
+    Valor impar 1 encontrado, termino.
+    ```
+
 ### Funciones
 
 Las funciones permiten encapsular bloques de código reutilizables, lo que favorece la
@@ -292,7 +356,7 @@ función se invoca escribiendo su nombre, sin paréntesis.
 
 ???+ example "Definir una función"
 
-    ```bash linenums="1"
+    ```bash title="funcion.sh" linenums="1"
     #!/bin/bash
 
     function funcion() {
@@ -302,27 +366,59 @@ función se invoca escribiendo su nombre, sin paréntesis.
     funcion
     ```
 
+    ```plaintext title="Salida esperada" linenums="1"
+    Esta es una función de prueba
+    ```
+
 Las funciones reciben argumentos con la misma notación posicional que los _scripts_, de
 modo que `$1` y `$2` se refieren a los parámetros de la llamada y no a los del _script_
-principal. La palabra reservada `local` restringe el ámbito de una variable al cuerpo de
+principal. El comando interno `local` restringe el ámbito de una variable al cuerpo de
 la función, lo que evita que las asignaciones internas sobrescriban variables globales.
-La instrucción `return` devuelve un código de salida numérico, mientras que el resultado
-textual de una función se obtiene mediante `echo` combinado con la sustitución de
-comandos.
+
+La instrucción `return` devuelve un código de salida numérico, donde `0` indica éxito y
+cualquier otro valor indica fallo, de modo que la llamada a una función puede usarse
+directamente como condición de un `if`. El resultado textual de una función se obtiene
+mediante `echo` combinado con la sustitución de comandos.
 
 ???+ example "Argumentos, variables locales y valores de retorno"
 
-    ```bash linenums="1"
+    ```bash title="funciones_argumentos.sh" linenums="1"
     #!/bin/bash
+
+    nombre="Global"
 
     function saludar() {
         local nombre=$1
         echo "Hola $nombre"
     }
 
+    function es_par() {
+        if (( $1 % 2 == 0 )); then
+            return 0
+        else
+            return 1
+        fi
+    }
+
     # Captura del texto devuelto por la función
     mensaje=$(saludar "Daniel")
-    echo $mensaje
+    echo "$mensaje"
+    echo "La variable global sigue siendo $nombre"
+
+    if es_par 4; then
+        echo "4 es par"
+    fi
+
+    if ! es_par 7; then
+        echo "7 es impar"
+    fi
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Hola Daniel
+    La variable global sigue siendo Global
+    4 es par
+    7 es impar
     ```
 
 ### Control de errores
@@ -337,7 +433,7 @@ instrucciones posteriores.
 
 ???+ example "Detención ante el primer error"
 
-    ```bash linenums="1"
+    ```bash title="set_e.sh" linenums="1"
     #!/bin/bash
     set -e
 
@@ -346,29 +442,65 @@ instrucciones posteriores.
     echo "Esto nunca se ejecuta"
     ```
 
+    El comando `cp` falla, de modo que `set -e` detiene el _script_ y la última línea no
+    llega a ejecutarse.
+
+    ```plaintext title="Salida esperada" linenums="1"
+    cp: cannot stat 'archivo_inexistente.txt': No such file or directory
+    ```
+
 Existen situaciones en las que `set -e` no detiene el _script_ aunque un comando falle.
 Los comandos evaluados dentro de una condición `if` o `while` no interrumpen la
 ejecución, ya que su código de salida forma parte de la propia evaluación de la
 condición. Tampoco lo hacen los comandos encadenados mediante los operadores `||` o
-`&&`, puesto que el fallo se contempla dentro de la lógica de la expresión. Del mismo
-modo, un comando ejecutado en una _subshell_ no detiene el _script_ principal cuando el
-error se gestiona de forma externa.
+`&&`, puesto que el fallo se contempla dentro de la lógica de la expresión. Asimismo,
+los comandos ejecutados en una _subshell_ solo afectan al _script_ principal a través
+del código de salida de esta.
 
 En la práctica, `set -e` suele combinarse con otras opciones que refuerzan la robustez
-del _script_:
-
-```bash linenums="1"
-#!/bin/bash
-set -euo pipefail
-```
-
-Donde:
+del _script_. La línea `set -euo pipefail` activa tres de ellas:
 
 - `-e`: Finaliza el _script_ ante cualquier error.
 - `-u`: Genera un error si se utiliza una variable no definida.
 - `-o pipefail`: Propaga al conjunto de un _pipeline_ el fallo de cualquiera de sus
   comandos. Sin esta opción únicamente se considera el código de salida del último
   comando.
+
+???+ example "Opciones recomendadas para un _script_ robusto"
+
+    El primer _script_ usa una variable que no se ha definido y el segundo encadena un
+    comando que falla con otro que termina bien.
+
+    ```bash title="variable_sin_definir.sh" linenums="1"
+    #!/bin/bash
+    set -euo pipefail
+
+    echo "Inicio"
+    echo "$variable_sin_definir"
+    echo "Fin"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Inicio
+    ./variable_sin_definir.sh: line 5: variable_sin_definir: unbound variable
+    ```
+
+    ```bash title="tuberia_con_error.sh" linenums="1"
+    #!/bin/bash
+    set -euo pipefail
+
+    cat archivo_inexistente.txt | wc -l
+    echo "Fin"
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    cat: archivo_inexistente.txt: No such file or directory
+    0
+    ```
+
+    En ambos casos la ejecución se detiene antes de imprimir `Fin`. Sin `-o pipefail`,
+    la segunda tubería terminaría con el código de salida de `wc`, que es `0`, y el
+    _script_ llegaría a imprimir `Fin`.
 
 ## Automatización
 
@@ -386,19 +518,22 @@ reproducibilidad y la eficiencia del entorno de trabajo.
 
 ???+ example "_Script_ de configuración de entorno"
 
-    El siguiente _script_ ilustra cómo preparar un entorno de desarrollo completo,
-    verificando e instalando las herramientas necesarias y gestionando las dependencias
-    tanto del sistema como de Python:
+    El siguiente _script_ ilustra cómo preparar un entorno de desarrollo completo, con
+    la verificación e instalación de las herramientas necesarias y la gestión de las
+    dependencias tanto del sistema como de Python.
 
-    ```bash linenums="1"
+    ```bash title="configurar_entorno.sh" linenums="1"
     #!/bin/bash
     set -e
 
     # Verificación e instalación de la herramienta uv
     echo "Checking for uv..."
-    if ! command -v uv &> /dev/null; then
+    if ! command -v uv > /dev/null 2>&1; then
         echo "Installing uv..."
         curl -LsSf https://astral.sh/uv/install.sh | sh > /dev/null 2>&1
+
+        # Añadir uv al PATH de la sesión actual
+        export PATH="$HOME/.local/bin:$PATH"
         echo "✅ uv installed."
     else
         echo "✅ uv already installed."
@@ -418,17 +553,18 @@ reproducibilidad y la eficiencia del entorno de trabajo.
 
     El _script_ ejecuta de manera secuencial varias operaciones clave. En primer lugar,
     verifica si la herramienta uv se encuentra instalada en el sistema y, en caso
-    contrario, procede a su instalación de forma silenciosa. La redirección
-    `> /dev/null 2>&1` descarta tanto la salida estándar como los mensajes de error, lo
-    que evita que aparezcan en la terminal durante la ejecución.
+    contrario, procede a su instalación de forma silenciosa y añade su directorio al
+    `PATH` de la sesión actual, ya que el instalador solo lo modifica para las sesiones
+    nuevas. La redirección `> /dev/null 2>&1` descarta tanto la salida estándar como los
+    mensajes de error, lo que evita que aparezcan en la terminal durante la ejecución.
 
-    Posteriormente actualiza los repositorios del sistema e instala los paquetes de
+    Posteriormente actualiza el índice de paquetes del sistema e instala los paquetes de
     compilación esenciales mediante `apt-get`, también de manera silenciosa. Por último,
     invoca al gestor de dependencias uv para instalar las dependencias de Python, con
     lo que el entorno de desarrollo queda completamente operativo.
 
 Cuando el número de tareas automatizadas crece, mantenerlas como _scripts_
 independientes dificulta su descubrimiento y su encadenamiento. En ese punto resulta
-conveniente agrupar las tareas en un único punto de entrada mediante
-[Makefile](section_2_makefile.md), que aporta un catálogo de objetivos y un sistema de
+conveniente agrupar las tareas en un único punto de entrada mediante un
+[_Makefile_](section_2_makefile.md), que aporta un catálogo de objetivos y un sistema de
 dependencias entre ellos.

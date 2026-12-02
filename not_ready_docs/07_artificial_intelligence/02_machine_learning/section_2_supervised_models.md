@@ -1,11 +1,10 @@
 ---
-icon: lucide/tags
 authors: Daniel Bazo Correa
 description: Modelos de aprendizaje supervisado.
 title: Modelos supervisados
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -20,9 +19,18 @@ métodos más utilizados.
 
 !!! tip "Enfoque práctico para la selección de modelos"
 
-    A pesar del auge de los modelos de lenguaje basados en arquitecturas de **aprendizaje profundo (_Deep Learning_)**, su aplicación sigue siendo limitada en ciertos contextos debido a la gran cantidad de datos y capacidad de cómputo que requieren, así como a la necesidad de explicabilidad en sectores específicos. Por ello, los métodos tradicionales siguen desempeñando un papel fundamental, especialmente en el análisis de datos **tabulares**, los cuales representan la mayoría de los datos empresariales.
+    A pesar del auge de los modelos de lenguaje basados en arquitecturas de
+    **aprendizaje profundo (_Deep Learning_)**, su aplicación sigue siendo limitada en
+    ciertos contextos debido a la gran cantidad de datos y capacidad de cómputo que
+    requieren, así como a la necesidad de explicabilidad en sectores específicos. Por
+    ello, los métodos tradicionales siguen desempeñando un papel fundamental,
+    especialmente en el análisis de datos **tabulares**, los cuales representan la
+    mayoría de los datos empresariales.
 
-    Es recomendable iniciar con modelos más sencillos para comprender los resultados y evaluar su utilidad en función de los objetivos del análisis. A partir de esta base, y considerando factores como el tiempo y los recursos disponibles, se puede optar por soluciones más complejas que ofrezcan un mayor retorno de inversión (ROI).
+    Es recomendable iniciar con modelos más sencillos para comprender los resultados y
+    evaluar su utilidad en función de los objetivos del análisis. A partir de esta base,
+    y considerando factores como el tiempo y los recursos disponibles, se puede optar
+    por soluciones más complejas que ofrezcan un mayor retorno de inversión (ROI).
 
 ## Naïve Bayes
 
@@ -79,7 +87,7 @@ clase positiva presentes en el nodo. Dado que $p_0 = 1 - p_1$, la expresión se 
 una única variable:
 
 $$
-H(p_1) = -p_1 \log_2(p_1) - (1 - p_1) \log_2(1 - p_1)
+H(p_1) = -p_1 \log_2(p_1) - (1 - p_1) \log_2(1 - p_1).
 $$
 
 La función parte de cero cuando $p_1 = 0$, alcanza su valor máximo de 1 cuando $p_1 =
@@ -101,13 +109,14 @@ caen en cada rama:
 
 $$
 H\left(p_1^{\text{raíz}}\right) - \left(w^{\text{izq}}
-H\left(p_1^{\text{izq}}\right) + w^{\text{der}} H\left(p_1^{\text{der}}\right)\right)
+H\left(p_1^{\text{izq}}\right) + w^{\text{der}} H\left(p_1^{\text{der}}\right)\right).
 $$
 
 Esta magnitud permite comparar divisiones candidatas y seleccionar la que más mejora la
 pureza. Sirve además como criterio para elegir el umbral en el caso de características
 continuas. Cuando las características son categóricas se recurre a la codificación
-**_one-hot encoding_** para poder aplicar el mismo procedimiento.
+**_one-hot encoding_** (véanse los [datos categóricos](section_1_fundamentals.md)) para
+poder aplicar el mismo procedimiento.
 
 ???+ example "Comparación de divisiones candidatas"
 
@@ -171,6 +180,11 @@ combinan mediante un proceso denominado **_bagging_** (_bootstrap aggregating_),
 consiste en promediar las predicciones (para regresión) o realizar una votación
 mayoritaria (para clasificación).
 
+<figure markdown="span">
+  ![Esquema de Random Forest](../../assets/img/docs/machine_learning/ml-supervised-random-forest.svg)
+  <figcaption>Esquema de Random Forest: cada árbol se entrena con su propia muestra _bootstrap_ y un subconjunto aleatorio de características en cada división, y las predicciones de todos los árboles se combinan mediante votación mayoritaria o promedio.</figcaption>
+</figure>
+
 Durante el entrenamiento, algunas muestras no se utilizan en la construcción de un árbol
 determinado. Estas observaciones, conocidas como _out-of-bag samples_, se emplean para
 evaluar el rendimiento del modelo de manera interna, sin necesidad de un conjunto de
@@ -204,7 +218,7 @@ La formulación parte de tres hiperplanos paralelos. El hiperplano central $H_0$
 constituye la frontera de decisión y satisface:
 
 $$
-\mathbf{w} \cdot \mathbf{x} + b = 0
+\mathbf{w} \cdot \mathbf{x} + b = 0,
 $$
 
 donde $\mathbf{w}$ es el vector de pesos, perpendicular a los tres hiperplanos,
@@ -217,14 +231,14 @@ Los dos hiperplanos restantes delimitan el margen y se sitúan a ambos lados del
 definidos por un valor de corte $K$:
 
 $$
-\mathbf{w} \cdot \mathbf{x} + b = K \qquad \mathbf{w} \cdot \mathbf{x} + b = -K
+\mathbf{w} \cdot \mathbf{x} + b = K \qquad \mathbf{w} \cdot \mathbf{x} + b = -K.
 $$
 
 La distancia de la proyección de un punto sobre la dirección del vector de pesos se
 obtiene normalizando el producto interno por la norma del vector:
 
 $$
-\frac{\mathbf{w} \cdot \mathbf{x}}{\|\mathbf{w}\|}
+\frac{\mathbf{w} \cdot \mathbf{x}}{\Vert\mathbf{w}\Vert}.
 $$
 
 El problema de optimización consiste precisamente en maximizar la anchura de ese margen,
@@ -255,10 +269,20 @@ independiente, en XGBoost cada nuevo árbol se construye para corregir los error
 cometidos por los árboles anteriores, lo que permite mejorar progresivamente el
 rendimiento del modelo.
 
+<figure markdown="span">
+  ![Comparación entre bagging y boosting](../../assets/img/docs/machine_learning/ml-supervised-bagging-boosting.svg)
+  <figcaption>Muestreo _bootstrap_ y comparación entre _bagging_, donde los árboles se entrenan en paralelo y sus predicciones se promedian, y _boosting_, donde cada árbol se ajusta a los errores de los anteriores y la predicción final es una suma ponderada.</figcaption>
+</figure>
+
 El algoritmo utiliza por defecto el **Error Cuadrático Medio (MSE)** como función de
 pérdida para problemas de regresión. El proceso de entrenamiento se basa en la
 optimización de una función objetivo que combina la función de pérdida con un término de
 regularización para controlar la complejidad del modelo y prevenir el sobreajuste.
+
+<figure markdown="span">
+  ![Evolución de un ensamblado de gradient boosting](../../assets/img/docs/machine_learning/ml-supervised-gradient-boosting.svg)
+  <figcaption>Evolución de la predicción de un ensamblado de _gradient boosting_ tras 1, 5 y 50 rondas. Cada árbol añadido corrige parte del error residual y acerca la predicción a las muestras.</figcaption>
+</figure>
 
 Para determinar las divisiones óptimas en cada nodo del árbol, XGBoost calcula una
 métrica denominada **similaridad** (_similarity score_), que se define como:
@@ -294,3 +318,10 @@ $$
 
 donde $q$ es el cuantil deseado. Esta función de pérdida permite obtener intervalos de
 predicción y estimar la incertidumbre asociada a las predicciones del modelo.
+
+## Cierre
+
+Los modelos supervisados requieren datos etiquetados. El
+[siguiente capítulo](section_3_clustering.md) trata los algoritmos de agrupación, que
+buscan estructura en los datos a partir de la distancia entre puntos, y los criterios
+para elegir el número de grupos.

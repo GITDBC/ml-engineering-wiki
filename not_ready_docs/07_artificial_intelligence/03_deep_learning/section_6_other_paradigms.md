@@ -1,11 +1,10 @@
 ---
-icon: lucide/shuffle
 authors: Daniel Bazo Correa
 description: Otros paradigmas de aprendizaje y flujo de trabajo.
 title: Otros paradigmas
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -90,7 +89,7 @@ aprendizaje humano: adquirir ideas y luego extrapolar el conocimiento.
 El aprendizaje autosupervisado está estrechamente relacionado con el aprendizaje
 multimodal. El aprendizaje requiere conocimiento previo y redundancia en las señales.
 Cuando se aprenden asociaciones entre $N$ eventos, es necesario almacenar $N^2$ posibles
-probabilidades; si los eventos son independientes, las probabilidades pueden calcularse
+probabilidades. Si los eventos son independientes, las probabilidades pueden calcularse
 por separado y la probabilidad total es el producto de las probabilidades individuales.
 
 Entre las técnicas de aprendizaje autosupervisado destacan: _inpainting_ (reconstrucción
@@ -99,6 +98,11 @@ imagen), colorización de imágenes en escala de grises, predicción de rotacion
 aprendizaje contrastivo, _pseudo-labelling_ (entrenar un modelo supervisado con datos
 etiquetados, predecir datos no etiquetados y reentrenar con las pseudoetiquetas
 generadas) y aprendizaje de puntos clave de objetos.
+
+<figure markdown="span">
+  ![Aprendizaje semisupervisado y autosupervisado](../../assets/img/docs/deep_learning/dl-paradigms-semi-self-supervised.svg)
+  <figcaption>A la izquierda, propagación de unas pocas etiquetas a los vecinos más similares mediante pseudoetiquetas. A la derecha, aprendizaje autosupervisado contrastivo, donde las vistas de una misma imagen se acercan en el espacio de _embeddings_ y las de imágenes distintas se alejan.</figcaption>
+</figure>
 
 ## Autoencoders
 
@@ -134,6 +138,11 @@ $$
 J_f(x) = \sum_{i,j} \left( \frac{\partial h_j(x)}{\partial x_i} \right)^2.
 $$
 
+<figure markdown="span">
+  ![Usos de los autoencoders](../../assets/img/docs/deep_learning/dl-paradigms-autoencoder-uses.svg)
+  <figcaption>Usos habituales de los autoencoders: explorar y agrupar el espacio latente, preentrenar un encoder que se reutiliza con pocas etiquetas y detectar anomalías mediante el error de reconstrucción.</figcaption>
+</figure>
+
 ### Autoencoders variacionales
 
 El autoencoder descrito hasta aquí es **determinista**: una misma entrada produce
@@ -151,7 +160,7 @@ Kullback-Leibler** entre la distribución posterior aproximada y una distribuci�
 estándar. Para una representación latente de $k$ dimensiones toma la forma:
 
 $$
--\frac{1}{2} \sum_{j=0}^{k-1} \left(\sigma_j + \mu_j^2 - 1 - \log \sigma_j\right)
+-\frac{1}{2} \sum_{j=0}^{k-1} \left(\sigma_j + \mu_j^2 - 1 - \log \sigma_j\right).
 $$
 
 Este término actúa como regularizador y se suma al error de reconstrucción habitual.
@@ -163,11 +172,11 @@ que extrae la aleatoriedad del camino del gradiente:
 
 $$
 \mathbf{z} \sim N(\mu, \sigma^2) \quad \longrightarrow \quad \mathbf{z} = \mu + \sigma
-\odot \varepsilon
+\odot \varepsilon,
 $$
 
 $$
-\varepsilon \sim N(0, 1)
+\varepsilon \sim N(0, 1).
 $$
 
 En esta reformulación $\mu$ y $\sigma$ son salidas deterministas de la red y
@@ -183,6 +192,103 @@ latente** (_latent space disentanglement_), de forma que dimensiones distintas d
 representación capturen factores de variación independientes, lo que produce una
 codificación más eficiente e interpretable.
 
+### Detección de anomalías con un autoencoder recurrente
+
+En series temporales, un autoencoder entrenado solo con datos normales aprende a
+reconstruirlos bien y reconstruye mal lo que no ha visto. El **error de reconstrucción**
+sirve entonces como puntuación de anomalía. La serie se divide en ventanas deslizantes,
+un codificador recurrente comprime cada ventana en un vector y un decodificador
+recurrente la reconstruye. El umbral se fija con los errores del conjunto de
+entrenamiento, por ejemplo como la media más tres desviaciones típicas, y una ventana se
+marca como anómala si lo supera.
+
+???+ example "Autoencoder LSTM para detectar picos"
+
+    El ejemplo entrena con ventanas de una senoide con ruido y evalúa sobre ventanas
+    normales y sobre otras con un pico añadido en el centro.
+
+    ```python title="autoencoder_lstm_detectar_picos.py" linenums="1"
+    import torch
+    from torch import nn
+
+    torch.manual_seed(0)
+    VENTANA = 30
+
+
+    def ventanas(n: int, anomala: bool = False) -> torch.Tensor:
+        """Genera ventanas de una senoide con fase aleatoria y ruido.
+
+        Args:
+            n: Número de ventanas.
+            anomala: Si es verdadero, añade un pico en mitad de cada ventana.
+
+        Returns:
+            Tensor de forma (n, VENTANA, 1).
+        """
+        t = torch.linspace(0, 4 * torch.pi, VENTANA)
+        fase = 2 * torch.pi * torch.rand(n, 1)
+        x = torch.sin(t[None, :] + fase) + 0.05 * torch.randn(n, VENTANA)
+        if anomala:
+            x[:, VENTANA // 2] += 2.0
+        return x.unsqueeze(-1)
+
+
+    class AutoencoderLSTM(nn.Module):
+        """Codifica la ventana en un vector y la reconstruye paso a paso."""
+
+        def __init__(self, oculto: int = 8) -> None:
+            super().__init__()
+            self.codificador = nn.LSTM(1, oculto, batch_first=True)
+            self.decodificador = nn.LSTM(oculto, oculto, batch_first=True)
+            self.salida = nn.Linear(oculto, 1)
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            _, (h, _) = self.codificador(x)
+            repetido = h[-1].unsqueeze(1).repeat(1, x.shape[1], 1)
+            decodificado, _ = self.decodificador(repetido)
+            return self.salida(decodificado)
+
+
+    def error(modelo: nn.Module, x: torch.Tensor) -> torch.Tensor:
+        """Error cuadrático medio de reconstrucción de cada ventana."""
+        with torch.no_grad():
+            return ((modelo(x) - x) ** 2).mean(dim=(1, 2))
+
+
+    modelo = AutoencoderLSTM()
+    optimizador = torch.optim.Adam(modelo.parameters(), lr=0.01)
+    entrenamiento = ventanas(512)
+    for _ in range(150):
+        perdida = nn.functional.mse_loss(modelo(entrenamiento), entrenamiento)
+        optimizador.zero_grad()
+        perdida.backward()
+        optimizador.step()
+
+    errores = error(modelo, entrenamiento)
+    umbral = errores.mean() + 3 * errores.std()
+    normales = error(modelo, ventanas(200))
+    anomalas = error(modelo, ventanas(200, anomala=True))
+
+    print(f"Umbral: {umbral:.4f}")
+    print(f"Error medio normal: {normales.mean():.4f}")
+    print(f"Error medio anómalo: {anomalas.mean():.4f}")
+    print(f"Falsos positivos: {(normales > umbral).float().mean():.3f}")
+    print(f"Anomalías detectadas: {(anomalas > umbral).float().mean():.3f}")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Umbral: 0.0305
+    Error medio normal: 0.0155
+    Error medio anómalo: 0.1696
+    Falsos positivos: 0.010
+    Anomalías detectadas: 1.000
+    ```
+
+    El error medio de las ventanas anómalas es unas once veces el de las normales, y el
+    umbral separa ambos grupos con un 1 % de falsos positivos. El pico es muy marcado,
+    de modo que la detección perfecta de este ejemplo no refleja la dificultad de
+    anomalías sutiles.
+
 ## Flujo de trabajo para el desarrollo de modelos
 
 El flujo de trabajo para el desarrollo de modelos de aprendizaje profundo se estructura
@@ -194,7 +300,7 @@ representan los datos y elegir cómo medir el éxito. Es fundamental enmarcar
 correctamente el problema, identificando el tipo de tarea (clasificación binaria,
 multiclase, regresión, segmentación, etc.), las soluciones existentes y las
 restricciones del entorno (cifrado, latencia, dispositivo de destino). Un buen conjunto
-de datos es un activo que merece cuidado e inversión; si se dispone de tiempo adicional,
+de datos es un activo que merece cuidado e inversión. Si se dispone de tiempo adicional,
 dedicarlo a recopilar más datos suele ser más efectivo que buscar mejoras incrementales
 en el modelado. La infraestructura de anotación de datos determina la calidad de las
 etiquetas y, por tanto, la calidad del modelo.
@@ -216,3 +322,10 @@ vinculadas a objetivos de negocio), optimizar el modelo para inferencia mediante
 técnicas como la **poda de pesos** (_weight pruning_) y la **cuantización de pesos**
 (_weight quantization_), y supervisar el rendimiento del modelo en producción para
 detectar degradaciones y recopilar datos para futuras iteraciones.
+
+## Cierre
+
+El [siguiente capítulo](section_7_generative_ai.md) introduce la IA generativa, que
+modela la distribución de probabilidad de los datos para generar muestras nuevas, y los
+modelos de lenguaje de gran escala. Sigue a este porque se apoya en las arquitecturas y
+los modos de entrenamiento ya expuestos.

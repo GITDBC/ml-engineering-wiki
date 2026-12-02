@@ -1,5 +1,4 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description:
     Modelo cliente-servidor, protocolo HTTP, HTML, CSS, el DOM, accesibilidad y diseño
@@ -7,15 +6,9 @@ description:
 title: Fundamentos
 ---
 
-Este capítulo presenta los fundamentos del desarrollo web, comenzando por el modelo
-cliente-servidor y el protocolo que rige la comunicación entre ambas partes. A partir de
-esa base se abordan las dos tecnologías que dan forma a las páginas web, es decir, HTML
-para la estructura del contenido y CSS para su presentación visual, junto con el papel
-que JavaScript desempeña en la interacción con el usuario. El recorrido pasa por las
-modalidades de alojamiento disponibles y por la distinción entre bibliotecas,
-_frameworks_ y APIs, continúa con la representación interna del documento en el
-navegador, conocida como DOM, y concluye con las técnicas de diseño adaptativo y su
-implementación mediante el _framework_ Bootstrap.
+El desarrollo web parte de un modelo en el que un cliente solicita recursos a un
+servidor mediante un protocolo común. Es la base de cualquier aplicación o servicio
+accesible desde un navegador o a través de una API.
 
 ## Bibliografía
 
@@ -33,7 +26,7 @@ elementos de la página, tales como títulos, botones, formularios o párrafos. 
 _hypertext_ hace referencia a texto que contiene enlaces a otros textos, lo que
 constituye la base de la navegación web. HTML se especifica actualmente como un estándar
 en evolución continua (_living standard_) mantenido por el WHATWG (_Web Hypertext
-Application Technology Working Group_) en colaboración con el **W3C** (_World Wide Web
+Application Technology Working Group_) en colaboración con el W3C (_World Wide Web
 Consortium_), organismo que coordina buena parte de las tecnologías y recomendaciones de
 la web.
 
@@ -49,14 +42,14 @@ actualización dinámica del contenido sin necesidad de recargar la página.
 A estas tres tecnologías se las denomina colectivamente **_front end_**, es decir, la
 parte de la aplicación que el usuario ve y con la que interactúa directamente. En
 contraposición, el **_back end_** se ocupa de la lógica del servidor, la gestión de
-bases de datos, la autenticación y la exposición de APIs.
+bases de datos, la autenticación y la exposición de API.
 
 ## Modelo cliente-servidor
 
 La web se sustenta en el modelo **cliente-servidor**. En este esquema, múltiples
 clientes, entre ellos ordenadores y dispositivos móviles, se comunican a través de
-Internet con un servidor centralizado, habitualmente alojado en un centro de datos. El
-flujo de comunicación sigue un patrón definido: el cliente realiza una petición
+internet con un servidor centralizado, habitualmente alojado en un centro de datos. El
+flujo de comunicación sigue un patrón definido. El cliente realiza una petición
 (_request_) al servidor. Este la procesa y devuelve una respuesta (_response_) que el
 cliente recibe y presenta al usuario.
 
@@ -76,7 +69,7 @@ transportar la información.
 
     La petición solicita el recurso raíz del servidor indicado en la cabecera `Host`.
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     GET / HTTP/1.1
     Host: ejemplo.com
     ```
@@ -137,7 +130,7 @@ un _script_ declarado sin los atributos `defer` o `async` detiene el análisis d
 documento mientras se descarga y se ejecuta, de modo que retrasa la aparición de todo el
 contenido que va detrás.
 
-## Tipos de recursos y contenido
+### Tipos de recursos y contenido
 
 Dentro del ecosistema web conviene distinguir entre distintos tipos de recursos. Una
 **_webpage_** es una única página web. Un **_website_** es un conjunto de _webpages_
@@ -153,16 +146,15 @@ de mantenimiento. En las páginas dinámicas el contenido se genera en el moment
 petición y se envía al navegador adaptado al contexto, por ejemplo al usuario
 autenticado o al idioma solicitado.
 
-Para reducir el número de peticiones y mejorar el rendimiento se recurre a la **caché**,
-un mecanismo que almacena temporalmente recursos ya descargados para evitar solicitarlos
-de nuevo. Esta estrategia disminuye la latencia percibida y la carga sobre el servidor,
-a cambio de introducir la necesidad de invalidar los recursos cuando su contenido
-cambia.
+Para reducir el número de peticiones y mejorar el rendimiento se recurre a la caché, un
+mecanismo que almacena temporalmente recursos ya descargados para evitar solicitarlos de
+nuevo. Esta estrategia disminuye la latencia percibida y la carga sobre el servidor, a
+cambio de introducir la necesidad de invalidar los recursos cuando su contenido cambia.
 
-## _Hosting_
+### _Hosting_
 
 El **_hosting_** es el servicio que permite alojar una aplicación o sitio web en un
-servidor accesible a través de Internet. Existen varias modalidades, cuya elección
+servidor accesible a través de internet. Existen varias modalidades, cuya elección
 depende del volumen de tráfico previsto, del presupuesto y de los requisitos de control
 sobre la infraestructura.
 
@@ -195,7 +187,7 @@ resultan la opción más sencilla y económica para un sitio sin lógica de serv
 | Control        | Limitado por el proveedor       | Acceso administrativo     | Configuración completa       | Definido por el proveedor   |
 | Uso típico     | Proyectos pequeños o en pruebas | Proyectos de tamaño medio | Aplicaciones de alta demanda | Cargas con tráfico variable |
 
-## Bibliotecas, _frameworks_ y APIs
+## Bibliotecas, _frameworks_ y API
 
 En el desarrollo web es importante distinguir entre bibliotecas y _frameworks_. Una
 **biblioteca** es un conjunto reducido de funcionalidades que resuelve un problema
@@ -203,11 +195,13 @@ específico, como la validación de datos, y es el código propio el que decide 
 cómo invocarla. Un **_framework_** establece una estructura de trabajo más amplia e
 invierte esa relación, ya que es el _framework_ el que llama al código propio en los
 puntos que él define, e impone convenciones que condicionan la organización del
-proyecto. Ejemplos de _frameworks_ orientados a la construcción de sitios y aplicaciones
-web son Astro o Docusaurus. En este mismo ecosistema se sitúa **TypeScript**, que, sin
-ser un _framework_, extiende JavaScript añadiendo un sistema de tipos estáticos que se
-verifica antes de la ejecución. Las bibliotecas de Node.js se gestionan mediante
-**npm**, su gestor de paquetes oficial.
+proyecto.
+
+Ejemplos de _frameworks_ orientados a la construcción de sitios y aplicaciones web son
+Astro o Docusaurus. En este mismo ecosistema se sitúa **TypeScript**, que, sin ser un
+_framework_, extiende JavaScript añadiendo un sistema de tipos estáticos que se verifica
+antes de la ejecución. Las bibliotecas de Node.js se gestionan mediante **npm**, su
+gestor de paquetes oficial.
 
 !!! note "El nombre de npm"
 
@@ -218,16 +212,19 @@ verifica antes de la ejecución. Las bibliotecas de Node.js se gestionan mediant
 Una **API**, o interfaz de programación de aplicaciones (_Application Programming
 Interface_), es el contrato que un componente de software expone para que otros lo
 utilicen y describe las operaciones disponibles y el formato de los datos sin revelar
-los detalles de la implementación. En el contexto web resultan especialmente relevantes
-tres categorías. Las _Browser APIs_ extienden las capacidades del navegador, como
-`Fetch` para realizar peticiones HTTP, `Canvas` para renderizado gráfico o la _History
-API_ para gestionar el historial de navegación. Las _Sensor-based APIs_ permiten
-interactuar con sensores físicos en dispositivos del internet de las cosas (_Internet of
-Things_, IoT). Por último, las APIs REST son aquellas que aplican **REST**
-(_Representational State Transfer_), un estilo arquitectónico basado en identificar los
-recursos mediante identificadores uniformes (_Uniform Resource Identifier_, URI), operar
-sobre ellos con un conjunto uniforme de métodos y mantener la interacción sin estado en
-el servidor.
+los detalles de la implementación.
+
+En el contexto web resultan especialmente relevantes tres categorías. Las _Browser APIs_
+extienden las capacidades del navegador, como `Fetch` para realizar peticiones HTTP,
+`Canvas` para renderizado gráfico o la _History API_ para gestionar el historial de
+navegación. Las _Sensor-based APIs_ permiten interactuar con los sensores físicos del
+propio dispositivo del usuario, como el acelerómetro, el giroscopio o el sensor de luz
+ambiental.
+
+Por último, las API REST son aquellas que aplican **REST** (_Representational State
+Transfer_), un estilo arquitectónico basado en identificar los recursos mediante
+identificadores uniformes (_Uniform Resource Identifier_, URI), operar sobre ellos con
+un conjunto uniforme de métodos y mantener la interacción sin estado en el servidor.
 
 ## HTML
 
@@ -257,7 +254,7 @@ pestaña, la codificación de caracteres o los enlaces a hojas de estilo. El seg
     El documento declara su codificación y su idioma, y separa los metadatos del
     contenido visible.
 
-    ```html linenums="1"
+    ```html title="esqueleto_documento_html.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -309,7 +306,7 @@ los motores de búsqueda.
 
     El fragmento recoge una muestra de cada categoría de etiqueta descrita en la tabla.
 
-    ```html linenums="1"
+    ```html title="etiquetas_html_basicas.html" linenums="1"
     <!-- Párrafo -->
     <p>Texto del párrafo.</p>
 
@@ -367,7 +364,7 @@ combina listas anidadas con enlaces hacia otras dos páginas.
     La página anida una lista dentro de otra y enlaza dos documentos del mismo proyecto
     mediante rutas relativas.
 
-    ```html linenums="1"
+    ```html title="pagina_principal_enlaces_listas.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -405,7 +402,7 @@ y enlaces de retorno hacia el documento de origen.
     La imagen se acompaña de un texto alternativo descriptivo y de un pie asociado
     mediante `<figcaption>`, que es el elemento previsto para ello.
 
-    ```html linenums="1"
+    ```html title="pagina_imagen.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -443,7 +440,7 @@ esencial para la accesibilidad.
 
     Cada campo se asocia a su etiqueta descriptiva mediante los atributos `for` e `id`.
 
-    ```html linenums="1"
+    ```html title="formulario_registro.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -468,8 +465,8 @@ esencial para la accesibilidad.
     ```
 
     El método `POST` transmite los datos en el cuerpo de la petición, a diferencia de
-    `GET`, que los añadiría a la dirección del recurso (_Uniform Resource Locator_,
-    URL).
+    `GET`, que los añadiría al localizador uniforme de recursos
+    (_Uniform Resource Locator_, URL).
 
 !!! danger "El método no protege la información"
 
@@ -481,10 +478,8 @@ esencial para la accesibilidad.
     navegador, en los registros del servidor y en la cabecera `Referer`, y que la
     petición se almacene en caché. La confidencialidad la aporta exclusivamente HTTPS,
     de modo que cualquier formulario que recoja credenciales debe servirse y enviarse
-    sobre una
-
-conexión cifrada con TLS (_Transport Layer Security_), que es la capa sobre la que se
-apoya HTTPS.
+    sobre una conexión cifrada con TLS (_Transport Layer Security_), que es la capa
+    sobre la que se apoya HTTPS.
 
 ### El DOM
 
@@ -535,7 +530,7 @@ CSS define el aspecto visual de los elementos HTML. Su sintaxis básica consiste
 
     La regla aplica un color a todos los elementos `<h1>` del documento.
 
-    ```css linenums="1"
+    ```css title="sintaxis_basica_css.css" linenums="1"
     h1 {
       color: purple;
     }
@@ -550,7 +545,7 @@ páginas.
 
     El elemento `<link>` asocia al documento una hoja de estilos externa.
 
-    ```html linenums="1"
+    ```html title="vincular_hoja_estilos.html" linenums="1"
     <head>
       <link rel="stylesheet" href="style.css" />
     </head>
@@ -576,7 +571,7 @@ ID. Entre reglas de igual especificidad prevalece la declarada más adelante en 
     Cada regla ilustra una forma distinta de seleccionar los elementos a los que se
     aplica el estilo.
 
-    ```css linenums="1"
+    ```css title="tipos_selectores_css.css" linenums="1"
     /* Selector de elemento */
     p {
       color: blue;
@@ -615,7 +610,7 @@ ID. Entre reglas de igual especificidad prevalece la declarada más adelante en 
 
     La correspondencia en HTML es la siguiente:
 
-    ```html linenums="1"
+    ```html title="tipos_selectores_css.html" linenums="1"
     <p>Selector de elemento</p>
     <p id="mi-id">Selector de ID</p>
     <p class="mi-clase">Selector de clase</p>
@@ -637,7 +632,7 @@ hoja de estilos externa que define los bordes de una tabla.
     La tabla separa la cabecera del cuerpo y declara el ámbito de cada celda de
     cabecera.
 
-    ```html linenums="1"
+    ```html title="pagina_tabla.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -674,7 +669,7 @@ hoja de estilos externa que define los bordes de una tabla.
 
     La hoja de estilos asociada (`stylesheet.css`) es la siguiente:
 
-    ```css linenums="1"
+    ```css title="pagina_tabla.css" linenums="1"
     /* border-collapse solo actúa sobre el elemento table */
     table {
       border-collapse: collapse;
@@ -710,9 +705,9 @@ Con el comportamiento por defecto, `box-sizing: content-box`, las propiedades `w
 `height` dimensionan únicamente el área de contenido, de modo que el _padding_ y el
 _border_ se suman al espacio que el elemento ocupa en pantalla:
 
-$$\text{border-box width} = \text{content width} + \text{padding-left} + \text{padding-right} + \text{border-left} + \text{border-right}$$
+$$\text{border-box width} = \text{content width} + \text{padding-left} + \text{padding-right} + \text{border-left} + \text{border-right},$$
 
-$$\text{border-box height} = \text{content height} + \text{padding-top} + \text{padding-bottom} + \text{border-top} + \text{border-bottom}$$
+$$\text{border-box height} = \text{content height} + \text{padding-top} + \text{padding-bottom} + \text{border-top} + \text{border-bottom}.$$
 
 En estas expresiones, $\text{content width}$ y $\text{content height}$ representan las
 dimensiones del área de contenido, mientras que los términos restantes corresponden al
@@ -737,24 +732,30 @@ Los **elementos de línea**, como `<a>`, `<strong>` o `<b>`, ocupan únicamente 
 de su contenido, se colocan dentro del flujo del texto y no admiten que se les fije una
 anchura o una altura.
 
-Existe un tercer caso. Los elementos **de línea en bloque** (_inline-block_) se sitúan
-en el flujo del texto como los de línea, pero sí aceptan dimensiones y márgenes
-verticales. A esta categoría pertenecen los **elementos reemplazados**, como `<img />` o
-`<input />`, cuyo contenido lo aporta un recurso externo o el propio navegador. Por eso
-una imagen admite los atributos `width` y `height`, a diferencia de un `<strong>`.
+Existe un tercer valor habitual de `display`, **de línea en bloque** (_inline-block_),
+que combina ambos comportamientos. El elemento se coloca dentro del flujo del texto como
+uno de línea, pero sí acepta dimensiones y márgenes verticales, como ocurre con los
+botones de formulario.
+
+Al margen de estos valores de `display` existe la categoría de los **elementos
+reemplazados**, como `<img />` o `<input />`, cuyo contenido lo aporta un recurso
+externo o el propio navegador en lugar del propio documento. Un elemento reemplazado
+admite los atributos `width` y `height` con independencia de su `display`, incluso
+cuando este es `inline`, como ocurre con `<img />` por defecto. Por eso una imagen
+admite tamaño explícito, a diferencia de un `<strong>`.
 
 Esta distinción condiciona la disposición de los elementos y explica por qué ciertas
 propiedades de tamaño o de margen no surten efecto sobre algunos de ellos. La propiedad
 `display` permite cambiar el comportamiento por defecto de cualquier elemento.
 
-## Diseño _responsive_
+### Diseño _responsive_
 
 El **diseño _responsive_** consiste en adaptar la presentación de una web a distintos
 tamaños de pantalla y resoluciones. Se apoya en tres pilares, que son los _flexible
 grids_ o rejillas flexibles, las _fluid images_ o imágenes fluidas y las _media
 queries_, consultas que aplican estilos según las características del dispositivo.
 
-### Bootstrap
+#### Bootstrap
 
 **Bootstrap** es un _framework_ de CSS y JavaScript que facilita la creación de
 interfaces _responsive_ mediante componentes reutilizables y un sistema de rejilla
@@ -780,7 +781,7 @@ al nombre de la clase:
     La columna ocupa el ancho completo en pantallas pequeñas y la mitad en pantallas
     grandes.
 
-    ```html linenums="1"
+    ```html title="sistema_rejilla_bootstrap.html" linenums="1"
     <div class="container">
       <div class="row">
         <!-- Ocupa 12 columnas en móvil y 6 en pantallas grandes -->
@@ -815,7 +816,7 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
     _script_ de Bootstrap se declara al final del `<body>` para no bloquear el análisis
     del documento.
 
-    ```html linenums="1"
+    ```html title="pagina_principal_bootstrap.html" linenums="1"
     <!doctype html>
     <html lang="es">
       <head>
@@ -854,7 +855,7 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
     La segunda página reutiliza sin cambios el `<head>` y el _script_ del ejemplo
     anterior, de modo que solo se muestra el contenido del contenedor.
 
-    ```html linenums="1"
+    ```html title="segunda_pagina_bootstrap.html" linenums="1"
     <div class="container">
       <h1>Página 2</h1>
       <p>Contenido de la segunda página del ejemplo.</p>
@@ -864,4 +865,6 @@ mediante componentes de Bootstrap cargados desde una red de distribución de con
 
 Con estas piezas queda cubierto el recorrido completo, desde la petición que el
 navegador envía al servidor hasta la hoja de estilos que decide cómo se presenta la
-respuesta en cualquier tamaño de pantalla.
+respuesta en cualquier tamaño de pantalla. Esa petición viaja, a su vez, sobre la pila
+de redes que se describe en el capítulo de
+[TCP/IP](../../05_infrastructure/03_networking/section_1_tcpip.md).

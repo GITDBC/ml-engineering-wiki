@@ -1,5 +1,4 @@
 ---
-icon: lucide/cloud-cog
 authors: Daniel Bazo Correa
 description:
     Conceptos fundamentales de Amazon Web Services, desde la infraestructura global
@@ -8,7 +7,7 @@ description:
 title: Amazon Web Services (AWS)
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -162,6 +161,10 @@ para permitir el acceso entre cuentas sin compartir credenciales.
 virtuales aisladas dentro de la infraestructura de AWS. Cada VPC funciona como un
 entorno de red privado en el que se despliegan los recursos, con control total sobre el
 rango de direcciones IP, las tablas de enrutamiento y las puertas de enlace.
+
+Los conceptos de direccionamiento IPv4, máscaras y notación CIDR que sustentan estas
+redes se explican en el capítulo de
+[redes y TCP/IP](../03_networking/section_1_tcpip.md).
 
 Al crear una cuenta de AWS, se genera automáticamente una **VPC por defecto** en cada
 región, configurada para que los recursos desplegados en ella tengan acceso a Internet
@@ -958,12 +961,52 @@ preentrenados y de modelos fundacionales que sirven como punto de partida para
 adaptarlos después a un caso de uso concreto. **Amazon Bedrock** lleva esa idea un paso
 más allá al proporcionar acceso mediante API a modelos fundacionales de varios
 proveedores, con soporte multimodal y mecanismos de personalización, sin que el cliente
-gestione en ningún momento la infraestructura que los ejecuta.
+gestione en ningún momento la infraestructura que los ejecuta. Es una de las rutas de
+acceso a modelos de lenguaje que se comparan, junto con los SDK nativos y las pasarelas,
+en el capítulo de
+[fundamentos del desarrollo con modelos de lenguaje](../../07_artificial_intelligence/04_ai_engineering/section_1_fundamentals.md).
 
 En el nivel de infraestructura, las instancias de computación acelerada descritas en la
 sección de cómputo aportan la capacidad de cálculo necesaria para el entrenamiento,
 junto con los aceleradores diseñados por AWS, Trainium para entrenar modelos e
 Inferentia para servirlos en producción.
+
+### Arquitectura de ejemplo: recomendaciones en tiempo real
+
+Los servicios de esta sección se entienden mejor encadenados en un caso concreto. Una
+aplicación de comercio electrónico quiere mostrar recomendaciones en tiempo real a sus
+clientes, y para ello necesita convertir su actividad en un conjunto de datos de
+entrenamiento que alimente un modelo. La arquitectura combina una canalización de datos
+automatizada con dos perfiles que la explotan, el científico de datos y el ingeniero de
+aprendizaje automático.
+
+```mermaid
+flowchart LR
+    C["1. Clientes<br />Aplicación de comercio electrónico"] <-->|"Actualiza y consulta datos"| D["2. Amazon DynamoDB"]
+    D --> K["3. Amazon Kinesis<br />Data Streams<br />Ingesta"]
+    subgraph P["Canalización de datos automatizada"]
+        K --> F["Amazon Data Firehose<br />5. Entrega"]
+        L["4. AWS Lambda<br />Procesamiento"] <--> F
+        F --> S["Amazon S3<br />Archivos CSV"]
+        S <--> G["6. AWS Glue<br />Data Catalog<br />Catalogación"]
+    end
+    G --> A["7. Amazon Athena<br />Consultas ad hoc"]
+    A --> DS["Científico de datos"]
+    S --> M["8. Amazon SageMaker AI<br />Entrenamiento"]
+    ML["Ingeniero de ML"] --> M
+    M -->|"Recomendaciones en tiempo real"| C
+```
+
+El recorrido tiene ocho pasos. La aplicación atiende a los clientes (1) y guarda y
+recupera los datos de su actividad en DynamoDB (2). Los cambios se ingieren mediante
+Kinesis Data Streams (3) y una función de Lambda los procesa y los transforma (4)
+mientras Firehose los entrega por lotes (5) como archivos CSV en un _bucket_ de S3, el
+_data lake_. El catálogo de datos de Glue registra los esquemas de esos archivos (6), lo
+que permite al científico de datos explorarlos con consultas SQL ad hoc en Athena sin
+cargarlos en ningún otro sitio (7). Por último, SageMaker AI entrena el modelo con los
+mismos datos de S3 bajo la supervisión del ingeniero de aprendizaje automático (8), y el
+modelo resultante devuelve recomendaciones en tiempo real a la aplicación, con lo que el
+ciclo se cierra.
 
 ## Infraestructura como código
 
@@ -1140,7 +1183,9 @@ fiabilidad y la eficiencia operativa.
 AWS publica un volumen considerable de material de consulta gratuito, que constituye la
 primera vía de resolución de dudas. Incluye la documentación oficial con las guías de
 usuario y de los SDK, los _whitepapers_ de arquitectura, el blog de AWS y la comunidad
-AWS re:Post, donde se plantean y resuelven preguntas técnicas.
+AWS re:Post, donde se plantean y resuelven preguntas técnicas. A ello se suma **AWS
+Skill Builder**, la plataforma de formación de AWS, con cursos sobre los servicios y
+sobre herramientas de desarrollo como Kiro.
 
 Cuando el material de consulta no basta, los **planes de soporte** determinan el nivel
 de asistencia disponible. Los tiempos de respuesta son acumulativos, de modo que cada

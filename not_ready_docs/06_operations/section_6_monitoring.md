@@ -1,5 +1,4 @@
 ---
-icon: lucide/activity
 authors: Daniel Bazo Correa
 description:
     Monitorización de aplicaciones y modelos en producción, detección de deriva de datos
@@ -7,7 +6,7 @@ description:
 title: Monitorización y observabilidad
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,

@@ -1,5 +1,4 @@
 ---
-icon: lucide/leaf
 authors: Daniel Bazo Correa
 description:
     Principios de diseño, código limpio, modularidad, gestión de la complejidad,
@@ -7,7 +6,7 @@ description:
 title: Diseño y código sostenible
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -93,13 +92,13 @@ revisión del código.
 
 ???+ example "En Python"
 
-    En Python, la guía de estilo oficial es [PEP 8](https://pep8.org/). Herramientas como
-    [Ruff](https://docs.astral.sh/ruff/) permiten aplicar estas convenciones
+    En Python, la guía de estilo oficial es [PEP 8](https://pep8.org/). Herramientas
+    como [Ruff](https://docs.astral.sh/ruff/) permiten aplicar estas convenciones
     automáticamente. El siguiente fragmento ilustra el orden recomendado de las
     importaciones, que separa la biblioteca estándar de las dependencias externas y del
     código propio, junto con la aplicación de las convenciones de nomenclatura:
 
-    ```python linenums="1"
+    ```python title="python.py" linenums="1"
     from typing import Final
 
     from external_lib import some_function
@@ -159,13 +158,13 @@ que se conoce como **deuda técnica**.
 ???+ warning "Mentalidad táctica frente a mentalidad estratégica"
 
     Muchas organizaciones fomentan una mentalidad táctica, centrada en hacer que las
-    funcionalidades estén operativas lo más rápido posible. Sin embargo, las complejidades
-    se acumulan con rapidez cuando todo el equipo programa de forma táctica. El código
-    funcional no es suficiente, ya que el objetivo principal debe ser producir un buen
-    diseño que además funcione. Se recomienda invertir entre el 10 % y el 20 % del tiempo
-    total de desarrollo en mejoras de diseño. Este esfuerzo puede incorporarse dentro de
-    los _sprints_ cuando se emplean metodologías ágiles, o bien reservarse como un tiempo
-    explícito dedicado a dicha tarea.
+    funcionalidades estén operativas lo más rápido posible. Sin embargo, las
+    complejidades se acumulan con rapidez cuando todo el equipo programa de forma
+    táctica. El código funcional no es suficiente, ya que el objetivo principal debe ser
+    producir un buen diseño que además funcione. Se recomienda invertir entre el 10 % y
+    el 20 % del tiempo total de desarrollo en mejoras de diseño. Este esfuerzo puede
+    incorporarse dentro de los _sprints_ cuando se emplean metodologías ágiles, o bien
+    reservarse como un tiempo explícito dedicado a dicha tarea.
 
 ### Síntomas de la complejidad
 
@@ -228,7 +227,7 @@ comunes y de funcionalidad significativa detrás de ellas.
     Un módulo **superficial** expone demasiados detalles internos y obliga a quien lo
     utiliza a orquestar la secuencia completa de operaciones:
 
-    ```python linenums="1"
+    ```python title="modulo_profundo_frente_modulo.py" linenums="1"
     class GestorArchivos:
         """
         Interfaz superficial que expone la mecánica interna de acceso
@@ -248,7 +247,7 @@ comunes y de funcionalidad significativa detrás de ellas.
 
     Un módulo **profundo** oculta esa complejidad tras una interfaz reducida:
 
-    ```python linenums="1"
+    ```python title="modulo_profundo_frente_modulo_2.py" linenums="1"
     class GestorArchivos:
         """
         Interfaz profunda que resuelve el caso de uso común en una sola
@@ -271,8 +270,8 @@ comunes y de funcionalidad significativa detrás de ellas.
     Conviene tener en consideración que una única función no debe abarcarlo todo. Cuando
     existen funcionalidades generalizables a varias operaciones, como la apertura y el
     cierre del archivo compartidos entre la lectura y la escritura, resulta preferible
-    repartir la responsabilidad en métodos reutilizables que se mantengan ocultos tras la
-    interfaz pública.
+    repartir la responsabilidad en métodos reutilizables que se mantengan ocultos tras
+    la interfaz pública.
 
 ### Ocultación de información
 
@@ -285,7 +284,7 @@ cambios.
 
     El usuario de la clase no necesita saber cómo se almacenan los datos internamente:
 
-    ```python linenums="1"
+    ```python title="ocultacion_informacion_python.py" linenums="1"
     class Carrito:
         """
         Carrito de compra que acumula productos y calcula su importe
@@ -321,8 +320,8 @@ cambios.
             return sum(self._items.values())
     ```
 
-    Si en el futuro se sustituye el diccionario por una base de datos, la interfaz pública
-    formada por `agregar` y `total` permanece intacta.
+    Si en el futuro se sustituye el diccionario por una base de datos, la interfaz
+    pública formada por `agregar` y `total` permanece intacta.
 
 ### Fugas de información
 
@@ -335,7 +334,7 @@ ellos.
     Si el formato de serialización se filtra a varios módulos, un cambio de JSON a YAML
     obliga a modificarlos todos:
 
-    ```python linenums="1"
+    ```python title="fuga_informacion_python.py" linenums="1"
     import json
 
 
@@ -381,7 +380,7 @@ ellos.
 
     La solución consiste en encapsular la decisión de formato en un único módulo:
 
-    ```python linenums="1"
+    ```python title="fuga_informacion_python_2.py" linenums="1"
     import json
 
 
@@ -421,8 +420,9 @@ ellos.
 ???+ warning "Descomposición temporal"
 
     Un error común es la descomposición temporal, donde la estructura del sistema
-    corresponde al orden temporal de las operaciones. Al diseñar módulos hay que centrarse
-    en el conocimiento necesario para cada tarea, no en el orden en que ocurren las tareas.
+    corresponde al orden temporal de las operaciones. Al diseñar módulos hay que
+    centrarse en el conocimiento necesario para cada tarea, no en el orden en que
+    ocurren las tareas.
 
 ### Generalidad frente a especialización
 
@@ -439,6 +439,104 @@ debe hacer una cosa y hacerla completamente. Además, resulta más importante qu
 módulo tenga una interfaz simple que una implementación simple, porque la interfaz la
 soportan todos los consumidores del módulo, mientras que la implementación solo afecta a
 quien lo mantiene.
+
+### Reducción del número de parámetros
+
+Una función con muchos parámetros es difícil de llamar y de leer, porque obliga a
+recordar su orden. Dos prácticas lo mitigan. La primera es llamar a las funciones con
+**argumentos con nombre** (_keyword arguments_), de modo que cada valor se identifica
+por el nombre del parámetro y la llamada se explica sola. La segunda es agrupar los
+parámetros que viajan juntos en una _dataclass_ inmutable, con
+`@dataclass(frozen=True)`, tal como se describe en el capítulo de
+[programación orientada a objetos](../03_programming/01_python/section_3_advanced.md#programacion-orientada-a-objetos),
+y que además puede exigir que sus campos se indiquen por nombre mediante `kw_only=True`.
+
+Esta agrupación tiene un límite. Si una función recibe el objeto completo pero solo usa
+dos de sus campos, queda ligada a la estructura entera, de modo que cualquier cambio en
+ella puede afectarle aunque no le concierna. Este defecto se denomina **acoplamiento por
+sello** (_stamp coupling_). Las funciones simples y reutilizables deben recibir solo los
+parámetros específicos que necesitan, y la _dataclass_ completa se reserva para las
+funciones que de verdad trabajan con toda la configuración.
+
+???+ example "Configuración agrupada y funciones con parámetros específicos"
+
+    La configuración de un entrenamiento se agrupa en una _dataclass_ inmutable. La
+    función `describir_optimizador` solo necesita dos valores, de modo que los recibe
+    por separado y no depende de la estructura completa. La versión acoplada hace lo
+    mismo, pero obliga a quien la llama a construir una configuración entera.
+
+    ```python title="configuracion_agrupada_funciones_parametros.py" linenums="1"
+    from dataclasses import FrozenInstanceError, dataclass
+
+
+    @dataclass(frozen=True, kw_only=True)
+    class ConfiguracionEntrenamiento:
+        """Hiperparámetros relacionados de un entrenamiento."""
+
+        tasa_aprendizaje: float
+        decaimiento_pesos: float = 0.0
+        epocas: int = 10
+        tamano_lote: int = 32
+
+
+    def describir_optimizador(tasa_aprendizaje: float, decaimiento_pesos: float) -> str:
+        """
+        Describe el optimizador a partir de los dos valores que necesita.
+
+        Args:
+            tasa_aprendizaje: Tamaño del paso de la actualización.
+            decaimiento_pesos: Coeficiente de regularización de los pesos.
+
+        Returns:
+            Descripción del optimizador.
+        """
+        return f"AdamW(lr={tasa_aprendizaje}, weight_decay={decaimiento_pesos})"
+
+
+    def describir_optimizador_acoplado(configuracion: ConfiguracionEntrenamiento) -> str:
+        """
+        Hace lo mismo, pero depende de toda la configuración.
+
+        Args:
+            configuracion: Configuración completa del entrenamiento.
+
+        Returns:
+            Descripción del optimizador.
+        """
+        return (
+            f"AdamW(lr={configuracion.tasa_aprendizaje}, "
+            f"weight_decay={configuracion.decaimiento_pesos})"
+        )
+
+
+    configuracion = ConfiguracionEntrenamiento(tasa_aprendizaje=1e-3, epocas=5)
+
+    # Cada valor se pasa por su nombre, con lo que la llamada se explica sola
+    print(
+        describir_optimizador(
+            tasa_aprendizaje=configuracion.tasa_aprendizaje,
+            decaimiento_pesos=configuracion.decaimiento_pesos,
+        )
+    )
+    print(describir_optimizador_acoplado(configuracion))
+
+    try:
+        configuracion.epocas = 3
+    except FrozenInstanceError:
+        print("La configuración es inmutable")
+
+    try:
+        ConfiguracionEntrenamiento(0.001)
+    except TypeError:
+        print("Los campos solo se aceptan por nombre")
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    AdamW(lr=0.001, weight_decay=0.0)
+    AdamW(lr=0.001, weight_decay=0.0)
+    La configuración es inmutable
+    Los campos solo se aceptan por nombre
+    ```
 
 ## Gestión de excepciones
 
@@ -465,7 +563,7 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
 
     En lugar de lanzar una excepción cuando la clave no existe:
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia.py" linenums="1"
     # Diseño que genera excepciones innecesarias
     class Configuracion:
         """
@@ -504,7 +602,7 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
 
     La API puede diseñarse de forma que el error no llegue a existir:
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia_2.py" linenums="1"
     # Diseño que elimina la condición de error
     class Configuracion:
         """
@@ -539,14 +637,14 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
             return self._datos.get(clave, por_defecto)
     ```
 
-    ```python linenums="1"
+    ```python title="definir_errores_fuera_existencia_3.py" linenums="1"
     configuracion = Configuracion({"entorno": "produccion"})
 
     print(f"Entorno: {configuracion.obtener('entorno')}")
     print(f"Región: {configuracion.obtener('region', 'eu-west-1')}")
     ```
 
-    ```title="Salida esperada"
+    ```plaintext title="Salida esperada" linenums="1"
     Entorno: produccion
     Región: eu-west-1
     ```
@@ -554,12 +652,12 @@ error en lugar de trasladar su tratamiento a otro punto del sistema.
 ???+ warning "Antipatrón"
 
     Los programadores agravan el problema definiendo excepciones innecesarias. Las
-    excepciones lanzadas por una clase forman parte de su interfaz, de modo que las clases
-    con muchas excepciones presentan interfaces complejas y resultan más superficiales. A
-    esto se añade que los módulos y funciones de los tipos de datos utilizados, tanto
-    propios como de terceros, ya suelen contemplar internamente las excepciones
-    pertinentes, por lo que replicar ese tratamiento aporta complejidad sin aportar
-    garantías.
+    excepciones lanzadas por una clase forman parte de su interfaz, de modo que las
+    clases con muchas excepciones presentan interfaces complejas y resultan más
+    superficiales. A esto se añade que los módulos y funciones de los tipos de datos
+    utilizados, tanto propios como de terceros, ya suelen contemplar internamente las
+    excepciones pertinentes, por lo que replicar ese tratamiento aporta complejidad sin
+    aportar garantías.
 
 ## Documentación y nombres
 
@@ -590,10 +688,10 @@ Los buenos nombres presentan dos propiedades:
 
 ???+ example "Buenos y malos nombres en Python"
 
-    La primera versión obliga a leer el cuerpo completo para entender qué hace la función,
-    mientras que la segunda transmite su propósito desde la firma:
+    La primera versión obliga a leer el cuerpo completo para entender qué hace la
+    función, mientras que la segunda transmite su propósito desde la firma:
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python.py" linenums="1"
     # Nombres vagos que no transmiten intención
     def proc(d: list[dict]) -> list[dict]:
         r = []
@@ -605,7 +703,7 @@ Los buenos nombres presentan dos propiedades:
         return r
     ```
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python_2.py" linenums="1"
     # Nombres descriptivos que documentan el código
     def filtrar_transacciones_positivas(
         transacciones: list[dict[str, float]],
@@ -630,13 +728,13 @@ Los buenos nombres presentan dos propiedades:
         return positivas
     ```
 
-    ```python linenums="1"
+    ```python title="buenos_malos_nombres_python_3.py" linenums="1"
     movimientos: list[dict[str, float]] = [{"monto": 120.0}, {"monto": -35.5}]
 
     print(f"Positivas: {filtrar_transacciones_positivas(movimientos)}")
     ```
 
-    ```title="Salida esperada"
+    ```plaintext title="Salida esperada" linenums="1"
     Positivas: [{'monto': 120.0}]
     ```
 
@@ -684,7 +782,7 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
 
 ???+ example "Estructura de carpetas siguiendo _Clean Architecture_"
 
-    ```plaintext linenums="1"
+    ```plaintext title="estructura_carpetas_siguiendo_clean.txt" linenums="1"
     mi_proyecto/
     ├── dominio/
     │   ├── entidades.py        # Modelos puros del negocio
@@ -700,7 +798,7 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
     El dominio define la interfaz que necesita mediante un protocolo, sin conocer la
     implementación concreta que la satisface:
 
-    ```python linenums="1"
+    ```python title="estructura_carpetas_siguiendo_clean.py" linenums="1"
     # dominio/repositorios.py
     from typing import Protocol
 
@@ -717,10 +815,10 @@ proyecto y en el uso de abstracciones que invierten el sentido de las dependenci
         def guardar(self, usuario: Usuario) -> None: ...
     ```
 
-    El caso de uso recibe una implementación de ese contrato, por lo que puede sustituirse
-    sin modificar la lógica de negocio:
+    El caso de uso recibe una implementación de ese contrato, por lo que puede
+    sustituirse sin modificar la lógica de negocio:
 
-    ```python linenums="1"
+    ```python title="estructura_carpetas_siguiendo_clean_2.py" linenums="1"
     # aplicacion/casos_de_uso.py
     from dominio.entidades import Usuario
     from dominio.repositorios import RepositorioUsuarios
@@ -815,10 +913,10 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
 
 ???+ example "En Python con pytest"
 
-    Las pruebas se escriben en primer lugar y describen el comportamiento esperado de una
-    función que todavía no está implementada:
+    Las pruebas se escriben en primer lugar y describen el comportamiento esperado de
+    una función que todavía no está implementada:
 
-    ```python linenums="1"
+    ```python title="python_pytest.py" linenums="1"
     # test_suma.py
     from mi_modulo import suma
 
@@ -841,7 +939,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
 
     A continuación se implementa el código mínimo que satisface esas pruebas:
 
-    ```python linenums="1"
+    ```python title="python_pytest_2.py" linenums="1"
     # mi_modulo.py
     def suma(a: int, b: int) -> int:
         """
@@ -858,7 +956,7 @@ fundamental se resume en la secuencia _Red-Green-Refactor_:
         return a + b
     ```
 
-    ```title="Salida esperada"
+    ```plaintext title="Salida esperada" linenums="1"
     ===== 2 passed in 0.01s =====
     ```
 
@@ -871,7 +969,7 @@ que facilita que participen en su definición perfiles no técnicos.
 
 ???+ example "Escenario BDD"
 
-    ```gherkin linenums="1"
+    ```plaintext title="escenario_bdd.txt" linenums="1"
     Feature: Suma de números
       Scenario: Sumar dos números positivos
         Given el número 2

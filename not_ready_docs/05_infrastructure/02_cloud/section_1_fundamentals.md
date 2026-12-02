@@ -1,11 +1,10 @@
 ---
-icon: lucide/book-open
 authors: Daniel Bazo Correa
 description: Cloud computing y diseño de sistemas distribuidos.
 title: Fundamentos
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,

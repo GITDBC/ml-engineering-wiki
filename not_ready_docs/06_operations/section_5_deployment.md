@@ -1,5 +1,4 @@
 ---
-icon: lucide/rocket
 authors: Daniel Bazo Correa
 description:
     APIs de inferencia, estrategias de despliegue de modelos, ONNX Runtime y
@@ -7,7 +6,7 @@ description:
 title: Despliegue y distribución
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -59,6 +58,74 @@ Las operaciones fundamentales de una API REST siguen el patrón CRUD:
 | Actualizar | `PUT`       | Modifica un recurso   |
 | Eliminar   | `DELETE`    | Elimina un recurso    |
 
+### Formatos de serialización y protocolos de API
+
+Una API transmite bytes sin ninguna estructura propia, por lo que debe definir cómo
+convierte los objetos de la aplicación en una secuencia de bytes y cómo los reconstruye
+en el extremo receptor. Esa conversión, la **serialización**, admite dos familias de
+formato. Los formatos **de texto**, como JSON o XML, son legibles, facilitan la
+depuración y la interoperabilidad entre lenguajes, pero producen mensajes más
+voluminosos y exigen un análisis sintáctico más costoso. Los formatos **binarios**, como
+_Protocol Buffers_, representan cada campo con su codificación mínima y reducen tanto el
+tamaño transmitido como el coste de proceso, a cambio de que el mensaje no pueda
+inspeccionarse a simple vista y de que ambos extremos deban compartir de antemano la
+descripción de cada campo. Esta diferencia es relevante cuando las peticiones
+transportan datos voluminosos, como tensores o _embeddings_.
+
+REST y gRPC son las dos opciones habituales para exponer un modelo, y cada una sitúa en
+un punto distinto el equilibrio entre sencillez y rendimiento:
+
+| Aspecto                 | REST                                    | gRPC                                                          |
+| :---------------------- | :-------------------------------------- | :------------------------------------------------------------ |
+| Transporte              | HTTP, habitualmente con JSON.           | HTTP/2 con _Protocol Buffers_ en formato binario.             |
+| Contrato                | Documentación de la API, sin obligar.   | Descripción de interfaz que genera código cliente y servidor. |
+| Flujo de datos          | Petición y respuesta única.             | Flujos bidireccionales sobre una misma conexión.              |
+| Facilidad de inspección | Alta, formato legible sin herramientas. | Baja, requiere el contrato para decodificar los mensajes.     |
+
+Una API REST puede invocarse con cualquier herramienta capaz de hablar HTTP, desde un
+navegador hasta una línea de comandos, por lo que resulta adecuada para integrarse con
+sistemas diversos. gRPC se orienta a un volumen alto de llamadas internas entre
+servicios o a la transmisión continua de datos, y renuncia a esa facilidad de uso a
+cambio de rendimiento y de un tipado estricto.
+
+### Concurrencia en el servidor
+
+Un servidor de inferencia atiende peticiones de muchos clientes a la vez, y la unidad
+del sistema operativo que asigna a cada conexión determina tanto la sencillez del
+programa como el número de conexiones que sostiene antes de degradarse:
+
+| Modelo               | Recurso consumido por conexión  | Primer factor de degradación              |
+| :------------------- | :------------------------------ | :---------------------------------------- |
+| Proceso por conexión | Espacio de proceso completo.    | Tiempo de creación y conmutación.         |
+| Hilo por conexión    | Pila de ejecución del hilo.     | Memoria acumulada y conmutación de hilos. |
+| Bucle de eventos     | Estructuras de la propia tarea. | Una tarea que no cede el control.         |
+
+El modelo de **proceso por conexión** ofrece un aislamiento total, porque un fallo en un
+proceso no puede corromper el estado de otro, pero crear procesos es costoso en tiempo y
+en memoria. El de **hilo por conexión** es más ligero y permite compartir estado, aunque
+exige sincronizarlo, y su coste de gestión crece con el número de hilos. En la
+implementación estándar de Python, además, el bloqueo global del intérprete (_GIL_)
+impide que dos hilos ejecuten código de Python de forma simultánea, por lo que este
+modelo solo aporta ganancia cuando el tiempo se consume esperando red y no calculando.
+
+El **bucle de eventos** atiende todas las conexiones dentro de un único hilo. Cada
+conexión es una tarea cooperativa que cede el control en cada punto de espera, y el
+bucle reparte la atención entre las tareas activas. El módulo `asyncio` de la biblioteca
+estándar de Python lo expresa mediante **corrutinas**, funciones declaradas con
+`async def` que se suspenden en un `await` mientras esperan una operación de entrada o
+salida, de modo que cada conexión se programa como si fuera secuencial. Es el modelo que
+sostiene más conexiones simultáneas con menos memoria, y encaja con las APIs asíncronas
+descritas antes. Su contrapartida es que una tarea que no cede el control, por ejemplo
+una inferencia intensiva en cálculo ejecutada directamente dentro de una corrutina,
+bloquea a todas las demás, y que aprovechar varios núcleos exige levantar varios bucles
+de eventos, cada uno en su propio proceso.
+
+Ningún modelo es superior en abstracto. Pocas conexiones de larga duración y cómputo
+intensivo por conexión encajan con procesos o hilos, mientras que muchas conexiones
+mayoritariamente inactivas encajan mejor con un bucle de eventos. Los servidores de
+producción combinan ambos ejes, con varios procesos en paralelo, uno por núcleo
+disponible, y un bucle de eventos dentro de cada uno.
+
 ## Estrategias de despliegue
 
 Publicar una versión nueva de un modelo no consiste en sustituir el artefacto anterior
@@ -97,10 +164,10 @@ despliegue sin intervención manual.
 
     Un modelo comete errores por definición, de modo que el diseño del producto debe
     limitar el impacto de una predicción incorrecta. Entre las opciones habituales se
-    encuentran la incorporación de una persona en el bucle de decisión para los escenarios
-    de riesgo elevado, el uso de métricas ponderadas por coste que hagan visibles los
-    errores más caros y la configuración de umbrales conservadores que señalen los casos
-    dudosos en lugar de resolverlos automáticamente.
+    encuentran la incorporación de una persona en el bucle de decisión para los
+    escenarios de riesgo elevado, el uso de métricas ponderadas por coste que hagan
+    visibles los errores más caros y la configuración de umbrales conservadores que
+    señalen los casos dudosos en lugar de resolverlos automáticamente.
 
 ## Compresión y cuantización de modelos
 
@@ -149,12 +216,12 @@ training_), que reduce la huella de memoria y permite entrenar modelos de mayor 
 emplear lotes más grandes. El incremento de velocidad asociado depende del _hardware_
 disponible.
 
-!!! warning
+!!! warning "Advertencia"
 
     No todo el _hardware_ implementa en su núcleo de cálculo los formatos de precisión
-    reducida. Una conversión a FP16 sobre un dispositivo que no lo soporta puede provocar
-    un error de compilación. El formato BF16 constituye en esos casos una alternativa
-    habitual, al conservar el rango de exponente de FP32.
+    reducida. Una conversión a FP16 sobre un dispositivo que no lo soporta puede
+    provocar un error de compilación. El formato BF16 constituye en esos casos una
+    alternativa habitual, al conservar el rango de exponente de FP32.
 
 Para evaluar el impacto de una conversión conviene medir el error que introduce,
 calculando tanto la diferencia media como la diferencia máxima entre los valores
@@ -176,7 +243,7 @@ redondea al entero más próximo, le añade un desplazamiento y recorta el resul
 rango admisible:
 
 $$
-x_q = \mathrm{clip}\left(\mathrm{round}\left(\frac{x_f}{s}\right) + z\right)
+x_q = \mathrm{clip}\left(\mathrm{round}\left(\frac{x_f}{s}\right) + z\right),
 $$
 
 donde $x_f$ es el valor a cuantizar, $s$ el factor de **escala**, $z$ el desplazamiento
@@ -187,7 +254,7 @@ La operación inversa, la **decuantización**, recupera un valor aproximado en e
 original:
 
 $$
-\tilde{x}_f = s (x_q - z)
+\tilde{x}_f = s (x_q - z).
 $$
 
 El valor recuperado no coincide exactamente con el original, puesto que el redondeo
@@ -198,7 +265,7 @@ toman los extremos reales de los datos, con $\alpha = r_{min}$ y $\beta = r_{max
 escala resulta:
 
 $$
-s = \frac{\beta - \alpha}{2^b - 1}
+s = \frac{\beta - \alpha}{2^b - 1},
 $$
 
 donde $b$ es el número de bits del tipo de destino. En la **configuración simétrica** se
@@ -277,7 +344,7 @@ tipos de datos utilizados en el modelo.
 
 El estándar ONNX define un conjunto de operadores que permiten mapear las
 funcionalidades de los frameworks de alto nivel con su propia representación. Existe una
-tabla de operadores compatibles con cada librería, como la que relaciona TensorFlow y
+tabla de operadores compatibles con cada biblioteca, como la que relaciona TensorFlow y
 Keras con ONNX, disponible en
 [GitHub](https://github.com/onnx/tensorflow-onnx/blob/main/support_status.md). Además,
 ONNX permite la creación de operadores personalizados para extender su funcionalidad.
@@ -289,11 +356,11 @@ herramienta [**Netron**](https://netron.app/), que forma parte del ecosistema de
 
 El versionado en ONNX se estructura en tres niveles:
 
-- **IR Version (Intermediate Representation Version):** Define el formato del archivo y
+- **IR Version (Intermediate Representation Version)**: Define el formato del archivo y
   la estructura del modelo dentro de ONNX.
-- **Opset Version (Operator Set Version):** Indica el conjunto de operadores compatibles
+- **Opset Version (Operator Set Version)**: Indica el conjunto de operadores compatibles
   con el modelo, asegurando compatibilidad con diferentes versiones del framework.
-- **Operator Version:** Especifica la versión de cada operador individual dentro del
+- **Operator Version**: Especifica la versión de cada operador individual dentro del
   conjunto de operadores, lo que permite gestionar cambios en su funcionalidad sin
   afectar la compatibilidad general del modelo.
 
@@ -327,14 +394,14 @@ de computación, dividiéndolo en subgrafos que pueden ejecutarse en diferentes
 hardware y ejecutar operaciones en paralelo dentro del grafo. Esta optimización se lleva
 a cabo en varios niveles:
 
-1. **Partición del grafo:** Se identifican y dividen las secciones del modelo que pueden
+1. **Partición del grafo**: Se identifican y dividen las secciones del modelo que pueden
    ejecutarse en distintos EP.
-2. **Aplicación de transformaciones generales:** Se realizan modificaciones en el grafo
+2. **Aplicación de transformaciones generales**: Se realizan modificaciones en el grafo
    como inserción de conversiones de tipo (_cast insertion_) o copias de memoria (_mem
    copy insertion_).
-3. **Transformaciones generales independientes del EP:** Se aplican optimizaciones que
+3. **Transformaciones generales independientes del EP**: Se aplican optimizaciones que
    no dependen de un hardware específico.
-4. **Transformaciones específicas del EP:** Se ajusta el modelo para aprovechar al
+4. **Transformaciones específicas del EP**: Se ajusta el modelo para aprovechar al
    máximo las capacidades de hardware especializadas, como TPU, GPU o FPGA.
 
 Los **Execution Providers (EP)** permiten la integración de bibliotecas específicas de
@@ -357,7 +424,7 @@ A continuación, se muestra un fragmento de código que inicializa una sesión d
 inferencia con un modelo ONNX, estableciendo un orden de prioridad en los EPs
 (preferencia por CUDA sobre CPU):
 
-```py linenums="1"
+```python title="integracion_configuracion.py" linenums="1"
 import onnxruntime as ort
 
 session = ort.InferenceSession("modelo.onnx", providers=["CUDAExecutionProvider", "CPUExecutionProvider"])
@@ -368,7 +435,7 @@ resultados = session.run(None, inputs)
 También es posible modificar la prioridad de los EPs para utilizar solo el proveedor de
 CPU:
 
-```py linenums="1"
+```python title="integracion_configuracion_2.py" linenums="1"
 session.set_providers(["CPUExecutionProvider"])
 ```
 

@@ -1,11 +1,10 @@
 ---
-icon: lucide/group
 authors: Daniel Bazo Correa
 description: Algoritmos de agrupación y clustering.
 title: Algoritmos de agrupación
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -37,6 +36,11 @@ problemas donde no se dispone de etiquetas y el objetivo es obtener agrupaciones
 datos con similitudes. A continuación, se presentan los principales tipos de algoritmos
 de agrupación.
 
+<figure markdown="span">
+  ![Cuatro familias de algoritmos de agrupación](../../assets/img/docs/machine_learning/ml-clustering-families.svg)
+  <figcaption>Las cuatro familias de algoritmos de agrupación: basados en centroides, en densidad, jerárquicos y en distribuciones.</figcaption>
+</figure>
+
 ## Métodos basados en particiones
 
 ### K-Means
@@ -61,7 +65,7 @@ algoritmo se define como la suma promedio de las distancias euclídeas entre tod
 muestras y sus respectivos centroides:
 
 $$
-J = \frac{1}{M} \sum_{i=1}^{M} \| x_i - \mu_{c_i} \|^2,
+J = \frac{1}{M} \sum_{i=1}^{M} \Vert x_i - \mu_{c_i} \Vert^2,
 $$
 
 donde $M$ es el número total de muestras y $c_i$ es el índice del cluster asignado al
@@ -73,7 +77,7 @@ K-Means múltiples veces con diferentes inicializaciones aleatorias y selecciona
 ejecución con menor función de coste. El número de clusters $k$ debe ser menor que el
 número total de muestras $M$ y su elección es un aspecto crítico del algoritmo.
 
-```python linenums="1"
+```python title="k_means.py" linenums="1"
 import numpy as np
 from sklearn.datasets import make_blobs
 from sklearn.cluster import KMeans
@@ -139,7 +143,7 @@ puntos como centroide, selecciona un punto real del conjunto de datos como repre
 de cada cluster (denominado **medoide**). Esta característica lo hace más robusto frente
 a valores atípicos, ya que el medoide siempre es un punto existente en los datos.
 
-```python linenums="1"
+```python title="k_medoids.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn_extra.cluster import KMedoids
@@ -150,7 +154,8 @@ from sklearn import preprocessing
 algoritmo = KMedoids(
     n_clusters=3,
     metric='euclidean',
-    method='alternate',  # Cambiar por 'pam' para mayor precisión (más lento)
+    # Cambiar 'alternate' por 'pam' para mayor precisión (más lento)
+    method='alternate',
     init='k-medoids++',
     max_iter=300,
     random_state=0
@@ -169,7 +174,7 @@ a un único cluster o se alcanza el número deseado de agrupaciones. La distanci
 clusters se puede medir mediante diferentes criterios de enlace (_linkage_), como el
 enlace simple, completo, promedio o el método de Ward.
 
-```python linenums="1"
+```python title="metodos_basados_jerarquias.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import AgglomerativeClustering
@@ -195,6 +200,11 @@ no requiere especificar el número de clusters de antemano y es capaz de detecta
 clusters de formas arbitrarias, así como identificar puntos de ruido (_outliers_) que no
 pertenecen a ningún cluster.
 
+<figure markdown="span">
+  ![Muestras núcleo, frontera y ruido en DBSCAN](../../assets/img/docs/machine_learning/ml-clustering-dbscan.svg)
+  <figcaption>Clasificación de las muestras en DBSCAN: una muestra es núcleo si tiene cuatro o más muestras dentro del radio ε, frontera si está cerca de una muestra núcleo y ruido en caso contrario. Los clusters se forman al encadenar muestras núcleo vecinas.</figcaption>
+</figure>
+
 ## Métodos basados en modelos
 
 Los **Modelos de Mezcla Gaussiana** (_Gaussian Mixture Models_, GMM) asumen que los
@@ -214,9 +224,9 @@ afinidad** (o grafo de similitud) donde cada punto de los datos es un nodo del g
 las aristas (_edges_) entre nodos indican la similitud entre ellos.
 
 Para expresar el valor de la similitud entre nodos, se puede utilizar la **función
-gaussiana** (o kernel RBF). Cuando la distancia entre dos puntos es pequeña, la
-similitud se aproxima a 1, indicando una gran afinidad; cuando la distancia es grande,
-la similitud se aproxima a 0. El resultado es una **matriz de similitud** $W$ de
+gaussiana** (o _kernel_ RBF). Cuando la distancia entre dos puntos es pequeña, la
+similitud se aproxima a 1, lo que indica una gran afinidad. Cuando la distancia es
+grande, la similitud se aproxima a 0. El resultado es una **matriz de similitud** $W$ de
 dimensión $n \times n$:
 
 $$
@@ -224,14 +234,14 @@ W = \begin{pmatrix}
 W_{1,1} & \cdots & W_{1,n} \\
 \vdots & \ddots & \vdots \\
 W_{n,1} & \cdots & W_{n,n}
-\end{pmatrix}
+\end{pmatrix}.
 $$
 
 Una vez obtenido el grafo de similitud, el objetivo es dividir los nodos en $k$ grupos
 minimizando las conexiones entre grupos y maximizando las conexiones dentro de cada
 grupo.
 
-```python linenums="1"
+```python title="metodos_basados_grafos.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import SpectralClustering
@@ -299,7 +309,7 @@ de $k$ y calcular el WCSS para cada uno. El valor óptimo de $k$ se identifica e
 punto donde la reducción del WCSS deja de ser significativa, formando un "codo" en la
 gráfica.
 
-```python linenums="1"
+```python title="metodo_codo.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -340,7 +350,7 @@ valor máximo de ambas. Esto produce una puntuación entre $[-1, 1]$, donde 1 co
 a clusters muy densos y bien separados, 0 indica solapamiento entre clusters y -1 señala
 una agrupación incorrecta.
 
-```python linenums="1"
+```python title="puntuacion_silueta.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -392,7 +402,7 @@ No existe un valor de corte universalmente aceptable, por lo que se buscan soluc
 que presenten un cambio abrupto en la gráfica del índice CH. Si la gráfica es suave, no
 hay razón para preferir una solución sobre otra.
 
-```python linenums="1"
+```python title="indice_calinski_harabasz.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -434,7 +444,7 @@ obtener un rango de valores óptimos más fiable. A continuación, se muestra un
 que integra las gráficas del método del codo, la puntuación de silueta y el índice CH en
 una única visualización normalizada:
 
-```python linenums="1"
+```python title="combinacion_metodos.py" linenums="1"
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
@@ -476,3 +486,10 @@ plt.xlabel('Número de clusters')
 plt.ylabel('Puntuación normalizada')
 plt.show()
 ```
+
+## Cierre
+
+Tras construir modelos de distintos tipos, resulta necesario valorar su rendimiento. El
+[siguiente capítulo](section_4_evaluation.md) presenta las métricas y herramientas para
+evaluar modelos de clasificación, como la matriz de confusión, la sensibilidad, la
+especificidad y las curvas ROC.

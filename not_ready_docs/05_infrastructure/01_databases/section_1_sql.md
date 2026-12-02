@@ -1,11 +1,10 @@
 ---
-icon: lucide/database
 authors: Daniel Bazo Correa
 description: Gestiona y manipula bases de datos de manera eficiente utilizando SQL.
 title: SQL
 ---
 
-!!! warning
+!!! warning "Contenido sin revisar"
 
     El contenido de esta página no ha sido revisado ni corregido, por lo que puede
     estar incompleto, contener errores o presentar información desactualizada. Además,
@@ -134,7 +133,7 @@ Especifica las columnas que se desean recuperar de la base de datos.
 
     Para seleccionar columnas específicas:
 
-    ```sql  linenums="1"
+    ```sql title="seleccion_columnas.sql" linenums="1"
     SELECT
       job_title_short,
       job_location
@@ -144,7 +143,7 @@ Especifica las columnas que se desean recuperar de la base de datos.
 
     Para recuperar todas las columnas, utiliza `*`:
 
-    ```sql  linenums="1"
+    ```sql title="seleccion_columnas_2.sql" linenums="1"
     SELECT *
     FROM
       job_posting_fact
@@ -156,7 +155,7 @@ Indica la tabla de donde se extraen los datos.
 
 ???+ example "Tabla de origen"
 
-    ```sql  linenums="1"
+    ```sql title="tabla_origen.sql" linenums="1"
     SELECT
       job_title_short,
       job_location
@@ -170,7 +169,7 @@ Permite filtrar las filas según una condición específica.
 
 ???+ example "Filtrado con WHERE"
 
-    ```sql  linenums="1"
+    ```sql title="filtrado_where.sql" linenums="1"
     SELECT
       job_title_short,
       job_location,
@@ -189,7 +188,7 @@ orden descendente, se utiliza `DESC`.
 
 ???+ example "Ordenación descendente"
 
-    ```sql  linenums="1"
+    ```sql title="ordenacion_descendente.sql" linenums="1"
     SELECT
       job_title_short,
       job_location,
@@ -207,7 +206,7 @@ Restringe el número de filas devueltas por la consulta.
 
 ???+ example "Limitar resultados"
 
-    ```sql  linenums="1"
+    ```sql title="limitar_resultados.sql" linenums="1"
     SELECT
       job_title_short,
       job_location
@@ -222,7 +221,7 @@ Recupera solo filas únicas, eliminando duplicados.
 
 ???+ example "Eliminar duplicados"
 
-    ```sql  linenums="1"
+    ```sql title="eliminar_duplicados.sql" linenums="1"
     SELECT DISTINCT
       salary_year_avg
     FROM
@@ -245,7 +244,7 @@ en mayúsculas por convención. Se pueden añadir comentarios a las consultas SQ
 
 ???+ example "Comentarios en SQL"
 
-    ```sql  linenums="1"
+    ```sql title="comentarios_sql.sql" linenums="1"
     -- Este es un comentario de una línea
 
     /*
@@ -266,7 +265,7 @@ deben ser verdaderas para que la fila sea incluida en el resultado.
 
 ???+ example "Operador AND"
 
-    ```sql  linenums="1"
+    ```sql title="operador_and.sql" linenums="1"
     WHERE
       condition1 AND condition2
     ```
@@ -278,7 +277,7 @@ por `OR` debe ser verdadera para que la fila sea incluida en el resultado.
 
 ???+ example "Operador OR"
 
-    ```sql  linenums="1"
+    ```sql title="operador_or.sql" linenums="1"
     WHERE
       condition1 OR condition2
     ```
@@ -290,7 +289,7 @@ la fila es incluida en el resultado.
 
 ???+ example "Operador NOT"
 
-    ```sql  linenums="1"
+    ```sql title="operador_not.sql" linenums="1"
     WHERE
       NOT condition
     ```
@@ -301,7 +300,7 @@ Selecciona valores dentro de un rango.
 
 ???+ example "Rango con BETWEEN"
 
-    ```sql  linenums="1"
+    ```sql title="rango_between.sql" linenums="1"
     WHERE
       column BETWEEN value1 AND value2
     ```
@@ -313,7 +312,7 @@ cero, uno o varios caracteres.
 
 ???+ example "Patrón con LIKE"
 
-    ```sql  linenums="1"
+    ```sql title="patron_like.sql" linenums="1"
     WHERE
       column LIKE 'pattern%'
     ```
@@ -324,7 +323,7 @@ Comprueba si un valor está en una lista de valores especificados.
 
 ???+ example "Lista con IN"
 
-    ```sql  linenums="1"
+    ```sql title="lista_in.sql" linenums="1"
     WHERE
       column IN (value1, value2, value3)
     ```
@@ -335,7 +334,7 @@ Compara si un valor es mayor o menor que el especificado.
 
 ???+ example "Comparación mayor/menor"
 
-    ```sql  linenums="1"
+    ```sql title="comparacion_mayor_menor.sql" linenums="1"
     WHERE
       column > value
     ```
@@ -346,7 +345,7 @@ Compara si un valor es mayor o igual, o menor o igual al especificado.
 
 ???+ example "Comparación mayor o igual"
 
-    ```sql  linenums="1"
+    ```sql title="comparacion_mayor_igual.sql" linenums="1"
     WHERE
       column >= value
     ```
@@ -355,10 +354,10 @@ Compara si un valor es mayor o igual, o menor o igual al especificado.
 
     Por ejemplo, si se desea seleccionar los trabajos de 'Data Scientist' o 'Machine
     Learning Engineer' con un salario promedio anual entre 50000 y 100000, podríamos
-    combinar los operadores `AND`, `OR` y `BETWEEN` para formar una condición compleja en la
-    cláusula `WHERE`, obteniendo la siguiente consulta:
+    combinar los operadores `AND`, `OR` y `BETWEEN` para formar una condición compleja
+    en la cláusula `WHERE`, obteniendo la siguiente consulta:
 
-    ```sql  linenums="1"
+    ```sql title="condiciones_combinadas.sql" linenums="1"
     SELECT
       job_title_short,
       job_location,
@@ -376,7 +375,7 @@ Compara si un valor es mayor o igual, o menor o igual al especificado.
     Obtener trabajos de 'Data Analyst' con salario > $100k y de 'Business Analyst' con
     salario > $70k, solo en 'Boston, MA' o 'Anywhere':
 
-    ```sql linenums="1"
+    ```sql title="filtrado_combinado_multiples_condiciones.sql" linenums="1"
     SELECT
         job_posting_fact.job_title_short,
         job_posting_fact.salary_year_avg,
@@ -403,10 +402,10 @@ Este comodín representa cero, uno o varios caracteres.
 
 ???+ example "Búsqueda con %"
 
-    Por ejemplo, si se desea buscar todos los trabajos que contengan la palabra 'Analyst'
-    en cualquier parte del título, se podría utilizar la siguiente consulta:
+    Por ejemplo, si se desea buscar todos los trabajos que contengan la palabra
+    'Analyst' en cualquier parte del título, se podría utilizar la siguiente consulta:
 
-    ```sql  linenums="1"
+    ```sql title="busqueda.sql" linenums="1"
     WHERE
       job_title LIKE '%Analyst%'
     ```
@@ -420,13 +419,13 @@ Este comodín representa exactamente un carácter.
     Por ejemplo, si se desea buscar todos los trabajos cuyo título tenga exactamente 10
     caracteres, se podría utilizar la siguiente consulta:
 
-    ```sql  linenums="1"
+    ```sql title="busqueda_2.sql" linenums="1"
     WHERE
       job_title LIKE '__________'
     ```
 
-    En este caso, cada guión bajo `_` representa un carácter, y como hay 10 guiones bajos,
-    se buscarán los títulos de trabajo que tengan exactamente 10 caracteres.
+    En este caso, cada guión bajo `_` representa un carácter, y como hay 10 guiones
+    bajos, se buscarán los títulos de trabajo que tengan exactamente 10 caracteres.
 
 #### Comodines de conjunto y rango
 
@@ -437,7 +436,7 @@ palabras que empiezan por `b`, `s` o `p`. El guion dentro de los corchetes expre
 rango, de forma que `'[a-f]%'` localiza las palabras que empiezan por cualquier letra
 entre la `a` y la `f`.
 
-!!! note
+!!! note "Nota"
 
     Estos dos comodines no forman parte del estándar y su disponibilidad depende del
     gestor. SQL Server los implementa, mientras que PostgreSQL requiere recurrir a
@@ -453,7 +452,7 @@ sean necesarios.
 
     Buscar roles de analista que no sean senior, combinando `NOT LIKE` con `LIKE`:
 
-    ```sql linenums="1"
+    ```sql title="buscar_roles_no_senior.sql" linenums="1"
     SELECT
         job_posting_fact.job_title,
         job_posting_fact.job_location,
@@ -473,7 +472,7 @@ consultas.
 
 ???+ example "Alias de columna"
 
-    ```sql  linenums="1"
+    ```sql title="alias_columna.sql" linenums="1"
     SELECT
       job_title_short AS job_title
     FROM
@@ -485,7 +484,7 @@ división y módulo.
 
 ???+ example "Operaciones aritméticas"
 
-    ```sql  linenums="1"
+    ```sql title="operaciones_aritmeticas.sql" linenums="1"
     SELECT
       hours_spent,
       hours_rate +  5 AS rate_hike
@@ -518,7 +517,7 @@ Estas funciones se pueden usar con las cláusulas `GROUP BY` y `HAVING`:
 
 ???+ example "Agregación básica"
 
-    ```sql  linenums="1"
+    ```sql title="agregacion_basica.sql" linenums="1"
     SELECT
       -- Realizar la suma de todos los salarios
       SUM(job_posting_fact.salary_year_avg) AS salary_sum,
@@ -542,10 +541,10 @@ Estas funciones se pueden usar con las cláusulas `GROUP BY` y `HAVING`:
 
 ???+ example "GROUP BY y HAVING"
 
-    Otro ejemplo que muestra cómo se pueden usar estas funciones y cláusulas para obtener
-    información más detallada sobre los trabajos:
+    Otro ejemplo que muestra cómo se pueden usar estas funciones y cláusulas para
+    obtener información más detallada sobre los trabajos:
 
-    ```sql  linenums="1"
+    ```sql title="group_by_having.sql" linenums="1"
     SELECT
       -- Nos quedamos con los tipos de trabajos
       job_posting_fact.job_title_short as Trabajos,
@@ -581,7 +580,7 @@ Estas funciones se pueden usar con las cláusulas `GROUP BY` y `HAVING`:
     Calcular las ganancias totales por proyecto y un escenario con tarifa incrementada
     en $5:
 
-    ```sql linenums="1"
+    ```sql title="ganancias_proyecto_operaciones_aritmeticas.sql" linenums="1"
     SELECT
         invoices_fact.project_id AS Proyecto,
         SUM(invoices_fact.hours_spent * invoices_fact.hours_rate) AS Coste_original,
@@ -601,20 +600,20 @@ valores utilizando la cláusula `IS NOT NULL` en una consulta `WHERE`.
 
 ???+ example "Filtrar valores NULL"
 
-    ```sql  linenums="1"
+    ```sql title="filtrar_valores_null.sql" linenums="1"
     WHERE
       salary_year_avg IS NOT NULL
     ```
 
 Otra estrategia es reemplazar los valores `NULL` con un valor calculado, como el
 promedio de los valores no nulos que pertenecen a la misma categoría. Por ejemplo, si
-tenemos una tabla de ofertas de trabajo donde algunos registros tienen salarios
-publicados y otros no, podríamos rellenar los valores `NULL` con la media de los
+existe una tabla de ofertas de trabajo donde algunos registros tienen salarios
+publicados y otros no, se pueden rellenar los valores `NULL` con la media de los
 salarios de la misma categoría de trabajo.
 
 ???+ example "Reemplazar NULL con promedio"
 
-    ```sql  linenums="1"
+    ```sql title="reemplazar_null_promedio.sql" linenums="1"
     UPDATE empleados
     SET salario = (
       SELECT AVG(salario)
@@ -625,12 +624,12 @@ salarios de la misma categoría de trabajo.
     WHERE salario IS NULL;
     ```
 
-    Este código actualizará la columna `salario` de la tabla `empleados`, estableciendo los
-    valores `NULL` al promedio de salario para cada tipo de trabajo. La subconsulta calcula
-    el promedio de salario para cada tipo de trabajo, excluyendo los valores `NULL`. Ten en
-    cuenta que este comando actualizará la tabla `empleados` en su lugar. Si no queremos
-    modificar la tabla original, podrías crear una nueva tabla o vista con los valores
-    `NULL` reemplazados.
+    Este código actualizará la columna `salario` de la tabla `empleados`, estableciendo
+    los valores `NULL` al promedio de salario para cada tipo de trabajo. La subconsulta
+    calcula el promedio de salario para cada tipo de trabajo, excluyendo los valores
+    `NULL`. Cabe tener en cuenta que este comando actualizará la tabla `empleados` en su
+    lugar. Si no se desea modificar la tabla original, se puede crear una nueva tabla o
+    vista con los valores `NULL` reemplazados.
 
 ## _Joins_
 
@@ -669,11 +668,11 @@ Existen cuatro tipos de `JOIN`:
 
 ???+ example "LEFT JOIN entre tablas"
 
-    Si dos tablas contienen un identificador común y queremos combinarlas para obtener los
-    datos asociados a ese identificador, como el nombre de la empresa, podemos hacer lo
-    siguiente:
+    Si dos tablas contienen un identificador común y se desea combinarlas para obtener
+    los datos asociados a ese identificador, como el nombre de la empresa, se puede
+    hacer lo siguiente:
 
-    ```sql  linenums="1"
+    ```sql title="left_join_entre_tablas.sql" linenums="1"
     SELECT
       job_postings_fact.job_id,
       company_dim.name as Empresa
@@ -682,11 +681,11 @@ Existen cuatro tipos de `JOIN`:
     LEFT JOIN company_dim ON job_postings_fact.company_id = company_dim.company_id
     ```
 
-    En este caso, estamos utilizando un `LEFT JOIN` para combinar las tablas
-    `job_postings_fact` y `company_dim` basándonos en la columna `company_id` que es común
-    en ambas tablas. Como resultado, obtendremos una tabla que incluye el `job_id` y el
-    nombre de la empresa (`Empresa`) para cada registro en `job_postings_fact`. Si un
-    `job_id` en `job_postings_fact` no tiene una coincidencia en `company_dim`, el valor de
+    En este caso, se utiliza un `LEFT JOIN` para combinar las tablas `job_postings_fact`
+    y `company_dim` a partir de la columna `company_id`, que es común en ambas tablas.
+    Como resultado, se obtiene una tabla que incluye el `job_id` y el nombre de la
+    empresa (`Empresa`) para cada registro en `job_postings_fact`. Si un `job_id` en
+    `job_postings_fact` no tiene una coincidencia en `company_dim`, el valor de
     `Empresa` será `NULL` para ese registro.
 
 ???+ example "Salario promedio y ofertas por habilidad con JOIN"
@@ -694,7 +693,7 @@ Existen cuatro tipos de `JOIN`:
     Combinar varias tablas mediante `LEFT JOIN` para obtener el salario promedio y el
     número de ofertas asociadas a cada habilidad:
 
-    ```sql linenums="1"
+    ```sql title="salario_promedio_ofertas_habilidad.sql" linenums="1"
     SELECT
         skills_dim.skills AS skill_name,
         COUNT(job_postings_fact.job_title) AS number_of_job_posting,
@@ -713,12 +712,12 @@ Existen cuatro tipos de `JOIN`:
 
 ### Instalación de PostgreSQL
 
-1. **Instalación de PostgreSQL**: Puedes instalar PostgreSQL desde el repositorio
-   oficial de PostgreSQL o desde los repositorios de tu distribución. En PopOS, que está
-   basado en Ubuntu, puedes usar `apt`. Abre un terminal y ejecuta los siguientes
-   comandos:
+1. **Instalación de PostgreSQL**: Se puede instalar PostgreSQL desde el repositorio
+   oficial de PostgreSQL o desde los repositorios de la distribución. En PopOS, que está
+   basado en Ubuntu, se puede usar `apt`. Para ello, se abre un terminal y se ejecutan
+   los siguientes comandos:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo apt update
     sudo apt install postgresql postgresql-contrib
     ```
@@ -726,57 +725,57 @@ Existen cuatro tipos de `JOIN`:
     Esto instalará PostgreSQL y algunas utilidades adicionales.
 
 2. **Interfaz de usuario gráfica (GUI)**: Aunque PostgreSQL no viene con una interfaz
-   gráfica por defecto, puedes instalar pgAdmin, que es una interfaz gráfica popular
-   para PostgreSQL. Puedes instalar pgAdmin desde el repositorio oficial o descargándolo
-   desde su sitio web.
+   gráfica por defecto, se puede instalar pgAdmin, que es una interfaz gráfica popular
+   para PostgreSQL. Se puede instalar desde el repositorio oficial o descargándolo desde
+   su sitio web.
 
-    Alternativamente, puedes usar herramientas de línea de comandos como `psql`, o
+    Alternativamente, se pueden usar herramientas de línea de comandos como `psql`, o
     integrar PostgreSQL con editores de texto como VS Code a través de extensiones.
 
 3. **Configuración del firewall**: PostgreSQL utiliza el puerto 5432 por defecto. Para
-   permitir el tráfico a este puerto, asegúrate de que UFW (Uncomplicated Firewall) esté
-   configurado correctamente:
+   permitir el tráfico a este puerto, hay que asegurarse de que UFW (Uncomplicated
+   Firewall) esté configurado correctamente:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo ufw allow 5432/tcp
     sudo ufw status verbose
     ```
 
-    Verifica que el puerto esté habilitado y que el firewall esté funcionando como
-    esperas.
+    Conviene verificar que el puerto esté habilitado y que el firewall funcione como se
+    espera.
 
-4. **Creación de un usuario y una base de datos**: Una vez instalado PostgreSQL, puedes
-   crear un usuario y una base de datos. Primero, cambia al usuario `postgres` y accede
-   a la consola `psql`:
+4. **Creación de un usuario y una base de datos**: Una vez instalado PostgreSQL, se
+   puede crear un usuario y una base de datos. Primero, se cambia al usuario `postgres`
+   y se accede a la consola `psql`:
 
-    ```bash linenums="1"
+    ```bash title="Terminal" linenums="1"
     sudo -i -u postgres
     psql
     ```
 
-    En la consola `psql`, ejecuta los siguientes comandos para crear un usuario y una
-    base de datos:
+    En la consola `psql`, se ejecutan los siguientes comandos para crear un usuario y
+    una base de datos:
 
-    ```sql linenums="1"
+    ```sql title="instalacion_postgresql.sql" linenums="1"
     CREATE USER nombre_usuario WITH ENCRYPTED PASSWORD 'clave';
     CREATE DATABASE nombre_database OWNER nombre_usuario;
     ```
 
-    Reemplaza `nombre_usuario` y `nombre_database` con los nombres deseados, y `clave`
-    con la contraseña deseada.
+    Se reemplazan `nombre_usuario` y `nombre_database` con los nombres deseados, y
+    `clave` con la contraseña deseada.
 
 5. **Instalación de extensiones en VS Code**: Para trabajar con PostgreSQL en VS Code,
-   instala las siguientes extensiones:
+   se instalan las siguientes extensiones:
     - **SQLTools**: Proporciona soporte para consultas SQL y gestión de bases de datos.
     - **SQLTools PostgreSQL**: Un complemento específico para PostgreSQL.
 
-    Puedes buscar e instalar estas extensiones desde la pestaña de extensiones en VS
+    Estas extensiones se pueden buscar e instalar desde la pestaña de extensiones en VS
     Code.
 
 6. **Permisos del usuario**: El usuario creado no tiene permisos para crear bases de
-   datos por defecto. Para otorgar permisos, ejecuta el siguiente comando en `psql`:
+   datos por defecto. Para otorgar permisos, se ejecuta el siguiente comando en `psql`:
 
-    ```sql linenums="1"
+    ```sql title="instalacion_postgresql_2.sql" linenums="1"
     ALTER USER nombre_usuario CREATEDB;
     ```
 
@@ -786,18 +785,18 @@ Además, algunos comandos útiles en `psql` son:
 
 - **Listar bases de datos**:
 
-    ```sql linenums="1"
+    ```sql title="instalacion_postgresql_3.sql" linenums="1"
     \l
     ```
 
 - **Listar usuarios**:
-    ```sql linenums="1"
+    ```sql title="instalacion_postgresql_4.sql" linenums="1"
     \du
     ```
 
-Estos comandos te permiten ver las bases de datos y los usuarios disponibles en tu
-instancia de PostgreSQL. Utiliza estos comandos para verificar el estado y la
-configuración de tu base de datos y usuarios.
+Estos comandos permiten ver las bases de datos y los usuarios disponibles en la
+instancia de PostgreSQL. Sirven para verificar el estado y la configuración de la base
+de datos y de los usuarios.
 
 ### Tipos de datos
 
@@ -811,10 +810,10 @@ Este tipo de datos se utiliza para almacenar números enteros.
 
 ???+ example "Columna INT"
 
-    Si tenemos una tabla de `empleados` y queremos almacenar la `edad` de cada empleado,
-    puedes usar el tipo de datos `INT`.
+    Si existe una tabla de `empleados` y se desea almacenar la `edad` de cada empleado,
+    se puede usar el tipo de datos `INT`.
 
-    ```sql  linenums="1"
+    ```sql title="columna_int.sql" linenums="1"
     CREATE TABLE empleados (
       id INT,
       nombre VARCHAR(100),
@@ -832,7 +831,7 @@ para cadenas de caracteres de longitud variable.
 
     Podemos usar `VARCHAR` para almacenar el `nombre` de los empleados.
 
-    ```sql  linenums="1"
+    ```sql title="columna_varchar.sql" linenums="1"
     CREATE TABLE empleados (
       id INT,
       nombre VARCHAR(100),
@@ -847,10 +846,10 @@ falso (1 o 0).
 
 ???+ example "Columna BOOLEAN"
 
-    Si queremos almacenar si un empleado ha completado una tarea, puedes usar el tipo de
-    datos `BOOLEAN`.
+    Si se desea almacenar si un empleado ha completado una tarea, se puede usar el tipo
+    de datos `BOOLEAN`.
 
-    ```sql  linenums="1"
+    ```sql title="columna_boolean.sql" linenums="1"
     CREATE TABLE tareas (
       id INT,
       descripcion VARCHAR(255),
@@ -866,7 +865,7 @@ Este tipo de datos se utiliza para almacenar fechas y horas.
 
     Podemos usar `TIMESTAMP` para almacenar la `fecha_de_contratacion` de un empleado.
 
-    ```sql  linenums="1"
+    ```sql title="columna_timestamp.sql" linenums="1"
     CREATE TABLE empleados (
       id INT,
       nombre VARCHAR(100),
@@ -882,7 +881,7 @@ Este tipo de datos se utiliza para almacenar números decimales o de precisión 
 
     Podemos usar `NUMERIC` para almacenar el `salario` de un empleado.
 
-    ```sql  linenums="1"
+    ```sql title="columna_numeric.sql" linenums="1"
     CREATE TABLE empleados (
       id INT,
       nombre VARCHAR(100),
@@ -903,7 +902,7 @@ Crea nuevas tablas.
 
 ???+ example "Crear tabla"
 
-    ```sql  linenums="1"
+    ```sql title="crear_tabla.sql" linenums="1"
     CREATE TABLE job_applied(
       job_id INT,
       application_sent_date DATE,
@@ -924,7 +923,7 @@ Añade datos a una tabla.
 
 ???+ example "Insertar datos"
 
-    ```sql  linenums="1"
+    ```sql title="insertar_datos.sql" linenums="1"
     INSERT INTO job_applied(
       job_id,
       application_sent_date,
@@ -958,7 +957,7 @@ Modifica la estructura de una tabla existente.
 
     Podemos añadir una nueva columna a una tabla existente de la siguiente manera:
 
-    ```sql  linenums="1"
+    ```sql title="modificar_estructura.sql" linenums="1"
     ALTER TABLE empleados
     ADD COLUMN email VARCHAR(255);
     ```
@@ -966,10 +965,10 @@ Modifica la estructura de una tabla existente.
     Aquí se añade una nueva columna llamada `email` a la tabla `empleados`. El tipo de
     datos de la nueva columna es `VARCHAR(255)`.
 
-    También podemos eliminar una columna existente de una tabla utilizando la instrucción
-    `ALTER TABLE`.
+    También se puede eliminar una columna existente de una tabla utilizando la
+    instrucción `ALTER TABLE`.
 
-    ```sql  linenums="1"
+    ```sql title="modificar_estructura_2.sql" linenums="1"
     ALTER TABLE empleados
     DROP COLUMN email;
     ```
@@ -982,19 +981,17 @@ Elimina una tabla y sus datos.
 
 ???+ example "Eliminar tabla"
 
-    Si queremos eliminar la tabla `empleados`, puedes hacerlo de la siguiente manera:
+    Si se desea eliminar la tabla `empleados`, se puede hacer de la siguiente manera:
 
-    ```sql  linenums="1"
+    ```sql title="eliminar_tabla.sql" linenums="1"
     DROP TABLE empleados;
     ```
 
-    !!!danger "Peligro"
+!!! danger "Peligro"
 
-        Ten en cuenta que esta operación eliminará la tabla y todos los datos que contiene,
-        por lo que debes tener cuidado al utilizarla.
-
-        Es una buena práctica hacer una copia de seguridad de tus datos antes de realizar
-        operaciones que puedan resultar en la pérdida de datos.
+    Esta operación elimina la tabla y todos los datos que contiene, por lo que hay que
+    tener cuidado al utilizarla. Es una buena práctica hacer una copia de seguridad de
+    los datos antes de realizar operaciones que puedan resultar en la pérdida de datos.
 
 ### Actualización de datos
 
@@ -1004,27 +1001,27 @@ ciertas filas o columnas.
 
 !!! note "Sintaxis"
 
-    ```sql  linenums="1"
+    ```sql title="sintaxis_actualizacion_datos.sql" linenums="1"
     UPDATE nombre_tabla
     SET columna1 = valor1, columna2 = valor2, ...
     WHERE condicion;
     ```
 
     - `nombre_tabla` es el nombre de la tabla que se desea actualizar.
-    - `SET` es la cláusula que se utiliza para especificar las columnas a actualizar y los
-      nuevos valores que se desean asignar a esas columnas. Se pueden actualizar una o varias
-      columnas a la vez.
+    - `SET` es la cláusula que se utiliza para especificar las columnas a actualizar y
+      los nuevos valores que se desean asignar a esas columnas. Se pueden actualizar una
+      o varias columnas a la vez.
     - `WHERE` es la cláusula que se utiliza para especificar las filas que se desean
       actualizar. Si se omite la cláusula `WHERE`, todas las filas de la tabla se
       actualizarán, lo cual puede no ser lo deseado.
 
 ???+ example "Actualizar salarios"
 
-    Si tenemos una tabla llamada `empleados` y se desea aumentar el salario de todos los
+    Si existe una tabla llamada `empleados` y se desea aumentar el salario de todos los
     empleados que tienen un salario inferior a 30000 en un 10%, se podría hacer de la
     siguiente manera:
 
-    ```sql  linenums="1"
+    ```sql title="actualizar_salarios.sql" linenums="1"
     UPDATE empleados
     SET salario = salario * 1.1
     WHERE salario < 30000;
@@ -1049,7 +1046,7 @@ Utilizando `RENAME COLUMN`.
 
 ???+ example "Renombrar columna"
 
-    ```sql  linenums="1"
+    ```sql title="renombrar_columna.sql" linenums="1"
     ALTER TABLE job_applied
     RENAME COLUMN contact TO contact_name;
     ```
@@ -1060,7 +1057,7 @@ Utilizando `TYPE`.
 
 ???+ example "Cambiar tipo de columna"
 
-    ```sql  linenums="1"
+    ```sql title="cambiar_tipo_columna.sql" linenums="1"
     ALTER TABLE job_applied
     ALTER COLUMN contact_name TYPE TEXT;
     ```
@@ -1071,7 +1068,7 @@ Utilizando `DROP COLUMN`.
 
 ???+ example "Eliminar columna"
 
-    ```sql  linenums="1"
+    ```sql title="eliminar_columna.sql" linenums="1"
     ALTER TABLE job_applied
     DROP COLUMN contact_name;
     ```
@@ -1082,7 +1079,7 @@ La instrucción `COPY` se usa para importar datos desde un archivo CSV a una tab
 
 !!! note "Sintaxis"
 
-    ```sql  linenums="1"
+    ```sql title="sintaxis_carga_datos.sql" linenums="1"
     COPY nombre_tabla
     FROM ruta_archivo_csv
     DELIMITER ',' CSV HEADER;
@@ -1102,7 +1099,7 @@ Convierte un valor de fecha y hora a solo fecha.
 
 ???+ example "Conversión a fecha"
 
-    ```sql  linenums="1"
+    ```sql title="conversion_fecha.sql" linenums="1"
     SELECT fecha_hora::DATE FROM nombre_tabla;
     ```
 
@@ -1112,7 +1109,7 @@ Convierte una fecha y hora a una zona horaria específica.
 
 ???+ example "Cambio de zona horaria"
 
-    ```sql  linenums="1"
+    ```sql title="cambio_zona_horaria.sql" linenums="1"
     SELECT NOW() AT TIME ZONE 'UTC';
     ```
 
@@ -1124,12 +1121,12 @@ Obtiene partes específicas de una fecha.
 
     Ejemplo para filtrar fechas de enero:
 
-    ```sql  linenums="1"
+    ```sql title="extraer_mes_fecha.sql" linenums="1"
     WHERE EXTRACT(MONTH FROM fecha) = 1;
     ```
 
-    En este caso, `EXTRACT(MONTH FROM fecha)` devuelve el mes de la fecha, y la condición
-    `= 1` selecciona solo las fechas que corresponden al mes de enero.
+    En este caso, `EXTRACT(MONTH FROM fecha)` devuelve el mes de la fecha, y la
+    condición `= 1` selecciona solo las fechas que corresponden al mes de enero.
 
 ### Expresiones CASE
 
@@ -1142,7 +1139,7 @@ lenguajes de programación.
     Si se desea clasificar los trabajos en función del salario, se podría utilizar la
     siguiente consulta:
 
-    ```sql  linenums="1"
+    ```sql title="clasificar_salario.sql" linenums="1"
     SELECT job_title,
       CASE
         WHEN salary_year_avg > 100000 THEN 'High'
@@ -1152,8 +1149,8 @@ lenguajes de programación.
     FROM job_posting_fact;
     ```
 
-    En este caso, la expresión `CASE` clasifica los trabajos en 'High', 'Medium' o 'Low' en
-    función del salario promedio anual.
+    En este caso, la expresión `CASE` clasifica los trabajos en 'High', 'Medium' o 'Low'
+    en función del salario promedio anual.
 
 ### Subconsultas y CTEs
 
@@ -1162,10 +1159,10 @@ que permiten realizar consultas más complejas.
 
 ???+ example "Subconsulta"
 
-    Si se desea obtener el salario promedio de los trabajos de 'Data Scientist', se podría
-    utilizar una subconsulta de la siguiente manera:
+    Si se desea obtener el salario promedio de los trabajos de 'Data Scientist', se
+    podría utilizar una subconsulta de la siguiente manera:
 
-    ```sql  linenums="1"
+    ```sql title="subconsulta.sql" linenums="1"
     SELECT AVG(salary_year_avg)
     FROM (
       SELECT salary_year_avg
@@ -1174,15 +1171,15 @@ que permiten realizar consultas más complejas.
     ) AS subquery;
     ```
 
-    En este caso, la subconsulta selecciona los salarios de los trabajos de 'Data Scientist',
-    y la consulta principal calcula el salario promedio.
+    En este caso, la subconsulta selecciona los salarios de los trabajos de 'Data
+    Scientist', y la consulta principal calcula el salario promedio.
 
-    Un CTE es similar a una subconsulta, pero se define antes de la consulta principal y se
-    puede referenciar varias veces en la consulta.
+    Un CTE es similar a una subconsulta, pero se define antes de la consulta principal y
+    se puede referenciar varias veces en la consulta.
 
 ???+ example "CTE (Common Table Expression)"
 
-    ```sql  linenums="1"
+    ```sql title="cte_common_table_expression.sql" linenums="1"
     WITH data_scientist_jobs AS (
       SELECT *
       FROM job_posting_fact
@@ -1192,8 +1189,9 @@ que permiten realizar consultas más complejas.
     FROM data_scientist_jobs;
     ```
 
-    En este caso, el CTE `data_scientist_jobs` selecciona los trabajos de 'Data Scientist', y
-    luego se utiliza en la consulta principal para calcular el salario promedio.
+    En este caso, el CTE `data_scientist_jobs` selecciona los trabajos de 'Data
+    Scientist', y luego se utiliza en la consulta principal para calcular el salario
+    promedio.
 
 ### UNION
 
@@ -1201,10 +1199,10 @@ La operación `UNION` combina los resultados de varias consultas `SELECT`.
 
 ???+ example "Combinar con UNION"
 
-    Ejemplo para obtener títulos de trabajo únicos de 'Data Scientist' y 'Machine Learning
-    Engineer':
+    Ejemplo para obtener títulos de trabajo únicos de 'Data Scientist' y 'Machine
+    Learning Engineer':
 
-    ```sql  linenums="1"
+    ```sql title="combinar_union.sql" linenums="1"
     SELECT job_title
     FROM job_posting_fact
     WHERE job_title = 'Data Scientist'
@@ -1246,7 +1244,7 @@ erDiagram
 La tabla de hechos define `job_id` como clave principal y referencia la dimensión de
 empresas mediante una clave foránea:
 
-```sql linenums="1"
+```sql title="diseno_esquemas_claves_foraneas.sql" linenums="1"
 CREATE TABLE public.job_postings_fact (
     job_id INT PRIMARY KEY,
     company_id INT,
@@ -1271,7 +1269,7 @@ CREATE TABLE public.job_postings_fact (
 La tabla intermedia combina ambas claves foráneas en una clave principal compuesta, de
 modo que cada par de oferta y habilidad aparece una única vez:
 
-```sql linenums="1"
+```sql title="diseno_esquemas_claves_foraneas_2.sql" linenums="1"
 CREATE TABLE public.skills_job_dim (
     job_id INT,
     skill_id INT,

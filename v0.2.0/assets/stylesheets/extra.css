@@ -1,0 +1,62 @@
+.mermaid {
+    display: flex;
+    justify-content: center;
+}
+
+table {
+    min-width: 100%;
+}
+
+.md-typeset__table {
+    min-width: 100%;
+}
+
+.md-typeset img {
+    display: block;
+    margin: 0 auto;
+}
+
+.md-typeset table:not([class]) {
+    display: table;
+}
+
+[data-md-color-scheme="slate"] .md-header__button.md-logo img {
+    content: url("../img/branding/white_logo.svg");
+}
+
+[data-md-color-scheme="default"] .md-header__button.md-logo img {
+    content: url("../img/branding/dark_logo.svg");
+}
+
+[data-md-color-scheme="default"] .md-typeset pre > code {
+    background-color: #f8f9fb;
+}
+
+[data-md-color-scheme="slate"] .md-typeset pre > code {
+    background-color: #30353b;
+}
+
+.md-typeset p:not(.admonition-title),
+.md-typeset li {
+    text-align: justify;
+    hyphens: auto;
+}
+
+.md-typeset code {
+    hyphens: none;
+}
+
+/* En pantallas estrechas las líneas tienen pocas palabras y justificar abre huecos
+   muy grandes entre ellas, de modo que el texto se alinea a la izquierda. */
+@media (max-width: 60em) {
+    .md-typeset p:not(.admonition-title),
+    .md-typeset li {
+        text-align: left;
+    }
+}
+
+/* Las entradas de bibliografía terminan en una dirección larga que salta a la línea
+   siguiente y deja la anterior muy espaciada, por lo que no se justifican. */
+.md-typeset li:has(> a[href^="http"]:last-child) {
+    text-align: left;
+}

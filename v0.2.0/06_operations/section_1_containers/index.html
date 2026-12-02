@@ -1,0 +1,4489 @@
+
+
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Fundamentos de los contenedores con Docker, su arquitectura, comandos principales, redes, volúmenes, Docker Compose y buenas prácticas de optimización y seguridad.">
+      
+      
+        <meta name="author" content="Daniel Bazo Correa">
+      
+      
+        <link rel="canonical" href="https://gitdbc.github.io/ml-engineering-wiki/v0.2.0/06_operations/section_1_containers/">
+      
+      
+      
+      
+        <link rel="prev" href="../../05_infrastructure/03_networking/section_1_tcpip/">
+      
+      
+        <link rel="next" href="../section_2_ci_cd/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/img/branding/logo.ico">
+      <meta name="generator" content="zensical-0.1.4">
+    
+    
+      
+        <title>Contenedores - Daniel Bazo Correa</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Saltar a contenido
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="https://www.linkedin.com/in/daniel-bazo-correa/" title="Daniel Bazo Correa" class="md-header__button md-logo" aria-label="Daniel Bazo Correa" data-md-component="logo">
+      
+  <img src="../../assets/img/branding/white_logo.svg" alt="Daniel Bazo Correa">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Daniel Bazo Correa
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Contenedores
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+  <button type="button" class="md-search__button">
+    Buscar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/GITDBC/ml-engineering-wiki" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GITDBC/ml-engineering-wiki
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01_operative_systems/01_linux/section_1_fundamentals/" class="md-tabs__link">
+          
+  
+  Sistemas y herramientas
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03_programming/01_python/section_1_environments/" class="md-tabs__link">
+          
+  
+  Programación
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../05_infrastructure/03_networking/section_1_tcpip/" class="md-tabs__link">
+          
+  
+  Ingeniería y operaciones
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09_career/section_1_cv_guide/" class="md-tabs__link">
+          
+  
+  Carrera profesional
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="https://www.linkedin.com/in/daniel-bazo-correa/" title="Daniel Bazo Correa" class="md-nav__button md-logo" aria-label="Daniel Bazo Correa" data-md-component="logo">
+      
+  <img src="../../assets/img/branding/white_logo.svg" alt="Daniel Bazo Correa">
+
+    </a>
+    Daniel Bazo Correa
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/GITDBC/ml-engineering-wiki" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GITDBC/ml-engineering-wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inicio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sistemas y herramientas
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Sistemas y herramientas
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linux
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Linux
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01_operative_systems/01_linux/section_1_fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Git
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_dev_tools/01_git/section_1_fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_dev_tools/01_git/section_2_hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_dev_tools/01_git/section_3_scenarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Escenarios
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scripting
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Scripting
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_dev_tools/02_scripting/section_1_bash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bash
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02_dev_tools/02_scripting/section_2_makefile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Makefile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Programación
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Programación
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Python
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Python
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/01_python/section_1_environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Entornos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/01_python/section_2_fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/01_python/section_3_advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Avanzado
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/01_python/section_4_standard_library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biblioteca estándar
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/01_python/section_5_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Librerías
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rust
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Rust
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/02_rust/section_1_fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/02_rust/section_2_libraries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Librerías
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CUDA
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CUDA
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/03_cuda/section_1_cuda_c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CUDA en C
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/03_cuda/section_2_cuda_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CUDA en Python
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Desarrollo web
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Desarrollo web
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03_programming/04_web/section_1_fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fundamentos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ingeniería y operaciones
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Ingeniería y operaciones
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Redes
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Redes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05_infrastructure/03_networking/section_1_tcpip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  TCP/IP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operaciones y despliegue
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operaciones y despliegue
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contenedores
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contenedores
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bibliografía
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Introducción
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenedores-y-microservicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contenedores y microservicios
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenedores-frente-a-maquinas-virtuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contenedores frente a máquinas virtuales
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contenedores frente a máquinas virtuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#virtualizacion-a-nivel-de-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Virtualización a nivel de sistema operativo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maquinas-virtuales-e-hipervisores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Máquinas virtuales e hipervisores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-virtualizacion-y-acceso-al-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tipos de virtualización y acceso al hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criterios-de-eleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Criterios de elección
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-docker-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Arquitectura de Docker Engine
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imagenes-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Imágenes y registros
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Imágenes y registros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tags-y-digest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Tags</em> y <em>digest</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capas-y-copia-en-escritura" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capas y copia en escritura
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registros-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Registros de imágenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comandos principales
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecucion-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ejecución de contenedores
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejecución de contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-e-inicio-de-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creación e inicio de un contenedor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modo-interactivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modo interactivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attach-y-detach" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Attach</em> y <em>detach</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeo-de-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mapeo de puertos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Variables de entorno
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limites-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Límites de recursos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-a-la-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Acceso a la GPU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotacion-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotación de registros
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construccion-de-imagenes-con-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construcción de imágenes con <code>Dockerfile</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Construcción de imágenes con Dockerfile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrypoint-y-cmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ENTRYPOINT</code> y <code>CMD</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#argumentos-de-construccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Argumentos de construcción
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-de-datos-con-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Persistencia de datos con volúmenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker Compose
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#orden-de-arranque-y-comprobaciones-de-salud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Orden de arranque y comprobaciones de salud
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redes-y-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redes y volúmenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recursos-y-reinicio-de-los-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos y reinicio de los servicios
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desarrollo-con-recarga-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Desarrollo con recarga automática
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizacion-del-tamano-de-las-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Optimización del tamaño de las imágenes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimización del tamaño de las imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reduccion-del-contenido-de-la-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reducción del contenido de la imagen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limpieza-de-cache-y-metadatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limpieza de caché y metadatos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-stage-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Multi-stage builds</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seguridad en contenedores
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguridad en contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejecucion-con-un-usuario-sin-privilegios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ejecución con un usuario sin privilegios
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-de-secretos-en-tiempo-de-construccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gestión de secretos en tiempo de construcción
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-en-modo-rootless" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker en modo <em>rootless</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../section_2_ci_cd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CI/CD
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Carrera profesional
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Carrera profesional
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09_career/section_1_cv_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Empleo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bibliografia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bibliografía
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Introducción
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenedores-y-microservicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contenedores y microservicios
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contenedores-frente-a-maquinas-virtuales" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contenedores frente a máquinas virtuales
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Contenedores frente a máquinas virtuales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#virtualizacion-a-nivel-de-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Virtualización a nivel de sistema operativo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maquinas-virtuales-e-hipervisores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Máquinas virtuales e hipervisores
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipos-de-virtualizacion-y-acceso-al-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tipos de virtualización y acceso al hardware
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#criterios-de-eleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Criterios de elección
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura-de-docker-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Arquitectura de Docker Engine
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imagenes-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Imágenes y registros
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Imágenes y registros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tags-y-digest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Tags</em> y <em>digest</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capas-y-copia-en-escritura" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Capas y copia en escritura
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#registros-de-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Registros de imágenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comandos principales
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ejecucion-de-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ejecución de contenedores
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ejecución de contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-e-inicio-de-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Creación e inicio de un contenedor
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modo-interactivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modo interactivo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attach-y-detach" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Attach</em> y <em>detach</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapeo-de-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mapeo de puertos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variables-de-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Variables de entorno
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limites-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Límites de recursos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-a-la-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Acceso a la GPU
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rotacion-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rotación de registros
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construccion-de-imagenes-con-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construcción de imágenes con <code>Dockerfile</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Construcción de imágenes con Dockerfile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#entrypoint-y-cmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>ENTRYPOINT</code> y <code>CMD</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#argumentos-de-construccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Argumentos de construcción
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persistencia-de-datos-con-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Persistencia de datos con volúmenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker Compose
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#orden-de-arranque-y-comprobaciones-de-salud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Orden de arranque y comprobaciones de salud
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redes-y-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Redes y volúmenes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recursos-y-reinicio-de-los-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos y reinicio de los servicios
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#desarrollo-con-recarga-automatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Desarrollo con recarga automática
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizacion-del-tamano-de-las-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Optimización del tamaño de las imágenes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Optimización del tamaño de las imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reduccion-del-contenido-de-la-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reducción del contenido de la imagen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limpieza-de-cache-y-metadatos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Limpieza de caché y metadatos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multi-stage-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <em>Multi-stage builds</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seguridad en contenedores
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Seguridad en contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejecucion-con-un-usuario-sin-privilegios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ejecución con un usuario sin privilegios
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gestion-de-secretos-en-tiempo-de-construccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gestión de secretos en tiempo de construcción
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#docker-en-modo-rootless" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Docker en modo <em>rootless</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+  <h1>Contenedores</h1>
+
+<p>Un contenedor empaqueta una aplicación junto con todo lo que necesita para ejecutarse,
+de modo que se comporta igual en cualquier equipo. Docker popularizó este modelo y es
+hoy la forma habitual de distribuir y desplegar software. Los contenedores se comunican
+mediante redes virtuales y puertos, por lo que se recomienda haber leído antes el
+capítulo de <a href="../../05_infrastructure/03_networking/section_1_tcpip/">redes y TCP/IP</a>.</p>
+<h2 id="bibliografia">Bibliografía<a class="headerlink" href="#bibliografia" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docker. (s.f.). <em>Docker Documentation</em>. <a href="https://docs.docker.com/">https://docs.docker.com/</a></li>
+<li>Gutiérrez, R. (s.f.). <em>DevOps con Docker, Jenkins, Kubernetes, Git, GitFlow CI y CD</em>
+  [Curso]. Udemy.
+  <a href="https://www.udemy.com/course/devops-con-dockers-kubernetes-jenkins-y-gitflow-cicd/">https://www.udemy.com/course/devops-con-dockers-kubernetes-jenkins-y-gitflow-cicd/</a></li>
+<li>Pradumnasaraf. (s.f.). <em>DevOps</em> [Repositorio]. GitHub.
+  <a href="https://github.com/Pradumnasaraf/DevOps">https://github.com/Pradumnasaraf/DevOps</a></li>
+</ul>
+<h2 id="introduccion">Introducción<a class="headerlink" href="#introduccion" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="Logo de Docker" src="../../assets/img/docs/logos/docker-logo.png" />
+<br />
+<figcaption>Logo de Docker.</figcaption>
+</figure>
+<p><strong>Docker</strong> es una plataforma de código abierto que facilita la creación, la distribución
+y la ejecución de aplicaciones mediante contenedores. Un <strong>contenedor</strong> es un proceso
+aislado del resto del sistema que se ejecuta a partir de una imagen, una unidad
+estandarizada con la aplicación, sus dependencias y su configuración. Este formato
+simplifica el desarrollo y favorece la consistencia entre entornos.</p>
+<p>Docker no es la única implementación disponible. Alternativas de código abierto como
+Podman han ganado relevancia a raíz de los cambios en las condiciones de licencia de
+Docker Desktop en entornos empresariales. Ambas herramientas ofrecen prestaciones
+equivalentes y comparten en gran medida la misma interfaz de línea de comandos, por lo
+que los conceptos descritos en este capítulo resultan aplicables a las dos.</p>
+<p>Entre las características principales de los contenedores destaca la <strong>portabilidad</strong>,
+puesto que se ejecutan en cualquier sistema que admita Docker con independencia del
+sistema operativo del <em>host</em>, es decir, de la máquina donde se instala el sistema de
+contenedores. La <strong>ligereza</strong> proviene de que comparten el <em>kernel</em> del sistema
+operativo del <em>host</em>, lo que los hace más rápidos de iniciar que las máquinas virtuales.</p>
+<p>La <strong>consistencia</strong> asegura que una aplicación se ejecute de la misma manera en
+cualquier entorno. El <strong>aislamiento</strong> separa cada contenedor de los demás, lo que mejora
+la seguridad y evita conflictos entre aplicaciones. Por último, la <strong>escalabilidad</strong>
+facilita la creación y la eliminación rápida de instancias.</p>
+<h2 id="contenedores-y-microservicios">Contenedores y microservicios<a class="headerlink" href="#contenedores-y-microservicios" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="Aplicación descompuesta en servicios independientes ejecutados en contenedores" src="../../assets/img/docs/docker/docker-microservices.png" />
+<br />
+<figcaption>Ejemplo de sistema basado en microservicios. <a href="https://www.geeksforgeeks.org/system-design/how-to-design-a-microservices-architecture-with-docker-containers/">Referencia</a></figcaption>
+</figure>
+<p>La posibilidad de empaquetar cada aplicación de forma independiente conduce al concepto
+de <strong>microservicios</strong>. En esta arquitectura, cada servicio se distribuye con sus propias
+dependencias, lo que evita conflictos entre versiones, permite escalar cada componente
+de manera individual y simplifica el desarrollo, ya que cada equipo puede evolucionar su
+servicio sin coordinar el despliegue con el resto.</p>
+<p>La comunicación entre contenedores, es decir, entre cada microservicio, se realiza
+habitualmente mediante API, que actúan como interfaz común entre las aplicaciones y los
+servicios que componen el sistema. Este modelo contrasta con las aplicaciones
+monolíticas, en las que todos los componentes comparten un único proceso y un único
+ciclo de despliegue.</p>
+<h2 id="contenedores-frente-a-maquinas-virtuales">Contenedores frente a máquinas virtuales<a class="headerlink" href="#contenedores-frente-a-maquinas-virtuales" title="Permanent link">&para;</a></h2>
+<p>Los contenedores y las máquinas virtuales son tecnologías de virtualización que permiten
+ejecutar múltiples aplicaciones en un solo servidor físico, conocido como <em>host</em>. Aunque
+comparten objetivos similares, como optimizar el uso de los recursos y asegurar el
+aislamiento, difieren de forma significativa en su implementación y en la arquitectura
+subyacente.</p>
+<h3 id="virtualizacion-a-nivel-de-sistema-operativo">Virtualización a nivel de sistema operativo<a class="headerlink" href="#virtualizacion-a-nivel-de-sistema-operativo" title="Permanent link">&para;</a></h3>
+<p>Los contenedores constituyen una forma de virtualización a nivel del sistema operativo,
+también conocida como virtualización ligera. A diferencia de las máquinas virtuales, que
+virtualizan un sistema operativo completo, los contenedores comparten el <em>kernel</em> del
+sistema operativo del <em>host</em> y ejecutan las aplicaciones dentro de espacios de usuario
+completamente aislados.</p>
+<p>Cada contenedor incluye únicamente la aplicación y sus dependencias, es decir,
+bibliotecas, archivos de configuración y variables de entorno. Esta reducción del
+contenido lo hace portátil y sencillo de desplegar en entornos muy distintos, desde la
+máquina local de una persona que desarrolla hasta un clúster en la nube.</p>
+<p>El aislamiento se consigue combinando dos mecanismos del <em>kernel</em> de Linux. Los
+<em>namespaces</em>, o espacios de nombres, aíslan recursos del sistema operativo. Así, <code>pid</code>
+aísla los identificadores de procesos, <code>net</code> proporciona pilas de red separadas, <code>mnt</code>
+aísla los puntos de montaje del sistema de archivos, <code>ipc</code> aísla los recursos de
+comunicación entre procesos, <code>uts</code> aísla los nombres de <em>host</em> y de dominio, y <code>user</code>
+aísla los identificadores de usuarios y grupos.</p>
+<p>Los <em>cgroups</em>, o grupos de control, gestionan el uso de recursos como CPU, memoria y
+disco, y limitan lo que cada contenedor puede consumir.</p>
+<p>Ambos mecanismos son complementarios y ninguno basta por sí solo. Los <em>namespaces</em>
+determinan qué ve el proceso y los <em>cgroups</em> cuánto consume. Un contenedor con su propia
+pila de red pero sin límite de memoria puede agotar la del <em>host</em>, y uno con la memoria
+limitada pero sin aislamiento del sistema de archivos puede leer los datos de sus
+vecinos. El <em>Union Filesystem</em> no aísla, sino que permite construir las imágenes en
+capas, como se detalla más adelante en la sección sobre imágenes.</p>
+<h3 id="maquinas-virtuales-e-hipervisores">Máquinas virtuales e hipervisores<a class="headerlink" href="#maquinas-virtuales-e-hipervisores" title="Permanent link">&para;</a></h3>
+<p>Las máquinas virtuales representan una tecnología de virtualización más tradicional que
+permite ejecutar múltiples sistemas operativos en un servidor físico mediante un
+hipervisor, como VMware o VirtualBox. Un hipervisor puede ejecutarse directamente sobre
+el hardware del servidor, lo que se denomina virtualización de tipo 1, o sobre un
+sistema operativo ya instalado, conocido como virtualización de tipo 2. En ambos casos,
+el hipervisor gestiona la creación y la ejecución de las máquinas virtuales y reparte
+los recursos de hardware entre ellas.</p>
+<p>Cada máquina virtual dispone de su propio sistema operativo completo, lo que proporciona
+un aislamiento más fuerte que el de los contenedores. Esta garantía tiene como
+contrapartida un mayor consumo de CPU, memoria y almacenamiento, además de tiempos de
+inicio más prolongados.</p>
+<h3 id="tipos-de-virtualizacion-y-acceso-al-hardware">Tipos de virtualización y acceso al hardware<a class="headerlink" href="#tipos-de-virtualizacion-y-acceso-al-hardware" title="Permanent link">&para;</a></h3>
+<p>Según cómo se relaciona el sistema invitado con el hipervisor se distinguen tres
+enfoques. En la <strong>virtualización completa</strong>, el sistema operativo invitado no se
+modifica y no es consciente de estar virtualizado, porque el hipervisor le presenta una
+réplica completa del hardware que espera encontrar. En la <strong>paravirtualización</strong>, el
+invitado incluye controladores diseñados para cooperar con el hipervisor, como los de
+los dispositivos <code>virtio</code>, lo que evita parte de la traducción a cambio de exigir ese
+soporte en el invitado. La <strong>virtualización ligera</strong> corresponde a los contenedores, que
+no emplean hipervisor ni sistema operativo invitado.</p>
+<p>La virtualización completa moderna se apoya en extensiones del procesador como Intel
+VT-x y AMD-V, que hacen que las instrucciones privilegiadas del invitado provoquen una
+transición controlada por hardware hacia el hipervisor, en lugar de interceptarlas y
+traducirlas por software.</p>
+<p>Una unidad de gestión de memoria de entrada y salida (<em>Input-Output Memory Management
+Unit</em>, IOMMU) permite además la <strong>asignación directa</strong> (<em>passthrough</em>) de un dispositivo
+físico a una máquina virtual. Es el mecanismo con el que una máquina virtual accede a
+una GPU con un rendimiento próximo al del hardware dedicado, a costa de que el
+dispositivo deje de estar disponible para otras máquinas virtuales.</p>
+<h3 id="criterios-de-eleccion">Criterios de elección<a class="headerlink" href="#criterios-de-eleccion" title="Permanent link">&para;</a></h3>
+<p>Los contenedores resultan idóneos para el desarrollo y las pruebas, las arquitecturas de
+microservicios y el despliegue continuo, por ejemplo en las herramientas de CI/CD que
+ofrecen plataformas como GitLab o GitHub. Las máquinas virtuales se adaptan mejor a
+aplicaciones monolíticas que requieren un aislamiento completo del sistema operativo, a
+entornos que combinan varios sistemas operativos y a cargas de trabajo heredadas.</p>
+<p>El aislamiento de un contenedor es menos estricto que el de una máquina virtual, porque
+una vulnerabilidad del <em>kernel</em> compartido afecta potencialmente a todos los
+contenedores del <em>host</em>. Por ello ambas tecnologías suelen combinarse, ejecutando los
+contenedores dentro de máquinas virtuales. El hipervisor aporta la frontera de
+aislamiento fuerte entre entornos y el motor de contenedores, la densidad y la velocidad
+de despliegue.</p>
+<p>En la nube, los principales proveedores ofrecen servicios de ambos tipos. En Amazon Web
+Services (AWS), por ejemplo, las máquinas virtuales corresponden a Amazon Elastic
+Compute Cloud (EC2) y los contenedores a Amazon Elastic Container Service (ECS), Fargate
+y Amazon Elastic Kubernetes Service (EKS), con equivalentes en Google Cloud Platform y
+Microsoft Azure. Para la gestión local, Docker Desktop y la interfaz de línea de
+comandos de Docker cubren el ciclo completo de desarrollo y despliegue.</p>
+<h2 id="arquitectura-de-docker-engine">Arquitectura de Docker Engine<a class="headerlink" href="#arquitectura-de-docker-engine" title="Permanent link">&para;</a></h2>
+<p>Docker Engine se compone de tres elementos fundamentales. El primero es <strong>Docker CLI</strong>,
+la interfaz de línea de comandos con la que se emiten las órdenes. El segundo es la
+<strong>REST API</strong>, que actúa como canal de comunicación entre el CLI y el <em>daemon</em>. El
+tercero es el <strong>Docker Daemon</strong>, responsable de gestionar imágenes, contenedores, redes
+y volúmenes. Dado que la comunicación se realiza a través de la REST API, el CLI puede
+dirigirse a un <em>daemon</em> remoto y gestionar contenedores alojados en otros servidores de
+forma transparente.</p>
+<p>Qué es un <em>daemon</em> y cómo se gestiona con <code>systemctl</code> se describe en el capítulo de
+<a href="../../01_operative_systems/01_linux/section_1_fundamentals/#daemons">fundamentos de Linux</a>.</p>
+<p>Como los contenedores comparten el <em>kernel</em> del <em>host</em>, un <em>host</em> con <em>kernel</em> Linux no
+puede ejecutar contenedores Windows de forma nativa, y a la inversa. Al instalar Docker
+en Windows se crea una instancia de Linux mediante WSL sobre la que Docker ejecuta los
+contenedores, lo que explica que la experiencia de uso sea equivalente en ambos
+sistemas.</p>
+<h2 id="imagenes-y-registros">Imágenes y registros<a class="headerlink" href="#imagenes-y-registros" title="Permanent link">&para;</a></h2>
+<p>Una <strong>imagen</strong> es una plantilla de solo lectura a partir de la cual se crean los
+contenedores. Las imágenes no residen en la máquina que las usa, sino que se publican en
+un <strong><em>registry</em></strong>, o registro de imágenes, un servicio que las almacena y las distribuye
+organizadas en repositorios. Docker descarga la imagen del <em>registry</em> la primera vez que
+la necesita y, salvo que se indique otro, recurre a
+<a href="https://hub.docker.com/">Docker Hub</a>, el registro público de la propia plataforma. Al
+final de esta sección se comparan los registros más habituales.</p>
+<h3 id="tags-y-digest"><em>Tags</em> y <em>digest</em><a class="headerlink" href="#tags-y-digest" title="Permanent link">&para;</a></h3>
+<p>Las imágenes utilizan <strong><em>tags</em></strong> para identificar variantes según el sistema operativo
+base, como Alpine, Debian o Ubuntu, la versión del paquete que contienen y otros
+criterios propios de cada proyecto. Los <em>tags</em> disponibles se consultan en la
+documentación de cada imagen en el <em>registry</em>.</p>
+<p>Cuando no se especifica un <em>tag</em>, Docker recurre a <code>latest</code> por defecto. Esta práctica
+no se considera recomendable, ya que no ofrece control sobre la versión utilizada y
+puede introducir cambios inesperados entre construcciones. La alternativa consiste en
+fijar siempre la versión y actualizarla de forma controlada, por ejemplo ante la
+aparición de un problema de seguridad.</p>
+<details class="example" open="open">
+<summary>Fijar la versión de una imagen</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a>docker<span class="w"> </span>run<span class="w"> </span>redis:7.2
+</span></code></pre></div></td></tr></table></div>
+<p>El <em>tag</em> <code>7.2</code> selecciona una versión concreta de Redis, de modo que la imagen
+empleada es siempre la misma con independencia del momento en que se descargue.</p>
+</details>
+<p>Un <em>tag</em> nombra una versión dentro de un repositorio, pero no la fija, ya que puede
+reasignarse a un contenido distinto en cualquier momento. Para referirse a un contenido
+inmutable se emplea el <strong>resumen criptográfico</strong> (<em>digest</em>) de la imagen, con la forma
+<code>repositorio@sha256:...</code>, que identifica un contenido exacto y no admite reasignación.
+Los despliegues que exigen reproducibilidad estricta referencian el <em>digest</em>.</p>
+<h3 id="capas-y-copia-en-escritura">Capas y copia en escritura<a class="headerlink" href="#capas-y-copia-en-escritura" title="Permanent link">&para;</a></h3>
+<p>Una imagen no es un archivo monolítico, sino una pila de <strong>capas</strong> de solo lectura, cada
+una de las cuales registra las diferencias respecto a la inferior. El <em>Union Filesystem</em>
+superpone las capas y las presenta como un único sistema de archivos coherente. Cuando
+una capa superior contiene un archivo que ya existía en una inferior, prevalece la
+versión de la superior, y cuando borra un archivo heredado se registra una marca que lo
+oculta sin eliminarlo de la capa donde reside.</p>
+<p>Al crear un contenedor, Docker añade sobre la pila una <strong>capa de escritura</strong> propia de
+esa instancia. Toda modificación se aplica en ella mediante copia en escritura (<em>copy on
+write</em>), de modo que el archivo original se copia desde la capa de solo lectura y solo
+entonces se modifica. Las capas de la imagen permanecen intactas, por lo que varios
+contenedores creados desde la misma imagen comparten físicamente su contenido y cada uno
+acumula únicamente sus propios cambios.</p>
+<p>El siguiente diagrama muestra cómo dos contenedores comparten las capas de la misma
+imagen y añaden cada uno su propia capa de escritura.</p>
+<pre class="mermaid"><code>flowchart TB
+    L1["Capa 1: imagen base del sistema"] --&gt; L2["Capa 2: intérprete y gestor de paquetes"]
+    L2 --&gt; L3["Capa 3: dependencias de la aplicación"]
+    L3 --&gt; L4["Capa 4: código de la aplicación"]
+    L4 --&gt; RW1["Capa de escritura del contenedor A"]
+    L4 --&gt; RW2["Capa de escritura del contenedor B"]</code></pre>
+<p>Este modelo tiene dos consecuencias prácticas. La primera es que la capa de escritura
+desaparece con el contenedor, por lo que cualquier dato que deba sobrevivir necesita un
+volumen, como se describe más adelante. La segunda es que la <strong>caché de construcción</strong>
+reutiliza una capa que no ha cambiado, pero una capa modificada invalida todas las que
+se apoyan sobre ella. De ahí que convenga ordenar las instrucciones del <code>Dockerfile</code>,
+descrito en la sección sobre
+<a href="#construccion-de-imagenes-con-dockerfile">construcción de imágenes</a>, de menos a más
+volátiles.</p>
+<p>Copiar primero el archivo de dependencias, instalarlas y copiar el código después
+permite reutilizar la capa de dependencias en la mayoría de las reconstrucciones.</p>
+<h3 id="registros-de-imagenes">Registros de imágenes<a class="headerlink" href="#registros-de-imagenes" title="Permanent link">&para;</a></h3>
+<p>Además de Docker Hub existen otros <em>registries</em>, públicos y privados, así como servicios
+gestionados por los principales proveedores de nube:</p>
+<table>
+<thead>
+<tr>
+<th><em>Registry</em></th>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker Hub</td>
+<td>Público o privado</td>
+<td>El <em>registry</em> más extendido, con imágenes oficiales y construcciones automatizadas.</td>
+</tr>
+<tr>
+<td>Amazon ECR</td>
+<td>Gestionado (AWS)</td>
+<td>Integración con ECS, EKS y Fargate, con pago por uso.</td>
+</tr>
+<tr>
+<td>Azure Container Registry</td>
+<td>Gestionado (Azure)</td>
+<td>Georreplicación y compatibilidad con los <em>charts</em> de Helm.</td>
+</tr>
+<tr>
+<td>Google Artifact Registry</td>
+<td>Gestionado (GCP)</td>
+<td>Sucesor de GCR, con escaneo de vulnerabilidades y gestión mediante IAM.</td>
+</tr>
+<tr>
+<td>GitHub Container Registry</td>
+<td>Gestionado</td>
+<td>Integrado con GitHub Actions para los flujos de CI/CD.</td>
+</tr>
+<tr>
+<td>Harbor</td>
+<td>Código abierto</td>
+<td>Control de acceso basado en roles y firmado de imágenes.</td>
+</tr>
+<tr>
+<td>JFrog Artifactory</td>
+<td>Universal</td>
+<td>Admite Docker, Helm y otros formatos de artefactos.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comandos-principales">Comandos principales<a class="headerlink" href="#comandos-principales" title="Permanent link">&para;</a></h2>
+<p>La gestión de imágenes constituye el punto de partida del trabajo con contenedores, ya
+que toda ejecución parte de una imagen descargada de un <em>registry</em> o construida
+localmente:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker images</code></td>
+<td>Lista las imágenes disponibles en la máquina local.</td>
+<td><code>docker images</code> muestra todas las imágenes descargadas.</td>
+</tr>
+<tr>
+<td><code>docker pull</code></td>
+<td>Descarga una imagen desde un <em>registry</em>, por defecto <a href="https://hub.docker.com/">Docker Hub</a>.</td>
+<td><code>docker pull redis:7.2</code> descarga la versión indicada de Redis.</td>
+</tr>
+<tr>
+<td><code>docker build</code></td>
+<td>Construye una imagen a partir de un <code>Dockerfile</code>.</td>
+<td><code>docker build -t nombre_imagen:etiqueta .</code> construye la imagen en el directorio actual.</td>
+</tr>
+<tr>
+<td><code>docker tag</code></td>
+<td>Asigna una etiqueta adicional a una imagen existente.</td>
+<td><code>docker tag nombre_imagen:1.0 usuario/nombre_imagen:1.0</code> prepara la imagen para publicarla.</td>
+</tr>
+<tr>
+<td><code>docker image rm</code></td>
+<td>Elimina una imagen local.</td>
+<td><code>docker image rm redis:7.2</code> elimina la imagen indicada.</td>
+</tr>
+</tbody>
+</table>
+<p>El ciclo de vida de un contenedor abarca su creación, su inicio, su detención y su
+eliminación. Los comandos correspondientes admiten tanto el nombre asignado al
+contenedor como su identificador:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker create</code></td>
+<td>Crea un contenedor a partir de una imagen y devuelve su identificador.</td>
+<td><code>docker create --name mongodb mongo:8.0</code> crea el contenedor con un nombre concreto.</td>
+</tr>
+<tr>
+<td><code>docker start</code></td>
+<td>Inicia un contenedor ya creado.</td>
+<td><code>docker start mongodb</code> inicia el contenedor.<br /><code>docker start $(docker ps -a -q)</code> inicia todos los contenedores.</td>
+</tr>
+<tr>
+<td><code>docker run</code></td>
+<td>Combina la creación y el inicio de un contenedor en una sola orden.</td>
+<td><code>docker run -d -p 8080:80 --name web debian:12</code> crea y ejecuta el contenedor en segundo plano.</td>
+</tr>
+<tr>
+<td><code>docker ps</code></td>
+<td>Lista los contenedores activos con su identificador, imagen, estado y nombre.</td>
+<td><code>docker ps</code> muestra los contenedores en ejecución.<br /><code>docker ps -a</code> incluye también los detenidos.</td>
+</tr>
+<tr>
+<td><code>docker stop</code></td>
+<td>Detiene un contenedor en ejecución.</td>
+<td><code>docker stop mongodb</code> detiene el contenedor.<br /><code>docker stop $(docker ps -q)</code> detiene todos los contenedores activos.</td>
+</tr>
+<tr>
+<td><code>docker rm</code></td>
+<td>Elimina un contenedor detenido.</td>
+<td><code>docker rm mongodb</code> elimina el contenedor.<br /><code>docker rm $(docker ps -a -q)</code> elimina todos los contenedores.</td>
+</tr>
+<tr>
+<td><code>docker exec</code></td>
+<td>Ejecuta un comando dentro de un contenedor en marcha.</td>
+<td><code>docker exec -it mongodb bash</code> abre una <em>shell</em> interactiva en el contenedor.</td>
+</tr>
+<tr>
+<td><code>docker cp</code></td>
+<td>Copia archivos entre el <em>host</em> y el contenedor.</td>
+<td><code>docker cp ./datos.csv mongodb:/tmp/datos.csv</code> copia el archivo al contenedor.</td>
+</tr>
+<tr>
+<td><code>docker update</code></td>
+<td>Modifica la configuración de recursos de uno o varios contenedores existentes.</td>
+<td><code>docker update --memory 512m mongodb</code> ajusta el límite de memoria del contenedor.</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando un servicio no se comporta como se espera, la inspección del contenedor y de sus
+registros permite localizar el origen del problema:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker inspect</code></td>
+<td>Muestra la configuración detallada de un contenedor o de una imagen.</td>
+<td><code>docker inspect mongodb</code> devuelve la configuración completa en formato JSON.</td>
+</tr>
+<tr>
+<td><code>docker logs</code></td>
+<td>Muestra los registros generados por el contenedor.</td>
+<td><code>docker logs mongodb</code> muestra los registros acumulados.<br /><code>docker logs -f mongodb</code> los sigue en tiempo real.</td>
+</tr>
+<tr>
+<td><code>docker stats</code></td>
+<td>Monitoriza el consumo de CPU, memoria y ancho de banda.</td>
+<td><code>docker stats mongodb</code> monitoriza un contenedor.<br /><code>docker stats</code> monitoriza todos los contenedores activos.</td>
+</tr>
+</tbody>
+</table>
+<p>Las redes y los volúmenes son recursos independientes del ciclo de vida de los
+contenedores, por lo que disponen de sus propios subcomandos de gestión:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker network create</code></td>
+<td>Crea una red personalizada.</td>
+<td><code>docker network create nombre_red</code> crea la red indicada.</td>
+</tr>
+<tr>
+<td><code>docker network inspect</code></td>
+<td>Detalla una red concreta, con sus direcciones IP y sus contenedores.</td>
+<td><code>docker network inspect nombre_red</code> muestra la configuración de la red.</td>
+</tr>
+<tr>
+<td><code>docker volume create</code></td>
+<td>Crea un volumen.</td>
+<td><code>docker volume create nombre_volumen</code> crea el volumen indicado.</td>
+</tr>
+<tr>
+<td><code>docker volume ls</code></td>
+<td>Lista los volúmenes existentes.</td>
+<td><code>docker volume ls</code> muestra todos los volúmenes.</td>
+</tr>
+</tbody>
+</table>
+<p>La publicación de imágenes en un <em>registry</em> y la limpieza de los recursos que ya no se
+utilizan completan el catálogo de comandos habituales:</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descripción</th>
+<th>Ejemplo de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker login</code></td>
+<td>Inicia sesión en un <em>registry</em>.</td>
+<td><code>docker login</code> autentica la sesión contra Docker Hub.</td>
+</tr>
+<tr>
+<td><code>docker push</code></td>
+<td>Publica una imagen en un <em>registry</em>.</td>
+<td><code>docker push usuario/nombre_imagen:1.0</code> sube la imagen etiquetada.</td>
+</tr>
+<tr>
+<td><code>docker system prune --all</code></td>
+<td>Elimina los contenedores detenidos, las redes sin uso y las imágenes sin contenedor.</td>
+<td><code>docker system prune --all</code> libera el espacio ocupado por recursos inactivos.</td>
+</tr>
+<tr>
+<td><code>docker volume prune</code></td>
+<td>Elimina los volúmenes anónimos que no están en uso, o todos con <code>--all</code>.</td>
+<td><code>docker volume prune</code> libera el espacio de los volúmenes anónimos huérfanos.</td>
+</tr>
+<tr>
+<td><code>docker network prune</code></td>
+<td>Elimina las redes sin uso, salvo <code>bridge</code>, <code>none</code> y <code>host</code>.</td>
+<td><code>docker network prune</code> elimina las redes personalizadas sin contenedores.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Las operaciones <code>prune</code> no son reversibles</p>
+<p>Los comandos <code>prune</code> eliminan recursos de forma inmediata y definitiva. En el caso
+de <code>docker volume prune --all</code>, la eliminación afecta a los datos persistentes de
+los volúmenes nombrados que ningún contenedor tiene montados, lo que puede suponer
+la pérdida de bases de datos completas. Conviene revisar antes qué recursos se verán
+afectados con <code>docker volume ls</code> o <code>docker system df</code> y evitar la opción <code>--all</code> en
+máquinas compartidas.</p>
+</div>
+<h2 id="ejecucion-de-contenedores">Ejecución de contenedores<a class="headerlink" href="#ejecucion-de-contenedores" title="Permanent link">&para;</a></h2>
+<p>Los comandos anteriores describen las operaciones disponibles, pero el comportamiento
+real de un contenedor depende de cómo se combinen sus opciones en el momento de la
+ejecución. Las secciones siguientes desarrollan las combinaciones más habituales.</p>
+<h3 id="creacion-e-inicio-de-un-contenedor">Creación e inicio de un contenedor<a class="headerlink" href="#creacion-e-inicio-de-un-contenedor" title="Permanent link">&para;</a></h3>
+<p>El comando <code>docker run</code> combina <code>docker create</code> y <code>docker start</code>. En primer lugar busca
+la imagen especificada y, si no está disponible localmente, la descarga del <em>registry</em>
+correspondiente. A continuación crea el contenedor a partir de la imagen y lo inicia.</p>
+<details class="example" open="open">
+<summary>Contenedor en segundo plano</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">27017</span>:27017<span class="w"> </span>--name<span class="w"> </span>mongodb<span class="w"> </span>mongo:8.0
+</span></code></pre></div></td></tr></table></div>
+<p>La orden ejecuta un contenedor de MongoDB en segundo plano y publica el puerto
+27017, de modo que el servicio queda accesible sin que el terminal permanezca
+ocupado.</p>
+</details>
+<h3 id="modo-interactivo">Modo interactivo<a class="headerlink" href="#modo-interactivo" title="Permanent link">&para;</a></h3>
+<p>Un contenedor vive mientras lo hace su proceso principal. Si se ejecuta una imagen como
+Ubuntu sin ningún proceso activo, el contenedor se detiene de inmediato al no existir
+ninguna tarea que mantener en marcha. Además, los contenedores no leen la entrada
+estándar (<em>stdin</em>) de forma predeterminada. Para interactuar con ellos se emplean las
+opciones <code>-i</code>, que mantiene abierta <em>stdin</em> y activa el modo interactivo, y <code>-t</code>, que
+crea un pseudoterminal.</p>
+<details class="example" open="open">
+<summary>Acceso interactivo a un contenedor</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>nombre_imagen<span class="w"> </span>bash
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>astral/uv:python3.13-bookworm-slim<span class="w"> </span>bash
+</span></code></pre></div></td></tr></table></div>
+<p>La primera orden muestra la forma general del acceso interactivo y la segunda abre
+una <em>shell</em> en una imagen que incorpora uv preinstalado, lo que permite explorar el
+entorno antes de definir una imagen propia.</p>
+</details>
+<h3 id="attach-y-detach"><em>Attach</em> y <em>detach</em><a class="headerlink" href="#attach-y-detach" title="Permanent link">&para;</a></h3>
+<p>Cuando un contenedor se ejecuta sin la opción <code>-d</code>, el terminal queda en modo <em>attach</em>,
+es decir, en primer plano, y muestra la salida del proceso principal. La opción <code>-d</code>
+activa el modo <em>detached</em> y devuelve el control del terminal de inmediato. Para
+recuperar el primer plano de un contenedor que se ejecuta en segundo plano se utiliza el
+comando <code>attach</code> junto con el identificador del contenedor.</p>
+<details class="example" open="open">
+<summary>Reconectar a un contenedor en segundo plano</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a>docker<span class="w"> </span>ps
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a>docker<span class="w"> </span>attach<span class="w"> </span>id_contenedor
+</span></code></pre></div></td></tr></table></div>
+<p>La primera orden obtiene el identificador del contenedor y la segunda devuelve su
+salida al primer plano del terminal.</p>
+</details>
+<h3 id="mapeo-de-puertos">Mapeo de puertos<a class="headerlink" href="#mapeo-de-puertos" title="Permanent link">&para;</a></h3>
+<figure>
+  <img alt="Correspondencia entre un puerto del host y un puerto del contenedor" src="../../assets/img/docs/docker/docker-port-mapping.png" />
+<br />
+<figcaption>Mapeo de puertos entre el <em>host</em> y el contenedor.</figcaption>
+</figure>
+<p>El mapeo de puertos, o <em>port mapping</em>, asigna un puerto del <em>host</em> a un puerto del
+contenedor, lo que permite que una aplicación alojada en el contenedor resulte accesible
+desde el <em>host</em> o desde otros contenedores. Sin esta correspondencia, el servicio solo
+escucha en la red interna del contenedor. El significado de los puertos se explica en el
+capítulo de <a href="../../05_infrastructure/03_networking/section_1_tcpip/">redes y TCP/IP</a>.</p>
+<details class="example" open="open">
+<summary>Mapeo del puerto de una base de datos</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a>docker<span class="w"> </span>container<span class="w"> </span>create<span class="w"> </span>-p<span class="w"> </span><span class="m">27017</span>:27017<span class="w"> </span>--name<span class="w"> </span>mongodb<span class="w"> </span>mongo:8.0
+</span></code></pre></div></td></tr></table></div>
+<p>La opción <code>-p</code>, con el formato <code>puerto_host:puerto_contenedor</code>, asocia el puerto
+27017 del <em>host</em> con el puerto 27017 del contenedor, <code>mongodb</code> es el nombre asignado
+al contenedor y <code>mongo:8.0</code> es la imagen empleada, con la versión fijada mediante su
+etiqueta.</p>
+</details>
+<h3 id="variables-de-entorno">Variables de entorno<a class="headerlink" href="#variables-de-entorno" title="Permanent link">&para;</a></h3>
+<p>La configuración de un servicio empaquetado en un contenedor se transmite habitualmente
+mediante variables de entorno. En el caso de una base de datos, estas variables definen
+las credenciales que se crean durante la inicialización del contenedor.</p>
+<details class="example" open="open">
+<summary>Credenciales mediante variables de entorno</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a>docker<span class="w"> </span>create<span class="w"> </span>-e<span class="w"> </span><span class="nv">MONGO_INITDB_ROOT_USERNAME</span><span class="o">=</span>usuario<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span>-e<span class="w"> </span><span class="nv">MONGO_INITDB_ROOT_PASSWORD</span><span class="o">=</span>contrasena<span class="w"> </span>mongo:8.0
+</span></code></pre></div></td></tr></table></div>
+<p>Las variables <code>MONGO_INITDB_ROOT_USERNAME</code> y <code>MONGO_INITDB_ROOT_PASSWORD</code> establecen
+el usuario y la contraseña del administrador de la base de datos. Los nombres de las
+variables varían según la imagen, por lo que conviene consultar la documentación de
+cada una.</p>
+</details>
+<h3 id="limites-de-recursos">Límites de recursos<a class="headerlink" href="#limites-de-recursos" title="Permanent link">&para;</a></h3>
+<p>Declarar los límites de recursos no es opcional. Sin ellos, el rendimiento de cada
+servicio depende del comportamiento de los demás contenedores del <em>host</em> y el
+orquestador carece de la información necesaria para decidir dónde cabe cada instancia.</p>
+<p>Docker traduce estas opciones en <em>cgroups</em>. La opción <code>--cpus</code> acota el tiempo de CPU
+que el contenedor consume en cada periodo de planificación, sin reservar un núcleo en
+exclusiva, y <code>--cpu-shares</code> fija su peso relativo en el reparto cuando hay competencia.
+La opción <code>-m</code> limita la memoria, e igualar <code>--memory-swap</code> a <code>-m</code> desactiva el
+intercambio a disco, de modo que un consumo excesivo termina el proceso en lugar de
+degradar su latencia de forma silenciosa.</p>
+<p>Por ejemplo, <code>docker run -d --cpus 0.5 -m 256m --memory-swap 256m nombre_imagen</code> limita
+el contenedor a medio núcleo y a 256 MiB de memoria, sin recurrir al intercambio a
+disco.</p>
+<p>Los límites de un contenedor ya creado se modifican con <code>docker update</code>, cuyos
+parámetros se detallan en la
+<a href="https://docs.docker.com/reference/cli/docker/container/update/">documentación de <code>docker update</code></a>.
+En Docker Compose se declaran con la sección <code>deploy.resources</code>, como se muestra en
+<a href="#recursos-y-reinicio-de-los-servicios">recursos y reinicio de los servicios</a>.</p>
+<h3 id="acceso-a-la-gpu">Acceso a la GPU<a class="headerlink" href="#acceso-a-la-gpu" title="Permanent link">&para;</a></h3>
+<p>Un contenedor comparte el <em>kernel</em> del <em>host</em>, pero por defecto no ve sus GPU. El
+<strong>NVIDIA Container Toolkit</strong> es el conjunto de herramientas que permite a Docker exponer
+las GPU de NVIDIA a un contenedor, algo imprescindible para entrenar o servir modelos
+con aceleración. El <em>host</em> solo necesita el controlador (<em>driver</em>) de NVIDIA. Las
+bibliotecas de <a href="../../03_programming/03_cuda/section_1_cuda_c/">CUDA</a> viajan dentro de la
+imagen, de modo que cada contenedor puede emplear una versión distinta.</p>
+<p>Tras instalar el kit de herramientas siguiendo la
+<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">guía de instalación de NVIDIA</a>,
+se registra su entorno de ejecución en Docker y se reinicia el <em>daemon</em>.</p>
+<details class="example" open="open">
+<summary>Configurar Docker para usar GPU de NVIDIA</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a>sudo<span class="w"> </span>nvidia-ctk<span class="w"> </span>runtime<span class="w"> </span>configure<span class="w"> </span>--runtime<span class="o">=</span>docker
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+</span></code></pre></div></td></tr></table></div>
+<p>La primera orden modifica el archivo <code>/etc/docker/daemon.json</code> del <em>host</em> y la
+segunda reinicia el servicio para que aplique el cambio.</p>
+</details>
+<p>La opción <code>--gpus</code> de <code>docker run</code> concede el acceso. Con <code>all</code> se exponen todas las GPU
+del <em>host</em> y con un número, como <code>2</code>, solo esa cantidad. La versión de CUDA de la imagen
+debe ser compatible con el controlador instalado en el <em>host</em>.</p>
+<details class="example" open="open">
+<summary>Comprobar el acceso a la GPU desde un contenedor</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--gpus<span class="w"> </span>all<span class="w"> </span>nvidia/cuda:13.5.0-base-ubuntu24.04<span class="w"> </span>nvidia-smi
+</span></code></pre></div></td></tr></table></div>
+<p>La opción <code>--rm</code> elimina el contenedor al terminar, y <code>nvidia-smi</code> lista las GPU
+visibles desde su interior.</p>
+</details>
+<h3 id="rotacion-de-registros">Rotación de registros<a class="headerlink" href="#rotacion-de-registros" title="Permanent link">&para;</a></h3>
+<p>Los registros de los contenedores crecen de forma indefinida si no se configura una
+política de rotación, lo que puede agotar el espacio en disco del <em>host</em>. La
+configuración se aplica de forma global en el archivo <code>/etc/docker/daemon.json</code>.</p>
+<details class="example" open="open">
+<summary>Rotación de registros en <code>daemon.json</code></summary>
+<div class="language-json highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">/etc/docker/daemon.json</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="w">  </span><span class="nt">&quot;log-driver&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json-file&quot;</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="w">  </span><span class="nt">&quot;log-opts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="w">    </span><span class="nt">&quot;max-size&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;10m&quot;</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="w">    </span><span class="nt">&quot;max-file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;3&quot;</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="p">}</span>
+</span></code></pre></div></td></tr></table></div>
+</details>
+<p>El parámetro <code>max-size</code> fija el tamaño máximo de cada archivo de registro, mientras que
+<code>max-file</code> determina cuántos archivos se conservan antes de empezar a eliminar los más
+antiguos. La configuración solo se aplica a los contenedores que se crean después de
+reiniciar el <em>daemon</em>.</p>
+<h2 id="construccion-de-imagenes-con-dockerfile">Construcción de imágenes con <code>Dockerfile</code><a class="headerlink" href="#construccion-de-imagenes-con-dockerfile" title="Permanent link">&para;</a></h2>
+<figure>
+  <img alt="Secuencia que va del Dockerfile a la imagen y de la imagen al contenedor" src="../../assets/img/docs/docker/docker-container-steps.png" />
+<br />
+<figcaption>Pasos para la creación de un contenedor en Docker. <a href="https://medium.com/swlh/understand-dockerfile-dd11746ed183">Referencia</a></figcaption>
+</figure>
+<p>Un <code>Dockerfile</code> es un archivo de texto que contiene las instrucciones necesarias para
+construir una imagen personalizada. Cada imagen se construye sobre una imagen previa, ya
+sea oficial de Docker o definida por el propio proyecto, y cada instrucción genera una
+capa nueva dentro del sistema de archivos resultante.</p>
+<details class="example" open="open">
+<summary><code>Dockerfile</code> de una aplicación de Node.js</summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-9-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-9-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-9-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-9-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-9-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-9-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-9-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-9-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-9-10">10</a></span>
+<span class="normal"><a href="#__codelineno-9-11">11</a></span>
+<span class="normal"><a href="#__codelineno-9-12">12</a></span>
+<span class="normal"><a href="#__codelineno-9-13">13</a></span>
+<span class="normal"><a href="#__codelineno-9-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c"># Imagen base</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">node:22</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="c"># Crear un directorio para el código</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="k">RUN</span><span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/app
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="c"># Copiar los archivos del host al contenedor</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/home/app
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9"></a>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="c"># Documentar el puerto de la aplicación</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">3000</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12"></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13"></a><span class="c"># Ejecutar la aplicación</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;node&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;/home/app/index.js&quot;</span><span class="p">]</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Las instrucciones <code>RUN</code> y <code>COPY</code> se ejecutan durante la construcción. En cambio,
+<code>EXPOSE</code> y <code>CMD</code> solo registran metadatos en la imagen, y <code>CMD</code> define el proceso
+que se lanza al iniciar el contenedor.</p>
+</details>
+<div class="admonition note">
+<p class="admonition-title"><code>EXPOSE</code> no publica puertos</p>
+<p>La instrucción <code>EXPOSE</code> solo documenta el puerto en el que escucha el proceso. El
+puerto queda accesible desde otros contenedores de la misma red, pero no desde el
+<em>host</em> ni desde el exterior mientras no se publique con <code>-p</code> al crear el contenedor.</p>
+</div>
+<p>La construcción de la imagen a partir del archivo anterior se realiza con
+<code>docker build</code>, indicando la etiqueta deseada y la ruta del contexto de construcción, el
+directorio cuyos archivos quedan disponibles para instrucciones como <code>COPY</code>.</p>
+<details class="example" open="open">
+<summary>Construir una imagen</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>nombre_imagen:etiqueta<span class="w"> </span>ruta_contexto
+</span></code></pre></div></td></tr></table></div>
+</details>
+<h3 id="entrypoint-y-cmd"><code>ENTRYPOINT</code> y <code>CMD</code><a class="headerlink" href="#entrypoint-y-cmd" title="Permanent link">&para;</a></h3>
+<p>La instrucción <code>ENTRYPOINT</code> define el comando base del contenedor, mientras que <code>CMD</code>
+proporciona los argumentos por defecto, que pueden sobrescribirse en el momento de la
+ejecución. La combinación de ambas permite construir imágenes que se comportan como un
+ejecutable con parámetros configurables.</p>
+<details class="example" open="open">
+<summary>Combinación de <code>ENTRYPOINT</code> y <code>CMD</code></summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">ubuntu:24.04</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;sleep&quot;</span><span class="p">]</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;5&quot;</span><span class="p">]</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Con esta definición, la orden <code>docker run nombre_imagen</code> espera cinco segundos, que
+es el valor por defecto declarado en <code>CMD</code>, mientras que
+<code>docker run nombre_imagen 10</code> sustituye ese argumento y espera diez segundos. El
+comando base <code>sleep</code>, fijado en <code>ENTRYPOINT</code>, permanece invariable.</p>
+</details>
+<div class="admonition warning">
+<p class="admonition-title">Forma de lista frente a forma de cadena</p>
+<p>Dentro del contenedor, el proceso principal recibe el identificador <code>1</code> gracias al
+espacio de nombres <code>pid</code>, y es el que recibe las señales del sistema. La forma de
+lista, <code>ENTRYPOINT ["python", "servidor.py"]</code>, ejecuta el binario directamente. La
+forma de cadena, <code>ENTRYPOINT python servidor.py</code>, lo ejecuta a través de un
+intérprete de órdenes que pasa a ser el proceso <code>1</code> y no propaga las señales, de
+modo que <code>docker stop</code> no llega a la aplicación y el contenedor termina por tiempo
+de espera. Por ello se recomienda la forma de lista.</p>
+</div>
+<h3 id="argumentos-de-construccion">Argumentos de construcción<a class="headerlink" href="#argumentos-de-construccion" title="Permanent link">&para;</a></h3>
+<p>Los <strong>argumentos de construcción</strong>, declarados con <code>ARG</code>, permiten parametrizar la
+construcción de una imagen. Su valor se indica al ejecutar <code>docker build</code> con la opción
+<code>--build-arg</code>, y un <code>ARG</code> situado antes de <code>FROM</code> puede emplearse en la propia
+instrucción <code>FROM</code>, por ejemplo para elegir la versión de la imagen base.</p>
+<details class="example" open="open">
+<summary>Elegir la versión de Python al construir</summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span>
+<span class="normal"><a href="#__codelineno-12-2">2</a></span>
+<span class="normal"><a href="#__codelineno-12-3">3</a></span>
+<span class="normal"><a href="#__codelineno-12-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="k">ARG</span><span class="w"> </span><span class="nv">VERSION_PYTHON</span><span class="o">=</span><span class="m">3</span>.13
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">astral/uv:python${VERSION_PYTHON}-bookworm-slim</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="k">RUN</span><span class="w"> </span>python<span class="w"> </span>--version
+</span></code></pre></div></td></tr></table></div>
+<p>Sin <code>--build-arg</code>, se usa el valor por defecto declarado en <code>ARG</code>. La siguiente
+orden lo sustituye por <code>3.12</code> y la instrucción <code>RUN</code> muestra durante la construcción
+<code>Python 3.12.12</code>, o la versión de parche vigente en ese momento.</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a>docker<span class="w"> </span>build<span class="w"> </span>--build-arg<span class="w"> </span><span class="nv">VERSION_PYTHON</span><span class="o">=</span><span class="m">3</span>.12<span class="w"> </span>-t<span class="w"> </span>nombre_imagen:etiqueta<span class="w"> </span>.
+</span></code></pre></div></td></tr></table></div>
+</details>
+<h2 id="redes">Redes<a class="headerlink" href="#redes" title="Permanent link">&para;</a></h2>
+<p>Para que varios contenedores se comuniquen entre sí es necesario que compartan una red
+interna. Docker permite crear redes personalizadas con <code>docker network create</code>, y los
+contenedores que pertenecen a la misma red se localizan utilizando su nombre como
+dominio, sin necesidad de conocer su dirección IP. Los fundamentos del direccionamiento
+IP, las subredes y el DNS se recogen en el capítulo de
+<a href="../../05_infrastructure/03_networking/section_1_tcpip/">redes y TCP/IP</a>. La red a la que
+se conecta un contenedor se indica en el momento de su creación.</p>
+<details class="example" open="open">
+<summary>Conectar un contenedor a una red</summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a>docker<span class="w"> </span>create<span class="w"> </span>-p<span class="w"> </span><span class="m">27017</span>:27017<span class="w"> </span>--name<span class="w"> </span>mongodb<span class="w"> </span>--network<span class="w"> </span>nombre_red<span class="w"> </span>mongo:8.0
+</span></code></pre></div></td></tr></table></div>
+</details>
+<p>Docker ofrece varios modos de red que determinan el grado de aislamiento del contenedor:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bridge</code></td>
+<td>Red por defecto. Docker asigna direcciones IP internas a cada contenedor, que se comunican entre sí y quedan accesibles desde el <em>host</em> mediante el mapeo de puertos.</td>
+</tr>
+<tr>
+<td><code>host</code></td>
+<td>El contenedor utiliza directamente la red del <em>host</em>, sin aislamiento de red.</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>El contenedor carece de conectividad de red y queda completamente aislado.</td>
+</tr>
+<tr>
+<td><code>overlay</code></td>
+<td>Extiende una misma red virtual sobre varios <em>hosts</em>, encapsulando el tráfico entre ellos. Es el modo que emplea Docker Swarm en clúster.</td>
+</tr>
+</tbody>
+</table>
+<p>El modo <code>overlay</code> permite que un servicio distribuido en varios <em>hosts</em> mantenga sus
+instancias comunicadas con independencia de dónde se ejecuten. Su coste es la sobrecarga
+del encapsulado, que añade cabeceras a cada trama y reduce la unidad máxima de
+transmisión (<em>Maximum Transmission Unit</em>, MTU) efectiva respecto a la red física.</p>
+<p>Además de los modos anteriores, es posible crear <strong>redes personalizadas</strong> que
+especifican el rango de direcciones IP y otros parámetros. Estas redes definidas por el
+usuario aportan <strong>resolución de nombres interna</strong>, de modo que los contenedores se
+referencian por nombre en lugar de por dirección IP, junto con la conectividad
+automática entre todos los miembros de la red. La declaración de redes con rangos de
+direcciones concretos en un archivo de Compose se describe en la sección de
+<a href="#redes-y-volumenes">Docker Compose</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Las redes no sustituyen a la autenticación</p>
+<p>Las redes personalizadas no sustituyen a los controles de acceso. Un contenedor
+accesible desde el exterior mediante el mapeo de puertos queda expuesto con
+independencia de la subred en la que resida, de modo que la autenticación del
+servicio sigue siendo necesaria.</p>
+</div>
+<h2 id="persistencia-de-datos-con-volumenes">Persistencia de datos con volúmenes<a class="headerlink" href="#persistencia-de-datos-con-volumenes" title="Permanent link">&para;</a></h2>
+<p>Los volúmenes permiten conservar los datos generados por un contenedor más allá de su
+ciclo de vida. Aunque el contenedor se elimine, la información almacenada en el volumen
+permanece disponible, lo que resulta imprescindible para mantener bases de datos o
+archivos de trabajo a través de reinicios y actualizaciones.</p>
+<p>Existen tres tipos de volúmenes. Los <strong>volúmenes anónimos</strong> carecen de nombre, por lo
+que no pueden referenciarse de forma explícita desde otros contenedores. Los <strong>volúmenes
+de <em>host</em></strong>, también denominados <em>bind mounts</em>, especifican qué directorio del sistema
+anfitrión se monta dentro del contenedor. Los <strong>volúmenes nombrados</strong> disponen de un
+nombre propio y pueden referenciarse desde otros contenedores o desde varios servicios.</p>
+<p>El montaje directo desde la línea de comandos se realiza con la opción <code>-v</code>, que indica
+el origen en el <em>host</em> y el punto de montaje en el contenedor.</p>
+<details class="example" open="open">
+<summary>Montaje de un directorio del <em>host</em></summary>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a>docker<span class="w"> </span>run<span class="w"> </span>-v<span class="w"> </span>./disco:/home/disco<span class="w"> </span>-it<span class="w"> </span>astral/uv:python3.13-bookworm-slim<span class="w"> </span>bash
+</span></code></pre></div></td></tr></table></div>
+<p>El directorio <code>./disco</code> del <em>host</em> queda disponible en <code>/home/disco</code> dentro del
+contenedor, de modo que los cambios realizados desde cualquiera de los dos lados se
+reflejan de forma inmediata en el otro.</p>
+</details>
+<p>Los volúmenes nombrados también se declaran en un archivo de Compose, como se muestra en
+la sección de <a href="#redes-y-volumenes">Docker Compose</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Volúmenes en contenedores existentes</p>
+<p>Un contenedor en marcha no admite la incorporación de nuevos volúmenes. Para añadir
+uno es necesario recrear el contenedor incluyendo la definición del volumen en
+la orden de creación.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Volúmenes compartidos entre contenedores</p>
+<p>Dos contenedores que montan el mismo volumen escriben sobre el mismo sistema de
+archivos sin ninguna coordinación entre ellos. Si ambos escriben sobre los mismos
+datos, la integridad depende por completo del mecanismo de bloqueo de la aplicación,
+y un motor de base de datos que no espera acceso concurrente a su directorio de
+datos corrompe el almacén en esa situación.</p>
+</div>
+<p>Los archivos que Docker administra se almacenan en <code>/var/lib/docker</code>, incluidos los
+volúmenes disponibles en la máquina. En ese mismo directorio se conserva la caché de las
+capas intermedias de las imágenes, que Docker reutiliza incluso entre archivos
+<code>Dockerfile</code> distintos, lo que reduce el espacio ocupado y el tiempo de construcción.</p>
+<p>Cada imagen de base de datos define su propia ruta de datos dentro del contenedor, que
+es la que conviene montar como volumen para garantizar la persistencia. MongoDB emplea
+<code>/data/db</code>, MySQL utiliza <code>/var/lib/mysql</code> y PostgreSQL almacena su información bajo
+<code>/var/lib/postgresql</code>.</p>
+<h2 id="docker-compose">Docker Compose<a class="headerlink" href="#docker-compose" title="Permanent link">&para;</a></h2>
+<p>Docker Compose permite definir y gestionar varios contenedores como un conjunto de
+servicios interconectados. La configuración se declara en un archivo YAML, cuyo nombre
+preferente es <code>compose.yaml</code>, y que sigue la
+<a href="https://docs.docker.com/reference/compose-file/"><em>Compose Specification</em></a>. De este
+modo, una aplicación compuesta por varios servicios se levanta con una única orden.</p>
+<p>El modelo de aplicación de Compose se articula en torno a seis conceptos. Un
+<strong>servicio</strong> es un componente de la aplicación que se ejecuta una o más veces a partir
+de la misma imagen y la misma configuración. Las <strong>redes</strong> establecen la comunicación
+entre los servicios y los <strong>volúmenes</strong> conservan sus datos.</p>
+<p>Las <strong><em>configs</em></strong> y los <strong><em>secrets</em></strong> aportan datos de configuración que dependen de la
+plataforma, y los segundos se reservan para información sensible. Ambos se montan como
+archivos dentro de los contenedores. Cada despliegue de la aplicación es un
+<strong>proyecto</strong>, cuyo nombre prefija los recursos que crea y permite desplegar dos veces el
+mismo archivo sin que choquen entre sí.</p>
+<details class="example" open="open">
+<summary>Aplicación con dos servicios</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-16-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-16-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-16-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-16-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-16-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-16-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-16-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-16-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-16-10">10</a></span>
+<span class="normal"><a href="#__codelineno-16-11">11</a></span>
+<span class="normal"><a href="#__codelineno-16-12">12</a></span>
+<span class="normal"><a href="#__codelineno-16-13">13</a></span>
+<span class="normal"><a href="#__codelineno-16-14">14</a></span>
+<span class="normal"><a href="#__codelineno-16-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="w">  </span><span class="nt">mi-app</span><span class="p">:</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;3000:3000&quot;</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9"></a><span class="w">  </span><span class="nt">mongodb</span><span class="p">:</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo:8.0</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;27017:27017&quot;</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_INITDB_ROOT_USERNAME=usuario</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_INITDB_ROOT_PASSWORD=contrasena</span>
+</span></code></pre></div></td></tr></table></div>
+<p>El archivo define dos servicios. El primero, <code>mi-app</code>, se construye a partir del
+contexto del directorio actual y publica el puerto 3000. El segundo, <code>mongodb</code>,
+parte de una imagen existente, publica el puerto 27017 y recibe las credenciales de
+acceso mediante variables de entorno. La clave <code>depends_on</code> establece el orden de
+arranque, de forma que la base de datos se inicia antes que la aplicación.</p>
+</details>
+<p>Para iniciar los servicios definidos en el archivo se ejecuta <code>docker compose up</code>, que
+descarga las imágenes necesarias, crea los contenedores y los pone en funcionamiento. La
+orden <code>docker compose down</code> detiene y elimina los contenedores y las redes creados por
+<code>up</code>, pero conserva los volúmenes, que solo se borran al añadir la opción <code>--volumes</code>.
+Otros comandos habituales son <code>docker compose ps</code>, que lista los servicios y su estado,
+<code>docker compose up --scale servicio=numero_instancias</code> para escalar un servicio concreto
+y <code>docker compose logs servicio</code> para consultar sus registros.</p>
+<h3 id="orden-de-arranque-y-comprobaciones-de-salud">Orden de arranque y comprobaciones de salud<a class="headerlink" href="#orden-de-arranque-y-comprobaciones-de-salud" title="Permanent link">&para;</a></h3>
+<p>La clave <code>depends_on</code> solo ordena el arranque. Compose inicia la base de datos antes que
+la aplicación, pero no espera a que la base de datos esté en condiciones de atender
+conexiones, de modo que la aplicación puede fallar en los primeros segundos. Para
+esperar a que el servicio esté realmente disponible se combina <code>healthcheck</code>, que define
+una comprobación periódica de salud, con la condición <code>service_healthy</code>.</p>
+<details class="example" open="open">
+<summary>Esperar a que un servicio esté sano</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span>
+<span class="normal"><a href="#__codelineno-17-11">11</a></span>
+<span class="normal"><a href="#__codelineno-17-12">12</a></span>
+<span class="normal"><a href="#__codelineno-17-13">13</a></span>
+<span class="normal"><a href="#__codelineno-17-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="w">  </span><span class="nt">mi-app</span><span class="p">:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="w">      </span><span class="nt">mongodb</span><span class="p">:</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7"></a>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="w">  </span><span class="nt">mongodb</span><span class="p">:</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo:8.0</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;CMD&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;mongosh&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;--eval&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;db.adminCommand(&#39;ping&#39;)&quot;</span><span class="p p-Indicator">]</span>
+</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3s</span>
+</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+</span></code></pre></div></td></tr></table></div>
+</details>
+<p>Con esta configuración, Compose no arranca <code>mi-app</code> hasta que la comprobación de
+<code>mongodb</code> tiene éxito. La condición <code>service_completed_successfully</code> espera, en cambio,
+a que el servicio del que se depende termine con éxito, y <code>service_started</code>, que es el
+comportamiento por defecto, solo a que el contenedor esté en marcha.</p>
+<h3 id="redes-y-volumenes">Redes y volúmenes<a class="headerlink" href="#redes-y-volumenes" title="Permanent link">&para;</a></h3>
+<p>Compose crea de forma automática una red entre los servicios definidos, de modo que no
+es necesario declararla cuando basta con la comunicación entre ellos y cada servicio se
+localiza por su nombre. Las redes y los volúmenes se declaran de forma explícita cuando
+hace falta controlar su configuración.</p>
+<p>La definición de redes con rangos de direcciones concretos resulta útil para separar
+entornos dentro de un mismo archivo. El bloque <code>ipam</code> (<em>IP Address Management</em>) permite
+fijar la subred y la puerta de enlace tanto para IPv4 como para IPv6, y un servicio se
+asocia a una de estas redes mediante la clave <code>networks</code>.</p>
+<details class="example" open="open">
+<summary>Redes segmentadas y asignación a un servicio</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-18-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-18-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-18-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-18-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-18-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-18-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-18-10">10</a></span>
+<span class="normal"><a href="#__codelineno-18-11">11</a></span>
+<span class="normal"><a href="#__codelineno-18-12">12</a></span>
+<span class="normal"><a href="#__codelineno-18-13">13</a></span>
+<span class="normal"><a href="#__codelineno-18-14">14</a></span>
+<span class="normal"><a href="#__codelineno-18-15">15</a></span>
+<span class="normal"><a href="#__codelineno-18-16">16</a></span>
+<span class="normal"><a href="#__codelineno-18-17">17</a></span>
+<span class="normal"><a href="#__codelineno-18-18">18</a></span>
+<span class="normal"><a href="#__codelineno-18-19">19</a></span>
+<span class="normal"><a href="#__codelineno-18-20">20</a></span>
+<span class="normal"><a href="#__codelineno-18-21">21</a></span>
+<span class="normal"><a href="#__codelineno-18-22">22</a></span>
+<span class="normal"><a href="#__codelineno-18-23">23</a></span>
+<span class="normal"><a href="#__codelineno-18-24">24</a></span>
+<span class="normal"><a href="#__codelineno-18-25">25</a></span>
+<span class="normal"><a href="#__codelineno-18-26">26</a></span>
+<span class="normal"><a href="#__codelineno-18-27">27</a></span>
+<span class="normal"><a href="#__codelineno-18-28">28</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="w">  </span><span class="nt">data-pipeline</span><span class="p">:</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="w">    </span><span class="nt">networks</span><span class="p">:</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">env_prod</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;8000:8000&quot;</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8"></a>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9"></a><span class="nt">networks</span><span class="p">:</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10"></a><span class="w">  </span><span class="nt">env_prod</span><span class="p">:</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11"></a><span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
+</span><span id="__span-18-12"><a id="__codelineno-18-12" name="__codelineno-18-12"></a><span class="w">    </span><span class="nt">enable_ipv6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-18-13"><a id="__codelineno-18-13" name="__codelineno-18-13"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span>
+</span><span id="__span-18-14"><a id="__codelineno-18-14" name="__codelineno-18-14"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span>
+</span><span id="__span-18-15"><a id="__codelineno-18-15" name="__codelineno-18-15"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.232.0/24</span>
+</span><span id="__span-18-16"><a id="__codelineno-18-16" name="__codelineno-18-16"></a><span class="w">          </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.232.1</span>
+</span><span id="__span-18-17"><a id="__codelineno-18-17" name="__codelineno-18-17"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001:db8:1::/64</span>
+</span><span id="__span-18-18"><a id="__codelineno-18-18" name="__codelineno-18-18"></a><span class="w">          </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001:db8:1::1</span>
+</span><span id="__span-18-19"><a id="__codelineno-18-19" name="__codelineno-18-19"></a>
+</span><span id="__span-18-20"><a id="__codelineno-18-20" name="__codelineno-18-20"></a><span class="w">  </span><span class="nt">env_prep</span><span class="p">:</span>
+</span><span id="__span-18-21"><a id="__codelineno-18-21" name="__codelineno-18-21"></a><span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bridge</span>
+</span><span id="__span-18-22"><a id="__codelineno-18-22" name="__codelineno-18-22"></a><span class="w">    </span><span class="nt">enable_ipv6</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-18-23"><a id="__codelineno-18-23" name="__codelineno-18-23"></a><span class="w">    </span><span class="nt">ipam</span><span class="p">:</span>
+</span><span id="__span-18-24"><a id="__codelineno-18-24" name="__codelineno-18-24"></a><span class="w">      </span><span class="nt">config</span><span class="p">:</span>
+</span><span id="__span-18-25"><a id="__codelineno-18-25" name="__codelineno-18-25"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.235.0/24</span>
+</span><span id="__span-18-26"><a id="__codelineno-18-26" name="__codelineno-18-26"></a><span class="w">          </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">172.16.235.1</span>
+</span><span id="__span-18-27"><a id="__codelineno-18-27" name="__codelineno-18-27"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">subnet</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001:db8:2::/64</span>
+</span><span id="__span-18-28"><a id="__codelineno-18-28" name="__codelineno-18-28"></a><span class="w">          </span><span class="nt">gateway</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2001:db8:2::1</span>
+</span></code></pre></div></td></tr></table></div>
+<p>El servicio <code>data-pipeline</code> se conecta a la red <code>env_prod</code>, mientras que <code>env_prep</code>
+queda disponible para otro servicio del mismo archivo. Los prefijos IPv6 pertenecen
+al rango reservado para documentación, <code>2001:db8::/32</code>.</p>
+</details>
+<p>Los volúmenes también se declaran en el archivo de Compose, lo que evita depender de
+rutas concretas de la máquina anfitriona.</p>
+<details class="example" open="open">
+<summary>Volumen nombrado en Docker Compose</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-19-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-19-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-19-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-19-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-19-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-19-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-19-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-19-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-19-10">10</a></span>
+<span class="normal"><a href="#__codelineno-19-11">11</a></span>
+<span class="normal"><a href="#__codelineno-19-12">12</a></span>
+<span class="normal"><a href="#__codelineno-19-13">13</a></span>
+<span class="normal"><a href="#__codelineno-19-14">14</a></span>
+<span class="normal"><a href="#__codelineno-19-15">15</a></span>
+<span class="normal"><a href="#__codelineno-19-16">16</a></span>
+<span class="normal"><a href="#__codelineno-19-17">17</a></span>
+<span class="normal"><a href="#__codelineno-19-18">18</a></span>
+<span class="normal"><a href="#__codelineno-19-19">19</a></span>
+<span class="normal"><a href="#__codelineno-19-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="w">  </span><span class="nt">mi-app</span><span class="p">:</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;3000:3000&quot;</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongodb</span>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8"></a>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9"></a><span class="w">  </span><span class="nt">mongodb</span><span class="p">:</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo:8.0</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;27017:27017&quot;</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_INITDB_ROOT_USERNAME=usuario</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MONGO_INITDB_ROOT_PASSWORD=contrasena</span>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mongo-data:/data/db</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18"></a>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19"></a><span class="nt">volumes</span><span class="p">:</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20"></a><span class="w">  </span><span class="nt">mongo-data</span><span class="p">:</span>
+</span></code></pre></div></td></tr></table></div>
+<p>El servicio <code>mongodb</code> emplea un volumen nombrado, <code>mongo-data</code>, montado en el
+directorio <code>/data/db</code> del contenedor. Los datos de la base de datos se conservan
+aunque el contenedor se detenga o se elimine, y Docker gestiona de forma automática
+la creación y la ubicación del volumen.</p>
+</details>
+<h3 id="recursos-y-reinicio-de-los-servicios">Recursos y reinicio de los servicios<a class="headerlink" href="#recursos-y-reinicio-de-los-servicios" title="Permanent link">&para;</a></h3>
+<p>Los límites descritos en la sección sobre la ejecución de contenedores se declaran en
+Compose con <code>deploy.resources</code>, que establece tanto los límites máximos como los
+recursos reservados, que han de ser inferiores a los límites. La clave <code>restart</code> indica
+cuándo reinicia el motor un contenedor que se detiene. Con <code>always</code> lo hace siempre,
+incluso cuando el propio servicio de Docker se reinicia, con <code>unless-stopped</code> salvo que
+el contenedor se haya detenido de forma manual, con <code>on-failure</code> solo si termina con
+error y con <code>no</code>, el valor por defecto, nunca.</p>
+<details class="example" open="open">
+<summary>Límites de recursos y política de reinicio de un servicio</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-20-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-20-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-20-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-20-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-20-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-20-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-20-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-20-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-20-10">10</a></span>
+<span class="normal"><a href="#__codelineno-20-11">11</a></span>
+<span class="normal"><a href="#__codelineno-20-12">12</a></span>
+<span class="normal"><a href="#__codelineno-20-13">13</a></span>
+<span class="normal"><a href="#__codelineno-20-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">  </span><span class="nt">data-pipeline</span><span class="p">:</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="w">    </span><span class="nt">deploy</span><span class="p">:</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6"></a><span class="w">      </span><span class="nt">resources</span><span class="p">:</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="w">        </span><span class="nt">limits</span><span class="p">:</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8"></a><span class="w">          </span><span class="c1"># 15 % de un núcleo de CPU</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="w">          </span><span class="nt">cpus</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.15&quot;</span>
+</span><span id="__span-20-10"><a id="__codelineno-20-10" name="__codelineno-20-10"></a><span class="w">          </span><span class="c1"># Memoria RAM máxima</span>
+</span><span id="__span-20-11"><a id="__codelineno-20-11" name="__codelineno-20-11"></a><span class="w">          </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">250M</span>
+</span><span id="__span-20-12"><a id="__codelineno-20-12" name="__codelineno-20-12"></a><span class="w">        </span><span class="nt">reservations</span><span class="p">:</span>
+</span><span id="__span-20-13"><a id="__codelineno-20-13" name="__codelineno-20-13"></a><span class="w">          </span><span class="nt">cpus</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.1&quot;</span>
+</span><span id="__span-20-14"><a id="__codelineno-20-14" name="__codelineno-20-14"></a><span class="w">          </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128M</span>
+</span></code></pre></div></td></tr></table></div>
+</details>
+<p>Para dar acceso a la GPU a un servicio, Compose emplea
+<code>deploy.resources.reservations.devices</code>. El campo <code>capabilities</code> es obligatorio, <code>count</code>
+indica cuántas GPU se reservan (o <code>all</code> para todas) y <code>device_ids</code> permite elegir
+dispositivos concretos. Los dos últimos son excluyentes. Requiere el NVIDIA Container
+Toolkit, descrito en la sección sobre <a href="#acceso-a-la-gpu">acceso a la GPU</a>.</p>
+<details class="example" open="open">
+<summary>Reservar una GPU para un servicio</summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-21-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-21-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-21-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-21-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-21-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-21-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-21-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-21-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-21-10">10</a></span>
+<span class="normal"><a href="#__codelineno-21-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="w">  </span><span class="nt">entrenamiento</span><span class="p">:</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvidia/cuda:13.5.0-base-ubuntu24.04</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvidia-smi</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="w">    </span><span class="nt">deploy</span><span class="p">:</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6"></a><span class="w">      </span><span class="nt">resources</span><span class="p">:</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7"></a><span class="w">        </span><span class="nt">reservations</span><span class="p">:</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8"></a><span class="w">          </span><span class="nt">devices</span><span class="p">:</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nvidia</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10"></a><span class="w">              </span><span class="nt">count</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11"></a><span class="w">              </span><span class="nt">capabilities</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gpu</span><span class="p p-Indicator">]</span>
+</span></code></pre></div></td></tr></table></div>
+</details>
+<h3 id="desarrollo-con-recarga-automatica">Desarrollo con recarga automática<a class="headerlink" href="#desarrollo-con-recarga-automatica" title="Permanent link">&para;</a></h3>
+<p>Durante el desarrollo interesa que los cambios en el código se reflejen en el contenedor
+sin reconstruir la imagen a mano. Compose lo resuelve con el atributo <code>develop.watch</code>,
+que define reglas formadas por una ruta y una acción. La acción <code>sync</code> copia al
+contenedor los archivos modificados, algo adecuado para las aplicaciones que recargan su
+código en caliente (<em>hot reload</em>), y <code>rebuild</code> reconstruye la imagen y recrea el
+contenedor, que es lo necesario cuando cambian las dependencias. Las rutas son relativas
+al directorio del proyecto, no admiten patrones <em>glob</em> y la opción <code>ignore</code> excluye las
+que no deben sincronizarse, como <code>node_modules/</code>.</p>
+<details class="example" open="open">
+<summary>Recarga automática con <code>develop.watch</code></summary>
+<div class="language-yaml highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">compose.yaml</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-22-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-22-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-22-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-22-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-22-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-22-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-22-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-22-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-22-10">10</a></span>
+<span class="normal"><a href="#__codelineno-22-11">11</a></span>
+<span class="normal"><a href="#__codelineno-22-12">12</a></span>
+<span class="normal"><a href="#__codelineno-22-13">13</a></span>
+<span class="normal"><a href="#__codelineno-22-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="w">  </span><span class="nt">mi-app</span><span class="p">:</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&quot;3000:3000&quot;</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6"></a><span class="w">    </span><span class="nt">develop</span><span class="p">:</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7"></a><span class="w">      </span><span class="nt">watch</span><span class="p">:</span>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sync</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9"></a><span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10"></a><span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/home/app</span>
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11"></a><span class="w">          </span><span class="nt">ignore</span><span class="p">:</span>
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">node_modules/</span>
+</span><span id="__span-22-13"><a id="__codelineno-22-13" name="__codelineno-22-13"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rebuild</span>
+</span><span id="__span-22-14"><a id="__codelineno-22-14" name="__codelineno-22-14"></a><span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">package.json</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Los cambios en cualquier archivo del proyecto se copian a <code>/home/app</code> dentro del
+contenedor, salvo los de <code>node_modules/</code>, y un cambio en <code>package.json</code> reconstruye
+la imagen para instalar las dependencias nuevas.</p>
+</details>
+<p>El modo de vigilancia se activa con <code>docker compose up --watch</code>, o con
+<code>docker compose watch</code>, y solo se aplica a los servicios que se construyen con <code>build</code>.
+Como alternativa, el montaje del directorio de trabajo como volumen (<code>.:/home/app</code>)
+refleja los cambios de inmediato, pero sin la granularidad por ruta ni la reconstrucción
+que ofrece <code>watch</code>.</p>
+<h2 id="optimizacion-del-tamano-de-las-imagenes">Optimización del tamaño de las imágenes<a class="headerlink" href="#optimizacion-del-tamano-de-las-imagenes" title="Permanent link">&para;</a></h2>
+<p>El tamaño de una imagen influye directamente en los tiempos de descarga, de despliegue y
+de almacenamiento. Reducirlo mejora la eficiencia del flujo de trabajo y disminuye los
+costes de infraestructura. Las estrategias descritas a continuación son complementarias
+y suelen aplicarse de forma conjunta.</p>
+<h3 id="reduccion-del-contenido-de-la-imagen">Reducción del contenido de la imagen<a class="headerlink" href="#reduccion-del-contenido-de-la-imagen" title="Permanent link">&para;</a></h3>
+<p>La elección de la imagen base es el factor con mayor impacto en el tamaño final.
+Imágenes como Alpine o las variantes Debian Slim proporcionan un sistema operativo
+mínimo que reduce de forma notable el peso del resultado en comparación con las
+distribuciones completas.</p>
+<p>Los gestores de dependencias como uv o Poetry permiten definir grupos diferenciados de
+dependencias para producción, desarrollo, documentación y pruebas. Al construir la
+imagen de producción se instalan únicamente las dependencias necesarias para la
+ejecución, lo que excluye herramientas de desarrollo, <em>linters</em> o <em>frameworks</em> de
+pruebas que aumentarían el tamaño sin aportar valor en el entorno de despliegue.</p>
+<p>Conviene copiar exclusivamente los archivos que la aplicación necesita para ejecutarse,
+en lugar del directorio completo del proyecto. Así se evita incluir configuración local,
+documentación, pruebas o directorios como <code>.git</code>, que no cumplen ninguna función en la
+imagen final. Un archivo <code>.dockerignore</code> complementa esta práctica al excluir de forma
+automática los archivos y directorios no deseados durante la construcción.</p>
+<h3 id="limpieza-de-cache-y-metadatos">Limpieza de caché y metadatos<a class="headerlink" href="#limpieza-de-cache-y-metadatos" title="Permanent link">&para;</a></h3>
+<p>Cuando se instalan paquetes del sistema operativo dentro de una imagen, los gestores de
+paquetes almacenan caché y metadatos que no resultan necesarios en tiempo de ejecución.
+Eliminar estos archivos temporales tras la instalación reduce el tamaño de la capa
+resultante. La instalación y la limpieza deben encadenarse en una única instrucción
+<code>RUN</code> para que la caché no persista en una capa intermedia.</p>
+<details class="example" open="open">
+<summary>Instalación de dependencias con limpieza de caché</summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span>
+<span class="normal"><a href="#__codelineno-23-2">2</a></span>
+<span class="normal"><a href="#__codelineno-23-3">3</a></span>
+<span class="normal"><a href="#__codelineno-23-4">4</a></span>
+<span class="normal"><a href="#__codelineno-23-5">5</a></span>
+<span class="normal"><a href="#__codelineno-23-6">6</a></span>
+<span class="normal"><a href="#__codelineno-23-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">astral/uv:python3.13-bookworm-slim</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>--no-install-recommends<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4"></a><span class="w">        </span>build-essential<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5"></a><span class="w">        </span>curl<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6"></a><span class="w">        </span>ca-certificates<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7"></a><span class="w">    </span>apt-get<span class="w"> </span>clean<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
+</span></code></pre></div></td></tr></table></div>
+<p>Las dependencias del sistema se instalan y los archivos temporales se eliminan en la
+misma instrucción <code>RUN</code>, lo que evita que la caché de <code>apt</code> quede registrada en la
+imagen final.</p>
+</details>
+<h3 id="multi-stage-builds"><em>Multi-stage builds</em><a class="headerlink" href="#multi-stage-builds" title="Permanent link">&para;</a></h3>
+<p>Las construcciones multietapa dividen el proceso de creación de una imagen en varias
+fases, cada una con su propia imagen base. Una primera etapa, más pesada, compila el
+proyecto e instala las dependencias, mientras que una segunda etapa, basada en una
+imagen ligera, recibe únicamente los artefactos necesarios para la ejecución. De este
+modo, las herramientas de compilación y las dependencias de desarrollo no forman parte
+del resultado final.</p>
+<details class="example" open="open">
+<summary><em>Multi-stage build</em> con uv</summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-24-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-24-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-24-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-24-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-24-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-24-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-24-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-24-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-24-10">10</a></span>
+<span class="normal"><a href="#__codelineno-24-11">11</a></span>
+<span class="normal"><a href="#__codelineno-24-12">12</a></span>
+<span class="normal"><a href="#__codelineno-24-13">13</a></span>
+<span class="normal"><a href="#__codelineno-24-14">14</a></span>
+<span class="normal"><a href="#__codelineno-24-15">15</a></span>
+<span class="normal"><a href="#__codelineno-24-16">16</a></span>
+<span class="normal"><a href="#__codelineno-24-17">17</a></span>
+<span class="normal"><a href="#__codelineno-24-18">18</a></span>
+<span class="normal"><a href="#__codelineno-24-19">19</a></span>
+<span class="normal"><a href="#__codelineno-24-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="c"># Etapa de construcción</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">astral/uv:python3.13-bookworm-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3"></a>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5"></a><span class="k">COPY</span><span class="w"> </span>./pyproject.toml<span class="w"> </span>.
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--no-dev
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7"></a>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8"></a><span class="c"># Etapa de producción</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.13-slim-bookworm</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">production</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10"></a>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12"></a><span class="k">COPY</span><span class="w"> </span>./src<span class="w"> </span>src
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>/app/.venv<span class="w"> </span>.venv
+</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14"></a>
+</span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16"></a>
+</span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8080</span>
+</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18"></a>
+</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19"></a><span class="k">CMD</span><span class="w"> </span><span class="o">[</span><span class="s2">&quot;uvicorn&quot;</span>,<span class="w"> </span><span class="s2">&quot;src.main:app&quot;</span>,<span class="w"> </span><span class="s2">&quot;--log-level&quot;</span>,<span class="w"> </span><span class="s2">&quot;info&quot;</span>,<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20"></a><span class="w">     </span><span class="s2">&quot;--host&quot;</span>,<span class="w"> </span><span class="s2">&quot;0.0.0.0&quot;</span>,<span class="w"> </span><span class="s2">&quot;--port&quot;</span>,<span class="w"> </span><span class="s2">&quot;8080&quot;</span><span class="o">]</span>
+</span></code></pre></div></td></tr></table></div>
+<p>La etapa <code>builder</code> parte de la imagen oficial de uv, que ya incluye Python y uv,
+para instalar las dependencias de producción del proyecto. La etapa <code>production</code>
+parte de la imagen <code>slim</code> de Python, sin uv, y copia el código fuente y el entorno
+virtual generado en la etapa anterior, con lo que la imagen final resulta
+considerablemente más ligera. Ambas imágenes se basan en la misma versión de Python
+y en la misma distribución, de modo que el intérprete del entorno virtual existe en
+las dos.</p>
+</details>
+<h2 id="seguridad-en-contenedores">Seguridad en contenedores<a class="headerlink" href="#seguridad-en-contenedores" title="Permanent link">&para;</a></h2>
+<p>Por defecto, los procesos que se ejecutan dentro de un contenedor lo hacen como usuario
+<code>root</code>. Aunque el aislamiento que proporcionan los <em>namespaces</em> limita el alcance de ese
+usuario, mantener la aplicación con privilegios de superusuario sigue representando un
+riesgo, especialmente si aparece una vulnerabilidad que permita escapar del contenedor.</p>
+<h3 id="ejecucion-con-un-usuario-sin-privilegios">Ejecución con un usuario sin privilegios<a class="headerlink" href="#ejecucion-con-un-usuario-sin-privilegios" title="Permanent link">&para;</a></h3>
+<p>La instrucción <code>RUN useradd</code> crea un usuario dentro de la imagen y la instrucción <code>USER</code>
+establece que las instrucciones posteriores, así como el proceso principal del
+contenedor, se ejecuten con ese usuario en lugar de <code>root</code>. Esta configuración se aplica
+habitualmente en la etapa de producción de un <em>multi-stage build</em>, una vez instaladas
+las dependencias que sí requieren privilegios. La opción <code>--chown</code> de <code>COPY</code> asigna los
+archivos copiados al nuevo usuario.</p>
+<details class="example" open="open">
+<summary>Imagen con usuario sin privilegios</summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-25-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-25-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-25-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-25-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-25-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-25-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-25-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-25-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-25-10">10</a></span>
+<span class="normal"><a href="#__codelineno-25-11">11</a></span>
+<span class="normal"><a href="#__codelineno-25-12">12</a></span>
+<span class="normal"><a href="#__codelineno-25-13">13</a></span>
+<span class="normal"><a href="#__codelineno-25-14">14</a></span>
+<span class="normal"><a href="#__codelineno-25-15">15</a></span>
+<span class="normal"><a href="#__codelineno-25-16">16</a></span>
+<span class="normal"><a href="#__codelineno-25-17">17</a></span>
+<span class="normal"><a href="#__codelineno-25-18">18</a></span>
+<span class="normal"><a href="#__codelineno-25-19">19</a></span>
+<span class="normal"><a href="#__codelineno-25-20">20</a></span>
+<span class="normal"><a href="#__codelineno-25-21">21</a></span>
+<span class="normal"><a href="#__codelineno-25-22">22</a></span>
+<span class="normal"><a href="#__codelineno-25-23">23</a></span>
+<span class="normal"><a href="#__codelineno-25-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="c"># Etapa de construcción</span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">astral/uv:python3.13-bookworm-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3"></a>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5"></a><span class="k">COPY</span><span class="w"> </span>./pyproject.toml<span class="w"> </span>.
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--no-dev
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7"></a>
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8"></a><span class="c"># Etapa de producción</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.13-slim-bookworm</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">production</span>
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10"></a>
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11"></a><span class="c"># Crear el usuario y utilizarlo a partir de aquí</span>
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12"></a><span class="k">RUN</span><span class="w"> </span>useradd<span class="w"> </span>--create-home<span class="w"> </span>appuser
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13"></a><span class="k">USER</span><span class="w"> </span><span class="s">appuser</span>
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14"></a>
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16"></a><span class="k">COPY</span><span class="w"> </span>--chown<span class="o">=</span>appuser:appuser<span class="w"> </span>./src<span class="w"> </span>src
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>--chown<span class="o">=</span>appuser:appuser<span class="w"> </span>/app/.venv<span class="w"> </span>.venv
+</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18"></a>
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+</span><span id="__span-25-20"><a id="__codelineno-25-20" name="__codelineno-25-20"></a>
+</span><span id="__span-25-21"><a id="__codelineno-25-21" name="__codelineno-25-21"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8080</span>
+</span><span id="__span-25-22"><a id="__codelineno-25-22" name="__codelineno-25-22"></a>
+</span><span id="__span-25-23"><a id="__codelineno-25-23" name="__codelineno-25-23"></a><span class="k">CMD</span><span class="w"> </span><span class="o">[</span><span class="s2">&quot;uvicorn&quot;</span>,<span class="w"> </span><span class="s2">&quot;src.main:app&quot;</span>,<span class="w"> </span><span class="s2">&quot;--log-level&quot;</span>,<span class="w"> </span><span class="s2">&quot;info&quot;</span>,<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24"></a><span class="w">     </span><span class="s2">&quot;--host&quot;</span>,<span class="w"> </span><span class="s2">&quot;0.0.0.0&quot;</span>,<span class="w"> </span><span class="s2">&quot;--port&quot;</span>,<span class="w"> </span><span class="s2">&quot;8080&quot;</span><span class="o">]</span>
+</span></code></pre></div></td></tr></table></div>
+<p>El proceso <code>uvicorn</code> se ejecuta como <code>appuser</code>, de modo que una vulnerabilidad en la
+aplicación no concede privilegios de superusuario dentro del contenedor.</p>
+</details>
+<h3 id="gestion-de-secretos-en-tiempo-de-construccion">Gestión de secretos en tiempo de construcción<a class="headerlink" href="#gestion-de-secretos-en-tiempo-de-construccion" title="Permanent link">&para;</a></h3>
+<p>Las variables de entorno definidas con <code>ENV</code> en un <code>Dockerfile</code> quedan almacenadas en
+las capas de la imagen y resultan visibles mediante <code>docker inspect</code>. Para información
+sensible como contraseñas o claves de acceso, Docker ofrece el mecanismo de <em>build
+secrets</em> a través de <code>--mount=type=secret</code>, que expone el secreto únicamente durante la
+instrucción que lo necesita, sin que persista en la imagen final. Borrar un archivo con
+credenciales en una capa posterior no lo elimina del historial de la imagen, porque la
+capa anterior que lo contiene sigue existiendo y cualquiera que disponga de la imagen
+puede recuperarlo inspeccionando las capas.</p>
+<details class="example" open="open">
+<summary>Uso de un <em>build secret</em></summary>
+<div class="language-dockerfile highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Dockerfile</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span>
+<span class="normal"><a href="#__codelineno-26-2">2</a></span>
+<span class="normal"><a href="#__codelineno-26-3">3</a></span>
+<span class="normal"><a href="#__codelineno-26-4">4</a></span>
+<span class="normal"><a href="#__codelineno-26-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">astral/uv:python3.13-bookworm-slim</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2"></a>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="c"># El secreto se monta en /run/secrets solo durante esta instrucción</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>secret,id<span class="o">=</span>token_privado<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="w">    </span><span class="nb">test</span><span class="w"> </span>-s<span class="w"> </span>/run/secrets/token_privado<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Secreto disponible durante la construcción&quot;</span>
+</span></code></pre></div></td></tr></table></div>
+<p>La instrucción <code>RUN</code> monta el secreto <code>token_privado</code> de forma temporal y comprueba
+que no esté vacío. El valor se proporciona al construir la imagen con la opción
+<code>--secret</code>, que lee un archivo del <em>host</em>:</p>
+<div class="language-bash highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">Terminal</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1"></a>docker<span class="w"> </span>build<span class="w"> </span>--secret<span class="w"> </span><span class="nv">id</span><span class="o">=</span>token_privado,src<span class="o">=</span>token.txt<span class="w"> </span>-t<span class="w"> </span>nombre_imagen:etiqueta<span class="w"> </span>.
+</span></code></pre></div></td></tr></table></div>
+</details>
+<h3 id="docker-en-modo-rootless">Docker en modo <em>rootless</em><a class="headerlink" href="#docker-en-modo-rootless" title="Permanent link">&para;</a></h3>
+<p>La <strong>configuración <em>rootless</em></strong> permite ejecutar el servicio de Docker y los
+contenedores bajo un usuario sin privilegios de administrador. Esta modalidad reduce el
+impacto de una vulnerabilidad en el contenedor, puesto que un escape no concede acceso
+de administrador sobre el <em>host</em>.</p>
+<p>Los mecanismos descritos cubren la construcción y la gestión de contenedores desde la
+línea de comandos. Las imágenes obtenidas de esta forma constituyen el artefacto que
+consumen los procesos automáticos de construcción, prueba y publicación, cuya definición
+se aborda en el capítulo de <a href="../section_2_ci_cd/">CI/CD</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../../05_infrastructure/03_networking/section_1_tcpip/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: TCP&#x2f;IP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                TCP/IP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../section_2_ci_cd/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: CI&#x2f;CD">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                CI/CD
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Daniel Bazo Correa
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/daniel-bazo-correa/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":{"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/mathjax.js"></script>
+      
+        <script src="../../assets/javascripts/code_wrap.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

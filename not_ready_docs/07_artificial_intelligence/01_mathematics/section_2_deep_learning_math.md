@@ -1830,6 +1830,29 @@ análisis de componentes principales truncado y las técnicas de adaptación de 
 gran tamaño como LoRA, donde una actualización de pesos se representa con dos matrices
 estrechas en lugar de una matriz completa.
 
+### Clasificación de las matrices
+
+Las descomposiciones anteriores no se aplican a todas las matrices, y saber qué
+propiedades cumple una matriz indica cuáles están disponibles. Toda matriz real, sea o
+no cuadrada, admite la descomposición en valores singulares y una pseudoinversa. El
+determinante y la traza, en cambio, solo están definidos para las matrices cuadradas.
+
+Dentro de las matrices cuadradas, el determinante separa las **singulares**, con
+$\det(\mathbf{A}) = 0$ y sin inversa, de las **regulares**, con $\det(\mathbf{A}) \neq
+0$ e invertibles. Según su diagonalización, se distinguen dos grupos:
+
+- **Defectuosas**: No poseen una base formada por autovectores, por lo que no son
+  diagonalizables.
+- **No defectuosas**: Poseen una base de autovectores y, por tanto, son diagonalizables.
+
+Entre las no defectuosas destacan las **normales**, que cumplen $\mathbf{A}^\top
+\mathbf{A} = \mathbf{A}\mathbf{A}^\top$. Las matrices simétricas son normales y tienen
+autovalores reales, y las simétricas definidas positivas añaden autovalores positivos y
+admiten la descomposición de Cholesky. Las matrices ortogonales, que cumplen
+$\mathbf{A}^\top\mathbf{A} = \mathbf{A}\mathbf{A}^\top = \mathbf{I}$, también son
+normales, y las rotaciones son el caso particular de ortogonales con determinante igual
+a 1. La matriz identidad es a la vez diagonal, simétrica definida positiva y ortogonal.
+
 ## Formas cuadráticas y matrices definidas positivas
 
 El producto interno, la matriz de covarianza o la matriz Hessiana de una función de

@@ -124,7 +124,10 @@ por HTTP basta con cambiar el transporte en `mcp.run`.
 
 FastMCP incluye un cliente que, si recibe el objeto del servidor en lugar de una
 dirección, lo ejecuta **en memoria** y evita lanzar procesos o abrir puertos. Es la
-forma más cómoda de probar un servidor antes de conectarlo a un agente.
+forma más cómoda de probar un servidor antes de conectarlo a un agente. El cliente es
+asíncrono, por lo que sus métodos se esperan con `await` dentro de una corrutina, como
+se explica en la sección de
+[concurrencia con `asyncio`](../../03_programming/01_python/section_3_advanced.md#concurrencia-con-asyncio).
 
 ```python title="cliente_mcp.py" linenums="1"
 import asyncio
@@ -287,6 +290,73 @@ async def listar_herramientas_permitidas(cliente: Client) -> list[BaseTool]:
 El cliente se crea con la URL del servidor, `async with Client("https://servidor/mcp")`,
 y el agente debe ejecutarse dentro de ese bloque, igual que en el ejemplo anterior,
 porque las herramientas llaman a un cliente que se cierra al salir de él.
+
+### Autenticación con OAuth
+
+Muchos servidores remotos exigen que el usuario se identifique. El estándar para ello es
+**OAuth**. En la primera conexión, el cliente abre el navegador para que la persona
+inicie sesión y autorice el acceso, recibe el _token_ resultante en un pequeño servidor
+local de retorno (_callback_) y lo adjunta a las peticiones siguientes, renovándolo
+cuando caduca. FastMCP lo implementa con la clase `OAuth`, y la forma mínima de
+activarlo es `Client(url, auth="oauth")`.
+
+Por defecto el _token_ se guarda en memoria y se pierde al terminar el programa, de modo
+que cada ejecución pide iniciar sesión de nuevo. Para evitarlo se entrega un almacén
+persistente. Además, si el programa se ejecuta en una máquina remota, conviene fijar el
+puerto de retorno con `callback_port`, porque así se puede redirigir hasta el navegador
+local.
+
+```python title="autenticacion_oauth.py" linenums="1"
+from pathlib import Path
+
+from fastmcp import Client
+from fastmcp.client.auth import OAuth
+from key_value.aio.stores.filetree import (
+    FileTreeStore,
+    FileTreeV1CollectionSanitizationStrategy,
+    FileTreeV1KeySanitizationStrategy,
+)
+
+URL_SERVIDOR = "https://servidor.example/mcp"
+DIRECTORIO_TOKENS = Path(__file__).parent / ".tokens_mcp"
+
+
+def crear_cliente_autenticado() -> Client:
+    """Crea un cliente MCP que se autentica por OAuth y conserva el token.
+
+    Returns:
+        Cliente listo para usarse como gestor de contexto asíncrono.
+    """
+    # El directorio solo es accesible por su propietario
+    DIRECTORIO_TOKENS.mkdir(mode=0o700, exist_ok=True)
+
+    oauth = OAuth(
+        mcp_url=URL_SERVIDOR,
+        scopes="mcp",
+        client_name="Cliente de ejemplo",
+        callback_port=8765,
+        token_storage=FileTreeStore(
+            data_directory=DIRECTORIO_TOKENS,
+            key_sanitization_strategy=FileTreeV1KeySanitizationStrategy(
+                DIRECTORIO_TOKENS
+            ),
+            collection_sanitization_strategy=FileTreeV1CollectionSanitizationStrategy(
+                DIRECTORIO_TOKENS
+            ),
+        ),
+    )
+
+    return Client(URL_SERVIDOR, auth=oauth, timeout=30)
+```
+
+El código se probó con `fastmcp==3.4.11` hasta la construcción del cliente. El inicio de
+sesión necesita un servidor real y un navegador, por lo que no se ejecutó.
+
+!!! warning "Advertencia"
+
+    El _token_ es una credencial. El directorio que lo almacena debe quedar fuera del
+    control de versiones, por ejemplo con una entrada en `.gitignore`, y con permisos
+    restringidos.
 
 ## Contexto y seguridad
 

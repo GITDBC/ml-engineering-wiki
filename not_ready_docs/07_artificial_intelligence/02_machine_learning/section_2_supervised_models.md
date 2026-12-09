@@ -199,6 +199,14 @@ decisión individuales. Partiendo de $n$ características disponibles, en cada d
 toma un subconjunto aleatorio de $k < n$ de ellas, y una elección habitual por defecto
 es $k = \sqrt{n}$.
 
+Random Forest no define por sí mismo cómo tratar los **valores faltantes**, por lo que
+conviene imputarlos antes del entrenamiento. Una opción sencilla es rellenarlos con la
+moda en variables categóricas o con la mediana en variables continuas. Otra, más
+precisa, consiste en usar el propio Random Forest como imputador mediante _MissForest_,
+o bien un método basado en vecinos. Ambos se describen en la sección de
+[imputación de datos](section_6_advanced.md). El mismo tratamiento debe aplicarse a las
+muestras nuevas durante la inferencia.
+
 ## Máquina de vectores de soporte
 
 La **Máquina de Vectores de Soporte** (_Support Vector Machine_, SVM) es un algoritmo de
@@ -318,6 +326,12 @@ $$
 
 donde $q$ es el cuantil deseado. Esta función de pérdida permite obtener intervalos de
 predicción y estimar la incertidumbre asociada a las predicciones del modelo.
+
+A diferencia de Random Forest, XGBoost gestiona los valores faltantes de forma nativa.
+En cada división evalúa la ganancia de enviar las muestras sin valor por la rama
+izquierda y por la derecha, y conserva como **dirección por defecto** la que produce
+mayor ganancia. Durante la inferencia, una muestra con un valor ausente sigue esa misma
+dirección, sin necesidad de imputar los datos de antemano.
 
 ## Cierre
 

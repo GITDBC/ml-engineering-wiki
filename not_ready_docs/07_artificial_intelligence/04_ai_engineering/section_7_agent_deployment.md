@@ -17,12 +17,13 @@ title: Despliegue de agentes
 Este capítulo describe cómo llevar un agente fuera del _script_ en el que se desarrolla
 y convertirlo en un servicio al que se conecta una interfaz de usuario por HTTP. Se
 presentan dos vías, un servidor propio con FastAPI y el servidor de LangGraph, se
-introducen los subagentes asíncronos y los agentes gestionados, y se recogen las medidas
-de seguridad que exige una aplicación real. Presupone los capítulos de
-[LangChain](section_2_langchain.md), de [DeepAgents](section_5_deepagents.md) y de
-[subagentes](section_6_subagents.md). Los ejemplos de FastAPI se probaron con
-`fastapi==0.165.0`. El servidor de LangGraph y los agentes gestionados se describen a
-partir de su documentación y no se ejecutaron.
+introducen los subagentes asíncronos, los agentes gestionados y el diseño de agentes
+siempre activos, y se recogen las medidas de seguridad que exige una aplicación real.
+Presupone los capítulos de [LangChain](section_2_langchain.md), de
+[DeepAgents](section_5_deepagents.md) y de [subagentes](section_6_subagents.md). Los
+ejemplos de FastAPI se probaron con `fastapi==0.165.0`. El servidor de LangGraph, los
+agentes gestionados y los agentes siempre activos se describen a partir de su
+documentación y de criterios de diseño, y no se ejecutaron.
 
 ## Bibliografía
 
@@ -48,7 +49,10 @@ presentado en el capítulo de
 [desarrollo web](../../03_programming/04_web/section_1_fundamentals.md). El diseño es el
 de un servidor con dos rutas. Una abre una conversación y devuelve su identificador, que
 hace de `thread_id`. La otra recibe un mensaje y devuelve la respuesta en _streaming_.
-Ambas exigen una clave de API en la cabecera `X-API-Key`.
+Ambas exigen una clave de API en la cabecera `X-API-Key`. Las rutas y el cliente son
+asíncronos, de modo que el servidor atiende a varios usuarios a la vez mientras espera
+al modelo, un funcionamiento descrito en la sección de
+[concurrencia con `asyncio`](../../03_programming/01_python/section_3_advanced.md#concurrencia-con-asyncio).
 
 ```bash title="Terminal" linenums="1"
 uv add "fastapi[standard]==0.165.0" httpx
@@ -301,6 +305,122 @@ sus instrucciones y su configuración, y lo compila y despliega en LangSmith.
     externo, de modo que no encaja cuando los datos o los modelos deben permanecer
     dentro de la infraestructura propia. En ese caso, las alternativas son el servidor
     propio de FastAPI o el servidor de LangGraph autoalojado.
+
+## Agentes siempre activos
+
+Un agente que atiende a muchos usuarios no debería mantener un proceso en ejecución por
+cada uno de ellos. Un diseño más eficiente es el del **agente siempre activo**
+(_always-on_), que para el usuario está disponible en todo momento pero, en realidad,
+solo consume recursos cuando tiene trabajo. El proceso del agente funciona por turnos:
+despierta ante un evento, ejecuta su tarea y vuelve a dormir liberando la memoria y la
+capacidad de cómputo que ocupaba.
+
+Este esquema solo es viable si el proceso no guarda ningún estado propio. Todo lo que el
+agente necesita para retomar su trabajo vive en el servidor, en una base de datos:
+
+- **Conversación**: El historial de mensajes de cada usuario.
+- **Memoria**: Los datos que el agente decide conservar entre conversaciones.
+- **Rutinas**: Las tareas programadas que debe ejecutar sin intervención del usuario.
+- **_Skills_**: Las capacidades que se le han añadido.
+
+Al despertar, el agente carga su estado desde la base de datos, procesa el evento y lo
+guarda de nuevo, de modo que el proceso puede destruirse y recrearse sin pérdida de
+información.
+
+Cuando el agente ejecuta código o comandos, conviene aislarlo en un entorno propio por
+usuario. Las **microVM** son máquinas virtuales ligeras que arrancan en milisegundos y
+ofrecen un aislamiento más fuerte que un contenedor. Firecracker es una implementación
+de código abierto de este tipo de máquinas virtuales. Con una microVM por usuario, el
+entorno se guarda en disco cuando el agente está inactivo y se restaura cuando llega un
+nuevo evento, lo que combina aislamiento con un coste bajo en reposo.
+
+Para que las tareas largas sobrevivan a los fallos, se recurre a un **flujo de trabajo
+duradero** (_durable workflow_). Un sistema como Temporal registra el avance de cada
+paso y, si el proceso se interrumpe, reanuda la ejecución desde el último paso
+completado en lugar de empezar de cero. Por último, un agente siempre activo recibe
+eventos de procedencia muy distinta, como un mensaje del usuario, una rutina programada
+o una notificación externa. Conviene asignarles **prioridades** para que una petición
+interactiva no espere detrás de una tarea de fondo.
+
+El número de herramientas también afecta al coste. Cargar la definición completa de
+todas al iniciar cada turno consume contexto y encarece cada llamada. Una alternativa es
+incluir en el contexto solo el nombre de cada herramienta y recuperar sus detalles bajo
+demanda, cuando el agente decide usarla. Es el mismo principio con el que las _skills_
+cargan sus instrucciones, que se describe en el capítulo de
+[DeepAgents](section_5_deepagents.md).
+
+## Límites de uso y reintentos
+
+Los servidores de modelos limitan cuántas peticiones aceptan por minuto o por usuario.
+Cuando se supera el límite responden con el código HTTP 429, y el cliente de OpenAI que
+utiliza LangChain lanza `RateLimitError`. El parámetro `max_retries` del modelo ya
+repite la petición algunas veces. Si el límite persiste, la excepción llega a la
+aplicación, que debe decidir cómo continuar en lugar de perder el turno.
+
+La política habitual es esperar el tiempo que sugiere el servidor, que suele indicar en
+la cabecera `Retry-After`, y reintentar hasta un número máximo de intentos. En un agente
+con _checkpointer_ hay un detalle importante. El turno ya ha empezado, y volver a enviar
+el mensaje del usuario lo añadiría de nuevo al historial. En su lugar se pasa `None`
+como entrada con el mismo `thread_id`, lo que reanuda el turno desde el último
+_checkpoint_.
+
+```python title="reintentos_limite_uso.py" linenums="1"
+import asyncio
+from typing import Final
+
+from langchain.messages import AIMessageChunk, HumanMessage
+from openai import RateLimitError
+
+MAX_REINTENTOS: Final[int] = 3
+ESPERA_POR_DEFECTO: Final[int] = 10
+
+
+def segundos_de_espera(error: RateLimitError) -> int:
+    """Lee del error el tiempo de espera que sugiere el servidor.
+
+    Args:
+        error: Error de límite de uso devuelto por el servidor del modelo.
+
+    Returns:
+        Segundos de la cabecera `Retry-After`, o un valor por defecto.
+    """
+    valor = error.response.headers.get("retry-after", "")
+
+    return int(valor) if valor.isdigit() else ESPERA_POR_DEFECTO
+
+
+async def responder(agente, config: dict, texto: str) -> None:
+    """Muestra la respuesta del agente y reintenta si se limita el uso.
+
+    Args:
+        agente: Agente compilado con un _checkpointer_.
+        config: Configuración de la invocación, con el `thread_id`.
+        texto: Mensaje del usuario.
+    """
+    entrada: dict | None = {"messages": [HumanMessage(texto)]}
+
+    for intento in range(MAX_REINTENTOS + 1):
+        try:
+            async for fragmento, _ in agente.astream(
+                entrada, config=config, stream_mode="messages"
+            ):
+                if isinstance(fragmento, AIMessageChunk) and fragmento.content:
+                    print(fragmento.content, end="", flush=True)
+            return
+        except RateLimitError as error:
+            if intento == MAX_REINTENTOS:
+                raise
+
+            await asyncio.sleep(segundos_de_espera(error))
+
+            # None reanuda el turno desde el último checkpoint sin repetir el mensaje
+            entrada = None
+```
+
+La función se probó con `langchain==1.4.9` y un modelo de pruebas que rechaza la primera
+llamada con un 429. Tras esperar los segundos de la cabecera, la respuesta se emite y el
+historial queda con un único mensaje del usuario. Si en cambio se reenvía el mensaje
+como un objeto nuevo, el historial lo contiene dos veces.
 
 ## Seguridad en producción
 

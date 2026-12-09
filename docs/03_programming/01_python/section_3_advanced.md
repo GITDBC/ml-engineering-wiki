@@ -1,14 +1,15 @@
 ---
 authors: Daniel Bazo Correa
 description:
-    Decoradores, generadores, programación funcional y programación orientada a objetos
-    en Python, incluidas las dataclasses.
+    Decoradores, generadores, programación funcional, programación orientada a objetos,
+    dataclasses y concurrencia con asyncio en Python.
 title: Avanzado
 ---
 
 Los decoradores, los generadores, la programación funcional y la programación orientada
-a objetos permiten escribir código más expresivo, reutilizable y estructurado. Se apoyan
-en las funciones y en los tipos de datos del núcleo del lenguaje, descritos en el
+a objetos permiten escribir código más expresivo, reutilizable y estructurado, y la
+concurrencia con `asyncio` permite aprovechar el tiempo de espera de un programa. Se
+apoyan en las funciones y en los tipos de datos del núcleo del lenguaje, descritos en el
 capítulo de [fundamentos](section_2_fundamentals.md).
 
 ## Decoradores
@@ -132,6 +133,84 @@ que recibe otra función y devuelve una versión modificada de ella.
     Llamando a sumar con (2,) y {'b': 3}
     sumar devolvió 5
     ```
+
+### Decoradores de caché
+
+El módulo `functools` incluye decoradores que guardan el resultado de una función para
+cada combinación de argumentos, una técnica conocida como **memoización**. Si la función
+se invoca de nuevo con los mismos argumentos, se devuelve el valor almacenado en lugar
+de volver a calcularlo. Solo es aplicable a funciones puras, es decir, que devuelven
+siempre el mismo resultado para las mismas entradas y no producen efectos secundarios, y
+cuyos argumentos sean _hashables_, ya que se emplean como clave de un diccionario.
+
+El decorador `@cache` guarda todos los resultados sin límite, por lo que resulta
+adecuado cuando el número de entradas distintas es reducido y los resultados deben
+persistir durante toda la ejecución. Cuando el número de entradas puede crecer sin
+control, `@lru_cache(maxsize=n)` limita la caché a `n` entradas y descarta la utilizada
+hace más tiempo (_Least Recently Used_, LRU). Con `maxsize=None`, `@lru_cache` equivale
+a `@cache`.
+
+???+ example "Memoización con `cache` y `lru_cache`"
+
+    ```python title="decoradores_cache.py" linenums="1"
+    from functools import cache, lru_cache
+
+    @cache
+    def fibonacci(n: int) -> int:
+        """
+        Calcula el n-ésimo número de Fibonacci reutilizando resultados previos.
+
+        Args:
+            n: Posición en la sucesión, a partir de 0.
+
+        Returns:
+            El número de Fibonacci correspondiente a la posición `n`.
+        """
+
+        if n < 2:
+            return n
+
+        return fibonacci(n - 1) + fibonacci(n - 2)
+
+    @lru_cache(maxsize=2)
+    def cuadrado(n: int) -> int:
+        """
+        Calcula el cuadrado de un entero indicando cuándo se ejecuta el cálculo.
+
+        Args:
+            n: Número entero que se desea elevar al cuadrado.
+
+        Returns:
+            El cuadrado de `n`.
+        """
+
+        print(f"Calculando {n}")
+        return n * n
+
+    print(fibonacci(40))
+    print(fibonacci.cache_info())
+
+    for valor in (1, 2, 1, 3, 2):
+        cuadrado(valor)
+
+    print(cuadrado.cache_info())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    102334155
+    CacheInfo(hits=38, misses=41, maxsize=None, currsize=41)
+    Calculando 1
+    Calculando 2
+    Calculando 3
+    Calculando 2
+    CacheInfo(hits=1, misses=4, maxsize=2, currsize=2)
+    ```
+
+    Sin memoización, `fibonacci(40)` realizaría cientos de millones de llamadas
+    recursivas. Con ella se calcula cada posición una sola vez. En `cuadrado`, la caché
+    solo admite dos entradas, de modo que al llegar el valor 3 se descarta el 2, que es
+    el menos reciente, y por ello se vuelve a calcular al final. El método
+    `cache_info()` muestra los aciertos, los fallos y el tamaño actual de la caché.
 
 ## Generadores
 
@@ -952,6 +1031,677 @@ donde sirve para exigir que la implementación exponga el atributo sin autorizar
 modificación. Continúa en discusión y, como `Final`, solo la comprobarían los
 verificadores de tipos.
 
-Con estos mecanismos cubiertos, el capítulo de
+## Concurrencia con `asyncio`
+
+La **concurrencia** consiste en avanzar en varias tareas durante el mismo periodo,
+intercalando su ejecución, sin que haya que ejecutarlas en el mismo instante, que es lo
+que distingue al **paralelismo**. Resulta útil en las tareas limitadas por la espera,
+como las peticiones de red, las lecturas de disco o las llamadas a un servicio externo,
+en las que el programa pasa la mayor parte del tiempo bloqueado esperando una respuesta.
+
+El módulo `asyncio` de la biblioteca estándar implementa una concurrencia
+**cooperativa** en un solo hilo. Un **bucle de eventos** (_event loop_) mantiene las
+tareas pendientes y ejecuta una cada vez. Una tarea cede el control al bucle de forma
+voluntaria cuando espera algo con `await`, y mientras tanto el bucle avanza otra. Por
+eso `asyncio` no acelera el cálculo intensivo. Lo que evita es desperdiciar el tiempo de
+espera.
+
+!!! warning "Advertencia"
+
+    Una corrutina que no cede el control, ya sea por un cálculo largo o por una llamada
+    bloqueante como `time.sleep()`, detiene a todas las demás. Las funciones bloqueantes
+    se ejecutan en un hilo aparte con `asyncio.to_thread()`, y el cálculo intensivo se
+    reparte entre procesos.
+
+### Corrutinas
+
+Una función definida con `async def` es una **función corrutina**. Al llamarla no se
+ejecuta su cuerpo. Devuelve un objeto **corrutina** que representa el trabajo pendiente.
+La palabra clave `await` suspende la corrutina actual hasta que lo esperado termina, y
+solo puede usarse dentro de una `async def`. La función `asyncio.run()` crea el bucle de
+eventos, ejecuta la corrutina que se le pasa y lo cierra al terminar.
+
+!!! note "Sintaxis"
+
+    ```python title="sintaxis_corrutinas.py" linenums="1"
+    async def nombre_corrutina(parametro: tipo) -> tipo_retorno:
+        resultado = await otra_corrutina()
+        return resultado
+
+    asyncio.run(nombre_corrutina(argumento))
+    ```
+
+???+ example "Crear y ejecutar una corrutina"
+
+    Llamar a la función solo crea el objeto corrutina. Su cuerpo se ejecuta cuando
+    `asyncio.run()` la entrega al bucle de eventos.
+
+    ```python title="corrutina_basica.py" linenums="1"
+    import asyncio
+
+    async def saludar(nombre: str) -> str:
+        """
+        Espera un instante y devuelve un saludo.
+
+        Args:
+            nombre: Nombre de la persona a la que se saluda.
+
+        Returns:
+            El saludo con el nombre indicado.
+        """
+
+        await asyncio.sleep(0.1)
+
+        return f"Hola, {nombre}"
+
+    corrutina = saludar("Ana")
+    print(type(corrutina))
+    print(asyncio.run(corrutina))
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    <class 'coroutine'>
+    Hola, Ana
+    ```
+
+### Tareas
+
+Esperar una corrutina con `await` la ejecuta hasta el final antes de continuar, de modo
+que varias esperas seguidas se suman. Una **tarea** (_task_) envuelve una corrutina y la
+programa en el bucle de eventos sin esperar a que termine, con `asyncio.create_task()`.
+Así varias esperas transcurren a la vez, y el tiempo total se aproxima al de la más
+larga.
+
+???+ example "Esperas secuenciales y concurrentes"
+
+    Ambas funciones esperan las mismas dos descargas simuladas. La primera las encadena
+    y la segunda las programa como tareas antes de esperarlas.
+
+    ```python title="esperas_secuenciales_concurrentes.py" linenums="1"
+    import asyncio
+    import time
+
+    async def descargar(nombre: str, segundos: float) -> str:
+        """
+        Simula una descarga que tarda un tiempo determinado.
+
+        Args:
+            nombre: Nombre del recurso descargado.
+            segundos: Duración simulada de la descarga.
+
+        Returns:
+            El nombre del recurso una vez descargado.
+        """
+
+        await asyncio.sleep(segundos)
+
+        return nombre
+
+    async def secuencial() -> None:
+        """Espera a cada descarga antes de lanzar la siguiente."""
+
+        await descargar("a", 0.3)
+        await descargar("b", 0.2)
+
+    async def concurrente() -> None:
+        """Programa ambas descargas a la vez y espera a las dos."""
+
+        tarea_a = asyncio.create_task(descargar("a", 0.3))
+        tarea_b = asyncio.create_task(descargar("b", 0.2))
+
+        await tarea_a
+        await tarea_b
+
+    async def main() -> None:
+        """Compara el tiempo total de las dos formas de esperar."""
+
+        for funcion in (secuencial, concurrente):
+            inicio = time.perf_counter()
+            await funcion()
+            print(f"{funcion.__name__}: {time.perf_counter() - inicio:.1f} s")
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    secuencial: 0.5 s
+    concurrente: 0.3 s
+    ```
+
+Cuando hay que lanzar un grupo de tareas y recoger sus resultados, la herramienta más
+segura es `asyncio.TaskGroup`. Aplica la **concurrencia estructurada**, según la cual
+ninguna tarea sobrevive al bloque que la creó. Al salir del bloque `async with` todas
+las tareas han terminado, y los resultados se leen con el método `result()` de cada una.
+
+???+ example "Agrupar tareas con `TaskGroup`"
+
+    Las tres corrutinas empiezan a la vez y terminan en un orden distinto al de su
+    creación, pero los resultados se leen en el orden de la lista de tareas.
+
+    ```python title="agrupar_tareas_taskgroup.py" linenums="1"
+    import asyncio
+
+    async def obtener_dato(numero: int, segundos: float) -> str:
+        """
+        Simula la obtención de un dato que tarda un tiempo variable.
+
+        Args:
+            numero: Número del dato solicitado.
+            segundos: Duración simulada de la espera.
+
+        Returns:
+            Texto con el dato obtenido.
+        """
+
+        print(f"Empieza el dato {numero}")
+        await asyncio.sleep(segundos)
+        print(f"Termina el dato {numero}")
+
+        return f"dato {numero}"
+
+    async def main() -> None:
+        """Lanza tres corrutinas con distinta duración y recoge sus resultados."""
+
+        esperas: list[float] = [0.2, 0.1, 0.3]
+
+        async with asyncio.TaskGroup() as grupo:
+            tareas = [
+                grupo.create_task(obtener_dato(numero, espera))
+                for numero, espera in enumerate(esperas)
+            ]
+
+        print([tarea.result() for tarea in tareas])
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Empieza el dato 0
+    Empieza el dato 1
+    Empieza el dato 2
+    Termina el dato 1
+    Termina el dato 0
+    Termina el dato 2
+    ['dato 0', 'dato 1', 'dato 2']
+    ```
+
+Si una tarea del grupo falla, `TaskGroup` cancela las demás y, al salir del bloque,
+lanza un `ExceptionGroup` con todas las excepciones. Este tipo especial se captura con
+`except*`, que trata cada clase de error por separado.
+
+La función `asyncio.gather()` es una alternativa más sencilla. Recibe varias corrutinas,
+las ejecuta a la vez y devuelve sus resultados en el orden en que se pasaron. Si una
+falla, la excepción llega a quien espera, pero las demás siguen ejecutándose. Con
+`return_exceptions=True` las excepciones se devuelven como si fueran resultados.
+
+???+ example "Cancelación de las tareas hermanas"
+
+    La tarea `b` falla a los 0.2 segundos y el grupo cancela a la tarea `a`, que aún
+    esperaba. El `finally` de ambas se ejecuta igualmente.
+
+    ```python title="fallo_en_taskgroup.py" linenums="1"
+    import asyncio
+
+    async def tarea(nombre: str, falla: bool) -> str:
+        """
+        Espera y, si se indica, termina con un error.
+
+        Args:
+            nombre: Nombre de la tarea.
+            falla: Indica si la tarea debe lanzar una excepción.
+
+        Returns:
+            El nombre de la tarea si termina sin errores.
+        """
+
+        try:
+            await asyncio.sleep(0.2 if falla else 1)
+
+            if falla:
+                raise ValueError(f"fallo en {nombre}")
+
+            return nombre
+        finally:
+            print(f"{nombre} termina")
+
+    async def main() -> None:
+        """Lanza una tarea correcta y otra que falla dentro del mismo grupo."""
+
+        try:
+            async with asyncio.TaskGroup() as grupo:
+                grupo.create_task(tarea("a", falla=False))
+                grupo.create_task(tarea("b", falla=True))
+        except* ValueError as errores:
+            print(errores.exceptions)
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    b termina
+    a termina
+    (ValueError('fallo en b'),)
+    ```
+
+### Sincronización
+
+Aunque solo una corrutina se ejecuta cada vez, pueden darse condiciones de carrera
+porque el bucle cambia de tarea en cada `await`. Si una corrutina lee un dato, espera y
+lo escribe después, otra puede modificarlo entre medias y su cambio se pierde. Las
+primitivas de `asyncio` evitan estas situaciones, y todas se usan con `async with`.
+
+Un **cerrojo** (`asyncio.Lock`) garantiza que solo una corrutina a la vez ejecute una
+sección crítica, la parte del código que accede a un recurso compartido.
+
+???+ example "Proteger un recurso compartido con un cerrojo"
+
+    Cinco corrutinas incrementan un contador leyéndolo y escribiéndolo tras una espera.
+    Sin cerrojo, todas leen el valor inicial y el resultado es 1. Con cerrojo, cada una
+    lee el valor que dejó la anterior.
+
+    ```python title="cerrojo_recurso_compartido.py" linenums="1"
+    import asyncio
+    from contextlib import nullcontext
+
+    async def incrementar(contador: list[int], cerrojo: asyncio.Lock | None) -> None:
+        """
+        Incrementa el contador leyéndolo, cediendo el control y escribiéndolo.
+
+        Args:
+            contador: Lista de un elemento que hace de contador compartido.
+            cerrojo: Cerrojo que protege la operación, o None si no se protege.
+        """
+
+        async with cerrojo or nullcontext():
+            actual = contador[0]
+            await asyncio.sleep(0.05)
+            contador[0] = actual + 1
+
+    async def main() -> None:
+        """Lanza cinco incrementos sin cerrojo y con cerrojo."""
+
+        for cerrojo in (None, asyncio.Lock()):
+            contador = [0]
+            await asyncio.gather(*(incrementar(contador, cerrojo) for _ in range(5)))
+            print(f"{'Con' if cerrojo else 'Sin'} cerrojo: {contador[0]}")
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Sin cerrojo: 1
+    Con cerrojo: 5
+    ```
+
+Un **semáforo** (`asyncio.Semaphore`) generaliza el cerrojo permitiendo que entren a la
+vez hasta un número fijo de corrutinas. Se utiliza para limitar la carga sobre un
+recurso, como el número de peticiones simultáneas a un servicio.
+
+???+ example "Limitar el acceso simultáneo con un semáforo"
+
+    Cinco corrutinas compiten por dos plazas, de modo que como máximo dos están dentro
+    al mismo tiempo.
+
+    ```python title="semaforo_limite_concurrencia.py" linenums="1"
+    import asyncio
+
+    async def usar_recurso(semaforo: asyncio.Semaphore, numero: int) -> None:
+        """
+        Usa un recurso limitado durante un instante.
+
+        Args:
+            semaforo: Semáforo que limita cuántas corrutinas acceden a la vez.
+            numero: Identificador de la corrutina.
+        """
+
+        async with semaforo:
+            print(f"Entra {numero}")
+            await asyncio.sleep(0.1)
+            print(f"Sale {numero}")
+
+    async def main() -> None:
+        """Lanza cinco corrutinas que comparten dos plazas."""
+
+        semaforo = asyncio.Semaphore(2)
+        await asyncio.gather(*(usar_recurso(semaforo, n) for n in range(5)))
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Entra 0
+    Entra 1
+    Sale 0
+    Sale 1
+    Entra 2
+    Entra 3
+    Sale 2
+    Sale 3
+    Entra 4
+    Sale 4
+    ```
+
+Un **evento** (`asyncio.Event`) permite que unas corrutinas esperen una señal que otra
+emite. Las que llaman a `wait()` se suspenden hasta que alguien ejecuta `set()`.
+
+???+ example "Esperar una señal con un evento"
+
+    ```python title="evento_senal.py" linenums="1"
+    import asyncio
+
+    async def esperar(evento: asyncio.Event) -> None:
+        """
+        Espera a que se active el evento.
+
+        Args:
+            evento: Evento que señala que los datos están listos.
+        """
+
+        print("Esperando los datos")
+        await evento.wait()
+        print("Datos recibidos")
+
+    async def preparar(evento: asyncio.Event) -> None:
+        """
+        Prepara los datos y activa el evento.
+
+        Args:
+            evento: Evento que se activa al terminar.
+        """
+
+        await asyncio.sleep(0.1)
+        print("Datos preparados")
+        evento.set()
+
+    async def main() -> None:
+        """Ejecuta a la vez la espera y la preparación."""
+
+        evento = asyncio.Event()
+        await asyncio.gather(esperar(evento), preparar(evento))
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Esperando los datos
+    Datos preparados
+    Datos recibidos
+    ```
+
+### Colas y patrón productor-consumidor
+
+En el patrón **productor-consumidor**, unas corrutinas generan elementos y otras los
+procesan, comunicadas por una cola. Desacopla el ritmo de ambas partes. La clase
+`asyncio.Queue` es la cola adecuada, porque sus operaciones `put()` y `get()` son
+corrutinas. La primera espera cuando la cola alcanza su capacidad máxima y la segunda
+cuando está vacía, así que la cola regula la velocidad del productor sin código extra.
+
+Para saber cuándo se ha procesado todo, cada consumidor avisa con `task_done()` al
+terminar un elemento, y `join()` espera a que se haya avisado por cada elemento
+introducido. Como los consumidores se ejecutan en un bucle infinito, no terminan solos y
+se cancelan al final.
+
+???+ example "Productor y consumidores con una cola acotada"
+
+    La cola admite un único elemento a la vez, de modo que el productor debe esperar a
+    que un consumidor libere el hueco. Dos consumidores se reparten las alertas.
+
+    ```python title="productor_consumidor_cola.py" linenums="1"
+    import asyncio
+    from dataclasses import dataclass
+
+    @dataclass(frozen=True)
+    class Alerta:
+        """Alerta sobre el estado de un dispositivo."""
+
+        dispositivo: str
+        estado: str
+
+    async def productor(cola: asyncio.Queue[Alerta]) -> None:
+        """
+        Introduce alertas en la cola.
+
+        Args:
+            cola: Cola de capacidad limitada compartida con los consumidores.
+        """
+
+        alertas = [
+            Alerta("router-01", "caído"),
+            Alerta("router-02", "degradado"),
+            Alerta("router-03", "activo"),
+            Alerta("router-04", "caído"),
+        ]
+
+        for alerta in alertas:
+            # put() espera si la cola está llena
+            await cola.put(alerta)
+            print(f"Producida: {alerta.dispositivo}")
+
+    async def consumidor(nombre: str, cola: asyncio.Queue[Alerta]) -> None:
+        """
+        Procesa alertas de la cola sin terminar nunca por sí mismo.
+
+        Args:
+            nombre: Nombre del consumidor.
+            cola: Cola de la que se extraen las alertas.
+        """
+
+        while True:
+            alerta = await cola.get()
+
+            try:
+                await asyncio.sleep(0.1)
+                print(f"{nombre} procesa: {alerta.dispositivo}")
+            finally:
+                # Aunque el procesado falle, la cola debe saber que el elemento terminó
+                cola.task_done()
+
+    async def main() -> None:
+        """Conecta un productor con dos consumidores a través de una cola."""
+
+        cola: asyncio.Queue[Alerta] = asyncio.Queue(maxsize=1)
+
+        consumidores = [
+            asyncio.create_task(consumidor(f"consumidor_{n}", cola)) for n in (1, 2)
+        ]
+
+        await productor(cola)
+
+        # join() espera a que cada elemento introducido se haya marcado como terminado
+        await cola.join()
+
+        for tarea in consumidores:
+            tarea.cancel()
+
+        await asyncio.gather(*consumidores, return_exceptions=True)
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Producida: router-01
+    Producida: router-02
+    Producida: router-03
+    consumidor_1 procesa: router-01
+    consumidor_2 procesa: router-02
+    Producida: router-04
+    consumidor_1 procesa: router-03
+    consumidor_2 procesa: router-04
+    ```
+
+    El productor termina de introducir las alertas antes de que se hayan procesado
+    todas, por lo que hacen falta dos esperas. Una espera al productor y `join()` espera
+    a los consumidores.
+
+### Cancelación y límites de tiempo
+
+Una tarea en curso se cancela con su método `cancel()`, que lanza `CancelledError`
+dentro de la corrutina, en el punto donde está suspendida. Un bloque `finally` permite
+liberar recursos en ese momento. Tras cancelar, conviene esperar a la tarea, por ejemplo
+con `gather(..., return_exceptions=True)`, para que termine de cerrarse y su excepción
+no quede sin recoger.
+
+Para limitar cuánto puede tardar una operación, el gestor `asyncio.timeout()` cancela lo
+que contiene al agotarse el plazo y lanza `TimeoutError`.
+
+???+ example "Indicador de progreso y límite de tiempo"
+
+    Un indicador muestra un punto cada 0.1 segundos mientras se espera una respuesta
+    lenta y se cancela cuando esta llega. Después, la misma operación se interrumpe
+    pasados 0.1 segundos.
+
+    ```python title="cancelacion_y_timeout.py" linenums="1"
+    import asyncio
+
+    async def indicar_progreso() -> None:
+        """Muestra un punto cada 0.1 segundos hasta que se cancela."""
+
+        try:
+            while True:
+                print(".", end="", flush=True)
+                await asyncio.sleep(0.1)
+        finally:
+            # Se ejecuta también cuando la tarea se cancela
+            print(" fin del indicador")
+
+    async def operacion_lenta() -> str:
+        """
+        Simula una operación que tarda en responder.
+
+        Returns:
+            El resultado de la operación.
+        """
+
+        await asyncio.sleep(0.25)
+
+        return "respuesta"
+
+    async def main() -> None:
+        """Muestra un indicador mientras se espera una respuesta lenta."""
+
+        indicador = asyncio.create_task(indicar_progreso())
+
+        try:
+            print(await operacion_lenta())
+        finally:
+            indicador.cancel()
+
+        # Tras cancelar hay que esperar a que la tarea termine de cerrarse
+        await asyncio.gather(indicador, return_exceptions=True)
+
+        try:
+            async with asyncio.timeout(0.1):
+                await operacion_lenta()
+        except TimeoutError:
+            print("Tiempo de espera agotado")
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    ...respuesta
+     fin del indicador
+    Tiempo de espera agotado
+    ```
+
+### Patrón publicador-suscriptor
+
+El patrón **publicador-suscriptor** (_publish-subscribe_) desacopla a quien emite un
+evento de quienes reaccionan a él. Los **suscriptores** se registran para un tipo de
+evento, y el **publicador** se limita a anunciarlo, sin conocer cuántos manejadores hay
+ni qué hacen. Añadir un comportamiento nuevo, como guardar un registro o enviar una
+notificación, no exige modificar el código que genera el evento.
+
+Con `asyncio`, cada manejador es una corrutina y el publicador la lanza como una tarea,
+de modo que todos reaccionan a la vez. El método que publica devuelve las tareas creadas
+para que quien lo desee las espere. Es importante conservarlas mientras se ejecutan,
+porque el bucle de eventos solo guarda una referencia débil a cada tarea y una tarea sin
+referencias puede desaparecer antes de terminar.
+
+???+ example "Publicador-suscriptor con manejadores asíncronos"
+
+    Dos manejadores se suscriben al mismo evento. Se ejecutan a la vez, y el más rápido
+    termina antes aunque se registrara en segundo lugar.
+
+    ```python title="publicador_suscriptor.py" linenums="1"
+    import asyncio
+    from collections import defaultdict
+    from collections.abc import Awaitable, Callable
+    from typing import Any
+
+    Manejador = Callable[[dict[str, Any]], Awaitable[None]]
+
+    class Publicador:
+        """Distribuye los eventos publicados a los manejadores suscritos."""
+
+        def __init__(self) -> None:
+            """Inicializa el registro de suscriptores, vacío."""
+
+            self._suscriptores: dict[str, list[Manejador]] = defaultdict(list)
+
+        def suscribir(self, evento: str, manejador: Manejador) -> None:
+            """
+            Registra un manejador para un tipo de evento.
+
+            Args:
+                evento: Nombre del evento al que se suscribe el manejador.
+                manejador: Corrutina que recibe los datos del evento.
+            """
+
+            self._suscriptores[evento].append(manejador)
+
+        def publicar(
+            self, evento: str, datos: dict[str, Any]
+        ) -> list[asyncio.Task[None]]:
+            """
+            Lanza cada manejador suscrito como una tarea independiente.
+
+            Args:
+                evento: Nombre del evento publicado.
+                datos: Información que se entrega a los manejadores.
+
+            Returns:
+                Las tareas creadas, para que quien publica pueda esperarlas.
+            """
+
+            return [
+                asyncio.create_task(manejador(datos))
+                for manejador in self._suscriptores[evento]
+            ]
+
+    async def guardar_registro(datos: dict[str, Any]) -> None:
+        """Simula guardar el evento en un registro, lo que tarda más."""
+
+        await asyncio.sleep(0.2)
+        print(f"Registro guardado: {datos}")
+
+    async def enviar_notificacion(datos: dict[str, Any]) -> None:
+        """Simula enviar una notificación, lo que tarda menos."""
+
+        await asyncio.sleep(0.1)
+        print(f"Notificación enviada: {datos}")
+
+    async def main() -> None:
+        """Publica un evento de configuración que atienden dos manejadores."""
+
+        publicador = Publicador()
+        publicador.suscribir("configuracion_cambiada", guardar_registro)
+        publicador.suscribir("configuracion_cambiada", enviar_notificacion)
+
+        tareas = publicador.publicar(
+            "configuracion_cambiada",
+            {"dispositivo": "router-01", "estado": "actualizado"},
+        )
+        await asyncio.gather(*tareas)
+
+    asyncio.run(main())
+    ```
+
+    ```plaintext title="Salida esperada" linenums="1"
+    Notificación enviada: {'dispositivo': 'router-01', 'estado': 'actualizado'}
+    Registro guardado: {'dispositivo': 'router-01', 'estado': 'actualizado'}
+    ```
+
+Con estos conceptos cubiertos, el capítulo de
 [biblioteca estándar](section_4_standard_library.md) recorre los módulos más frecuentes,
 el manejo de errores y excepciones, el trabajo con archivos y las expresiones regulares.

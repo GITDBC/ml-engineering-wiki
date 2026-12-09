@@ -941,6 +941,12 @@ criterios útiles para decidir cómo estructurar un programa son:
 - Preferir la comunicación por canales a la memoria compartida siempre que sea posible,
   pues evita las condiciones de carrera y simplifica el razonamiento sobre el programa.
 
+En Python, el módulo `asyncio` implementa este modelo con un bucle de eventos y
+corrutinas. La sección de
+[concurrencia con `asyncio`](../01_python/section_3_advanced.md#concurrencia-con-asyncio)
+traslada a él las primitivas de este capítulo, como el cerrojo, el semáforo, la cola de
+mensajes y la publicación y suscripción.
+
 ## Cierre
 
 Los mecanismos de este capítulo y de los anteriores se ponen a prueba en el siguiente,

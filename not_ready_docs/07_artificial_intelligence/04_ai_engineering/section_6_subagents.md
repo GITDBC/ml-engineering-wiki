@@ -396,6 +396,11 @@ for ruta, actualizacion in agente.stream(
 
 El límite de recursión se eleva porque un flujo largo encadena muchos pasos del grafo.
 
+Como las actualizaciones no incluyen la respuesta final ordenada, esta se lee del estado
+guardado con `agente.get_state(config)`. El atributo `values["messages"][-1].content`
+del resultado contiene el último mensaje de la conversación, que requiere un
+_checkpointer_ y el mismo `thread_id` de la ejecución.
+
 ## Modelos de lenguaje recursivos
 
 Los **modelos de lenguaje recursivos** (_Recursive Language Models_, RLM) son el patrón
